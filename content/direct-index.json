@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "revision": "direct-1",
+  "learningPaths": [
+    {
+      "id": "primeros-pasos",
+      "title": "Primeros pasos con Python",
+      "description": "Aprende las bases del lenguaje.",
+      "courseIds": [
+        "python-fundamentos",
+        "python-practica"
+      ],
+      "icon": "icons/path.svg"
+    },
+    {
+      "id": "automatizacion",
+      "title": "Camino a la automatización",
+      "description": "Empieza con fundamentos compartidos.",
+      "courseIds": [
+        "python-fundamentos"
+      ],
+      "icon": "icons/path.svg"
+    }
+  ],
+  "courses": [
+    {
+      "id": "python-fundamentos",
+      "title": "Python Fundamentos",
+      "description": "De tus primeras variables a tus propias funciones. Construye una base sólida, practicando en cada paso.",
+      "topics": [
+        {
+          "id": "valores-variables",
+          "title": "Valores y variables",
+          "summary": "Dale un nombre a tus primeras ideas.",
+          "duration": "12 min",
+          "file": "topics/python-fundamentos-valores-variables.md",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "expresiones-salida",
+          "title": "Expresiones y salida",
+          "summary": "Combina valores y muestra tus resultados.",
+          "duration": "12 min",
+          "file": "topics/python-fundamentos-expresiones-salida.md",
+          "icon": "icons/topic.svg"
+        }
+      ],
+      "icon": "icons/course.svg"
+    },
+    {
+      "id": "python-practica",
+      "title": "Python Práctica",
+      "description": "Curso de prueba independiente con los mismos IDs locales para comprobar aislamiento.",
+      "topics": [
+        {
+          "id": "valores-variables",
+          "title": "Valores y variables",
+          "summary": "Dale un nombre a tus primeras ideas.",
+          "duration": "12 min",
+          "file": "topics/python-practica-valores-variables.md",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "expresiones-salida",
+          "title": "Expresiones y salida",
+          "summary": "Combina valores y muestra tus resultados.",
+          "duration": "12 min",
+          "file": "topics/python-practica-expresiones-salida.md",
+          "icon": "icons/topic.svg"
+        }
+      ],
+      "icon": "icons/course.svg"
+    }
+  ]
+}

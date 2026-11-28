@@ -1,8 +1,30 @@
+import { validateDirectIndex, validateTopicFiles } from './direct-index.mjs';
 import {readLessons} from "./read-lessons.mjs";
 import {readWalkthrough} from "./read-walkthrough.mjs";
 import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {validateCatalog,validateCourse,validateSourceCourse,validateSourceLearningPaths,publicationIcons,verifyIconSource} from './content-contract.mjs';
+const direct = JSON.parse(await readFile('public/catalog.json','utf8'));
+if (direct.schemaVersion === 2) {
+ validateDirectIndex(direct);
+ await validateTopicFiles(direct, 'content');
+ await validateTopicFiles(direct, 'public');
+ const source = validateDirectIndex(JSON.parse(await readFile('content/direct-index.json','utf8')), {source:true});
+ for (const item of [...source.learningPaths, ...source.courses.flatMap(course => [course, ...course.topics])]) {
+  if (!item.icon) continue;
+  const bytes = await readFile(`content/${item.icon}`);
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  item.icon = {file:item.icon.replace('.svg', `.${sha256}.svg`), sha256};
+ }
+ if (JSON.stringify(direct) !== JSON.stringify(source)) throw new Error('Published index differs from source');
+ for (const icon of publicationIcons(direct, Object.fromEntries(direct.courses.map(course => [course.id, course]))))
+  await verifyIconSource(icon, await readFile(`public/${icon.file}`, 'utf8'));
+ for (const topic of direct.courses.flatMap(course => course.topics)) {
+  if (!(await readFile(`content/${topic.file}`)).equals(await readFile(`public/${topic.file}`))) throw new Error(`Published topic differs: ${topic.file}`);
+ }
+ console.log('Direct index and published Markdown validated.');
+ process.exit(0);
+}
 const sourcePaths=JSON.parse(await readFile('content/learning-paths.json','utf8'));
 const sourceCourses=[];
 for(const name of (await readdir('content/courses')).filter(name=>name.endsWith('.json')).sort()){

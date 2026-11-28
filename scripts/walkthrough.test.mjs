@@ -13,7 +13,14 @@ for (const value of ['../escape.json', '/absolute.json', 'walkthroughs/%2e.json'
  const copy=structuredClone(course); copy.topics.find(t=>t.id==='condicionales').walkthrough=value;
  assert.throws(()=>validateSourceCourse(copy,copy.id));
 }
-const published=JSON.parse(await readFile(`public/${JSON.parse(await readFile('public/catalog.json','utf8')).courses.find(c=>c.id===course.id).file}`,'utf8'));
+const legacyDir=await mkdtemp(join(tmpdir(),'legacy-publication-'));
+await cp('content',join(legacyDir,'content'),{recursive:true});
+await cp('scripts',join(legacyDir,'scripts'),{recursive:true});
+await symlink(join(process.cwd(),'node_modules'),join(legacyDir,'node_modules'));
+assert.equal(spawnSync(process.execPath,['scripts/build-legacy.mjs'],{cwd:legacyDir}).status,0);
+const legacyCatalog=JSON.parse(await readFile(join(legacyDir,'public/catalog.json'),'utf8'));
+const published=JSON.parse(await readFile(join(legacyDir,'public',legacyCatalog.courses.find(c=>c.id===course.id).file),'utf8'));
+await rm(legacyDir,{recursive:true,force:true});
 assert.deepEqual(published.topics.find(t=>t.id==='condicionales').walkthrough,source);
 for (const mutation of [w=>w.type='unknown', w=>w.scenarios[0].steps[0].line=999, w=>w.scenarios[0].steps[0].highlight=['missing'], w=>w.scenarios[1].id=w.scenarios[0].id]) {
  const copy=structuredClone(published); mutation(copy.topics.find(t=>t.id==='condicionales').walkthrough);
@@ -29,13 +36,13 @@ try {
  const graphic = join(dir,'content/walkthroughs/graphics/condicionales.svg');
  await rm(graphic);
  await symlink('/etc/hosts',graphic);
- assert.notEqual(spawnSync(process.execPath,['scripts/build.mjs'],{cwd:dir}).status,0,'graphic symlink escaping content must fail');
+ assert.notEqual(spawnSync(process.execPath,['scripts/build-legacy.mjs'],{cwd:dir}).status,0,'graphic symlink escaping content must fail');
  await rm(graphic);
  await cp('content/walkthroughs/graphics/condicionales.svg',graphic);
  await rm(join(dir,'content',topic.walkthrough));
- assert.notEqual(spawnSync(process.execPath,['scripts/build.mjs'],{cwd:dir}).status,0,'missing source must fail');
+ assert.notEqual(spawnSync(process.execPath,['scripts/build-legacy.mjs'],{cwd:dir}).status,0,'missing source must fail');
  await symlink('/etc/hosts',join(dir,'content',topic.walkthrough));
- assert.notEqual(spawnSync(process.execPath,['scripts/build.mjs'],{cwd:dir}).status,0,'symlink escaping content must fail');
+ assert.notEqual(spawnSync(process.execPath,['scripts/build-legacy.mjs'],{cwd:dir}).status,0,'symlink escaping content must fail');
 } finally { await rm(dir,{recursive:true,force:true}); }
 console.log('Walkthrough source and publication contracts validated.');
 const sequence = JSON.parse(await readFile('content/walkthroughs/bucles.json','utf8'));
