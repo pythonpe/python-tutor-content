@@ -31,7 +31,7 @@ if (direct.schemaVersion === 2) {
    const source = resolve('content', dirname(topic.file), url);
    const reference = relative(resolve('content'), source);
    const walkthrough = JSON.parse(await readFile(source, 'utf8'));
-   for (const file of [reference, ...Object.values(walkthrough.graphics)]) {
+   for (const file of [reference, ...Object.values(walkthrough.graphics || {})]) {
     if (!(await readFile(resolve('content', file))).equals(await readFile(resolve('public', file)))) throw new Error(`Published resource differs: ${file}`);
    }
   }

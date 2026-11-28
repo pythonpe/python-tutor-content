@@ -37,9 +37,9 @@ export async function readLessons(root, lessons, {directory = 'content'} = {}) {
       if (!target.startsWith(content + sep)) throw Error('Recorrido fuera del árbol de contenido');
       const reference = relative(content, target).split(sep).join('/');
       const walkthrough = await readWalkthrough(root, reference, code || '', { lesson: true, directory });
-      if (walkthrough.type !== 'svg') throw Error('La lección requiere un recorrido SVG');
-      if (walkthrough.code && code === null) throw Error('El recorrido requiere un bloque python adyacente');
-      walkthroughs.push({ code: walkthrough.code ? code : null, walkthrough });
+      const needsCode = walkthrough.type !== 'svg' || walkthrough.code;
+      if (needsCode && code === null) throw Error('El recorrido requiere un bloque python adyacente');
+      walkthroughs.push({ code: needsCode ? code : null, walkthrough });
     }
     return { id, title, markdown, ...(walkthroughs.length ? { walkthroughs } : {}) };
   }));

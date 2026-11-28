@@ -32,7 +32,7 @@ for (const topic of index.courses.flatMap(course => course.topics)) {
     const source = resolve('content', dirname(topic.file), occurrence.url);
     const reference = relative(resolve('content'), source);
     const walkthrough = JSON.parse(await readFile(source, 'utf8'));
-    for (const file of [reference, ...Object.values(walkthrough.graphics)]) {
+    for (const file of [reference, ...Object.values(walkthrough.graphics || {})]) {
       await mkdir(dirname(resolve('public', file)), {recursive:true});
       await copyFile(resolve('content', file), resolve('public', file));
     }
