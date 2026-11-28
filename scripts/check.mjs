@@ -1,4 +1,4 @@
-import { validateDirectIndex, validateTopicFiles } from './direct-index.mjs';
+import { validateDirectIndex, validateTopicFiles, validateExerciseFiles } from './direct-index.mjs';
 import {readLessons} from "./read-lessons.mjs";
 import {readWalkthrough} from "./read-walkthrough.mjs";
 import {readFile,readdir} from 'node:fs/promises';
@@ -9,6 +9,9 @@ if (direct.schemaVersion === 2) {
  validateDirectIndex(direct);
  await validateTopicFiles(direct, 'content');
  await validateTopicFiles(direct, 'public');
+ await validateExerciseFiles(direct, 'content');
+ await validateExerciseFiles(direct, 'public');
+ for (const file of direct.courses.flatMap(course => [course.assessmentFile, ...course.topics.map(topic => topic.exercisesFile)]).filter(Boolean)) if (!(await readFile(`content/${file}`)).equals(await readFile(`public/${file}`))) throw new Error(`Published exercises differ: ${file}`);
  const source = validateDirectIndex(JSON.parse(await readFile('content/direct-index.json','utf8')), {source:true});
  for (const item of [...source.learningPaths, ...source.courses.flatMap(course => [course, ...course.topics])]) {
   if (!item.icon) continue;

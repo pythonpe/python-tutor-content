@@ -1,11 +1,12 @@
 import { readFile, writeFile, mkdir, realpath } from 'node:fs/promises';
-import { resolve, sep } from 'node:path';
+import { resolve, sep, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { validateSvgIcon } from './svgIcon.js';
-import { validateDirectIndex, validateTopicFiles } from './direct-index.mjs';
+import { validateDirectIndex, validateTopicFiles, validateExerciseFiles } from './direct-index.mjs';
 
 const index = validateDirectIndex(JSON.parse(await readFile('content/direct-index.json', 'utf8')), {source:true});
 await validateTopicFiles(index, 'content');
+await validateExerciseFiles(index, 'content');
 await mkdir('public/icons', {recursive:true});
 for (const item of [...index.learningPaths, ...index.courses.flatMap(course => [course, ...course.topics])]) {
   if (!item.icon) continue;
@@ -25,6 +26,10 @@ validateDirectIndex(index);
 for (const topic of index.courses.flatMap(course => course.topics)) {
   await mkdir(`public/${topic.file.substring(0, topic.file.lastIndexOf('/'))}`, {recursive:true});
   await writeFile(`public/${topic.file}`, await readFile(`content/${topic.file}`));
+}
+for (const file of index.courses.flatMap(course => [course.assessmentFile, ...course.topics.map(topic => topic.exercisesFile)]).filter(Boolean)) {
+  await mkdir(dirname(`public/${file}`), {recursive:true});
+  await writeFile(`public/${file}`, await readFile(`content/${file}`));
 }
 await writeFile('public/catalog.json', JSON.stringify(index, null, 2) + '\n');
 await writeFile('public/.nojekyll', '');

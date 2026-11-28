@@ -34,7 +34,8 @@
           "summary": "Dale un nombre a tus primeras ideas.",
           "duration": "12 min",
           "file": "topics/python-fundamentos-valores-variables.md",
-          "icon": "icons/topic.svg"
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/python-fundamentos-valores-variables.json"
         },
         {
           "id": "expresiones-salida",
@@ -42,10 +43,12 @@
           "summary": "Combina valores y muestra tus resultados.",
           "duration": "12 min",
           "file": "topics/python-fundamentos-expresiones-salida.md",
-          "icon": "icons/topic.svg"
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/python-fundamentos-expresiones-salida.json"
         }
       ],
-      "icon": "icons/course.svg"
+      "icon": "icons/course.svg",
+      "assessmentFile": "assessments/python-fundamentos.json"
     },
     {
       "id": "python-practica",
@@ -58,7 +61,8 @@
           "summary": "Dale un nombre a tus primeras ideas.",
           "duration": "12 min",
           "file": "topics/python-practica-valores-variables.md",
-          "icon": "icons/topic.svg"
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/python-practica-valores-variables.json"
         },
         {
           "id": "expresiones-salida",
@@ -66,7 +70,8 @@
           "summary": "Combina valores y muestra tus resultados.",
           "duration": "12 min",
           "file": "topics/python-practica-expresiones-salida.md",
-          "icon": "icons/topic.svg"
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/python-practica-expresiones-salida.json"
         }
       ],
       "icon": "icons/course.svg"

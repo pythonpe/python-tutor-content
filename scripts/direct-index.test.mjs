@@ -9,3 +9,6 @@ for (const file of ['../secret.md','https://example.com/a.md','topics/%2e%2e/a.m
 const missing=structuredClone(valid); missing.learningPaths[0].courseIds=['missing'];
 assert.throws(() => validateDirectIndex(missing));
 console.log('Direct index validation passed.');
+const invalidExerciseFile = structuredClone(valid);
+invalidExerciseFile.courses[0].topics[0].exercisesFile = '../exercises.json';
+assert.throws(() => validateDirectIndex(invalidExerciseFile));

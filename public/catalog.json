@@ -43,7 +43,8 @@
           "icon": {
             "file": "icons/topic.415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a.svg",
             "sha256": "415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a"
-          }
+          },
+          "exercisesFile": "exercises/python-fundamentos-valores-variables.json"
         },
         {
           "id": "expresiones-salida",
@@ -54,13 +55,15 @@
           "icon": {
             "file": "icons/topic.415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a.svg",
             "sha256": "415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a"
-          }
+          },
+          "exercisesFile": "exercises/python-fundamentos-expresiones-salida.json"
         }
       ],
       "icon": {
         "file": "icons/course.4fe16992ae8cf6b1f2d6c136a341d1c440350bb1645c63cdf22cb793ad2bf9c7.svg",
         "sha256": "4fe16992ae8cf6b1f2d6c136a341d1c440350bb1645c63cdf22cb793ad2bf9c7"
-      }
+      },
+      "assessmentFile": "assessments/python-fundamentos.json"
     },
     {
       "id": "python-practica",
@@ -76,7 +79,8 @@
           "icon": {
             "file": "icons/topic.415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a.svg",
             "sha256": "415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a"
-          }
+          },
+          "exercisesFile": "exercises/python-practica-valores-variables.json"
         },
         {
           "id": "expresiones-salida",
@@ -87,7 +91,8 @@
           "icon": {
             "file": "icons/topic.415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a.svg",
             "sha256": "415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a"
-          }
+          },
+          "exercisesFile": "exercises/python-practica-expresiones-salida.json"
         }
       ],
       "icon": {
