@@ -5,8 +5,8 @@ import { resolve, sep, dirname, relative } from 'node:path';
 import { lessonOccurrences } from './lesson-walkthroughs.js';
 import { readWalkthrough } from './read-walkthrough.mjs';
 
-export async function readLessons(root, lessons) {
-  const content = await realpath(resolve(root, 'content'));
+export async function readLessons(root, lessons, {directory = 'content'} = {}) {
+  const content = await realpath(resolve(root, directory));
   return Promise.all(lessons.map(async ({ id, file }) => {
     if (typeof file !== 'string' || !file.endsWith('.md') || file.startsWith('/') || file.includes('\\') || file.split('/').some(part => !part || part === '.' || part === '..')) throw new Error('Ruta de lección inválida');
     const path = await realpath(resolve(content, file));
@@ -36,7 +36,7 @@ export async function readLessons(root, lessons) {
       const target = await realpath(resolve(dirname(path), url));
       if (!target.startsWith(content + sep)) throw Error('Recorrido fuera del árbol de contenido');
       const reference = relative(content, target).split(sep).join('/');
-      const walkthrough = await readWalkthrough(root, reference, code || '', { lesson: true });
+      const walkthrough = await readWalkthrough(root, reference, code || '', { lesson: true, directory });
       if (walkthrough.type !== 'svg') throw Error('La lección requiere un recorrido SVG');
       if (walkthrough.code && code === null) throw Error('El recorrido requiere un bloque python adyacente');
       walkthroughs.push({ code: walkthrough.code ? code : null, walkthrough });

@@ -1,5 +1,6 @@
+import { readLessons } from './read-lessons.mjs';
 import { readFile, realpath } from 'node:fs/promises';
-import { resolve, sep } from 'node:path';
+import { resolve, sep, dirname, basename } from 'node:path';
 import { validateCourse } from './content-contract.mjs';
 const check = (condition, message) => { if (!condition) throw new Error(message); };
 const text = value => typeof value === 'string' && value.trim().length > 0;
@@ -44,6 +45,7 @@ export async function validateTopicFiles(index, root) {
     check(file.startsWith(base + sep), 'Topic escapes content directory');
     const content = await readFile(file, 'utf8');
     check(text(content) && /^#\s+\S/m.test(content), `Missing Markdown heading: ${topic.file}`);
+    await readLessons(dirname(resolve(root)), [{id: topic.id, file: topic.file}], {directory: basename(resolve(root))});
   }
 }
 

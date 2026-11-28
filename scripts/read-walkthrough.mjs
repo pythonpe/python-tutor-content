@@ -8,11 +8,11 @@ async function readInside(base, reference) {
   return readFile(file, "utf8");
 }
 
-export async function readWalkthrough(root, reference, example, { lesson = false } = {}) {
+export async function readWalkthrough(root, reference, example, { lesson = false, directory = "content" } = {}) {
   if (typeof reference !== "string" || !(lesson ? /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[^\\%?#:]+\.json$/.test(reference) : /^walkthroughs\/[a-z0-9]+(?:-[a-z0-9]+)*\.json$/.test(reference))) {
     throw new Error("Referencia de recorrido inválida");
   }
-  const base = await realpath(resolve(root, "content"));
+  const base = await realpath(resolve(root, directory));
   const walkthrough = JSON.parse(await readInside(base, reference));
   if (walkthrough?.type === "svg") {
     const graphics = walkthrough.graphics;

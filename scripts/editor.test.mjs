@@ -35,3 +35,21 @@ test('saves and reopens independent sequence orders with repeated references', a
   await assert.rejects(saveTopic(root,'course','topic',value));
  } finally {await rm(root,{recursive:true,force:true});}
 });
+
+test('opens a direct Markdown topic and validates its authored SVG resources', async () => {
+ const root=await mkdtemp(join(tmpdir(),'tutor-direct-editor-'));
+ try {
+  await mkdir(join(root,'content/topics'),{recursive:true});
+  await mkdir(join(root,'content/walkthroughs/graphics'),{recursive:true});
+  await writeFile(join(root,'content/direct-index.json'),JSON.stringify({courses:[{id:'course',title:'Course',topics:[{id:'topic',title:'Topic',file:'topics/topic.md'}]}]}));
+  await writeFile(join(root,'content/topics/topic.md'),'# Tema\n\n[Visual](../walkthroughs/demo.json)');
+  await writeFile(join(root,'content/walkthroughs/demo.json'),JSON.stringify({type:'svg',graphics:{scene:'walkthroughs/graphics/demo.svg'},scenarios:[{id:'one',label:'Uno',graphic:'scene',steps:[{explanation:'Paso'}]}]}));
+  const svg=join(root,'content/walkthroughs/graphics/demo.svg');
+  await writeFile(svg,'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>');
+  const topic=await openTopic(root,'course','topic');
+  assert.match(topic.lessons[0].markdown,/# Tema/);
+  assert.equal(topic.lessons[0].walkthroughs.length,1);
+  await writeFile(svg,'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><script/></svg>');
+  await assert.rejects(openTopic(root,'course','topic'));
+ } finally { await rm(root,{recursive:true,force:true}); }
+});
