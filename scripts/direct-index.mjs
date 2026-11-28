@@ -62,7 +62,14 @@ export async function validateExerciseFiles(index, root) {
       const exercises = topic.exercisesFile ? await read(topic.exercisesFile) : [];
       check(Array.isArray(exercises) && (!topic.exercisesFile || exercises.length > 0), 'Exercises must be a nonempty array');
       check(exercises.every(exercise => ['code', 'choice'].includes(exercise.type)), 'Exercise type required');
-      topics.push({...topic, icon:undefined, explanation:['placeholder'], example:'placeholder', takeaway:'placeholder', exercises:exercises.length ? exercises : [{id:`placeholder-${topics.length}`,title:'placeholder',prompt:'placeholder',hints:[],starter:'',check:'True',success:'placeholder',retry:'placeholder'}]});
+      topics.push({...topic, icon:undefined, explanation:['placeholder'], example:'placeholder', takeaway:'placeholder', exercises});
+    }
+    const used = new Set(topics.flatMap(topic => topic.exercises.map(exercise => exercise.id)));
+    let next = 0;
+    for (const topic of topics) if (!topic.exercises.length) {
+      let id; do { id = `placeholder-${next++}`; } while (used.has(id));
+      used.add(id);
+      topic.exercises = [{id,title:'placeholder',prompt:'placeholder',hints:[],starter:'',check:'True',success:'placeholder',retry:'placeholder'}];
     }
     const assessment = course.assessmentFile ? await read(course.assessmentFile) : undefined;
     if (course.assessmentFile) check(assessment && typeof assessment === 'object', 'Invalid assessment');
