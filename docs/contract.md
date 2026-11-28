@@ -186,3 +186,7 @@ Deploy and verify a compatible Tutor first, including an original historical bac
 ## Recorridos en lecciones Markdown
 
 Un enlace relativo al JSON de un recorrido SVG ocupa un párrafo completo. Con `code: true`, debe seguir a un bloque cercado `python` del mismo nivel; las líneas y reemplazos se validan por aparición contra ese bloque. Sin código, el bloque anterior se conserva. El publicador resuelve el enlace dentro de `content`, empaqueta el recorrido y sus gráficos en `lesson.walkthroughs` en orden, con `code` (texto vinculado o `null`) y `walkthrough`, y conserva el Markdown. El editor lee y valida las mismas fuentes para seleccionar lección y aparición. Los cursos y respaldos contienen todas las escenas necesarias.
+
+## Recorridos en temas directos
+
+En el índice versión 2, cada Markdown puede enlazar un JSON SVG en un párrafo completo. Si `code: true`, el enlace sigue un bloque Python y cada aparición se valida contra ese bloque. Las rutas del enlace son relativas al Markdown y deben permanecer dentro de la fuente; las rutas de gráficos usan `walkthroughs/graphics/<slug>.svg` desde la raíz. La app descarga y valida JSON y SVG al abrir el tema; cada aparición conserva su propio estado. Un recurso inválido o inaccesible produce un error reintentable en ese tema. El editor y la verificación del publicador leen los mismos archivos, que se copian separados a `public`.

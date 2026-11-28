@@ -7,6 +7,7 @@ const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.
 const json = async file => JSON.parse(await readFile(file,'utf8'));
 const bytes = value => JSON.stringify(value,null,2)+'\n';
 export async function courses(root) {
+ try { const index=await json(join(root,'content/direct-index.json')); return index.courses.map(course=>({course})); } catch(e) { if(e.code!=='ENOENT') throw e; }
  const dir=join(root,'content/courses');
  return Promise.all((await readdir(dir)).filter(name=>name.endsWith('.json')).sort().map(async name=>({name,course:await json(join(dir,name))})));
 }
@@ -27,6 +28,7 @@ async function walkthroughPath(root,ref,existing=true) {
 }
 export async function openTopic(root,courseId,topicId) {
  const {topic}=await locate(root,courseId,topicId);
+ if (topic.file) return { direct: true, lessons: await readLessons(root, [{id:topic.id,file:topic.file}]) };
  if (topic.lessons) return { lessons: await readLessons(root, topic.lessons) };
  const walkthrough=topic.walkthrough ? await json(await walkthroughPath(root,topic.walkthrough)) : null;
  return {

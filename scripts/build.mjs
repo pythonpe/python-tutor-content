@@ -1,5 +1,6 @@
-import { readFile, writeFile, mkdir, realpath } from 'node:fs/promises';
-import { resolve, sep } from 'node:path';
+import { readFile, writeFile, mkdir, realpath, copyFile } from 'node:fs/promises';
+import { resolve, sep, dirname, relative } from 'node:path';
+import { lessonOccurrences } from './lesson-walkthroughs.js';
 import { createHash } from 'node:crypto';
 import { validateSvgIcon } from './svgIcon.js';
 import { validateDirectIndex, validateTopicFiles } from './direct-index.mjs';
@@ -24,7 +25,17 @@ for (const item of [...index.learningPaths, ...index.courses.flatMap(course => [
 validateDirectIndex(index);
 for (const topic of index.courses.flatMap(course => course.topics)) {
   await mkdir(`public/${topic.file.substring(0, topic.file.lastIndexOf('/'))}`, {recursive:true});
-  await writeFile(`public/${topic.file}`, await readFile(`content/${topic.file}`));
+  const markdown = await readFile(`content/${topic.file}`, 'utf8');
+  await writeFile(`public/${topic.file}`, markdown);
+  for (const occurrence of lessonOccurrences(markdown)) {
+    const source = resolve('content', dirname(topic.file), occurrence.url);
+    const reference = relative(resolve('content'), source);
+    const walkthrough = JSON.parse(await readFile(source, 'utf8'));
+    for (const file of [reference, ...Object.values(walkthrough.graphics)]) {
+      await mkdir(dirname(resolve('public', file)), {recursive:true});
+      await copyFile(resolve('content', file), resolve('public', file));
+    }
+  }
 }
 await writeFile('public/catalog.json', JSON.stringify(index, null, 2) + '\n');
 await writeFile('public/.nojekyll', '');

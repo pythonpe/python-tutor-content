@@ -1,3 +1,5 @@
+import { lessonOccurrences } from './lesson-walkthroughs.js';
+import { resolve, dirname, relative } from 'node:path';
 import { validateDirectIndex, validateTopicFiles } from './direct-index.mjs';
 import {readLessons} from "./read-lessons.mjs";
 import {readWalkthrough} from "./read-walkthrough.mjs";
@@ -20,7 +22,16 @@ if (direct.schemaVersion === 2) {
  for (const icon of publicationIcons(direct, Object.fromEntries(direct.courses.map(course => [course.id, course]))))
   await verifyIconSource(icon, await readFile(`public/${icon.file}`, 'utf8'));
  for (const topic of direct.courses.flatMap(course => course.topics)) {
-  if (!(await readFile(`content/${topic.file}`)).equals(await readFile(`public/${topic.file}`))) throw new Error(`Published topic differs: ${topic.file}`);
+  const markdown = await readFile(`content/${topic.file}`);
+  if (!markdown.equals(await readFile(`public/${topic.file}`))) throw new Error(`Published topic differs: ${topic.file}`);
+  for (const {url} of lessonOccurrences(markdown.toString('utf8'))) {
+   const source = resolve('content', dirname(topic.file), url);
+   const reference = relative(resolve('content'), source);
+   const walkthrough = JSON.parse(await readFile(source, 'utf8'));
+   for (const file of [reference, ...Object.values(walkthrough.graphics)]) {
+    if (!(await readFile(resolve('content', file))).equals(await readFile(resolve('public', file)))) throw new Error(`Published resource differs: ${file}`);
+   }
+  }
  }
  console.log('Direct index and published Markdown validated.');
  process.exit(0);

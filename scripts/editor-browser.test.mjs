@@ -11,6 +11,7 @@ test('editor previews, saves, reopens and exports independent sequence orders', 
  try {
   for(const name of ['content','editor','scripts','vite.config.mjs']) await cp(name,join(root,name),{recursive:true});
   await cp('node_modules',join(root,'node_modules'),{recursive:true});
+  await rm(join(root,'content/direct-index.json'),{force:true});
   server=spawn(process.execPath,[resolve('node_modules/vite/bin/vite.js'),'--config','vite.config.mjs','--port','5188','--strictPort'],{cwd:root,env:{...process.env,PYTHON_TUTOR_DIR:process.env.PYTHON_TUTOR_DIR||resolve('../python_tutor')},stdio:'ignore'});
   for(let i=0;i<100;i++){try {if((await fetch('http://127.0.0.1:5188/api/courses')).ok)break;}catch{} await new Promise(r=>setTimeout(r,100));if(i===99)throw Error('Editor did not start');}
   browser=await chromium.launch({headless:true,channel:'chrome'});
@@ -83,6 +84,7 @@ test('collection editor previews, validates, saves and exports', async () => {
  const root=await mkdtemp(join(process.cwd(),'.editor-test-')); let server,browser;
  try {
   for(const name of ['content','editor','scripts','vite.config.mjs','node_modules']) await cp(name,join(root,name),{recursive:true});
+  await rm(join(root,'content/direct-index.json'),{force:true});
   server=spawn(process.execPath,[resolve('node_modules/vite/bin/vite.js'),'--config','vite.config.mjs','--port','5189','--strictPort'],{cwd:root,env:{...process.env,PYTHON_TUTOR_DIR:process.env.PYTHON_TUTOR_DIR||resolve('../python_tutor')},stdio:'ignore'});
   for(let i=0;i<100;i++){try {if((await fetch('http://127.0.0.1:5189/api/courses')).ok)break;}catch{} await new Promise(r=>setTimeout(r,100));if(i===99)throw Error('Editor did not start');}
   browser=await chromium.launch({headless:true,channel:'chrome'});
@@ -138,6 +140,7 @@ test('editor selects a lesson and previews its linked code', async () => {
   await mkdir(join(root,'content/lessons'),{recursive:true});
   await writeFile(join(root,'content/lessons/one.md'),'# Condicionales\n\n```python\ntemperatura = 25\nif temperatura >= 24:\n    print("Hace calor")\nelse:\n    print("Hace fresco")\n```\n\n[Recorrido](../walkthroughs/condicionales-svg.json)');
   await writeFile(join(root,'content/lessons/two.md'),'# Segunda\n\n```python\ntemperatura = 23\nif temperatura >= 23:\n    print("Hace calor")\nelse:\n    print("Hace fresco")\n```\n\n[Recorrido](../walkthroughs/condicionales-svg.json)\n\n```python\ntemperatura = 24\nif temperatura >= 22:\n    print("Hace calor")\nelse:\n    print("Hace fresco")\n```\n\n[Recorrido](../walkthroughs/condicionales-svg.json)');
+  await rm(join(root,'content/direct-index.json'),{force:true});
   server=spawn(process.execPath,[resolve('node_modules/vite/bin/vite.js'),'--config','vite.config.mjs','--port','5197','--strictPort'],{cwd:root,env:{...process.env,PYTHON_TUTOR_DIR:process.env.PYTHON_TUTOR_DIR||resolve('../python_tutor')},stdio:'ignore'});
   for(let i=0;i<100;i++){try {if((await fetch('http://127.0.0.1:5197/api/courses')).ok)break;}catch{} await new Promise(r=>setTimeout(r,100));if(i===99)throw Error('Editor did not start');}
   browser=await chromium.launch({headless:true,channel:'chrome'});const page=await browser.newPage();await page.goto('http://127.0.0.1:5197/');
@@ -146,5 +149,25 @@ test('editor selects a lesson and previews its linked code', async () => {
   await page.getByLabel('Código del recorrido').waitFor();assert.match(await page.getByLabel('Código del recorrido').textContent(),/temperatura = 25/);
   await page.getByLabel('Lección').selectOption('1'); assert.match(await page.getByLabel('Código del recorrido').textContent(),/if temperatura >= 23/);
   await page.locator('label').filter({hasText:'Recorrido'}).locator('select').selectOption('1'); assert.match(await page.getByLabel('Código del recorrido').textContent(),/if temperatura >= 22/);
+ } finally {await browser?.close();server?.kill();await rm(root,{recursive:true,force:true});}
+});
+
+test('editor opens a direct Markdown file and previews its SVG walkthrough', async () => {
+ const root=await mkdtemp(join(process.cwd(),'.editor-direct-test-')); let server,browser;
+ try {
+  for(const name of ['content','editor','scripts','vite.config.mjs','node_modules']) await cp(name,join(root,name),{recursive:true});
+  const {writeFile,mkdir}=await import('node:fs/promises');
+  const index=JSON.parse(await readFile(join(root,'content/direct-index.json'),'utf8'));
+  const topic=index.courses[0].topics[0];
+  await mkdir(join(root,'content',topic.file.substring(0,topic.file.lastIndexOf('/'))),{recursive:true});
+  await writeFile(join(root,'content',topic.file),'# Tema directo\n\n```python\ntemperatura = 25\nif temperatura >= 24:\n    print("Hace calor")\nelse:\n    print("Hace fresco")\n```\n\n[Recorrido](../walkthroughs/condicionales-svg.json)');
+  server=spawn(process.execPath,[resolve('node_modules/vite/bin/vite.js'),'--config','vite.config.mjs','--port','5198','--strictPort'],{cwd:root,env:{...process.env,PYTHON_TUTOR_DIR:process.env.PYTHON_TUTOR_DIR||resolve('../python_tutor')},stdio:'ignore'});
+  for(let i=0;i<100;i++){try {if((await fetch('http://127.0.0.1:5198/api/courses')).ok)break;}catch{} await new Promise(r=>setTimeout(r,100));if(i===99)throw Error('Editor did not start');}
+  browser=await chromium.launch({headless:true,channel:'chrome'});const page=await browser.newPage();await page.goto('http://127.0.0.1:5198/');
+  await page.getByLabel('Curso').selectOption(index.courses[0].id);await page.getByLabel('Tema').selectOption(topic.id);
+  await page.getByRole('heading',{name:'Markdown del tema'}).waitFor();
+  assert.match(await page.locator('pre').first().textContent(),/# Tema directo/);
+  await page.getByLabel('Código del recorrido').waitFor();
+  assert.match(await page.getByLabel('Código del recorrido').textContent(),/temperatura = 25/);
  } finally {await browser?.close();server?.kill();await rm(root,{recursive:true,force:true});}
 });
