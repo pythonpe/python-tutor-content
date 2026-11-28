@@ -4,7 +4,7 @@ import { courses, openTopic, saveTopic } from './scripts/editor-store.mjs';
 const root=process.cwd();
 const app=resolve(process.env.PYTHON_TUTOR_DIR || '../python_tutor');
 export default defineConfig({
- root:'editor', resolve:{alias:{'@tutor':resolve(app,'src'),react:resolve(root,'node_modules/react'), 'react-dom':resolve(root,'node_modules/react-dom')}},
+ root:'editor', resolve:{alias:{'@tutor':resolve(app,'src'),react:resolve(root,'node_modules/react'), 'react-dom':resolve(root,'node_modules/react-dom'),saxes:resolve(root,'node_modules/saxes')}},
  server:{host:'127.0.0.1',fs:{allow:[root,app]},middlewareMode:false},
  plugins:[{name:'editor-api',configureServer(server){server.middlewares.use('/api',async(req,res,next)=>{
   try {

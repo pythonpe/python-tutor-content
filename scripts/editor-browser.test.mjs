@@ -156,12 +156,14 @@ test('editor opens a direct Markdown file and previews its SVG walkthrough', asy
  const root=await mkdtemp(join(process.cwd(),'.editor-direct-test-')); let server,browser;
  try {
   for(const name of ['content','editor','scripts','vite.config.mjs','node_modules']) await cp(name,join(root,name),{recursive:true});
+  // Exercise module resolution with only the publisher dependencies installed.
+  await cp(resolve(process.env.PYTHON_TUTOR_DIR || '../python_tutor', 'src'), join(root, 'tutor/src'), {recursive:true});
   const {writeFile,mkdir}=await import('node:fs/promises');
   const index=JSON.parse(await readFile(join(root,'content/direct-index.json'),'utf8'));
   const topic=index.courses[0].topics[0];
   await mkdir(join(root,'content',topic.file.substring(0,topic.file.lastIndexOf('/'))),{recursive:true});
   await writeFile(join(root,'content',topic.file),'# Tema directo\n\n```python\ntemperatura = 25\nif temperatura >= 24:\n    print("Hace calor")\nelse:\n    print("Hace fresco")\n```\n\n[Recorrido](../walkthroughs/condicionales-svg.json)');
-  server=spawn(process.execPath,[resolve('node_modules/vite/bin/vite.js'),'--config','vite.config.mjs','--port','5198','--strictPort'],{cwd:root,env:{...process.env,PYTHON_TUTOR_DIR:process.env.PYTHON_TUTOR_DIR||resolve('../python_tutor')},stdio:'ignore'});
+  server=spawn(process.execPath,[resolve('node_modules/vite/bin/vite.js'),'--config','vite.config.mjs','--port','5198','--strictPort'],{cwd:root,env:{...process.env,PYTHON_TUTOR_DIR:join(root,'tutor')},stdio:'ignore'});
   for(let i=0;i<100;i++){try {if((await fetch('http://127.0.0.1:5198/api/courses')).ok)break;}catch{} await new Promise(r=>setTimeout(r,100));if(i===99)throw Error('Editor did not start');}
   browser=await chromium.launch({headless:true,channel:'chrome'});const page=await browser.newPage();await page.goto('http://127.0.0.1:5198/');
   await page.getByLabel('Curso').selectOption(index.courses[0].id);await page.getByLabel('Tema').selectOption(topic.id);
