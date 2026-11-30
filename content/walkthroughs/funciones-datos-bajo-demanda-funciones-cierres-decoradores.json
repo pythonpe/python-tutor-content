@@ -1,0 +1,78 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/funciones-datos-bajo-demanda-funciones-cierres-decoradores.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 6,
+          "explanation": "La llamada exterior recibe qué prefijo debe recordar.",
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "Se devuelve la función para usarla después. Recuerda el prefijo.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "enlace-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "animate": [
+            "enlace-2"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "La función interna combina el argumento nuevo con el prefijo guardado.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "enlace-2",
+            "enlace-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "animate": [
+            "enlace-3"
+          ]
+        },
+        {
+          "line": 7,
+          "explanation": "aviso usa el prefijo aunque la llamada exterior haya terminado.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "animate": [
+            "enlace-4"
+          ],
+          "output": "Clase: Hoy"
+        }
+      ]
+    }
+  ]
+}

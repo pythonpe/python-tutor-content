@@ -1,0 +1,83 @@
+[
+  {
+    "id": "bucles-for-while-range-exclusivo",
+    "title": "Límite del rango",
+    "prompt": "¿Cuál es el último valor de range(2, 5)?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "3"
+      },
+      {
+        "id": "opcion-2",
+        "text": "5"
+      },
+      {
+        "id": "opcion-3",
+        "text": "4"
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Recuerda que el límite de la derecha queda fuera del rango."
+    ],
+    "retry": "Recuerda que el límite de la derecha queda fuera del rango.",
+    "explanation": "Los valores son 2, 3 y 4. Python se detiene antes del 5."
+  },
+  {
+    "id": "bucles-for-while-rango",
+    "title": "Los primeros pares",
+    "prompt": "Usa range() para guardar los pares de 2 a 10, incluidos ambos, en la lista pares.",
+    "type": "code",
+    "starter": "pares = []\n# Agrega los valores con un bucle",
+    "check": "pares == [2, 4, 6, 8, 10]",
+    "hints": [
+      "range() acepta inicio, límite y salto.",
+      "Usa un límite mayor que 10 y un salto de 2."
+    ],
+    "retry": "range() acepta inicio, límite y salto.",
+    "success": "Recorriste los cinco números pares."
+  },
+  {
+    "id": "bucles-for-while-cuenta-atras",
+    "title": "Cuenta atrás",
+    "prompt": "Usa while para guardar 3, 2 y 1 en cuenta. Actualiza intentos después de agregar cada valor.",
+    "type": "code",
+    "starter": "intentos = 3\ncuenta = []\n# Escribe el bucle",
+    "check": "cuenta == [3, 2, 1] and intentos == 0",
+    "hints": [
+      "Continúa mientras intentos sea mayor que cero.",
+      "Resta 1 dentro del bloque en cada vuelta."
+    ],
+    "retry": "Continúa mientras intentos sea mayor que cero.",
+    "success": "La cuenta llega a 1 y el bucle termina al llegar a 0."
+  },
+  {
+    "id": "bucles-for-while-while-vacio",
+    "title": "Cero vueltas",
+    "prompt": "¿Qué muestra el programa?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "0"
+      },
+      {
+        "id": "opcion-2",
+        "text": "Se repite para siempre."
+      },
+      {
+        "id": "opcion-3",
+        "text": "1"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Evalúa la condición del while con vueltas igual a cero."
+    ],
+    "retry": "Evalúa la condición del while con vueltas igual a cero.",
+    "explanation": "La condición es falsa desde el principio. El bloque no se ejecuta.",
+    "code": "vueltas = 0\nwhile vueltas > 0:\n    vueltas -= 1\nprint(vueltas)"
+  }
+]

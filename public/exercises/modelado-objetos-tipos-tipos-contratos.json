@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tipos-contratos-firma",
+    "title": "Resultado opcional",
+    "prompt": "Completa primero_mayor(notas, limite). Anota notas como list[int], limite como int y el retorno como int | None. Devuelve la primera nota estrictamente mayor que limite o None.",
+    "type": "code",
+    "starter": "def primero_mayor(notas, limite):\n    return None",
+    "check": "primero_mayor([10, 11, 15, 19], 11) == 15 and primero_mayor([11], 11) is None and primero_mayor([], 3) is None and primero_mayor.__annotations__ == {'notas': list[int], 'limite': int, 'return': int | None}",
+    "hints": [
+      "La firma puede documentar ambos retornos con una unión de tipos.",
+      "Recorre notas y devuelve la primera que cumpla nota > limite."
+    ],
+    "retry": "La firma puede documentar ambos retornos con una unión de tipos.",
+    "success": "El contrato y el comportamiento cubren la ausencia de resultado."
+  },
+  {
+    "id": "tipos-contratos-union",
+    "title": "Una unión de tipos",
+    "prompt": "¿Qué comunica str | None en el retorno de una función?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Solo devuelve una cadena vacía."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Debe devolver dos valores en una tupla."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Puede devolver una cadena o None."
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Lee la barra como una alternativa entre tipos."
+    ],
+    "retry": "Lee la barra como una alternativa entre tipos.",
+    "explanation": "El retorno puede ser de cualquiera de los dos tipos."
+  },
+  {
+    "id": "tipos-contratos-validar",
+    "title": "Una entrada concreta",
+    "prompt": "Completa clave_valida(clave: str). Devuelve True solo si clave es una cadena con al menos 3 caracteres después de quitar los espacios de los bordes. Entradas de otro tipo deben dar False.",
+    "type": "code",
+    "starter": "def clave_valida(clave: str) -> bool:\n    return len(clave) >= 3",
+    "check": "clave_valida(' Ana ') is True and clave_valida(' a ') is False and clave_valida('   ') is False and clave_valida(123) is False and clave_valida(None) is False",
+    "hints": [
+      "Valida el tipo en tiempo de ejecución.",
+      "Usa isinstance antes de llamar a strip()."
+    ],
+    "retry": "Valida el tipo en tiempo de ejecución.",
+    "success": "Tu función maneja texto y entradas inesperadas."
+  },
+  {
+    "id": "tipos-contratos-runtime",
+    "title": "Anotar y validar",
+    "prompt": "¿Una anotación int bloquea automáticamente que se pase una cadena al ejecutar Python?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Sí. Python convierte la cadena en entero antes de llamar."
+      },
+      {
+        "id": "opcion-2",
+        "text": "No. La anotación documenta el tipo esperado."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Sí. Python siempre lanza TypeError antes de entrar."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Distingue lo que declara la firma de lo que comprueba el cuerpo."
+    ],
+    "retry": "Distingue lo que declara la firma de lo que comprueba el cuerpo.",
+    "explanation": "Si necesitas bloquear datos inválidos al ejecutar, agrega código que los valide."
+  }
+]

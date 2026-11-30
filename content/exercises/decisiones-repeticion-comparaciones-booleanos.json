@@ -1,0 +1,82 @@
+[
+  {
+    "id": "comparaciones-booleanos-fin-semana",
+    "title": "Sábado o domingo",
+    "prompt": "Asigna a es_fin_de_semana el resultado de comprobar si dia es \"sábado\" o \"domingo\".",
+    "type": "code",
+    "starter": "dia = \"domingo\"\nes_fin_de_semana = False",
+    "check": "es_fin_de_semana is True",
+    "hints": [
+      "Basta que una de las dos comparaciones sea verdadera.",
+      "Repite dia == a cada lado de or."
+    ],
+    "retry": "Basta que una de las dos comparaciones sea verdadera.",
+    "success": "El domingo se reconoce como fin de semana."
+  },
+  {
+    "id": "comparaciones-booleanos-combinacion",
+    "title": "Requisito compuesto",
+    "prompt": "¿Cuál expresión comprueba que n está entre 1 y 5, incluyendo ambos?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "n >= 1 and n <= 5"
+      },
+      {
+        "id": "opcion-2",
+        "text": "n >= 1 or n <= 5"
+      },
+      {
+        "id": "opcion-3",
+        "text": "n > 1 and n < 5"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Ambas condiciones deben cumplirse, incluso para n igual a 1 o 5."
+    ],
+    "retry": "Ambas condiciones deben cumplirse, incluso para n igual a 1 o 5.",
+    "explanation": "n debe cumplir el límite inferior y el superior. Los dos signos incluyen el extremo."
+  },
+  {
+    "id": "comparaciones-booleanos-prestamo",
+    "title": "Préstamo de biblioteca",
+    "prompt": "Deja en puede_prestar si alguien tiene menos de 3 libros y no tiene multas. Usa los valores de partida.",
+    "type": "code",
+    "starter": "libros = 2\ntiene_multa = False\npuede_prestar = False",
+    "check": "puede_prestar is True",
+    "hints": [
+      "Se deben cumplir las dos reglas.",
+      "Combina libros < 3 y not tiene_multa con and."
+    ],
+    "retry": "Se deben cumplir las dos reglas.",
+    "success": "Las dos condiciones permiten el préstamo."
+  },
+  {
+    "id": "comparaciones-booleanos-limite",
+    "title": "El límite cuenta",
+    "prompt": "¿Qué devuelve 18 >= 18?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "False"
+      },
+      {
+        "id": "opcion-2",
+        "text": "18"
+      },
+      {
+        "id": "opcion-3",
+        "text": "True"
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Revisa qué significa el igual dentro de >=."
+    ],
+    "retry": "Revisa qué significa el igual dentro de >=.",
+    "explanation": "El operador >= incluye el caso en que ambos números son iguales."
+  }
+]

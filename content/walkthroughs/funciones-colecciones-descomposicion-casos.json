@@ -1,0 +1,80 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/funciones-colecciones-descomposicion-casos.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 6,
+          "explanation": "Llamamos a promedio con dos notas que sí se pueden promediar.",
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El retorno normal se puede verificar con un cálculo pequeño.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "enlace-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "animate": [
+            "enlace-2"
+          ],
+          "output": "14.0"
+        },
+        {
+          "line": 2,
+          "explanation": "En la segunda llamada no hay notas, así que se toma la rama especial.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "enlace-2",
+            "enlace-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "animate": [
+            "enlace-3"
+          ],
+          "output": "14.0"
+        },
+        {
+          "line": 7,
+          "explanation": "La rama vacía devuelve None y el programa muestra los dos resultados.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "animate": [
+            "enlace-4"
+          ],
+          "output": "14.0\nNone"
+        }
+      ]
+    }
+  ]
+}

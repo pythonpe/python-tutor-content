@@ -1,0 +1,78 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/estructuras-algoritmos-arboles-grafos.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 4,
+          "explanation": "Se marca A como descubierto antes de empezar.",
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ]
+        },
+        {
+          "line": 13,
+          "explanation": "Los vecinos más cercanos quedan al inicio de la cola.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "enlace-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "animate": [
+            "enlace-2"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "Al procesar B se agrega D detrás de C, que ya esperaba.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "enlace-2",
+            "enlace-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "animate": [
+            "enlace-3"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "BFS visita los vecinos directos de A antes de su nieto D.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "animate": [
+            "enlace-4"
+          ],
+          "output": "A B C D"
+        }
+      ]
+    }
+  ]
+}

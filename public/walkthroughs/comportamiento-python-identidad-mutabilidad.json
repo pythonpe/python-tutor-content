@@ -1,0 +1,78 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/comportamiento-python-identidad-mutabilidad.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "La asignación crea una lista y la vincula con original.",
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Ambos nombres señalan el mismo objeto.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "enlace-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "animate": [
+            "enlace-2"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "append modifica el objeto compartido.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "enlace-2",
+            "enlace-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "animate": [
+            "enlace-3"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "original ve el cambio y la comparación con is da True.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "animate": [
+            "enlace-4"
+          ],
+          "output": "['a', 'b'] True"
+        }
+      ]
+    }
+  ]
+}

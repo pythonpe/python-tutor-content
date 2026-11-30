@@ -1,0 +1,83 @@
+[
+  {
+    "id": "condicionales-orden",
+    "title": "Primera rama verdadera",
+    "prompt": "¿Qué texto acaba en estado?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "adulto"
+      },
+      {
+        "id": "opcion-2",
+        "text": "Ambos textos"
+      },
+      {
+        "id": "opcion-3",
+        "text": "mayor de 12"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Lee las ramas en orden y detente en la primera que se cumpla."
+    ],
+    "retry": "Lee las ramas en orden y detente en la primera que se cumpla.",
+    "explanation": "Python entra en la primera rama verdadera y salta el elif.",
+    "code": "edad = 20\nif edad >= 18:\n    estado = \"adulto\"\nelif edad > 12:\n    estado = \"mayor de 12\""
+  },
+  {
+    "id": "condicionales-tres-rutas",
+    "title": "Precio de envío",
+    "prompt": "Con peso hasta 1 kg el envío cuesta 4, hasta 5 kg cuesta 8 y por encima cuesta 12. Escribe calcular_envio(peso) y devuelve el costo.",
+    "type": "code",
+    "starter": "def calcular_envio(peso):\n    return 4",
+    "check": "[calcular_envio(n) for n in (0.5, 1, 3, 5, 6)] == [4, 4, 8, 8, 12]",
+    "hints": [
+      "Comienza con el límite de menor peso.",
+      "Prueba por separado peso igual a 1, a 5 y mayor de 5."
+    ],
+    "retry": "Comienza con el límite de menor peso.",
+    "success": "La función cubre los tres tramos."
+  },
+  {
+    "id": "condicionales-sangria",
+    "title": "Fuera del bloque",
+    "prompt": "¿Cuándo se ejecuta una línea alineada con if, justo después del bloque?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Solo cuando la condición es falsa."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Al continuar el programa, sea cual sea el resultado de la condición."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Solo cuando la condición es verdadera."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Fíjate en si la línea pertenece al bloque indentado."
+    ],
+    "retry": "Fíjate en si la línea pertenece al bloque indentado.",
+    "explanation": "La sangría marca el bloque. Al volver al nivel del if, esa línea queda fuera de la condición."
+  },
+  {
+    "id": "condicionales-umbral",
+    "title": "Clasificar temperatura",
+    "prompt": "Asigna a clima \"caluroso\" si temperatura es al menos 26 y \"fresco\" en los demás casos. Mantén el valor inicial para probar el límite.",
+    "type": "code",
+    "starter": "temperatura = 26\nclima = \"\"",
+    "check": "clima == 'caluroso'",
+    "hints": [
+      "El 26 pertenece al caso caluroso.",
+      "Usa if temperatura >= 26 seguido de else."
+    ],
+    "retry": "El 26 pertenece al caso caluroso.",
+    "success": "Clasificaste bien el valor límite."
+  }
+]

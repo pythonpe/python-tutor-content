@@ -1,0 +1,60 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/diseno-pruebas-evolucion-proyecto-reservas.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 4,
+          "explanation": "La reserva ocupa la sala desde las 9 hasta justo antes de las 11.",
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "El segundo bloque arranca antes de que termine el primero. Se cruzan.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "enlace-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "animate": [
+            "enlace-2"
+          ],
+          "output": "True"
+        },
+        {
+          "line": 6,
+          "explanation": "A las 11 termina el primero y empieza el otro. Se pueden usar ambos.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "enlace-2",
+            "enlace-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "animate": [
+            "enlace-3"
+          ],
+          "output": "True\nFalse"
+        }
+      ]
+    }
+  ]
+}

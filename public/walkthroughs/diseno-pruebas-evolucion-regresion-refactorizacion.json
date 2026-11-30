@@ -1,0 +1,80 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/diseno-pruebas-evolucion-regresion-refactorizacion.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 2,
+          "explanation": "Solo los montos positivos deben ser válidos.",
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El caso positivo conserva el comportamiento esperado.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "enlace-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "animate": [
+            "enlace-2"
+          ],
+          "output": "True"
+        },
+        {
+          "line": 5,
+          "explanation": "Esta prueba detectaría que alguien cambió > por >=.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "enlace-2",
+            "enlace-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "animate": [
+            "enlace-3"
+          ],
+          "output": "True\nFalse"
+        },
+        {
+          "line": 6,
+          "explanation": "El código también rechaza montos por debajo de cero.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "animate": [
+            "enlace-4"
+          ],
+          "output": "True\nFalse\nFalse"
+        }
+      ]
+    }
+  ]
+}

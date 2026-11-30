@@ -1,0 +1,83 @@
+[
+  {
+    "id": "protocolo-iteracion-dos",
+    "title": "Un cursor que avanza",
+    "prompt": "¿Qué muestra el código?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "3"
+      },
+      {
+        "id": "opcion-2",
+        "text": "2"
+      },
+      {
+        "id": "opcion-3",
+        "text": "4"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Cuenta cuántas veces se llama a next sobre el mismo cursor."
+    ],
+    "retry": "Cuenta cuántas veces se llama a next sobre el mismo cursor.",
+    "explanation": "La primera llamada a next consume 2. La segunda devuelve 3.",
+    "code": "cursor = iter([2, 3, 4])\nnext(cursor)\nprint(next(cursor))"
+  },
+  {
+    "id": "protocolo-iteracion-primeros",
+    "title": "Tomar hasta dos valores",
+    "prompt": "Completa tomar_dos(datos). Lee como máximo dos valores de cualquier iterable y devuelve una lista con ellos, sin recorrer el resto.",
+    "type": "code",
+    "starter": "def tomar_dos(datos):\n    return list(datos)",
+    "check": "(lambda it: tomar_dos(it) == [1, 2] and next(it) == 3)(iter([1, 2, 3])) and tomar_dos([]) == [] and tomar_dos([None]) == [None]",
+    "hints": [
+      "Crea un iterador y llama a next() como máximo dos veces.",
+      "Captura StopIteration para terminar antes si llegan menos elementos."
+    ],
+    "retry": "Crea un iterador y llama a next() como máximo dos veces.",
+    "success": "La función consume solo los valores solicitados."
+  },
+  {
+    "id": "protocolo-iteracion-fin",
+    "title": "Agotar un iterador",
+    "prompt": "Sin un valor por defecto, ¿qué hace next() sobre un iterador agotado?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Vuelve al primer elemento."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Devuelve None."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Lanza StopIteration."
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Distingue un valor de datos, como None, de la señal de final."
+    ],
+    "retry": "Distingue un valor de datos, como None, de la señal de final.",
+    "explanation": "StopIteration señala que no hay otro elemento."
+  },
+  {
+    "id": "protocolo-iteracion-pares",
+    "title": "Primero y siguiente",
+    "prompt": "Escribe primero_o(datos, defecto) para devolver el primer elemento de un iterable o defecto si está vacío.",
+    "type": "code",
+    "starter": "def primero_o(datos, defecto):\n    return defecto",
+    "check": "primero_o(iter([4, 8]), -1) == 4 and primero_o([], 'fin') == 'fin' and primero_o([None], 9) is None",
+    "hints": [
+      "Convierte datos a iterador con iter().",
+      "next(cursor, defecto) maneja el final desde la primera llamada."
+    ],
+    "retry": "Convierte datos a iterador con iter().",
+    "success": "La función respeta el valor None cuando sí llega como dato."
+  }
+]

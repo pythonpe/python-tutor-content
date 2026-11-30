@@ -1,0 +1,83 @@
+[
+  {
+    "id": "comprensiones-orden-resultado",
+    "title": "Primero filtrar",
+    "prompt": "¿Qué muestra esta comprensión?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "[4, 16]"
+      },
+      {
+        "id": "opcion-2",
+        "text": "[1, 4, 9, 16]"
+      },
+      {
+        "id": "opcion-3",
+        "text": "[2, 4]"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Lee primero la condición que sigue al if."
+    ],
+    "retry": "Lee primero la condición que sigue al if.",
+    "explanation": "Se eligen 2 y 4, y luego se eleva cada uno al cuadrado.",
+    "code": "print([n * n for n in [1, 2, 3, 4] if n % 2 == 0])"
+  },
+  {
+    "id": "comprensiones-orden-filtrar-transformar",
+    "title": "Nombres listos para mostrar",
+    "prompt": "Escribe limpiar(nombres). Devuelve una lista de nombres sin espacios en los bordes y en minúsculas. Omite los que queden vacíos.",
+    "type": "code",
+    "starter": "def limpiar(nombres):\n    return nombres",
+    "check": "limpiar(['  ANA ', '  ', 'LuZ']) == ['ana', 'luz'] and limpiar([]) == [] and limpiar([' X ', 'X']) == ['x', 'x']",
+    "hints": [
+      "Decide si un nombre está vacío después de strip().",
+      "Usa strip().lower() como valor de cada elemento incluido."
+    ],
+    "retry": "Decide si un nombre está vacío después de strip().",
+    "success": "Tu transformación conserva orden y duplicados válidos."
+  },
+  {
+    "id": "comprensiones-orden-orden-registros",
+    "title": "Ordenar entregas",
+    "prompt": "Completa ordenar(entregas). Recibe pares (nombre, minutos) y devuelve una lista ordenada por minutos ascendentes y, en empates, por nombre ascendente.",
+    "type": "code",
+    "starter": "def ordenar(entregas):\n    return sorted(entregas)",
+    "check": "ordenar([('Zoe', 2), ('Luis', 3), ('Ana', 2)]) == [('Ana', 2), ('Zoe', 2), ('Luis', 3)] and ordenar([]) == [] and ordenar([('Ana', 9), ('Zoe', 1)]) == [('Zoe', 1), ('Ana', 9)]",
+    "hints": [
+      "La clave puede ser una tupla.",
+      "Devuelve (minutos, nombre) como criterio de comparación."
+    ],
+    "retry": "La clave puede ser una tupla.",
+    "success": "Las entregas se ordenan por tiempo y resuelven los empates."
+  },
+  {
+    "id": "comprensiones-orden-clave",
+    "title": "Valor comparado",
+    "prompt": "¿Qué devuelve sorted([\"aa\", \"b\"], key=len)?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "[\"aa\", \"b\"]"
+      },
+      {
+        "id": "opcion-2",
+        "text": "[1, 2]"
+      },
+      {
+        "id": "opcion-3",
+        "text": "[\"b\", \"aa\"]"
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "key calcula cómo ordenar los elementos que ya están en la lista."
+    ],
+    "retry": "key calcula cómo ordenar los elementos que ya están en la lista.",
+    "explanation": "La longitud guía el orden. La lista final conserva las cadenas completas."
+  }
+]

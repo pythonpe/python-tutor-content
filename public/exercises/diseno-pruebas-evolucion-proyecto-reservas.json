@@ -1,0 +1,82 @@
+[
+  {
+    "id": "proyecto-reservas-intervalos",
+    "title": "Detectar un conflicto",
+    "prompt": "Escribe se_cruzan(a, b), con pares (inicio, fin) válidos y extremos finales excluidos. Devuelve True si comparten algún tramo de tiempo.",
+    "type": "code",
+    "starter": "def se_cruzan(a, b):\n    return a == b",
+    "check": "se_cruzan((9, 11), (10, 12)) is True and se_cruzan((9, 11), (11, 13)) is False and se_cruzan((0, 5), (1, 2)) is True and se_cruzan((1, 2), (0, 5)) is True and se_cruzan((1, 2), (1, 2)) is True",
+    "hints": [
+      "Desempaqueta inicio y fin de cada bloque.",
+      "Cada inicio debe ser estrictamente anterior al fin del otro bloque."
+    ],
+    "retry": "Desempaqueta inicio y fin de cada bloque.",
+    "success": "La regla reconoce cruces y permite reservas contiguas."
+  },
+  {
+    "id": "proyecto-reservas-separar",
+    "title": "Guardar sin tocar las reglas",
+    "prompt": "¿Qué diseño permite usar hoy una lista y después un archivo para guardar reservas?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Pasar las funciones cargar y guardar al motor."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Escribir la ruta del archivo dentro de la función de solapamiento."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Rehacer la comparación de horas para cada almacenamiento."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Busca dónde están las operaciones que cambian al sustituir una lista por un archivo."
+    ],
+    "retry": "Busca dónde están las operaciones que cambian al sustituir una lista por un archivo.",
+    "explanation": "El motor decide con los bloques recibidos y delega el almacenamiento a las funciones que le pasas."
+  },
+  {
+    "id": "proyecto-reservas-orilla",
+    "title": "Compartir solo el extremo",
+    "prompt": "Si existe [9, 11), ¿qué pasa al solicitar [11, 12)?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Se puede reservar porque ambos bloques solo comparten un límite."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Se rechaza porque el fin de cualquier reserva siempre está incluido."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Se rechaza porque las dos reservas ocupan el tiempo después de las 11."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Recuerda que el extremo final queda excluido."
+    ],
+    "retry": "Recuerda que el extremo final queda excluido.",
+    "explanation": "El 11 queda fuera de la primera reserva y entra en la segunda."
+  },
+  {
+    "id": "proyecto-reservas-motor",
+    "title": "Cambiar dónde se guardan las reservas",
+    "prompt": "Completa reservar(inicio, fin, cargar, guardar). Devuelve False sin guardar si el bloque tiene duración no positiva o choca con una reserva. En caso válido, llama una vez a guardar((inicio, fin)) y devuelve True. cargar() devuelve los bloques existentes.",
+    "type": "code",
+    "starter": "def se_cruzan(a, b):\n    return a[0] < b[1] and b[0] < a[1]\n\ndef reservar(inicio, fin, cargar, guardar):\n    return False",
+    "check": "(lambda bloques: reservar(11, 12, lambda: bloques, bloques.append) is True and reservar(10, 13, lambda: bloques, bloques.append) is False and reservar(12, 12, lambda: bloques, bloques.append) is False and reservar(14, 13, lambda: bloques, bloques.append) is False and bloques == [(9, 11), (11, 12)])([(9, 11)]) and (lambda log: reservar(2, 3, lambda: [(0, 1)], log.append) is True and log == [(2, 3)])([])",
+    "hints": [
+      "Valida la duración antes de consultar las reservas existentes.",
+      "Si algún bloque se cruza con el nuevo, devuelve False antes de llamar a guardar."
+    ],
+    "retry": "Valida la duración antes de consultar las reservas existentes.",
+    "success": "Tu motor conserva los datos al rechazar y funciona con más de una fuente."
+  }
+]

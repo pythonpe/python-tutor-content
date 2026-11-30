@@ -1,0 +1,82 @@
+[
+  {
+    "id": "argumentos-desempaquetado-keywords",
+    "title": "Una llamada explícita",
+    "prompt": "Con def configurar(*, limite):, ¿qué llamada acepta Python?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "configurar(*[3])"
+      },
+      {
+        "id": "opcion-2",
+        "text": "configurar(limite=3)"
+      },
+      {
+        "id": "opcion-3",
+        "text": "configurar(3)"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Fíjate en qué argumentos aparecen después de *."
+    ],
+    "retry": "Fíjate en qué argumentos aparecen después de *.",
+    "explanation": "El asterisco aislado obliga a usar el nombre limite al llamar."
+  },
+  {
+    "id": "argumentos-desempaquetado-kwargs",
+    "title": "Opciones de una etiqueta",
+    "prompt": "Completa generar(opciones). Llama a etiqueta pasando las claves del diccionario como argumentos por nombre. Opciones puede traer texto y opcionalmente prefijo.",
+    "type": "code",
+    "starter": "def etiqueta(*, texto, prefijo=\"Curso\"):\n    return f\"{prefijo}: {texto}\"\n\ndef generar(opciones):\n    return \"\"",
+    "check": "generar({'texto': 'Python'}) == 'Curso: Python' and generar({'prefijo': 'Tema', 'texto': 'Bucles'}) == 'Tema: Bucles'",
+    "hints": [
+      "Las claves ya coinciden con los nombres de los parámetros.",
+      "Usa etiqueta(**opciones) para pasarlas."
+    ],
+    "retry": "Las claves ya coinciden con los nombres de los parámetros.",
+    "success": "La llamada admite el prefijo por defecto y uno personalizado."
+  },
+  {
+    "id": "argumentos-desempaquetado-default",
+    "title": "Anotaciones independientes",
+    "prompt": "Implementa anotar(texto, notas=None). Si se omite notas, devuelve una lista nueva con texto. Si se proporciona una lista, agrega texto a esa misma lista y devuélvela.",
+    "type": "code",
+    "starter": "def anotar(texto, notas=[]):\n    notas.append(texto)\n    return notas",
+    "check": "anotar('uno') == ['uno'] and anotar('dos') == ['dos'] and (lambda n: anotar('tres', n) is n and n == ['tres'])([])",
+    "hints": [
+      "La lista por defecto se evalúa antes de la primera llamada.",
+      "Distingue la lista omitida con notas is None."
+    ],
+    "retry": "La lista por defecto se evalúa antes de la primera llamada.",
+    "success": "Las llamadas independientes ya no comparten anotaciones."
+  },
+  {
+    "id": "argumentos-desempaquetado-posicional",
+    "title": "Repartir una secuencia",
+    "prompt": "Si datos = [2, 5] y f tiene dos parámetros posicionales, ¿qué llamada reparte los valores?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "f(*datos)"
+      },
+      {
+        "id": "opcion-2",
+        "text": "f(**datos)"
+      },
+      {
+        "id": "opcion-3",
+        "text": "f(datos)"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Quieres pasar 2 y 5 como dos argumentos distintos."
+    ],
+    "retry": "Quieres pasar 2 y 5 como dos argumentos distintos.",
+    "explanation": "Un solo asterisco reparte la secuencia en argumentos posicionales."
+  }
+]

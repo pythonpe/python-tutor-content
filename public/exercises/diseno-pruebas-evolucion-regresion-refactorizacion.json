@@ -1,0 +1,82 @@
+[
+  {
+    "id": "regresion-refactorizacion-extraer",
+    "title": "Una sola normalización",
+    "prompt": "Escribe limpiar_nombre(texto) para quitar espacios de los bordes y usar minúsculas. Luego escribe mismos_nombres(a, b) usando limpiar_nombre en ambos valores.",
+    "type": "code",
+    "starter": "def limpiar_nombre(texto):\n    return texto\n\ndef mismos_nombres(a, b):\n    return a == b",
+    "check": "limpiar_nombre(' ÁNA ') == 'ána' and mismos_nombres(' Ana ', 'ANA') is True and mismos_nombres('Ana', 'Luis') is False and mismos_nombres(' ', '') is True",
+    "hints": [
+      "Encapsula una sola forma de normalizar el texto.",
+      "Compara el resultado de llamar al helper con a y con b."
+    ],
+    "retry": "Encapsula una sola forma de normalizar el texto.",
+    "success": "El caso con espacios y mayúsculas queda cubierto por una regla reutilizable."
+  },
+  {
+    "id": "regresion-refactorizacion-orden",
+    "title": "Antes de corregir",
+    "prompt": "Encontraste un error que aparece solo al recibir una lista vacía. ¿Cuál es el primer paso de una corrección con prueba de regresión?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Escribir una prueba pequeña con esa lista y confirmar que falla."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Cambiar todos los bucles y luego revisar qué pasa."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Eliminar el soporte para listas vacías."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Primero necesitas reproducir el problema con una entrada controlada."
+    ],
+    "retry": "Primero necesitas reproducir el problema con una entrada controlada.",
+    "explanation": "Una prueba que falla demuestra que estás cubriendo el caso real."
+  },
+  {
+    "id": "regresion-refactorizacion-regresion",
+    "title": "El límite perdido",
+    "prompt": "Corrige cumple_minimo(nota, minimo) para que acepte una nota igual al mínimo. Conserva el resto de la regla.",
+    "type": "code",
+    "starter": "def cumple_minimo(nota, minimo):\n    return nota > minimo",
+    "check": "cumple_minimo(11, 11) is True and cumple_minimo(14, 11) is True and cumple_minimo(10, 11) is False and cumple_minimo(3, 3) is True",
+    "hints": [
+      "Comprueba nota igual a minimo antes de cambiar el código.",
+      "El operador >= conserva las notas por encima e incluye el límite."
+    ],
+    "retry": "Comprueba nota igual a minimo antes de cambiar el código.",
+    "success": "El caso que fallaba ahora pasa."
+  },
+  {
+    "id": "regresion-refactorizacion-mantener",
+    "title": "Lo que protege una refactorización",
+    "prompt": "Al extraer un helper, ¿qué deberían comprobar tus pruebas existentes?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Que las mismas entradas sigan dando los resultados acordados."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Que todos los nombres internos sigan idénticos."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Que cada línea antigua se conserve."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Distingue lo que promete el programa de cómo lo consigue."
+    ],
+    "retry": "Distingue lo que promete el programa de cómo lo consigue.",
+    "explanation": "Las pruebas de comportamiento permiten mejorar la implementación con el mismo resultado observable."
+  }
+]

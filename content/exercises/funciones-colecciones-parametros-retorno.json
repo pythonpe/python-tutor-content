@@ -1,0 +1,83 @@
+[
+  {
+    "id": "parametros-retorno-sin-return",
+    "title": "Mostrar y devolver",
+    "prompt": "Una función solo hace print(5). ¿Qué recibe quien la llama?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "None"
+      },
+      {
+        "id": "opcion-2",
+        "text": "El entero 5"
+      },
+      {
+        "id": "opcion-3",
+        "text": "La cadena \"5\""
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Distingue lo impreso del valor devuelto."
+    ],
+    "retry": "Distingue lo impreso del valor devuelto.",
+    "explanation": "Sin return explícito, Python devuelve None, aunque la consola muestre 5."
+  },
+  {
+    "id": "parametros-retorno-local",
+    "title": "El nombre de afuera",
+    "prompt": "¿Qué muestra el último print?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Un error"
+      },
+      {
+        "id": "opcion-2",
+        "text": "5"
+      },
+      {
+        "id": "opcion-3",
+        "text": "10"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Identifica en qué alcance se ejecuta cada asignación."
+    ],
+    "retry": "Identifica en qué alcance se ejecuta cada asignación.",
+    "explanation": "La asignación de 10 crea un nombre local. El total de afuera sigue guardando 5.",
+    "code": "total = 5\ndef calcular():\n    total = 10\n    return total\ncalcular()\nprint(total)"
+  },
+  {
+    "id": "parametros-retorno-llamar",
+    "title": "Dos descuentos",
+    "prompt": "Completa con llamadas a descuento(). Guarda el descuento de 80 al 10 % en primera y el de 50 al 20 % en segunda.",
+    "type": "code",
+    "starter": "def descuento(precio, porcentaje):\n    return precio * porcentaje / 100\n\nprimera = 0\nsegunda = 0",
+    "check": "primera == 8 and segunda == 10",
+    "hints": [
+      "La función espera primero el precio y luego el porcentaje.",
+      "Asigna a primera el resultado de descuento(80, 10)."
+    ],
+    "retry": "La función espera primero el precio y luego el porcentaje.",
+    "success": "Las dos llamadas reutilizan el mismo cálculo."
+  },
+  {
+    "id": "parametros-retorno-area",
+    "title": "Área de un rectángulo",
+    "prompt": "Escribe area(ancho, alto) y devuelve el área como número.",
+    "type": "code",
+    "starter": "def area(ancho, alto):\n    return 0",
+    "check": "area(3, 5) == 15 and area(2.5, 4) == 10 and area(0, 6) == 0",
+    "hints": [
+      "Usa los dos parámetros en el cálculo.",
+      "Devuelve ancho * alto con return."
+    ],
+    "retry": "Usa los dos parámetros en el cálculo.",
+    "success": "Tu función devuelve el área incluso con medidas decimales."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tipos-conversiones-decimal",
+    "title": "Precio por mitad",
+    "prompt": "Convierte el texto \"7.5\" a un decimal en precio. Guarda la mitad en mitad.",
+    "type": "code",
+    "starter": "texto = \"7.5\"\nprecio = 0.0\nmitad = 0.0",
+    "check": "type(precio) is float and precio == 7.5 and mitad == 3.75",
+    "hints": [
+      "Usa float() para un texto que contiene decimales.",
+      "Calcula mitad con precio / 2."
+    ],
+    "retry": "Usa float() para un texto que contiene decimales.",
+    "success": "Convertiste el precio y obtuviste 3.75."
+  },
+  {
+    "id": "tipos-conversiones-tipo",
+    "title": "Una respuesta de consola",
+    "prompt": "Si escribes 42 cuando input() te pide un dato, ¿qué devuelve?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "El booleano True"
+      },
+      {
+        "id": "opcion-2",
+        "text": "El entero 42"
+      },
+      {
+        "id": "opcion-3",
+        "text": "El texto \"42\""
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Imagina que pudieras escribir una palabra en el mismo campo."
+    ],
+    "retry": "Imagina que pudieras escribir una palabra en el mismo campo.",
+    "explanation": "input() devuelve las teclas que escribiste en forma de cadena."
+  },
+  {
+    "id": "tipos-conversiones-leer-dos",
+    "title": "Páginas por leer",
+    "prompt": "Cuando el programa lea 12, guarda esa respuesta como entero en paginas. Muestra cuántas páginas tendrás leídas si avanzas 5 más. Escribe 12 en la consola cuando se solicite, o colócalo en la entrada antes de ejecutar.",
+    "type": "code",
+    "starter": "entrada = input()\npaginas = entrada\nprint(paginas)",
+    "check": "type(paginas) is int and paginas == 12 and _output == '17'",
+    "hints": [
+      "La respuesta llega como texto.",
+      "Convierte entrada con int() antes de sumar 5."
+    ],
+    "retry": "La respuesta llega como texto.",
+    "success": "Leíste la entrada y calculaste 17."
+  },
+  {
+    "id": "tipos-conversiones-bool",
+    "title": "Un sí o un no",
+    "prompt": "¿Cuál de estos valores tiene tipo bool?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "\"False\""
+      },
+      {
+        "id": "opcion-2",
+        "text": "0"
+      },
+      {
+        "id": "opcion-3",
+        "text": "False"
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Fíjate en las comillas y en la mayúscula."
+    ],
+    "retry": "Fíjate en las comillas y en la mayúscula.",
+    "explanation": "False sin comillas es un booleano. Con comillas sería una cadena."
+  }
+]

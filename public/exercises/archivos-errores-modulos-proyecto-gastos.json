@@ -1,0 +1,82 @@
+[
+  {
+    "id": "proyecto-gastos-validar",
+    "title": "Limpiar una fila de gastos",
+    "prompt": "Completa normalizar_fila(fila). Elimina espacios de categoria, convierte monto a un entero positivo y devuelve (categoria, monto). Devuelve None si la categoría está vacía o el monto no es válido. Las dos claves siempre existen.",
+    "type": "code",
+    "starter": "def normalizar_fila(fila):\n    return None",
+    "check": "normalizar_fila({'categoria': ' Bus ', 'monto': '250'}) == ('Bus', 250) and all(normalizar_fila(fila) is None for fila in [{'categoria': ' ', 'monto': '1'}, {'categoria': 'Bus', 'monto': 'no'}, {'categoria': 'Bus', 'monto': '0'}])",
+    "hints": [
+      "Limpia categoria con strip() y captura ValueError al convertir monto.",
+      "Descarta categorías vacías y montos no positivos antes de devolver la tupla."
+    ],
+    "retry": "Limpia categoria con strip() y captura ValueError al convertir monto.",
+    "success": "La función devuelve un registro limpio o indica que la fila se debe descartar."
+  },
+  {
+    "id": "proyecto-gastos-duplicado",
+    "title": "Prueba para acumulación",
+    "prompt": "¿Qué entrada comprueba si el programa suma en lugar de reemplazar un total?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Un archivo vacío."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Dos filas de la misma categoría con montos diferentes."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Dos filas de categorías distintas."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Busca un caso que vuelva a tocar la misma clave."
+    ],
+    "retry": "Busca un caso que vuelva a tocar la misma clave.",
+    "explanation": "La categoría repetida obliga a usar el total anterior y agregar el nuevo monto."
+  },
+  {
+    "id": "proyecto-gastos-resumen",
+    "title": "Entregar un resumen de gastos",
+    "prompt": "Completa resumir_gastos(texto). Lee un CSV con los encabezados categoria y monto, agrupa los montos enteros positivos y devuelve (totales, rechazadas). Descarta categorías vacías y filas con monto ausente o inválido.",
+    "type": "code",
+    "starter": "import csv\nfrom io import StringIO\n\ndef resumir_gastos(texto):\n    return {}, 0",
+    "check": "resumir_gastos('categoria,monto\\n Comida ,500\\nComida,350\\nBus,200\\nBus,error\\n,80\\nBus,0\\n') == ({'Comida': 850, 'Bus': 200}, 3) and resumir_gastos('monto,categoria\\n30,Otro\\n') == ({'Otro': 30}, 0) and resumir_gastos('categoria,monto\\nSoloCategoria\\n') == ({}, 1) and resumir_gastos('categoria,monto\\n') == ({}, 0)",
+    "hints": [
+      "Recorre las filas con DictReader y decide si son válidas antes de sumar.",
+      "En una fila rechazada, incrementa el contador y usa continue."
+    ],
+    "retry": "Recorre las filas con DictReader y decide si son válidas antes de sumar.",
+    "success": "Generaste un resumen por categoría y contabilizaste las filas descartadas."
+  },
+  {
+    "id": "proyecto-gastos-estructura",
+    "title": "Un total por categoría",
+    "prompt": "¿Qué estructura facilita acumular un importe distinto por categoría?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Un booleano por archivo."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Un conjunto que solo guarda los nombres de categoría."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Un diccionario con la categoría como clave y el total como valor."
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Cada categoría necesita un valor numérico propio."
+    ],
+    "retry": "Cada categoría necesita un valor numérico propio.",
+    "explanation": "El diccionario actualiza el total de cada categoría por separado."
+  }
+]

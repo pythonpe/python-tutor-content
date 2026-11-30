@@ -1,0 +1,83 @@
+[
+  {
+    "id": "listas-tuplas-agregar-cambiar",
+    "title": "Lista para el laboratorio",
+    "prompt": "Cambia \"guía\" por \"guía nueva\" en materiales y añade \"lápiz\" al final.",
+    "type": "code",
+    "starter": "materiales = [\"guía\", \"cuaderno\"]\n# Actualiza la lista",
+    "check": "materiales == ['guía nueva', 'cuaderno', 'lápiz']",
+    "hints": [
+      "Usa el índice 0 para actualizar el primer elemento.",
+      "Añade lápiz con append() después del cambio."
+    ],
+    "retry": "Usa el índice 0 para actualizar el primer elemento.",
+    "success": "La lista conserva el orden y contiene los tres materiales."
+  },
+  {
+    "id": "listas-tuplas-ultimo",
+    "title": "Un índice negativo",
+    "prompt": "¿Qué salida produce este código?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "rojo"
+      },
+      {
+        "id": "opcion-2",
+        "text": "azul"
+      },
+      {
+        "id": "opcion-3",
+        "text": "verde"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Cuenta desde el final de la lista."
+    ],
+    "retry": "Cuenta desde el final de la lista.",
+    "explanation": "El índice -1 selecciona el último elemento.",
+    "code": "colores = [\"azul\", \"verde\", \"rojo\"]\nprint(colores[-1])"
+  },
+  {
+    "id": "listas-tuplas-tuplas",
+    "title": "Separar coordenadas",
+    "prompt": "Escribe intercambiar(punto) para devolver una tupla con la columna primero y la fila después. punto trae (fila, columna).",
+    "type": "code",
+    "starter": "def intercambiar(punto):\n    return punto",
+    "check": "intercambiar((2, 5)) == (5, 2) and intercambiar((0, 3)) == (3, 0)",
+    "hints": [
+      "Puedes guardar los dos elementos con fila, columna = punto.",
+      "Construye una nueva tupla con el orden invertido."
+    ],
+    "retry": "Puedes guardar los dos elementos con fila, columna = punto.",
+    "success": "Tu función devuelve el par intercambiado."
+  },
+  {
+    "id": "listas-tuplas-cambio",
+    "title": "Una secuencia fija",
+    "prompt": "¿Qué operación es válida para una tupla llamada punto con dos números?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Leer punto[0]"
+      },
+      {
+        "id": "opcion-2",
+        "text": "Cambiar punto[0] con una asignación"
+      },
+      {
+        "id": "opcion-3",
+        "text": "Agregar al final con punto.append(3)"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Piensa qué operación solo consulta la tupla."
+    ],
+    "retry": "Piensa qué operación solo consulta la tupla.",
+    "explanation": "La tupla conserva sus elementos originales y permite leerlos por índice."
+  }
+]

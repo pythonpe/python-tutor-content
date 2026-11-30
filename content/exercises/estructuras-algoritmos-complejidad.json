@@ -1,0 +1,82 @@
+[
+  {
+    "id": "complejidad-cuadratico",
+    "title": "Dos bucles sobre n elementos",
+    "prompt": "Dos bucles anidados recorren cada uno n valores y ejecutan una operación fija por par. ¿Cuántas operaciones hacen?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Siempre una, de orden O(1)."
+      },
+      {
+        "id": "opcion-2",
+        "text": "n × n, de orden O(n²)."
+      },
+      {
+        "id": "opcion-3",
+        "text": "n + n, de orden O(n)."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Multiplica las vueltas externas por las internas."
+    ],
+    "retry": "Multiplica las vueltas externas por las internas.",
+    "explanation": "El bucle interior hace n operaciones por cada una de las n vueltas exteriores."
+  },
+  {
+    "id": "complejidad-sumas",
+    "title": "Acumular en una pasada",
+    "prompt": "Completa sumas_parciales(numeros). Devuelve una lista donde cada posición contiene la suma desde el inicio hasta esa posición. Usa un acumulador y recorre numeros una sola vez.",
+    "type": "code",
+    "starter": "def sumas_parciales(numeros):\n    return list(numeros)",
+    "check": "sumas_parciales(iter([2, 3, -1])) == [2, 5, 4] and sumas_parciales([]) == [] and sumas_parciales([0, 7]) == [0, 7]",
+    "hints": [
+      "Guarda la suma en una variable que sobreviva a cada vuelta.",
+      "Añade el total justo después de sumar el valor actual."
+    ],
+    "retry": "Guarda la suma en una variable que sobreviva a cada vuelta.",
+    "success": "Calculaste todas las sumas sin recalcular las anteriores."
+  },
+  {
+    "id": "complejidad-espacio",
+    "title": "Un contador fuera del bucle",
+    "prompt": "Si solo guardas un contador mientras recorres una lista, ¿cuál es el espacio auxiliar en función de la cantidad de elementos?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "O(1), constante."
+      },
+      {
+        "id": "opcion-2",
+        "text": "O(n²), cuadrático."
+      },
+      {
+        "id": "opcion-3",
+        "text": "O(n), lineal."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Cuenta cuánto estado extra se guarda al recorrer la lista."
+    ],
+    "retry": "Cuenta cuánto estado extra se guarda al recorrer la lista.",
+    "explanation": "El número de variables adicionales se mantiene aunque la lista tenga más elementos."
+  },
+  {
+    "id": "complejidad-duplicado",
+    "title": "Detectar una repetición en una sola pasada",
+    "prompt": "Escribe hay_duplicado(datos). Recorre el iterable una sola vez y devuelve True en cuanto aparece un valor repetido. Los datos se pueden guardar en un conjunto.",
+    "type": "code",
+    "starter": "def hay_duplicado(datos):\n    return False",
+    "check": "hay_duplicado(iter([1, 2, 1])) is True and hay_duplicado([]) is False and hay_duplicado([4, 9]) is False and (lambda it: hay_duplicado(it) and next(it) == 5)(iter([1, 1, 5]))",
+    "hints": [
+      "Mantén un conjunto de valores vistos.",
+      "Si un valor ya está en el conjunto, puedes devolver True enseguida."
+    ],
+    "retry": "Mantén un conjunto de valores vistos.",
+    "success": "Detectaste la repetición sin volver a recorrer los datos."
+  }
+]

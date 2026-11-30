@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 323">
+  <title>Árbol de decisiones para clasificar una nota</title>
+  <desc>Una nota de 16 o más es alta. Si no alcanza 16 pero llega a 11, está aprobada. El resto queda para practicar.</desc>
+  <g data-part="entrada">
+    <rect data-style="surface" x="36" y="8" width="140" height="38" rx="9" stroke-width="2"/>
+    <text data-style="label" x="106" y="33" text-anchor="middle" font-size="18">Leer nota</text>
+  </g>
+  <g data-part="a-primera">
+    <line data-style="connector" x1="106" y1="46" x2="106" y2="61" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="101,58 111,58 106,67"/>
+  </g>
+  <g data-part="primera">
+    <polygon data-style="surface" points="106,67 197,102 106,137 15,102" stroke-width="2"/>
+    <text data-style="label" x="106" y="108" text-anchor="middle" font-size="18">nota ≥ 16</text>
+  </g>
+  <g data-part="a-alta">
+    <line data-style="connector" x1="197" y1="102" x2="227" y2="102" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="225,97 225,107 234,102"/>
+    <text data-style="caption" x="213" y="92" text-anchor="middle" font-size="16">Sí</text>
+  </g>
+  <g data-part="alta">
+    <rect data-style="surface" x="234" y="81" width="96" height="42" rx="9" stroke-width="2"/>
+    <text data-style="label" x="282" y="108" text-anchor="middle" font-size="18">alto</text>
+  </g>
+  <g data-part="a-segunda">
+    <line data-style="connector" x1="106" y1="137" x2="106" y2="166" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="101,164 111,164 106,173"/>
+    <text data-style="caption" x="121" y="159" font-size="16">No</text>
+  </g>
+  <g data-part="segunda">
+    <polygon data-style="surface" points="106,173 197,208 106,243 15,208" stroke-width="2"/>
+    <text data-style="label" x="106" y="214" text-anchor="middle" font-size="18">nota ≥ 11</text>
+  </g>
+  <g data-part="a-aprobada">
+    <line data-style="connector" x1="197" y1="208" x2="227" y2="208" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="225,203 225,213 234,208"/>
+    <text data-style="caption" x="213" y="198" text-anchor="middle" font-size="16">Sí</text>
+  </g>
+  <g data-part="aprobada">
+    <rect data-style="surface" x="234" y="187" width="96" height="42" rx="9" stroke-width="2"/>
+    <text data-style="label" x="282" y="214" text-anchor="middle" font-size="18">aprobado</text>
+  </g>
+  <g data-part="a-baja">
+    <line data-style="connector" x1="106" y1="243" x2="106" y2="268" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="101,266 111,266 106,275"/>
+    <text data-style="caption" x="121" y="263" font-size="16">No</text>
+  </g>
+  <g data-part="baja">
+    <rect data-style="surface" x="36" y="275" width="140" height="40" rx="9" stroke-width="2"/>
+    <text data-style="label" x="106" y="301" text-anchor="middle" font-size="18">practicar</text>
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "validacion-excepciones-conversion",
+    "title": "Excepción al convertir",
+    "prompt": "¿Qué excepción produce int(\"hola\")?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "KeyError"
+      },
+      {
+        "id": "opcion-2",
+        "text": "ZeroDivisionError"
+      },
+      {
+        "id": "opcion-3",
+        "text": "ValueError"
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "El tipo de entrada es esperado. El problema está en su contenido."
+    ],
+    "retry": "El tipo de entrada es esperado. El problema está en su contenido.",
+    "explanation": "int() acepta cadenas, pero \"hola\" no tiene un valor que pueda convertirse a entero."
+  },
+  {
+    "id": "validacion-excepciones-parsear",
+    "title": "Cantidad válida",
+    "prompt": "Escribe cantidad_positiva(texto). Devuelve un entero mayor que cero o None si texto es inválido o representa cero o un negativo.",
+    "type": "code",
+    "starter": "def cantidad_positiva(texto):\n    return None",
+    "check": "cantidad_positiva('4') == 4 and cantidad_positiva(' 9 ') == 9 and cantidad_positiva('tres') is None and cantidad_positiva('0') is None and cantidad_positiva('-1') is None",
+    "hints": [
+      "Primero convierte el texto dentro de try.",
+      "Captura ValueError y usa una condición para descartar enteros no positivos."
+    ],
+    "retry": "Primero convierte el texto dentro de try.",
+    "success": "La función distingue un error de conversión de un entero fuera del rango."
+  },
+  {
+    "id": "validacion-excepciones-division",
+    "title": "Promedio de un evento",
+    "prompt": "Escribe por_persona(total, personas) para dividir total entre personas. Devuelve None cuando personas sea 0.",
+    "type": "code",
+    "starter": "def por_persona(total, personas):\n    return 0",
+    "check": "por_persona(20, 4) == 5 and por_persona(9, 2) == 4.5 and por_persona(12, 0) is None",
+    "hints": [
+      "Comprueba la cantidad de personas antes de dividir.",
+      "Usa / para conservar la parte decimal."
+    ],
+    "retry": "Comprueba la cantidad de personas antes de dividir.",
+    "success": "El cálculo incluye un caso seguro para cero personas."
+  },
+  {
+    "id": "validacion-excepciones-especifico",
+    "title": "Capturar el fallo esperado",
+    "prompt": "Vas a manejar errores de int(texto). ¿Qué bloque es más preciso?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "except KeyError:"
+      },
+      {
+        "id": "opcion-2",
+        "text": "except:"
+      },
+      {
+        "id": "opcion-3",
+        "text": "except ValueError:"
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Busca el error de conversión que quieres tratar."
+    ],
+    "retry": "Busca el error de conversión que quieres tratar.",
+    "explanation": "ValueError cubre la conversión inválida y deja visibles otros errores inesperados."
+  }
+]

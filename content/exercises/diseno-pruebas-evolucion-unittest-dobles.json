@@ -1,0 +1,82 @@
+[
+  {
+    "id": "unittest-dobles-verificar",
+    "title": "La parte que compara",
+    "prompt": "¿Qué método comprueba que dos resultados sean iguales en TestCase?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "assertEqual(esperado, obtenido)"
+      },
+      {
+        "id": "opcion-2",
+        "text": "assertTrue(esperado, obtenido)"
+      },
+      {
+        "id": "opcion-3",
+        "text": "show(esperado, obtenido)"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Busca una aserción que reciba ambos valores para compararlos."
+    ],
+    "retry": "Busca una aserción que reciba ambos valores para compararlos.",
+    "explanation": "assertEqual compara dos valores y falla si no son iguales."
+  },
+  {
+    "id": "unittest-dobles-reloj",
+    "title": "Fijar el reloj en la prueba",
+    "prompt": "Completa esta_vigente(limite, hoy). hoy es una función que devuelve una fecha. Devuelve si la fecha que devuelve hoy es anterior o igual a limite.",
+    "type": "code",
+    "starter": "def esta_vigente(limite, hoy):\n    return True",
+    "check": "(lambda d: esta_vigente(d(2026, 3, 2), lambda: d(2026, 3, 1)) and esta_vigente(d(2026, 3, 2), lambda: d(2026, 3, 2)) and not esta_vigente(d(2026, 3, 2), lambda: d(2026, 3, 3)))(__import__('datetime').date)",
+    "hints": [
+      "Llama a hoy en lugar de consultar la fecha real.",
+      "Usa <= para incluir el día límite."
+    ],
+    "retry": "Llama a hoy en lugar de consultar la fecha real.",
+    "success": "La función se puede probar con una fecha fija antes, durante y después del límite."
+  },
+  {
+    "id": "unittest-dobles-doble",
+    "title": "Un servicio controlado",
+    "prompt": "¿Qué usarías para probar un aviso que depende de una consulta remota?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Un temporizador que repite la misma prueba hasta que pase."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Un objeto de prueba que devuelve una respuesta conocida."
+      },
+      {
+        "id": "opcion-3",
+        "text": "El servidor real con datos que cambian a diario."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Piensa qué opción te permite controlar exactamente el resultado de la consulta."
+    ],
+    "retry": "Piensa qué opción te permite controlar exactamente el resultado de la consulta.",
+    "explanation": "Una respuesta controlada hace que el mismo caso se pueda repetir."
+  },
+  {
+    "id": "unittest-dobles-aserciones",
+    "title": "Probar el último cupo",
+    "prompt": "Crea una clase PruebaCupos que herede de unittest.TestCase. Escribe test_ultimo para aceptar 2 reservas de una capacidad de 3 y test_lleno para rechazar 3 de 3. Conserva la función hay_cupo.",
+    "type": "code",
+    "starter": "import unittest\n\ndef hay_cupo(reservados, capacidad):\n    return reservados < capacidad\n\nclass PruebaCupos(unittest.TestCase):\n    pass",
+    "check": "issubclass(PruebaCupos, unittest.TestCase) and (lambda r: (unittest.defaultTestLoader.loadTestsFromTestCase(PruebaCupos).run(r), r.testsRun == 2 and r.wasSuccessful())[-1])(unittest.TestResult()) and (lambda r: (exec(\"global hay_cupo\\noriginal = hay_cupo\\ntry:\\n    hay_cupo = lambda reservados, capacidad: reservados <= capacidad\\n    unittest.defaultTestLoader.loadTestsFromTestCase(PruebaCupos).run(resultado)\\nfinally:\\n    hay_cupo = original\", globals(), {'resultado': r}), len(r.failures) == 1 and not r.errors)[-1])(unittest.TestResult())",
+    "hints": [
+      "Escribe un método test_ para cada regla que quieras comprobar.",
+      "Usa assertTrue para el último cupo y assertFalse para el sistema lleno."
+    ],
+    "retry": "Escribe un método test_ para cada regla que quieras comprobar.",
+    "success": "Las dos pruebas pasan con la regla correcta y una detecta el error en el límite."
+  }
+]

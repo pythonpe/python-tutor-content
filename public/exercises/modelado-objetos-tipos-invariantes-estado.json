@@ -1,0 +1,82 @@
+[
+  {
+    "id": "invariantes-estado-transicion",
+    "title": "Confirmar una sola vez",
+    "prompt": "Implementa confirmar(estado). Cambia \"pendiente\" a \"confirmada\". Conserva \"confirmada\" y \"cancelada\" tal como llegan.",
+    "type": "code",
+    "starter": "def confirmar(estado):\n    return \"confirmada\"",
+    "check": "[confirmar(e) for e in ('pendiente', 'confirmada', 'cancelada')] == ['confirmada', 'confirmada', 'cancelada']",
+    "hints": [
+      "Solo hay una transición válida.",
+      "Comprueba el estado pendiente antes de devolver confirmada."
+    ],
+    "retry": "Solo hay una transición válida.",
+    "success": "Las reservas canceladas conservan su estado."
+  },
+  {
+    "id": "invariantes-estado-propiedad",
+    "title": "Una regla permanente",
+    "prompt": "¿Cuál es una invariante razonable para un sistema de cupos?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Los cupos disponibles siempre están entre cero y la capacidad."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Cualquier reserva cambia la capacidad total."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Los cupos siempre aumentan después de reservar."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Busca una condición que siga siendo cierta después de cada operación."
+    ],
+    "retry": "Busca una condición que siga siendo cierta después de cada operación.",
+    "explanation": "Aceptar o rechazar reservas debe mantener la disponibilidad dentro del rango permitido."
+  },
+  {
+    "id": "invariantes-estado-fallo",
+    "title": "Estado tras un rechazo",
+    "prompt": "Si una reserva de 3 cupos se rechaza cuando solo queda 1, ¿cuántos deben quedar?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "-2"
+      },
+      {
+        "id": "opcion-2",
+        "text": "1"
+      },
+      {
+        "id": "opcion-3",
+        "text": "0"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "La operación rechazada no debe cambiar los cupos."
+    ],
+    "retry": "La operación rechazada no debe cambiar los cupos.",
+    "explanation": "Un rechazo conserva el estado previo y evita un saldo fuera de rango."
+  },
+  {
+    "id": "invariantes-estado-saldo",
+    "title": "Descontar créditos seguros",
+    "prompt": "Implementa consumir(saldo, cantidad). Devuelve el saldo nuevo si cantidad es positiva y cabe en saldo. En otro caso devuelve el saldo original.",
+    "type": "code",
+    "starter": "def consumir(saldo, cantidad):\n    return saldo - cantidad",
+    "check": "[consumir(s, c) for s, c in [(3, 2), (3, 3), (3, 4), (3, -1), (0, 1)]] == [1, 0, 3, 3, 0]",
+    "hints": [
+      "Valida ambos límites antes de restar.",
+      "Usa la condición 0 < cantidad <= saldo."
+    ],
+    "retry": "Valida ambos límites antes de restar.",
+    "success": "El saldo siempre conserva un valor permitido."
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "decisiones": "walkthroughs/graphics/decisiones-repeticion-condicionales.svg"
+  },
+  "scenarios": [
+    {
+      "id": "nota-alta",
+      "label": "Nota 16",
+      "graphic": "decisiones",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "La nota coincide con el umbral alto.",
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "El if incluye exactamente 16.",
+          "highlight": [
+            "primera"
+          ],
+          "animate": [
+            "a-primera"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "La primera rama se cumple. Python pasa de largo las demás.",
+          "highlight": [
+            "alta"
+          ],
+          "animate": [
+            "a-alta"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "Se muestra el nivel que guardó la rama if.",
+          "highlight": [
+            "alta"
+          ],
+          "output": "alto"
+        }
+      ]
+    },
+    {
+      "id": "nota-aprobada",
+      "label": "Nota 15",
+      "graphic": "decisiones",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "La nota queda por debajo de 16.",
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El if dio falso y el elif sí se cumple.",
+          "highlight": [
+            "segunda"
+          ],
+          "animate": [
+            "a-segunda"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "La segunda rama guarda el nivel aprobado.",
+          "highlight": [
+            "aprobada"
+          ],
+          "animate": [
+            "a-aprobada"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "Se muestra lo guardado por elif.",
+          "highlight": [
+            "aprobada"
+          ],
+          "output": "aprobado"
+        }
+      ],
+      "replacement": {
+        "line": 1,
+        "code": "nota = 15"
+      }
+    },
+    {
+      "id": "nota-baja",
+      "label": "Nota 10",
+      "graphic": "decisiones",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Diez está por debajo de ambos cortes.",
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Python llega a else después de probar las otras ramas.",
+          "highlight": [
+            "segunda"
+          ],
+          "animate": [
+            "a-segunda"
+          ]
+        },
+        {
+          "line": 7,
+          "explanation": "Esta rama cubre las notas menores que 11.",
+          "highlight": [
+            "baja"
+          ],
+          "animate": [
+            "a-baja"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "El programa muestra el texto del caso restante.",
+          "highlight": [
+            "baja"
+          ],
+          "output": "practicar"
+        }
+      ],
+      "replacement": {
+        "line": 1,
+        "code": "nota = 10"
+      }
+    }
+  ]
+}

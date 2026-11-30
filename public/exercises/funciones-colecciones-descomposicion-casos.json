@@ -1,0 +1,82 @@
+[
+  {
+    "id": "descomposicion-casos-vacio",
+    "title": "Prueba para el caso vacío",
+    "prompt": "La regla pide devolver None cuando no hay notas. ¿Qué prueba comprueba esa regla directamente?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "promedio([0]) == 0"
+      },
+      {
+        "id": "opcion-2",
+        "text": "promedio([]) is None"
+      },
+      {
+        "id": "opcion-3",
+        "text": "promedio([10, 20]) == 15"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Una nota de valor 0 sigue siendo un elemento."
+    ],
+    "retry": "Una nota de valor 0 sigue siendo un elemento.",
+    "explanation": "La lista vacía activa el caso especial y la prueba compara con None."
+  },
+  {
+    "id": "descomposicion-casos-filtrar",
+    "title": "Seleccionar aprobados",
+    "prompt": "Escribe aprobadas(notas) y devuelve las notas mayores o iguales a 11 en su orden original.",
+    "type": "code",
+    "starter": "def aprobadas(notas):\n    return []",
+    "check": "aprobadas([10, 11, 15, 9, 11]) == [11, 15, 11] and aprobadas([]) == [] and aprobadas([8]) == []",
+    "hints": [
+      "Conserva el orden recorriendo notas una vez.",
+      "Agrega la nota a elegidas si cumple nota >= 11."
+    ],
+    "retry": "Conserva el orden recorriendo notas una vez.",
+    "success": "Filtraste sin perder el orden ni el valor límite."
+  },
+  {
+    "id": "descomposicion-casos-frontera",
+    "title": "Un valor que hace diferencia",
+    "prompt": "Si un descuento aplica desde 100 inclusive, ¿qué entrada distingue >= 100 de > 100?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "100"
+      },
+      {
+        "id": "opcion-2",
+        "text": "105"
+      },
+      {
+        "id": "opcion-3",
+        "text": "99"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Busca el punto en que cambia la regla."
+    ],
+    "retry": "Busca el punto en que cambia la regla.",
+    "explanation": "Exactamente 100 cumple >= y queda fuera de >."
+  },
+  {
+    "id": "descomposicion-casos-combinar",
+    "title": "Costo de una lista de compras",
+    "prompt": "Completa subtotal(precio, unidades) y costo_total(compras). compras trae pares (precio, unidades). Devuelve 0 si está vacía.",
+    "type": "code",
+    "starter": "def subtotal(precio, unidades):\n    return 0\n\ndef costo_total(compras):\n    return 0",
+    "check": "subtotal(3, 4) == 12 and costo_total([(2, 5), (3, 2)]) == 16 and costo_total([]) == 0 and costo_total([(7, 0)]) == 0",
+    "hints": [
+      "Calcula primero el subtotal de un solo par.",
+      "Recorre compras y acumula una llamada a subtotal por cada par."
+    ],
+    "retry": "Calcula primero el subtotal de un solo par.",
+    "success": "Probaste el cálculo pequeño y la composición para varias compras."
+  }
+]

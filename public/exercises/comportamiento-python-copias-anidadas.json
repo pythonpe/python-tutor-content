@@ -1,0 +1,83 @@
+[
+  {
+    "id": "copias-anidadas-superficie",
+    "title": "Copiar una matriz",
+    "prompt": "¿Qué muestra este programa?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "9"
+      },
+      {
+        "id": "opcion-2",
+        "text": "1"
+      },
+      {
+        "id": "opcion-3",
+        "text": "True"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Identifica si la modificación está en el exterior o dentro de una fila."
+    ],
+    "retry": "Identifica si la modificación está en el exterior o dentro de una fila.",
+    "explanation": "La copia superficial comparte la fila interna y por eso a también ve el 9.",
+    "code": "a = [[1]]\nb = a.copy()\nb[0][0] = 9\nprint(a[0][0])"
+  },
+  {
+    "id": "copias-anidadas-profunda",
+    "title": "Separar un borrador",
+    "prompt": "Escribe agregar_borrador(plan, tarea). Devuelve una copia profunda del plan y agrega tarea al final de copia[\"tareas\"]. El diccionario original debe quedar intacto.",
+    "type": "code",
+    "starter": "def agregar_borrador(plan, tarea):\n    return plan",
+    "check": "(lambda p: agregar_borrador(p, 'leer') == {'tareas': ['leer'], 'ajustes': []} and p == {'tareas': [], 'ajustes': []} and agregar_borrador(p, 'leer')['ajustes'] is not p['ajustes'])({'tareas': [], 'ajustes': []})",
+    "hints": [
+      "La lista de tareas vive dentro del diccionario.",
+      "Importa deepcopy desde copy y agrega la tarea a la copia."
+    ],
+    "retry": "La lista de tareas vive dentro del diccionario.",
+    "success": "El borrador y el original quedan aislados."
+  },
+  {
+    "id": "copias-anidadas-aislar",
+    "title": "Guardar una versión",
+    "prompt": "Quieres que cambios posteriores en cualquier lista interna queden fuera de la copia. ¿Qué operación utilizarías?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "copy.deepcopy(datos)"
+      },
+      {
+        "id": "opcion-2",
+        "text": "datos.copy()"
+      },
+      {
+        "id": "opcion-3",
+        "text": "copia = datos"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "La copia tiene que llegar a todos los niveles que pueden cambiar."
+    ],
+    "retry": "La copia tiene que llegar a todos los niveles que pueden cambiar.",
+    "explanation": "deepcopy recorre la estructura y copia también las listas internas."
+  },
+  {
+    "id": "copias-anidadas-dirigida",
+    "title": "Copiar una sola rama",
+    "prompt": "Completa sumar_revisor(registro, nombre). Devuelve un nuevo diccionario con una nueva lista revisores que incluya nombre. Conserva la misma lista etiquetas.",
+    "type": "code",
+    "starter": "def sumar_revisor(registro, nombre):\n    return registro.copy()",
+    "check": "(lambda r: (lambda n: n is not r and n['revisores'] == ['Ana', 'Luis'] and n['etiquetas'] is r['etiquetas'] and r['revisores'] == ['Ana'])(sumar_revisor(r, 'Luis')))({'revisores': ['Ana'], 'etiquetas': ['tema']})",
+    "hints": [
+      "Copia el diccionario exterior.",
+      "Construye una lista nueva solo para revisores."
+    ],
+    "retry": "Copia el diccionario exterior.",
+    "success": "Copiaste el nivel exterior y la rama que cambia."
+  }
+]

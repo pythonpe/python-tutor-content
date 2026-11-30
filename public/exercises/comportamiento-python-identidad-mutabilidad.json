@@ -1,0 +1,84 @@
+[
+  {
+    "id": "identidad-mutabilidad-reemplazo",
+    "title": "Cambiar un nombre",
+    "prompt": "¿Qué muestra print(b) al final?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "[1, 2]"
+      },
+      {
+        "id": "opcion-2",
+        "text": "[1]"
+      },
+      {
+        "id": "opcion-3",
+        "text": "[2]"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Fíjate si la última asignación cambia un objeto o cambia qué objeto apunta a."
+    ],
+    "retry": "Fíjate si la última asignación cambia un objeto o cambia qué objeto apunta a.",
+    "explanation": "La asignación a = [2] vincula a con otra lista. b mantiene su vínculo anterior.",
+    "code": "a = [1]\nb = a\na = [2]\nprint(b)"
+  },
+  {
+    "id": "identidad-mutabilidad-igualdad",
+    "title": "Dos listas iguales",
+    "prompt": "¿Qué muestra este código?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "True False"
+      },
+      {
+        "id": "opcion-2",
+        "text": "True True"
+      },
+      {
+        "id": "opcion-3",
+        "text": "False False"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Evalúa == e is por separado."
+    ],
+    "retry": "Evalúa == e is por separado.",
+    "explanation": "Las listas tienen el mismo contenido y fueron creadas por separado.",
+    "code": "a = [1]\nb = [1]\nprint(a == b, a is b)"
+  },
+  {
+    "id": "identidad-mutabilidad-identificar",
+    "title": "Detectar alias",
+    "prompt": "Implementa comparten_objeto(a, b) para responder si ambos argumentos señalan exactamente el mismo objeto.",
+    "type": "code",
+    "starter": "def comparten_objeto(a, b):\n    return a == b",
+    "check": "(lambda lista: comparten_objeto(lista, lista))([]) is True and comparten_objeto([1], [1]) is False and comparten_objeto({}, {}) is False",
+    "hints": [
+      "Dos objetos iguales pueden ser distintos.",
+      "Usa is para comprobar identidad."
+    ],
+    "retry": "Dos objetos iguales pueden ser distintos.",
+    "success": "La función distingue identidad de igualdad."
+  },
+  {
+    "id": "identidad-mutabilidad-duplicar",
+    "title": "Dos listas independientes",
+    "prompt": "Crea respaldo como una lista nueva con los mismos elementos iniciales de cursos. Agrega \"Física\" a cursos. respaldo debe conservar sus dos elementos originales.",
+    "type": "code",
+    "starter": "cursos = [\"Mate\", \"Historia\"]\nrespaldo = cursos\ncursos.append(\"Física\")",
+    "check": "respaldo == ['Mate', 'Historia'] and cursos == ['Mate', 'Historia', 'Física'] and respaldo is not cursos",
+    "hints": [
+      "Una asignación simple crea otro nombre.",
+      "Usa copy() antes de modificar la lista."
+    ],
+    "retry": "Una asignación simple crea otro nombre.",
+    "success": "Las listas tienen identidades separadas."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "arboles-grafos-distancia",
+    "title": "Distancia en un mapa",
+    "prompt": "Implementa distancia(grafo, inicio, fin) con BFS. grafo asocia cada nodo con su lista de vecinos. Devuelve la menor cantidad de conexiones, o None si no hay camino.",
+    "type": "code",
+    "starter": "from collections import deque\n\ndef distancia(grafo, inicio, fin):\n    return None",
+    "check": "distancia({'A':['B','C'],'B':['E'],'E':['D'],'C':['A','D'],'D':[]}, 'A', 'D') == 2 and distancia({'A':['B'],'B':['A']}, 'A', 'Z') is None and distancia({'A':[]}, 'A', 'A') == 0",
+    "hints": [
+      "Guarda cada nodo junto con su distancia en la cola.",
+      "Marca los vecinos al agregarlos. El primer encuentro con el destino da la menor distancia."
+    ],
+    "retry": "Guarda cada nodo junto con su distancia en la cola.",
+    "success": "Encontraste la distancia más corta y evitaste ciclos."
+  },
+  {
+    "id": "arboles-grafos-ciclo",
+    "title": "Una conexión que vuelve",
+    "prompt": "En un grafo con A → B y B → A, ¿qué evita seguir esas conexiones para siempre?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Usar una pila sin guardar nodos visitados."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Un conjunto de nodos descubiertos."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Ordenar siempre los vecinos antes de recorrerlos."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Recuerda qué información debe persistir entre vueltas."
+    ],
+    "retry": "Recuerda qué información debe persistir entre vueltas.",
+    "explanation": "Tras descubrir A y B, el conjunto permite saltar las dos visitas repetidas."
+  },
+  {
+    "id": "arboles-grafos-elegir",
+    "title": "El menor número de saltos",
+    "prompt": "Todas las conexiones cuestan lo mismo. ¿Qué recorrido busca por cantidad creciente de saltos?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Orden alfabético de los nodos."
+      },
+      {
+        "id": "opcion-2",
+        "text": "BFS con una cola."
+      },
+      {
+        "id": "opcion-3",
+        "text": "DFS con una pila."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Busca la estrategia que termina un nivel antes de empezar el siguiente."
+    ],
+    "retry": "Busca la estrategia que termina un nivel antes de empezar el siguiente.",
+    "explanation": "BFS visita primero los vecinos cercanos y luego los niveles sucesivos."
+  },
+  {
+    "id": "arboles-grafos-profundidad",
+    "title": "Contar nodos alcanzables",
+    "prompt": "Implementa alcanzables(grafo, inicio) para contar cuántos nodos distintos puedes visitar desde inicio, incluido inicio. Usa DFS con una pila y evita los ciclos.",
+    "type": "code",
+    "starter": "def alcanzables(grafo, inicio):\n    return len(grafo)",
+    "check": "alcanzables({'A':['B','C'],'B':['A'],'C':[],'Z':[]}, 'A') == 3 and alcanzables({'A':[],'Z':['A']}, 'A') == 1 and alcanzables({'A':['B'],'B':['C'],'C':['A']}, 'B') == 3",
+    "hints": [
+      "Usa pop() para visitar el último nodo pendiente.",
+      "Agrega cada vecino nuevo a vistos antes de apilarlo."
+    ],
+    "retry": "Usa pop() para visitar el último nodo pendiente.",
+    "success": "El conteo incluye solo nodos conectados desde el inicio."
+  }
+]

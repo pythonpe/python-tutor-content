@@ -1,0 +1,82 @@
+[
+  {
+    "id": "pilas-colas-prioridad-pila",
+    "title": "Revisar paréntesis",
+    "prompt": "Escribe equilibrados(texto). texto contiene solo paréntesis. Devuelve si están bien emparejados. Usa una pila para recordar las aperturas.",
+    "type": "code",
+    "starter": "def equilibrados(texto):\n    return texto.count('(') == texto.count(')')",
+    "check": "equilibrados('(()())') is True and equilibrados('') is True and equilibrados(')(') is False and equilibrados('(()') is False",
+    "hints": [
+      "Guarda cada apertura con append().",
+      "Si el cierre encuentra la pila vacía, devuelve False. Al final debe quedar vacía."
+    ],
+    "retry": "Guarda cada apertura con append().",
+    "success": "Validaste tanto el orden como la cantidad de paréntesis."
+  },
+  {
+    "id": "pilas-colas-prioridad-lifo",
+    "title": "Deshacer cambios",
+    "prompt": "¿Qué estructura encaja con deshacer siempre el último cambio guardado?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Pila"
+      },
+      {
+        "id": "opcion-2",
+        "text": "Cola por orden de llegada"
+      },
+      {
+        "id": "opcion-3",
+        "text": "Conjunto"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Compara el orden de entrada con el orden de salida."
+    ],
+    "retry": "Compara el orden de entrada con el orden de salida.",
+    "explanation": "El último cambio fue el último en entrar y debe salir primero."
+  },
+  {
+    "id": "pilas-colas-prioridad-fifo",
+    "title": "Una cola de espera",
+    "prompt": "Si en una deque entran A y luego B con append(), ¿qué devuelve popleft()?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "A y B a la vez"
+      },
+      {
+        "id": "opcion-2",
+        "text": "A"
+      },
+      {
+        "id": "opcion-3",
+        "text": "B"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Visualiza en qué extremo entran y en cuál salen."
+    ],
+    "retry": "Visualiza en qué extremo entran y en cuál salen.",
+    "explanation": "popleft extrae el elemento más antiguo de esa cola."
+  },
+  {
+    "id": "pilas-colas-prioridad-prioridad",
+    "title": "Atender por urgencia",
+    "prompt": "Completa atender(tareas). Recibe pares (prioridad, nombre) y devuelve los nombres de menor a mayor prioridad numérica. En empates, usa el nombre. Usa heapq para extraer el siguiente.",
+    "type": "code",
+    "starter": "import heapq\n\ndef atender(tareas):\n    return [nombre for _, nombre in tareas]",
+    "check": "atender([(3, 'Zoe'), (1, 'Luz'), (3, 'Ana')]) == ['Luz', 'Ana', 'Zoe'] and atender(iter([(1, 'B'), (1, 'A')])) == ['A', 'B'] and atender([]) == []",
+    "hints": [
+      "Copia las tareas a una lista y usa heapify().",
+      "heappop() devuelve el par mínimo. Extrae el nombre de cada par."
+    ],
+    "retry": "Copia las tareas a una lista y usa heapify().",
+    "success": "Las tareas salen por prioridad y resuelven empates por nombre."
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "cadenas-texto-cortar",
+    "title": "Sigla de un código",
+    "prompt": "Limpia los espacios del código base y deja sus tres primeros caracteres en sigla.",
+    "type": "code",
+    "starter": "base = \"  MAT202  \"\nsigla = \"\"",
+    "check": "sigla == 'MAT'",
+    "hints": [
+      "Limpia los espacios antes de recortar.",
+      "Usa [:3] para tomar hasta el índice 2."
+    ],
+    "retry": "Limpia los espacios antes de recortar.",
+    "success": "La sigla queda lista para usar."
+  },
+  {
+    "id": "cadenas-texto-metodo",
+    "title": "El original queda disponible",
+    "prompt": "¿Qué se muestra?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Hola"
+      },
+      {
+        "id": "opcion-2",
+        "text": "None"
+      },
+      {
+        "id": "opcion-3",
+        "text": "hola"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Observa si el valor devuelto por lower() se guarda."
+    ],
+    "retry": "Observa si el valor devuelto por lower() se guarda.",
+    "explanation": "lower() devuelve un resultado nuevo. La variable texto sigue guardando Hola.",
+    "code": "texto = \"Hola\"\ntexto.lower()\nprint(texto)"
+  },
+  {
+    "id": "cadenas-texto-mensaje",
+    "title": "Presentación del curso",
+    "prompt": "Usa el curso y el ciclo dados para construir mensaje con el texto exacto \"Ciclo 2 · Programación\".",
+    "type": "code",
+    "starter": "curso = \"Programación\"\nciclo = 2\nmensaje = \"\"",
+    "check": "mensaje == 'Ciclo 2 · Programación'",
+    "hints": [
+      "Una f-string permite insertar texto y números.",
+      "Prueba f\"Ciclo {ciclo} · {curso}\"."
+    ],
+    "retry": "Una f-string permite insertar texto y números.",
+    "success": "Combinaste los dos valores en un mensaje preciso."
+  },
+  {
+    "id": "cadenas-texto-corte",
+    "title": "Del segundo al cuarto",
+    "prompt": "¿Qué muestra este corte?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "yth"
+      },
+      {
+        "id": "opcion-2",
+        "text": "Pyt"
+      },
+      {
+        "id": "opcion-3",
+        "text": "ytho"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Cuenta los índices a partir de cero."
+    ],
+    "retry": "Cuenta los índices a partir de cero.",
+    "explanation": "El corte empieza en el índice 1, incluye 2 y 3, y se detiene antes de 4.",
+    "code": "print(\"Python\"[1:4])"
+  }
+]

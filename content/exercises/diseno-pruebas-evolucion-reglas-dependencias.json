@@ -1,0 +1,82 @@
+[
+  {
+    "id": "reglas-dependencias-colaborador",
+    "title": "Cambiar la fuente de datos",
+    "prompt": "¿Qué ganas si una función recibe cargar como dependencia?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Puedes probar la misma regla con una fuente de ejemplo o una real."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Python se encarga de validar todo el archivo por ti."
+      },
+      {
+        "id": "opcion-3",
+        "text": "La regla desaparece y cargar toma todas las decisiones."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Fíjate qué parte conoce de dónde llegan los datos."
+    ],
+    "retry": "Fíjate qué parte conoce de dónde llegan los datos.",
+    "explanation": "La función que carga datos se puede reemplazar sin cambiar el cálculo."
+  },
+  {
+    "id": "reglas-dependencias-fuente",
+    "title": "Intercambiar la fuente",
+    "prompt": "Completa costo_estimado(cargar). Llama a cargar una vez. El diccionario devuelto contiene horas y precio_por_hora. Devuelve el producto de ambos.",
+    "type": "code",
+    "starter": "def costo_estimado(cargar):\n    return 0",
+    "check": "(lambda llamadas: costo_estimado(lambda: (llamadas.append(1), {'horas': 4, 'precio_por_hora': 5})[1]) == 20 and llamadas == [1])([]) and costo_estimado(lambda: {'horas': 3, 'precio_por_hora': 8}) == 24",
+    "hints": [
+      "Llama a la función recibida y conserva el resultado.",
+      "Multiplica los dos campos del diccionario."
+    ],
+    "retry": "Llama a la función recibida y conserva el resultado.",
+    "success": "El cálculo respeta fuentes distintas y carga una sola vez."
+  },
+  {
+    "id": "reglas-dependencias-regla",
+    "title": "Aplicar una tarifa pura",
+    "prompt": "Completa tarifa(dias, tramo). Devuelve dias * tramo cuando dias es mayor que cero, o 0 en otros casos. La función debe funcionar con varios tramos.",
+    "type": "code",
+    "starter": "def tarifa(dias, tramo):\n    return dias * 4",
+    "check": "tarifa(3, 4) == 12 and tarifa(2, 5) == 10 and tarifa(0, 9) == 0 and tarifa(-1, 9) == 0",
+    "hints": [
+      "Los valores necesarios ya llegan como argumentos.",
+      "Devuelve 0 cuando dias sea menor o igual a 0."
+    ],
+    "retry": "Los valores necesarios ya llegan como argumentos.",
+    "success": "La decisión se puede comprobar con distintas entradas pequeñas."
+  },
+  {
+    "id": "reglas-dependencias-propia",
+    "title": "Elegir qué aislar",
+    "prompt": "¿Qué función es más fácil de probar con datos pequeños y sin archivos?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "calcular_total(), que lee siempre un archivo fijo."
+      },
+      {
+        "id": "opcion-2",
+        "text": "calcular_total(precios), que recibe una lista."
+      },
+      {
+        "id": "opcion-3",
+        "text": "calcular_total(), que espera datos de la consola."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Elige la opción en la que el caso de prueba controla los datos."
+    ],
+    "retry": "Elige la opción en la que el caso de prueba controla los datos.",
+    "explanation": "Recibir los precios como argumento permite suministrar varias listas directamente."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "composicion-polimorfismo-interfaz",
+    "title": "Una operación compartida",
+    "prompt": "¿Qué necesita un canal nuevo para funcionar con una función que solo llama a canal.enviar(texto)?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Un método enviar que acepte ese texto."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Heredar obligatoriamente de la clase del primer canal."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Tener exactamente los mismos atributos."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Identifica la única operación que hace la función."
+    ],
+    "retry": "Identifica la única operación que hace la función.",
+    "explanation": "La llamada funciona si el objeto ofrece la operación esperada con una firma compatible."
+  },
+  {
+    "id": "composicion-polimorfismo-especializar",
+    "title": "Personalizar un canal",
+    "prompt": "Haz que CanalUrgente herede de Canal. Redefine enviar() para devolver \"URGENTE: \" seguido del mensaje.",
+    "type": "code",
+    "starter": "class Canal:\n    def enviar(self, texto):\n        return texto\n\nclass CanalUrgente(Canal):\n    pass",
+    "check": "issubclass(CanalUrgente, Canal) and CanalUrgente().enviar('Hoy') == 'URGENTE: Hoy' and Canal().enviar('Hoy') == 'Hoy'",
+    "hints": [
+      "Escribe enviar también en la clase hija.",
+      "Conserva la firma y cambia el texto que devuelve."
+    ],
+    "retry": "Escribe enviar también en la clase hija.",
+    "success": "La clase hija especializa la operación y la base sigue igual."
+  },
+  {
+    "id": "composicion-polimorfismo-contiene",
+    "title": "Relación entre objetos",
+    "prompt": "Una Reserva guarda un objeto Reloj y lo consulta al validar su fecha. ¿Qué técnica ilustra?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Herencia de Reloj"
+      },
+      {
+        "id": "opcion-2",
+        "text": "Composición"
+      },
+      {
+        "id": "opcion-3",
+        "text": "Recursión"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "La reserva tiene acceso a un reloj por medio de un atributo."
+    ],
+    "retry": "La reserva tiene acceso a un reloj por medio de un atributo.",
+    "explanation": "Reserva usa un objeto Reloj como colaborador."
+  },
+  {
+    "id": "composicion-polimorfismo-delegar",
+    "title": "Usar cualquier canal",
+    "prompt": "Completa enviar_aviso(canal, texto). Devuelve el resultado de canal.enviar(texto) y funciona con cualquier objeto que ofrezca ese método.",
+    "type": "code",
+    "starter": "def enviar_aviso(canal, texto):\n    return texto",
+    "check": "enviar_aviso(type('Mayus', (), {'enviar': lambda self, t: t.upper()})(), 'hola') == 'HOLA' and enviar_aviso(type('Eco', (), {'enviar': lambda self, t: t + t})(), 'a') == 'aa'",
+    "hints": [
+      "La función recibe un objeto que ya sabe enviar.",
+      "Delega el trabajo llamando a su método enviar."
+    ],
+    "retry": "La función recibe un objeto que ya sabe enviar.",
+    "success": "La función usa la misma operación con canales diferentes."
+  }
+]

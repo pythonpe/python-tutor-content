@@ -1,179 +1,393 @@
 {
   "schemaVersion": 2,
-  "revision": "direct-2",
+  "revision": "direct-2253438caab5fbb7",
   "learningPaths": [
     {
-      "id": "primeros-pasos",
-      "title": "Primeros pasos con Python",
-      "description": "Aprende las bases del lenguaje.",
+      "id": "python-basico",
+      "title": "Python Básico",
+      "description": "Aprende a leer, escribir y probar tus primeros programas con Python.",
+      "icon": "icons/path.svg",
       "courseIds": [
-        "python-fundamentos",
-        "python-practica",
-        "curso-prueba-lecciones"
-      ],
-      "icon": "icons/path.svg"
+        "primeros-programas",
+        "decisiones-repeticion",
+        "funciones-colecciones",
+        "archivos-errores-modulos"
+      ]
     },
     {
-      "id": "automatizacion",
-      "title": "Camino a la automatización",
-      "description": "Empieza con fundamentos compartidos.",
+      "id": "python-avanzado",
+      "title": "Python Avanzado",
+      "description": "Diseña programas más grandes, elige buenas estructuras y cambia tu código con pruebas.",
+      "icon": "icons/path.svg",
       "courseIds": [
-        "python-fundamentos"
-      ],
-      "icon": "icons/path.svg"
+        "comportamiento-python",
+        "modelado-objetos-tipos",
+        "funciones-datos-bajo-demanda",
+        "estructuras-algoritmos",
+        "diseno-pruebas-evolucion"
+      ]
     }
   ],
   "courses": [
     {
-      "id": "python-fundamentos",
-      "title": "Python Fundamentos",
-      "description": "De tus primeras variables a tus propias funciones. Construye una base sólida, practicando en cada paso.",
-      "topics": [
-        {
-          "id": "valores-variables",
-          "title": "Valores y variables",
-          "summary": "Dale un nombre a tus primeras ideas.",
-          "duration": "12 min",
-          "file": "topics/python-fundamentos-valores-variables.md",
-          "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-fundamentos-valores-variables.json"
-        },
-        {
-          "id": "expresiones-salida",
-          "title": "Expresiones y salida",
-          "summary": "Combina valores y muestra tus resultados.",
-          "duration": "12 min",
-          "file": "topics/python-fundamentos-expresiones-salida.md",
-          "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-fundamentos-expresiones-salida.json"
-        },
-        {
-          "id": "condicionales",
-          "title": "Condicionales",
-          "summary": "Haz que tu programa tome decisiones.",
-          "duration": "15 min",
-          "file": "topics/python-fundamentos-condicionales.md",
-          "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-fundamentos-condicionales.json"
-        },
-        {
-          "id": "bucles",
-          "title": "Bucles",
-          "summary": "Repite instrucciones sin repetir tu código.",
-          "duration": "15 min",
-          "file": "topics/python-fundamentos-bucles.md",
-          "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-fundamentos-bucles.json"
-        },
-        {
-          "id": "funciones",
-          "title": "Funciones",
-          "summary": "Dale un nombre a una tarea y úsala varias veces.",
-          "duration": "15 min",
-          "file": "topics/python-fundamentos-funciones.md",
-          "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-fundamentos-funciones.json"
-        },
-        {
-          "id": "listas-diccionarios",
-          "title": "Listas y diccionarios",
-          "summary": "Organiza varios datos en una sola colección.",
-          "duration": "18 min",
-          "file": "topics/python-fundamentos-listas-diccionarios.md",
-          "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-fundamentos-listas-diccionarios.json"
-        }
-      ],
+      "id": "primeros-programas",
+      "title": "Primeros programas",
+      "description": "Usa variables, cálculos y texto para escribir programas pequeños.",
       "icon": "icons/course.svg",
-      "assessmentFile": "assessments/python-fundamentos.json"
-    },
-    {
-      "id": "python-practica",
-      "title": "Python Práctica",
-      "description": "Curso de prueba independiente con los mismos IDs locales para comprobar aislamiento.",
       "topics": [
         {
           "id": "valores-variables",
-          "title": "Valores y variables",
-          "summary": "Dale un nombre a tus primeras ideas.",
-          "duration": "12 min",
-          "file": "topics/python-practica-valores-variables.md",
+          "title": "Valores, variables y asignación",
+          "summary": "Guarda un valor con un nombre y sigue sus cambios.",
+          "file": "topics/primeros-programas-valores-variables.md",
           "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-practica-valores-variables.json"
+          "exercisesFile": "exercises/primeros-programas-valores-variables.json"
         },
         {
-          "id": "expresiones-salida",
-          "title": "Expresiones y salida",
-          "summary": "Combina valores y muestra tus resultados.",
-          "duration": "12 min",
-          "file": "topics/python-practica-expresiones-salida.md",
+          "id": "tipos-conversiones",
+          "title": "Tipos, conversiones y entrada",
+          "summary": "Lee un valor de la consola y conviértelo antes de calcular.",
+          "file": "topics/primeros-programas-tipos-conversiones.md",
           "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-practica-expresiones-salida.json"
+          "exercisesFile": "exercises/primeros-programas-tipos-conversiones.json"
+        },
+        {
+          "id": "operadores-expresiones",
+          "title": "Operadores, expresiones y precedencia",
+          "summary": "Calcula totales y entiende el orden de las operaciones.",
+          "file": "topics/primeros-programas-operadores-expresiones.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/primeros-programas-operadores-expresiones.json"
+        },
+        {
+          "id": "cadenas-texto",
+          "title": "Cadenas de texto y f-strings",
+          "summary": "Limpia, recorta y combina texto.",
+          "file": "topics/primeros-programas-cadenas-texto.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/primeros-programas-cadenas-texto.json"
+        }
+      ]
+    },
+    {
+      "id": "decisiones-repeticion",
+      "title": "Decisiones y repetición",
+      "description": "Elige qué se ejecuta y usa bucles para recorrer datos o repetir una tarea.",
+      "icon": "icons/course.svg",
+      "topics": [
+        {
+          "id": "comparaciones-booleanos",
+          "title": "Comparaciones y operadores lógicos",
+          "summary": "Combina condiciones para expresar una regla.",
+          "file": "topics/decisiones-repeticion-comparaciones-booleanos.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/decisiones-repeticion-comparaciones-booleanos.json"
         },
         {
           "id": "condicionales",
-          "title": "Condicionales",
-          "summary": "Haz que tu programa tome decisiones.",
-          "duration": "15 min",
-          "file": "topics/python-practica-condicionales.md",
+          "title": "Condicionales con if, elif y else",
+          "summary": "Sigue una rama según el valor de entrada.",
+          "file": "topics/decisiones-repeticion-condicionales.md",
           "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-practica-condicionales.json"
+          "exercisesFile": "exercises/decisiones-repeticion-condicionales.json"
         },
         {
-          "id": "bucles",
-          "title": "Bucles",
-          "summary": "Repite instrucciones sin repetir tu código.",
-          "duration": "15 min",
-          "file": "topics/python-practica-bucles.md",
+          "id": "bucles-for-while",
+          "title": "Bucles con for, range y while",
+          "summary": "Repite una tarea para cada elemento o mientras se cumpla una condición.",
+          "file": "topics/decisiones-repeticion-bucles-for-while.md",
           "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-practica-bucles.json"
+          "exercisesFile": "exercises/decisiones-repeticion-bucles-for-while.json"
         },
         {
-          "id": "funciones",
-          "title": "Funciones",
-          "summary": "Dale un nombre a una tarea y úsala varias veces.",
-          "duration": "15 min",
-          "file": "topics/python-practica-funciones.md",
+          "id": "acumuladores-control",
+          "title": "Acumuladores, break y continue",
+          "summary": "Suma resultados y decide cuándo saltar una vuelta o salir.",
+          "file": "topics/decisiones-repeticion-acumuladores-control.md",
           "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-practica-funciones.json"
-        },
-        {
-          "id": "listas-diccionarios",
-          "title": "Listas y diccionarios",
-          "summary": "Organiza varios datos en una sola colección.",
-          "duration": "18 min",
-          "file": "topics/python-practica-listas-diccionarios.md",
-          "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/python-practica-listas-diccionarios.json"
+          "exercisesFile": "exercises/decisiones-repeticion-acumuladores-control.json"
         }
-      ],
-      "icon": "icons/course.svg"
+      ]
     },
     {
-      "id": "curso-prueba-lecciones",
-      "title": "Curso de prueba de lecciones",
-      "description": "Curso mixto de prueba para lecciones Markdown.",
+      "id": "funciones-colecciones",
+      "title": "Funciones y colecciones",
+      "description": "Divide una tarea en funciones y elige la colección que mejor representa tus datos.",
+      "icon": "icons/course.svg",
       "topics": [
         {
-          "id": "valores-variables",
-          "title": "Valores y variables",
-          "summary": "Dale un nombre a tus primeras ideas.",
-          "duration": "12 min",
-          "file": "topics/curso-prueba-lecciones-valores-variables.md",
+          "id": "parametros-retorno",
+          "title": "Parámetros, retorno y alcance",
+          "summary": "Pasa datos a una función y usa el resultado que devuelve.",
+          "file": "topics/funciones-colecciones-parametros-retorno.md",
           "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/curso-prueba-lecciones-valores-variables.json"
+          "exercisesFile": "exercises/funciones-colecciones-parametros-retorno.json"
         },
         {
-          "id": "expresiones-salida",
-          "title": "Expresiones y salida",
-          "summary": "Combina valores y muestra tus resultados.",
-          "duration": "12 min",
-          "file": "topics/curso-prueba-lecciones-expresiones-salida.md",
+          "id": "listas-tuplas",
+          "title": "Listas y tuplas",
+          "summary": "Organiza valores en secuencias que mantienen su orden.",
+          "file": "topics/funciones-colecciones-listas-tuplas.md",
           "icon": "icons/topic.svg",
-          "exercisesFile": "exercises/curso-prueba-lecciones-expresiones-salida.json"
+          "exercisesFile": "exercises/funciones-colecciones-listas-tuplas.json"
+        },
+        {
+          "id": "diccionarios-conjuntos",
+          "title": "Diccionarios y conjuntos",
+          "summary": "Busca por clave y trabaja con valores únicos.",
+          "file": "topics/funciones-colecciones-diccionarios-conjuntos.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-colecciones-diccionarios-conjuntos.json"
+        },
+        {
+          "id": "descomposicion-casos",
+          "title": "Descomposición y casos límite",
+          "summary": "Resuelve una parte a la vez y prueba resultados esperados.",
+          "file": "topics/funciones-colecciones-descomposicion-casos.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-colecciones-descomposicion-casos.json"
         }
-      ],
-      "icon": "icons/course.svg"
+      ]
+    },
+    {
+      "id": "archivos-errores-modulos",
+      "title": "Archivos, errores y módulos",
+      "description": "Trabaja con datos de archivos y construye un programa que responda bien ante entradas inválidas.",
+      "icon": "icons/course.svg",
+      "topics": [
+        {
+          "id": "archivos-texto-csv-json",
+          "title": "Lectura y escritura de texto, CSV y JSON",
+          "summary": "Elige un formato y recupera los datos que guardaste.",
+          "file": "topics/archivos-errores-modulos-archivos-texto-csv-json.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/archivos-errores-modulos-archivos-texto-csv-json.json"
+        },
+        {
+          "id": "validacion-excepciones",
+          "title": "Validación y excepciones",
+          "summary": "Controla los fallos que esperas y da una respuesta clara.",
+          "file": "topics/archivos-errores-modulos-validacion-excepciones.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/archivos-errores-modulos-validacion-excepciones.json"
+        },
+        {
+          "id": "modulos-imports",
+          "title": "Módulos e imports",
+          "summary": "Reutiliza funciones de la biblioteca estándar y organiza tu código.",
+          "file": "topics/archivos-errores-modulos-modulos-imports.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/archivos-errores-modulos-modulos-imports.json"
+        },
+        {
+          "id": "proyecto-gastos",
+          "title": "Proyecto de integración: gastos",
+          "summary": "Une lectura de CSV, validación y funciones para generar un resumen.",
+          "file": "topics/archivos-errores-modulos-proyecto-gastos.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/archivos-errores-modulos-proyecto-gastos.json"
+        }
+      ]
+    },
+    {
+      "id": "comportamiento-python",
+      "title": "Dominar el comportamiento de Python",
+      "description": "Entiende qué comparten tus valores y aprovecha las herramientas del lenguaje para ordenar y transformar datos.",
+      "icon": "icons/course.svg",
+      "topics": [
+        {
+          "id": "identidad-mutabilidad",
+          "title": "Identidad, igualdad y mutabilidad",
+          "summary": "Distingue un nombre nuevo de un objeto nuevo.",
+          "file": "topics/comportamiento-python-identidad-mutabilidad.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/comportamiento-python-identidad-mutabilidad.json"
+        },
+        {
+          "id": "copias-anidadas",
+          "title": "Copias superficiales y profundas",
+          "summary": "Controla qué partes de una estructura siguen compartidas.",
+          "file": "topics/comportamiento-python-copias-anidadas.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/comportamiento-python-copias-anidadas.json"
+        },
+        {
+          "id": "argumentos-desempaquetado",
+          "title": "Argumentos por defecto y desempaquetado",
+          "summary": "Diseña llamadas claras y evita compartir valores mutables por accidente.",
+          "file": "topics/comportamiento-python-argumentos-desempaquetado.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/comportamiento-python-argumentos-desempaquetado.json"
+        },
+        {
+          "id": "comprensiones-orden",
+          "title": "Comprensiones y ordenación con key",
+          "summary": "Transforma colecciones y define el criterio que gobierna el orden.",
+          "file": "topics/comportamiento-python-comprensiones-orden.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/comportamiento-python-comprensiones-orden.json"
+        }
+      ]
+    },
+    {
+      "id": "modelado-objetos-tipos",
+      "title": "Modelar problemas con objetos y tipos",
+      "description": "Usa tipos y objetos para expresar las reglas de un problema de manera directa.",
+      "icon": "icons/course.svg",
+      "topics": [
+        {
+          "id": "clases-dataclasses",
+          "title": "Clases y dataclasses",
+          "summary": "Guarda datos y acciones relacionadas en un mismo objeto.",
+          "file": "topics/modelado-objetos-tipos-clases-dataclasses.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/modelado-objetos-tipos-clases-dataclasses.json"
+        },
+        {
+          "id": "composicion-polimorfismo",
+          "title": "Composición, herencia y polimorfismo",
+          "summary": "Combina objetos y reemplaza implementaciones sin cambiar quién las usa.",
+          "file": "topics/modelado-objetos-tipos-composicion-polimorfismo.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/modelado-objetos-tipos-composicion-polimorfismo.json"
+        },
+        {
+          "id": "invariantes-estado",
+          "title": "Invariantes y transiciones de estado",
+          "summary": "Protege las reglas que deben mantenerse después de cada operación.",
+          "file": "topics/modelado-objetos-tipos-invariantes-estado.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/modelado-objetos-tipos-invariantes-estado.json"
+        },
+        {
+          "id": "tipos-contratos",
+          "title": "Anotaciones de tipos y contratos",
+          "summary": "Comunica qué espera una función y qué puede devolver.",
+          "file": "topics/modelado-objetos-tipos-tipos-contratos.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/modelado-objetos-tipos-tipos-contratos.json"
+        }
+      ]
+    },
+    {
+      "id": "funciones-datos-bajo-demanda",
+      "title": "Componer funciones y procesar datos bajo demanda",
+      "description": "Combina comportamiento y procesa elementos a medida que los necesitas.",
+      "icon": "icons/course.svg",
+      "topics": [
+        {
+          "id": "funciones-cierres-decoradores",
+          "title": "Funciones, cierres y decoradores",
+          "summary": "Pasa funciones como datos y agrega comportamiento alrededor de una llamada.",
+          "file": "topics/funciones-datos-bajo-demanda-funciones-cierres-decoradores.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-datos-bajo-demanda-funciones-cierres-decoradores.json"
+        },
+        {
+          "id": "protocolo-iteracion",
+          "title": "Iterables, iteradores y protocolo",
+          "summary": "Entiende qué ocurre cada vez que un bucle pide otro elemento.",
+          "file": "topics/funciones-datos-bajo-demanda-protocolo-iteracion.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-datos-bajo-demanda-protocolo-iteracion.json"
+        },
+        {
+          "id": "generadores-yield",
+          "title": "Generadores y procesamiento incremental",
+          "summary": "Entrega elementos a medida que el programa los pide.",
+          "file": "topics/funciones-datos-bajo-demanda-generadores-yield.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-datos-bajo-demanda-generadores-yield.json"
+        },
+        {
+          "id": "gestores-contexto",
+          "title": "Gestores de contexto y recursos",
+          "summary": "Define una entrada y una limpieza fiable al salir de un bloque.",
+          "file": "topics/funciones-datos-bajo-demanda-gestores-contexto.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-datos-bajo-demanda-gestores-contexto.json"
+        }
+      ]
+    },
+    {
+      "id": "estructuras-algoritmos",
+      "title": "Elegir estructuras y algoritmos",
+      "description": "Compara soluciones por su coste y practica recorridos que resuelven búsquedas.",
+      "icon": "icons/course.svg",
+      "topics": [
+        {
+          "id": "complejidad",
+          "title": "Complejidad temporal y espacial",
+          "summary": "Compara cuánto trabajo y memoria crecen con el tamaño de la entrada.",
+          "file": "topics/estructuras-algoritmos-complejidad.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/estructuras-algoritmos-complejidad.json"
+        },
+        {
+          "id": "pilas-colas-prioridad",
+          "title": "Pilas, colas y colas de prioridad",
+          "summary": "Elige qué dato debe salir primero.",
+          "file": "topics/estructuras-algoritmos-pilas-colas-prioridad.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/estructuras-algoritmos-pilas-colas-prioridad.json"
+        },
+        {
+          "id": "busqueda-recursion",
+          "title": "Búsqueda binaria, recursión y memoización",
+          "summary": "Reduce el trabajo y evita resolver varias veces el mismo subproblema.",
+          "file": "topics/estructuras-algoritmos-busqueda-recursion.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/estructuras-algoritmos-busqueda-recursion.json"
+        },
+        {
+          "id": "arboles-grafos",
+          "title": "Árboles, grafos y recorridos",
+          "summary": "Elige un orden de visita para explorar conexiones sin repetir nodos.",
+          "file": "topics/estructuras-algoritmos-arboles-grafos.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/estructuras-algoritmos-arboles-grafos.json"
+        }
+      ]
+    },
+    {
+      "id": "diseno-pruebas-evolucion",
+      "title": "Diseñar, probar y evolucionar un programa",
+      "description": "Mantén las reglas claras y cambia el código con pruebas que te dan confianza.",
+      "icon": "icons/course.svg",
+      "topics": [
+        {
+          "id": "reglas-dependencias",
+          "title": "Reglas de negocio y dependencias",
+          "summary": "Separa una decisión de la forma en que lees o guardas datos.",
+          "file": "topics/diseno-pruebas-evolucion-reglas-dependencias.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/diseno-pruebas-evolucion-reglas-dependencias.json"
+        },
+        {
+          "id": "unittest-dobles",
+          "title": "Pruebas unitarias y dobles de prueba",
+          "summary": "Convierte un resultado esperado en una prueba repetible.",
+          "file": "topics/diseno-pruebas-evolucion-unittest-dobles.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/diseno-pruebas-evolucion-unittest-dobles.json"
+        },
+        {
+          "id": "regresion-refactorizacion",
+          "title": "Pruebas de regresión y refactorización",
+          "summary": "Corrige un caso concreto y luego mejora la estructura con confianza.",
+          "file": "topics/diseno-pruebas-evolucion-regresion-refactorizacion.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/diseno-pruebas-evolucion-regresion-refactorizacion.json"
+        },
+        {
+          "id": "proyecto-reservas",
+          "title": "Proyecto de integración: motor de reservas",
+          "summary": "Construye una regla de ocupación que funcione con cualquier almacenamiento compatible.",
+          "file": "topics/diseno-pruebas-evolucion-proyecto-reservas.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/diseno-pruebas-evolucion-proyecto-reservas.json"
+        }
+      ]
     }
   ]
 }

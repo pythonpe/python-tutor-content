@@ -1,0 +1,82 @@
+[
+  {
+    "id": "funciones-cierres-decoradores-referencia",
+    "title": "Pasar o llamar",
+    "prompt": "Si repetir espera una función como primer argumento, ¿cómo le pasas saludar sin ejecutarla antes?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "repetir(saludar)"
+      },
+      {
+        "id": "opcion-2",
+        "text": "repetir(saludar())"
+      },
+      {
+        "id": "opcion-3",
+        "text": "repetir(\"saludar\")"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Fíjate en qué expresión llama a saludar inmediatamente."
+    ],
+    "retry": "Fíjate en qué expresión llama a saludar inmediatamente.",
+    "explanation": "El nombre sin paréntesis hace referencia a la función."
+  },
+  {
+    "id": "funciones-cierres-decoradores-cierre",
+    "title": "Fabricar un multiplicador",
+    "prompt": "Implementa multiplicador(factor). Devuelve una función que recibe un número y lo multiplica por ese factor.",
+    "type": "code",
+    "starter": "def multiplicador(factor):\n    return lambda numero: numero",
+    "check": "multiplicador(3)(4) == 12 and multiplicador(5)(-2) == -10 and (lambda a,b: a(4) == 8 and b(4) == 20)(multiplicador(2), multiplicador(5))",
+    "hints": [
+      "La función interna recibe numero.",
+      "Dentro del cierre, usa el factor de la llamada exterior."
+    ],
+    "retry": "La función interna recibe numero.",
+    "success": "Cada función conserva el factor con el que fue creada."
+  },
+  {
+    "id": "funciones-cierres-decoradores-decorar",
+    "title": "Rodear una respuesta",
+    "prompt": "Implementa entre_corchetes(funcion). Devuelve una función que acepta los mismos argumentos de entrada y devuelve el texto de funcion rodeado de corchetes.",
+    "type": "code",
+    "starter": "def entre_corchetes(funcion):\n    return funcion",
+    "check": "entre_corchetes(lambda x: x.upper())('sol') == '[SOL]' and entre_corchetes(lambda *, a: a)(a='luz') == '[luz]' and entre_corchetes(lambda: '')() == '[]'",
+    "hints": [
+      "El decorador debe devolver una función nueva.",
+      "Recoge *args y **kwargs para reenviarlos y luego envuelve el resultado."
+    ],
+    "retry": "El decorador debe devolver una función nueva.",
+    "success": "El decorador funciona con distintas firmas de entrada."
+  },
+  {
+    "id": "funciones-cierres-decoradores-sintaxis",
+    "title": "Aplicar un decorador",
+    "prompt": "Con @medir encima de def calcular(), ¿qué recibe medir al definir calcular?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "La primera salida futura de calcular."
+      },
+      {
+        "id": "opcion-2",
+        "text": "La función calcular."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Una copia de los argumentos de la primera llamada."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "El decorador actúa cuando se define la función."
+    ],
+    "retry": "El decorador actúa cuando se define la función.",
+    "explanation": "El decorador recibe la función y su resultado reemplaza el nombre calcular."
+  }
+]

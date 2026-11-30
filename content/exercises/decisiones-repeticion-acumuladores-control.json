@@ -1,0 +1,83 @@
+[
+  {
+    "id": "acumuladores-control-salto",
+    "title": "Saltar una vuelta",
+    "prompt": "Si una vuelta llega a continue, ¿qué pasa después?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "El bucle completo termina."
+      },
+      {
+        "id": "opcion-2",
+        "text": "El bucle intenta la siguiente vuelta."
+      },
+      {
+        "id": "opcion-3",
+        "text": "La misma vuelta vuelve al inicio con el mismo dato."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Distingue la vuelta actual del bucle completo."
+    ],
+    "retry": "Distingue la vuelta actual del bucle completo.",
+    "explanation": "continue omite las instrucciones restantes de esa vuelta."
+  },
+  {
+    "id": "acumuladores-control-positivos",
+    "title": "Contar entregas válidas",
+    "prompt": "Recorre valores y cuenta en validas cuántos son mayores que cero.",
+    "type": "code",
+    "starter": "valores = [-2, 1, 0, 4, 3]\nvalidas = 0",
+    "check": "validas == 3",
+    "hints": [
+      "Solo incrementa el contador cuando valor sea mayor que 0.",
+      "Suma 1 al contador por cada coincidencia."
+    ],
+    "retry": "Solo incrementa el contador cuando valor sea mayor que 0.",
+    "success": "Contaste las tres entregas válidas."
+  },
+  {
+    "id": "acumuladores-control-corte",
+    "title": "Detener la búsqueda",
+    "prompt": "¿Cuánto vale total al final?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "4"
+      },
+      {
+        "id": "opcion-2",
+        "text": "1"
+      },
+      {
+        "id": "opcion-3",
+        "text": "6"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Ubica break antes de total += n."
+    ],
+    "retry": "Ubica break antes de total += n.",
+    "explanation": "Se suma 1. Al llegar a 2, break termina el bucle antes de la suma.",
+    "code": "total = 0\nfor n in [1, 2, 3]:\n    if n == 2:\n        break\n    total += n"
+  },
+  {
+    "id": "acumuladores-control-primera",
+    "title": "Primer número negativo",
+    "prompt": "Escribe primer_negativo(numeros) para devolver el primer número negativo, o None si no hay ninguno.",
+    "type": "code",
+    "starter": "def primer_negativo(numeros):\n    return None",
+    "check": "primer_negativo([5, -2, -9]) == -2 and primer_negativo([-1]) == -1 and primer_negativo([0, 3]) is None and primer_negativo([]) is None",
+    "hints": [
+      "En cuanto encuentres el primero, puedes salir de la función con return.",
+      "Devuelve None después del bucle si nunca encontraste un negativo."
+    ],
+    "retry": "En cuanto encuentres el primero, puedes salir de la función con return.",
+    "success": "Encontraste la primera coincidencia y cubriste la lista vacía."
+  }
+]

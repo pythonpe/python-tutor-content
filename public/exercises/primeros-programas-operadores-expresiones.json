@@ -1,0 +1,83 @@
+[
+  {
+    "id": "operadores-expresiones-parentesis",
+    "title": "Una cuenta con prioridad",
+    "prompt": "¿Qué se muestra?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "12"
+      },
+      {
+        "id": "opcion-2",
+        "text": "20"
+      },
+      {
+        "id": "opcion-3",
+        "text": "14"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Empieza por el cálculo dentro de paréntesis."
+    ],
+    "retry": "Empieza por el cálculo dentro de paréntesis.",
+    "explanation": "Primero se evalúa (2 + 3). El resultado 5 se multiplica por 4.",
+    "code": "print((2 + 3) * 4)"
+  },
+  {
+    "id": "operadores-expresiones-resto",
+    "title": "Qué queda al repartir",
+    "prompt": "¿Cuánto es 17 % 5?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "3"
+      },
+      {
+        "id": "opcion-2",
+        "text": "3.4"
+      },
+      {
+        "id": "opcion-3",
+        "text": "2"
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Busca lo que sobra tras hacer grupos de 5."
+    ],
+    "retry": "Busca lo que sobra tras hacer grupos de 5.",
+    "explanation": "Caben 3 grupos de 5, que suman 15, y sobran 2."
+  },
+  {
+    "id": "operadores-expresiones-reparto",
+    "title": "Equipos completos",
+    "prompt": "Reparte 23 estudiantes en equipos de 5. Guarda los equipos completos y los estudiantes que sobran en equipos y sobra.",
+    "type": "code",
+    "starter": "estudiantes = 23\ntamano = 5\nequipos = 0\nsobra = 0",
+    "check": "(equipos, sobra) == (4, 3) and type(equipos) is int",
+    "hints": [
+      "Para grupos completos, usa división entera.",
+      "El resto se calcula con %."
+    ],
+    "retry": "Para grupos completos, usa división entera.",
+    "success": "Encontraste 4 equipos y 3 estudiantes sin equipo."
+  },
+  {
+    "id": "operadores-expresiones-compra",
+    "title": "Costo con descuento",
+    "prompt": "Calcula el costo de 3 entradas de precio 12 y aplica una rebaja fija de 5. Guarda el resultado en costo.",
+    "type": "code",
+    "starter": "entradas = 3\nprecio = 12\nrebaja = 5\ncosto = 0",
+    "check": "costo == 31",
+    "hints": [
+      "Multiplica la cantidad por el precio unitario.",
+      "Resta rebaja al producto completo."
+    ],
+    "retry": "Multiplica la cantidad por el precio unitario.",
+    "success": "El costo queda en 31."
+  }
+]

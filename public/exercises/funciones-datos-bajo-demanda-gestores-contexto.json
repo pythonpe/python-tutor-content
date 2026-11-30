@@ -1,0 +1,82 @@
+[
+  {
+    "id": "gestores-contexto-cadena",
+    "title": "Leer un archivo virtual seguro",
+    "prompt": "Completa primera_linea(ruta). Devuelve la primera línea sin los caracteres de fin de línea. Abre el archivo con with y UTF-8.",
+    "type": "code",
+    "starter": "def primera_linea(ruta):\n    return \"\"",
+    "check": "(lambda p: (p.write_text('árbol\\nhoja\\n', encoding='utf-8'), primera_linea(p))[-1])(__import__('pathlib').Path('/tmp/tutor-contexto.txt')) == 'árbol'",
+    "hints": [
+      "Usa readline() dentro del bloque with.",
+      "Quita solo los caracteres de fin de línea con rstrip(\"\\r\\n\")."
+    ],
+    "retry": "Usa readline() dentro del bloque with.",
+    "success": "La función lee la primera línea y cierra el archivo."
+  },
+  {
+    "id": "gestores-contexto-evento",
+    "title": "Registrar una sesión",
+    "prompt": "Completa sesion(eventos) como gestor de contexto. Agrega \"entrada\" al entrar y \"salida\" al salir, incluso si el cuerpo lanza un error. Deja que el error se propague.",
+    "type": "code",
+    "starter": "from contextlib import contextmanager\n\n@contextmanager\ndef sesion(eventos):\n    yield",
+    "check": "(lambda espacio: (exec(\"log = []\\nwith sesion(log):\\n    log.append('normal')\\ntry:\\n    with sesion(log):\\n        raise ValueError('fallo')\\nexcept ValueError:\\n    log.append('propagado')\", espacio), espacio['log'])[1])({'sesion': sesion}) == ['entrada', 'normal', 'salida', 'entrada', 'salida', 'propagado']",
+    "hints": [
+      "Usa append() antes de yield para registrar la entrada.",
+      "Envuelve yield con try y registra la salida en finally."
+    ],
+    "retry": "Usa append() antes de yield para registrar la entrada.",
+    "success": "El gestor registra la entrada y ejecuta la limpieza al salir."
+  },
+  {
+    "id": "gestores-contexto-valor",
+    "title": "Recibir un recurso",
+    "prompt": "En un gestor con contextmanager, ¿qué valor recibe recurso en with abrir() as recurso:?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "El nombre de la función abrir."
+      },
+      {
+        "id": "opcion-2",
+        "text": "El valor entregado por yield."
+      },
+      {
+        "id": "opcion-3",
+        "text": "El valor que finalmente devuelve el bloque with."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Identifica el momento en que el gestor cede el control."
+    ],
+    "retry": "Identifica el momento en que el gestor cede el control.",
+    "explanation": "yield entrega el recurso al cuerpo. as indica cómo llamarlo dentro del bloque."
+  },
+  {
+    "id": "gestores-contexto-salida",
+    "title": "Limpieza con error",
+    "prompt": "Si el cuerpo de with lanza una excepción, ¿se ejecuta el finally que rodea yield en el gestor?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Solo si el bloque imprime un resultado."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Sí. El gestor recupera el control al salir del bloque."
+      },
+      {
+        "id": "opcion-3",
+        "text": "No, la excepción salta todo el gestor."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "El propósito de finally es garantizar la limpieza al salir."
+    ],
+    "retry": "El propósito de finally es garantizar la limpieza al salir.",
+    "explanation": "Al abandonar el cuerpo, el control vuelve al gestor y se ejecuta finally."
+  }
+]

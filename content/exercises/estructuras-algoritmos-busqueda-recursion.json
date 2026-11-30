@@ -1,0 +1,82 @@
+[
+  {
+    "id": "busqueda-recursion-binaria",
+    "title": "Encontrar un número ordenado",
+    "prompt": "Completa buscar(numeros, objetivo) con búsqueda binaria. numeros está ordenada y sus valores son únicos. Devuelve el índice, o -1 si falta.",
+    "type": "code",
+    "starter": "def buscar(numeros, objetivo):\n    return -1",
+    "check": "buscar([1, 4, 9, 16], 9) == 2 and buscar([1, 4, 9, 16], 1) == 0 and buscar([1, 4, 9, 16], 16) == 3 and buscar([1, 4], 3) == -1 and buscar([], 2) == -1",
+    "hints": [
+      "Mantén el intervalo de búsqueda con dos índices.",
+      "Después de comparar, excluye el centro al elegir la mitad restante."
+    ],
+    "retry": "Mantén el intervalo de búsqueda con dos índices.",
+    "success": "La búsqueda cubre ambos extremos y el caso sin coincidencia."
+  },
+  {
+    "id": "busqueda-recursion-escalones",
+    "title": "Formas de subir escalones",
+    "prompt": "Completa caminos(n) para contar formas de subir n escalones avanzando 1 o 2 por movimiento. caminos(0) y caminos(1) devuelven 1. Usa @cache para reutilizar resultados.",
+    "type": "code",
+    "starter": "from functools import cache\n\n@cache\ndef caminos(n):\n    return 1",
+    "check": "[caminos(n) for n in (0, 1, 2, 5, 30)] == [1, 1, 2, 8, 1346269]",
+    "hints": [
+      "Define los casos de 0 y 1 antes de las llamadas recursivas.",
+      "Suma los resultados con n - 1 y n - 2."
+    ],
+    "retry": "Define los casos de 0 y 1 antes de las llamadas recursivas.",
+    "success": "La recursión cubre los casos base y reutiliza subproblemas."
+  },
+  {
+    "id": "busqueda-recursion-requisito",
+    "title": "Una condición para descartar mitades",
+    "prompt": "¿Qué necesita la búsqueda binaria para descartar media lista después de comparar?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Que la lista esté ordenada según el mismo criterio."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Que el objetivo esté siempre en la primera mitad."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Que la lista tenga un número par de elementos."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Piensa qué sabes de los valores a la izquierda del centro."
+    ],
+    "retry": "Piensa qué sabes de los valores a la izquierda del centro.",
+    "explanation": "El orden garantiza en qué lado podrían estar los valores menores o mayores que el centro."
+  },
+  {
+    "id": "busqueda-recursion-base",
+    "title": "Dónde se detiene la recursión",
+    "prompt": "¿Qué es un caso base?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "La primera llamada, aunque siga llamando a la función."
+      },
+      {
+        "id": "opcion-2",
+        "text": "El último valor que se guarda siempre en una lista."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Un caso que devuelve su respuesta sin otra llamada recursiva."
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Busca una entrada para la que ya conozcas la respuesta."
+    ],
+    "retry": "Busca una entrada para la que ya conozcas la respuesta.",
+    "explanation": "El caso base detiene una rama y permite devolver un resultado."
+  }
+]

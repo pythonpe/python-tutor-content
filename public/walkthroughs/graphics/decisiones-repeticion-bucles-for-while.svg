@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
+  <title>Bucles con for, range y while</title>
+  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
+  <g data-part="paso-1" data-hidden="true">
+    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
+    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Preparar el rango</text>
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">1, 2, 3</text>
+  </g>
+  <g data-part="enlace-2" data-hidden="true">
+    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  </g>
+  <g data-part="paso-2" data-hidden="true">
+    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
+    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Primera vuelta</text>
+    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">paso = 1</text>
+  </g>
+  <g data-part="enlace-3" data-hidden="true">
+    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  </g>
+  <g data-part="paso-3" data-hidden="true">
+    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
+    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Segunda vuelta</text>
+    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">paso = 2</text>
+  </g>
+  <g data-part="enlace-4" data-hidden="true">
+    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  </g>
+  <g data-part="paso-4" data-hidden="true">
+    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
+    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Tercera vuelta</text>
+    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">paso = 3</text>
+  </g>
+</svg>

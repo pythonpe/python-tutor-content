@@ -1,0 +1,83 @@
+[
+  {
+    "id": "valores-variables-asignar",
+    "title": "Una línea de Python",
+    "prompt": "¿Qué instrucción guarda el número 6 en cajas?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "cajas = 6"
+      },
+      {
+        "id": "opcion-2",
+        "text": "cajas == 6"
+      },
+      {
+        "id": "opcion-3",
+        "text": "6 = cajas"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Busca una asignación con un solo signo igual."
+    ],
+    "retry": "Busca una asignación con un solo signo igual.",
+    "explanation": "A la izquierda de = va el nombre que recibe el valor."
+  },
+  {
+    "id": "valores-variables-inicial",
+    "title": "Tus primeros créditos",
+    "prompt": "Crea una variable llamada creditos con el entero 18 y muéstrala con print().",
+    "type": "code",
+    "starter": "creditos = 0\n# Muestra creditos\nprint(creditos)",
+    "check": "type(creditos) is int and creditos == 18 and _output == '18'",
+    "hints": [
+      "Usa un entero sin comillas.",
+      "Escribe creditos = 18 y después print(creditos)."
+    ],
+    "retry": "Usa un entero sin comillas.",
+    "success": "Guardaste el entero y mostraste su valor."
+  },
+  {
+    "id": "valores-variables-seguir",
+    "title": "Sigue los nombres",
+    "prompt": "¿Qué muestra este código?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "9"
+      },
+      {
+        "id": "opcion-2",
+        "text": "8"
+      },
+      {
+        "id": "opcion-3",
+        "text": "1"
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Sigue el valor de copia por separado."
+    ],
+    "retry": "Sigue el valor de copia por separado.",
+    "explanation": "La asignación a copia guarda el 8. La siguiente asignación cambia puntos a 9 y copia conserva el 8.",
+    "code": "puntos = 8\ncopia = puntos\npuntos = 9\nprint(copia)"
+  },
+  {
+    "id": "valores-variables-actualizar",
+    "title": "Una ficha más",
+    "prompt": "Partiendo de fichas = 4, suma 3 a su valor y deja el resultado final en fichas.",
+    "type": "code",
+    "starter": "fichas = 4\n# Actualiza fichas aquí",
+    "check": "fichas == 7",
+    "hints": [
+      "Usa fichas a ambos lados de =.",
+      "A la derecha escribe fichas + 3."
+    ],
+    "retry": "Usa fichas a ambos lados de =.",
+    "success": "Actualizaste el valor de 4 a 7."
+  }
+]

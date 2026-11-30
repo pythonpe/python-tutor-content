@@ -1,0 +1,82 @@
+[
+  {
+    "id": "archivos-texto-csv-json-lineas",
+    "title": "Guardar una nota de clase",
+    "prompt": "Escribe \"Traer cuaderno\" en /tmp/tutor-nota-clase.txt con UTF-8. Lee el archivo y deja su contenido en mensaje.",
+    "type": "code",
+    "starter": "ruta = \"/tmp/tutor-nota-clase.txt\"\nmensaje = \"\"",
+    "check": "mensaje == 'Traer cuaderno' and __import__('pathlib').Path('/tmp/tutor-nota-clase.txt').read_text(encoding='utf-8') == 'Traer cuaderno'",
+    "hints": [
+      "Abre la ruta con modo w para escribir.",
+      "Abre de nuevo en modo de lectura y usa read()."
+    ],
+    "retry": "Abre la ruta con modo w para escribir.",
+    "success": "El mensaje se recupera del archivo virtual."
+  },
+  {
+    "id": "archivos-texto-csv-json-json",
+    "title": "Datos con estructura",
+    "prompt": "¿Qué obtienes al leer JSON con json.load() si el archivo contiene {\"tareas\": [1, 2]}?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Un número entero."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Una sola cadena con llaves."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Un diccionario con una lista."
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Piensa en el tipo que corresponde a las llaves y al que corresponde a los corchetes."
+    ],
+    "retry": "Piensa en el tipo que corresponde a las llaves y al que corresponde a los corchetes.",
+    "explanation": "json.load decodifica el objeto como diccionario y el arreglo como lista."
+  },
+  {
+    "id": "archivos-texto-csv-json-with",
+    "title": "Después de leer",
+    "prompt": "¿Qué hace with al salir del bloque de un archivo abierto?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Elimina el archivo."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Convierte el archivo a JSON."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Cierra el archivo."
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Distingue cerrar el recurso de borrar su contenido."
+    ],
+    "retry": "Distingue cerrar el recurso de borrar su contenido.",
+    "explanation": "El contexto se encarga de cerrar el archivo al salir, incluso si hubo una excepción."
+  },
+  {
+    "id": "archivos-texto-csv-json-columnas",
+    "title": "Sumar una columna CSV",
+    "prompt": "Completa sumar_montos(texto_csv) para leer la columna monto y devolver la suma de sus enteros.",
+    "type": "code",
+    "starter": "import csv\nimport io\n\ndef sumar_montos(texto_csv):\n    return 0",
+    "check": "sumar_montos('monto\\n4\\n9\\n') == 13 and sumar_montos('monto\\n') == 0 and sumar_montos('item,monto\\npan,7\\n') == 7",
+    "hints": [
+      "DictReader usa la primera fila como encabezado.",
+      "Cada monto llega como texto. Convierte con int() antes de sumar."
+    ],
+    "retry": "DictReader usa la primera fila como encabezado.",
+    "success": "La función suma la columna aunque el CSV tenga otras columnas."
+  }
+]

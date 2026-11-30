@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const json = async file => JSON.parse(await readFile(file,'utf8'));
-const index = await json('content/direct-index.json');
+// Compare the historical migration snapshot against its legacy sources.
+const index = await json('scripts/fixtures/direct-index-migration.json');
 const paths = await json('content/learning-paths.json');
 assert.deepEqual(index.learningPaths.map(({id,courseIds})=>({id,courseIds})), paths.map(({id,courseIds})=>({id,courseIds})));
 for (const course of index.courses) {

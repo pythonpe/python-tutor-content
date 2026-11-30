@@ -1,0 +1,82 @@
+[
+  {
+    "id": "modulos-imports-principal",
+    "title": "Probar solo al ejecutar",
+    "prompt": "¿Qué efecto tiene poner una demostración dentro de if __name__ == \"__main__\"?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Elimina las funciones del módulo al importarlo."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Se ejecuta siempre que se importa."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Se ejecuta cuando corres el archivo directamente."
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Piensa en el nombre especial que recibe el archivo al ejecutarse directamente."
+    ],
+    "retry": "Piensa en el nombre especial que recibe el archivo al ejecutarse directamente.",
+    "explanation": "Python asigna __main__ cuando ejecutas ese archivo como punto de entrada."
+  },
+  {
+    "id": "modulos-imports-fechas",
+    "title": "Siguiente día",
+    "prompt": "Completa dia_siguiente(texto). Recibe una fecha AAAA-MM-DD y devuelve el día siguiente con ese formato, incluso al cambiar de mes o año.",
+    "type": "code",
+    "starter": "from datetime import date, timedelta\n\ndef dia_siguiente(texto):\n    return texto",
+    "check": "dia_siguiente('2025-12-31') == '2026-01-01' and dia_siguiente('2024-02-28') == '2024-02-29' and dia_siguiente('2026-11-21') == '2026-11-22'",
+    "hints": [
+      "Convierte el texto con date.fromisoformat().",
+      "Suma timedelta(days=1) y vuelve a texto con isoformat()."
+    ],
+    "retry": "Convierte el texto con date.fromisoformat().",
+    "success": "Tu función maneja correctamente el cambio de año y el año bisiesto."
+  },
+  {
+    "id": "modulos-imports-acceso",
+    "title": "Llamar por nombre completo",
+    "prompt": "Después de import math, ¿cómo calculas la raíz cuadrada de 25?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "math.sqrt(25)"
+      },
+      {
+        "id": "opcion-2",
+        "text": "math(25)"
+      },
+      {
+        "id": "opcion-3",
+        "text": "sqrt(25)"
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "El import crea el nombre del módulo completo."
+    ],
+    "retry": "El import crea el nombre del módulo completo.",
+    "explanation": "import math vincula el nombre math. La función sqrt se consulta dentro del módulo."
+  },
+  {
+    "id": "modulos-imports-math",
+    "title": "Distancia en el plano",
+    "prompt": "Escribe distancia(x, y) con math.hypot() para medir la longitud desde el origen hasta (x, y).",
+    "type": "code",
+    "starter": "import math\n\ndef distancia(x, y):\n    return 0",
+    "check": "distancia(3, 4) == 5 and distancia(0, 7) == 7 and distancia(-5, 12) == 13",
+    "hints": [
+      "Usa la función hypot del módulo math.",
+      "Devuelve math.hypot(x, y) directamente."
+    ],
+    "retry": "Usa la función hypot del módulo math.",
+    "success": "Reutilizaste la función de la biblioteca estándar."
+  }
+]
