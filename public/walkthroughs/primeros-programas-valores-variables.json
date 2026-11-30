@@ -12,45 +12,29 @@
       "steps": [
         {
           "line": 1,
-          "explanation": "El nombre cuadernos queda asociado al número 2.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
+          "explanation": "Python asigna el valor 2 al nombre cuadernos. Todavía no se muestra ningún número en la salida.",
+          "show": ["valor-dos"],
+          "highlight": ["valor-dos"]
         },
         {
           "line": 2,
-          "explanation": "Python usa el 2 anterior, suma 1 y asigna 3.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
+          "explanation": "Python empieza por la derecha del signo de asignación: lee el 2 de cuadernos y le suma 1. El cálculo ya dio 3, pero cuadernos todavía vale 2.",
+          "show": ["valor-dos", "calculo", "leer-valor"],
+          "highlight": ["calculo"],
+          "animate": ["leer-valor"]
+        },
+        {
+          "line": 2,
+          "explanation": "En esa misma línea, Python asigna el resultado al nombre de la izquierda. Ahora cuadernos vale 3. Aún no hay salida.",
+          "show": ["valor-tres", "calculo", "asignar-resultado"],
+          "highlight": ["valor-tres"],
+          "animate": ["asignar-resultado"]
         },
         {
           "line": 3,
-          "explanation": "print lee el valor que quedó asociado a cuadernos.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ],
+          "explanation": "La función print muestra el valor actual de cuadernos: 3. Mostrarlo no cambia el valor de la variable.",
+          "show": ["valor-tres"],
+          "highlight": ["valor-tres"],
           "output": "3"
         }
       ]

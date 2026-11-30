@@ -1,27 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 222">
-  <title>Valores, variables y asignación</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Guardar el valor inicial</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">cuadernos = 2</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192">
+  <title>El valor actual de cuadernos</title>
+  <desc>Una tarjeta conserva el nombre cuadernos. Al calcular la suma, la tarjeta aún tiene 2 y el cálculo da 3. Al asignar el resultado, la tarjeta cambia a 3. La salida se muestra aparte.</desc>
+  <g>
+    <rect data-style="surface" x="16" y="8" width="288" height="64" rx="10" stroke-width="1.5"/>
+    <text data-style="caption" x="36" y="32" font-size="14">Nombre</text>
+    <text data-style="label" x="36" y="57" font-size="21">cuadernos</text>
+    <text data-style="caption" x="250" y="32" text-anchor="middle" font-size="14">Valor actual</text>
+    <text data-part="valor-dos" data-hidden="true" data-style="label" x="250" y="57" text-anchor="middle" font-size="24">2</text>
+    <text data-part="valor-tres" data-hidden="true" data-style="label" x="250" y="57" text-anchor="middle" font-size="24">3</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="leer-valor" data-hidden="true">
+    <path data-style="connector" d="M250 72 V91 H85 V116" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="80,113 90,113 85,120"/>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Actualizar el valor</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">cuadernos = 3</text>
+  <g data-part="asignar-resultado" data-hidden="true">
+    <line data-style="connector" x1="250" y1="120" x2="250" y2="76" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="245,79 255,79 250,72"/>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
-  </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Mostrar el valor actual</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">3</text>
+  <g data-part="calculo" data-hidden="true">
+    <rect data-style="surface" x="16" y="120" width="288" height="64" rx="10" stroke-width="1.5"/>
+    <text data-style="caption" x="36" y="144" font-size="14">Cálculo a la derecha del =</text>
+    <text data-style="label" x="36" y="170" font-size="20">2 + 1</text>
+    <line data-style="connector" x1="106" y1="163" x2="216" y2="163" stroke-width="1.5"/>
+    <polygon data-style="arrowhead" points="213,159 213,167 219,163"/>
+    <text data-style="label" x="250" y="171" text-anchor="middle" font-size="24">3</text>
   </g>
 </svg>
