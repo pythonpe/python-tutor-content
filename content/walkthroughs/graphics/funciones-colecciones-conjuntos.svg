@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 228">
+  <title>Registrar diseños en un conjunto</title>
+  <desc>Dos fichas representan dos elementos del conjunto, no posiciones consultables.</desc>
+  <g data-part="marco">
+    <rect data-style="surface" x="16" y="101" width="308" height="91" rx="7"/>
+    <text data-style="label" x="170" y="125" font-size="16" text-anchor="middle">mis_disenos</text>
+  </g>
+  <g data-part="luna" data-hidden="true">
+    <rect data-style="surface" x="45" y="140" width="116" height="34" rx="7"/>
+    <text data-style="label" x="103" y="162" font-size="16" text-anchor="middle">"luna"</text>
+  </g>
+  <g data-part="sol" data-hidden="true">
+    <rect data-style="surface" x="179" y="140" width="116" height="34" rx="7"/>
+    <text data-style="label" x="237" y="162" font-size="16" text-anchor="middle">"sol"</text>
+  </g>
+  <g data-part="vacio" data-hidden="true">
+    <rect data-style="surface" x="34" y="19" width="272" height="38" rx="7"/>
+    <text data-style="label" x="170" y="44" font-size="16" text-anchor="middle">Conjunto vacío</text>
+  </g>
+  <g data-part="llega-luna" data-hidden="true">
+    <rect data-style="surface" x="34" y="19" width="272" height="38" rx="7"/>
+    <text data-style="label" x="170" y="44" font-size="16" text-anchor="middle">Agregar "luna"</text>
+  </g>
+  <g data-part="llega-sol" data-hidden="true">
+    <rect data-style="surface" x="34" y="19" width="272" height="38" rx="7"/>
+    <text data-style="label" x="170" y="44" font-size="16" text-anchor="middle">Agregar "sol"</text>
+  </g>
+  <g data-part="repite-luna" data-hidden="true">
+    <rect data-style="surface" x="34" y="19" width="272" height="38" rx="7"/>
+    <text data-style="label" x="170" y="44" font-size="16" text-anchor="middle">"luna" ya estaba</text>
+  </g>
+  <g data-part="cuenta" data-hidden="true">
+    <rect data-style="surface" x="34" y="19" width="272" height="38" rx="7"/>
+    <text data-style="label" x="170" y="44" font-size="16" text-anchor="middle">len(mis_disenos) → 2</text>
+  </g>
+  <g data-part="consulta-luna" data-hidden="true">
+    <rect data-style="surface" x="34" y="19" width="272" height="38" rx="7"/>
+    <text data-style="label" x="170" y="44" font-size="16" text-anchor="middle">"luna" está → True</text>
+  </g>
+  <g data-part="consulta-estrella" data-hidden="true">
+    <rect data-style="surface" x="34" y="19" width="272" height="38" rx="7"/>
+    <text data-style="label" x="170" y="44" font-size="16" text-anchor="middle">"estrella" no está → False</text>
+  </g>
+  <g data-part="cero" data-hidden="true">
+    <text data-style="caption" x="170" y="217" font-size="15" text-anchor="middle">0 diseños</text>
+  </g>
+  <g data-part="uno" data-hidden="true">
+    <text data-style="caption" x="170" y="217" font-size="15" text-anchor="middle">1 diseño</text>
+  </g>
+  <g data-part="dos" data-hidden="true">
+    <text data-style="caption" x="170" y="217" font-size="15" text-anchor="middle">2 diseños</text>
+  </g>
+  <g data-part="flecha-luna" data-hidden="true">
+    <polygon points="101,61 105,61 105,89 111,89 103,100 95,89 101,89"/>
+  </g>
+  <g data-part="flecha-sol" data-hidden="true">
+    <polygon points="235,61 239,61 239,89 245,89 237,100 229,89 235,89"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": "direct-83c5a3dfc360acd8",
+  "revision": "direct-a074446dacb0bc4b",
   "learningPaths": [
     {
       "id": "python-basico",
@@ -141,11 +141,19 @@
         },
         {
           "id": "diccionarios-conjuntos",
-          "title": "Diccionarios y conjuntos",
-          "summary": "Busca por clave y trabaja con valores únicos.",
+          "title": "Diccionarios",
+          "summary": "Consulta por clave, actualiza valores y cuenta apariciones.",
           "file": "topics/funciones-colecciones-diccionarios-conjuntos.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/funciones-colecciones-diccionarios-conjuntos.json"
+        },
+        {
+          "id": "conjuntos",
+          "title": "Conjuntos",
+          "summary": "Guarda valores únicos y comprueba si un elemento está presente.",
+          "file": "topics/funciones-colecciones-conjuntos.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-colecciones-conjuntos.json"
         },
         {
           "id": "descomposicion-casos",

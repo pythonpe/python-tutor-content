@@ -1,36 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Diccionarios y conjuntos</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Empezar sin registros</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">frecuencias = {}</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 246">
+  <title>Contar votos con un diccionario</title>
+  <desc>Una tabla conserva la posición de cada clave. La consulta se muestra antes de actualizar el valor.</desc>
+  <g data-part="tabla">
+    <rect data-style="surface" x="16" y="102" width="308" height="136" rx="7"/>
+    <text data-style="label" x="170" y="125" font-size="16" text-anchor="middle">votos</text>
+    <text data-style="caption" x="91" y="149" font-size="14" text-anchor="middle">Clave</text>
+    <text data-style="caption" x="249" y="149" font-size="14" text-anchor="middle">Valor</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="baile" data-hidden="true">
+    <rect data-style="surface" x="35" y="158" width="112" height="33" rx="7"/>
+    <text data-style="label" x="91" y="180" font-size="16" text-anchor="middle">"baile"</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Contar el primer A</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">{"A": 1}</text>
+  <g data-part="ajedrez" data-hidden="true">
+    <rect data-style="surface" x="35" y="197" width="112" height="33" rx="7"/>
+    <text data-style="label" x="91" y="219" font-size="16" text-anchor="middle">"ajedrez"</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="baile-uno" data-hidden="true">
+    <rect data-style="surface" x="193" y="158" width="112" height="33" rx="7"/>
+    <text data-style="label" x="249" y="180" font-size="16" text-anchor="middle">1</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Terminar el recorrido</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">{"A": 2, "B": 1}</text>
+  <g data-part="baile-dos" data-hidden="true">
+    <rect data-style="surface" x="193" y="158" width="112" height="33" rx="7"/>
+    <text data-style="label" x="249" y="180" font-size="16" text-anchor="middle">2</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="ajedrez-uno" data-hidden="true">
+    <rect data-style="surface" x="193" y="197" width="112" height="33" rx="7"/>
+    <text data-style="label" x="249" y="219" font-size="16" text-anchor="middle">1</text>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Consultar por clave</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">2</text>
+  <g data-part="sin-votos" data-hidden="true">
+    <text data-style="label" x="170" y="26" font-size="16" text-anchor="middle">Todavía no hay votos</text>
+  </g>
+  <g data-part="voto-baile" data-hidden="true">
+    <text data-style="label" x="170" y="26" font-size="16" text-anchor="middle">Primer voto: baile</text>
+  </g>
+  <g data-part="voto-ajedrez" data-hidden="true">
+    <text data-style="label" x="170" y="26" font-size="16" text-anchor="middle">Segundo voto: ajedrez</text>
+  </g>
+  <g data-part="repite-baile" data-hidden="true">
+    <text data-style="label" x="170" y="26" font-size="16" text-anchor="middle">Tercer voto: baile</text>
+  </g>
+  <g data-part="lee-cero" data-hidden="true">
+    <rect data-style="surface" x="45" y="42" width="250" height="37" rx="7"/>
+    <text data-style="label" x="170" y="66" font-size="16" text-anchor="middle">Clave ausente → 0</text>
+  </g>
+  <g data-part="lee-uno" data-hidden="true">
+    <rect data-style="surface" x="45" y="42" width="250" height="37" rx="7"/>
+    <text data-style="label" x="170" y="66" font-size="16" text-anchor="middle">Valor guardado → 1</text>
+  </g>
+  <g data-part="suma-uno" data-hidden="true">
+    <rect data-style="surface" x="45" y="42" width="250" height="37" rx="7"/>
+    <text data-style="label" x="170" y="66" font-size="16" text-anchor="middle">0 + 1 = 1</text>
+  </g>
+  <g data-part="suma-dos" data-hidden="true">
+    <rect data-style="surface" x="45" y="42" width="250" height="37" rx="7"/>
+    <text data-style="label" x="170" y="66" font-size="16" text-anchor="middle">1 + 1 = 2</text>
+  </g>
+  <g data-part="consulta" data-hidden="true">
+    <rect data-style="surface" x="45" y="42" width="250" height="37" rx="7"/>
+    <text data-style="label" x="170" y="66" font-size="16" text-anchor="middle">votos["baile"] → 2</text>
+  </g>
+  <g data-part="flecha-baile" data-hidden="true">
+    <polygon points="153,172 180,172 180,168 189,174 180,180 180,176 153,176"/>
+  </g>
+  <g data-part="flecha-ajedrez" data-hidden="true">
+    <polygon points="153,211 180,211 180,207 189,213 180,219 180,215 153,215"/>
   </g>
 </svg>

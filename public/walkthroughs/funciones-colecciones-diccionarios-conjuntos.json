@@ -7,68 +7,123 @@
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
+      "label": "Votos del recreo",
       "graphic": "ejemplo",
       "steps": [
         {
           "line": 1,
-          "explanation": "Todavía no se ha contado ningún grupo.",
+          "explanation": "Al principio, votos no tiene entradas.",
           "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
+            "sin-votos"
           ]
         },
         {
           "line": 3,
-          "explanation": "get devuelve 0 para A ausente, y se le suma 1.",
+          "explanation": "Primer voto por baile: la clave no está y get devuelve 0. Aún no hay ninguna entrada.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "voto-baile",
+            "lee-cero"
           ],
           "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
-        },
-        {
-          "line": 3,
-          "explanation": "Se cuenta B y luego se incrementa A por segunda vez.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
+            "lee-cero"
           ]
         },
         {
           "line": 4,
-          "explanation": "La clave A tiene asociado el conteo 2.",
+          "explanation": "Se suma 1 a 0. La asignación crea la entrada de baile con valor 1.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "baile",
+            "baile-uno",
+            "voto-baile",
+            "suma-uno",
+            "flecha-baile"
           ],
           "highlight": [
-            "paso-4"
+            "baile-uno"
           ],
           "animate": [
-            "enlace-4"
+            "flecha-baile"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Ajedrez tampoco tiene una entrada. get devuelve 0 sin cambiar el diccionario.",
+          "show": [
+            "baile",
+            "baile-uno",
+            "voto-ajedrez",
+            "lee-cero"
+          ],
+          "highlight": [
+            "lee-cero"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "La asignación agrega ajedrez con valor 1. El conteo de baile sigue en 1.",
+          "show": [
+            "baile",
+            "baile-uno",
+            "ajedrez",
+            "ajedrez-uno",
+            "voto-ajedrez",
+            "suma-uno",
+            "flecha-ajedrez"
+          ],
+          "highlight": [
+            "ajedrez-uno"
+          ],
+          "animate": [
+            "flecha-ajedrez"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Vuelve a salir baile. Ahora get encuentra el valor guardado: 1.",
+          "show": [
+            "baile",
+            "baile-uno",
+            "ajedrez",
+            "ajedrez-uno",
+            "repite-baile",
+            "lee-uno"
+          ],
+          "highlight": [
+            "baile-uno",
+            "lee-uno"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "Se suma 1 al conteo anterior. La misma clave baile pasa de 1 a 2.",
+          "show": [
+            "baile",
+            "baile-dos",
+            "ajedrez",
+            "ajedrez-uno",
+            "repite-baile",
+            "suma-dos",
+            "flecha-baile"
+          ],
+          "highlight": [
+            "baile-dos"
+          ],
+          "animate": [
+            "flecha-baile"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Los corchetes consultan el valor de baile. print muestra 2.",
+          "show": [
+            "baile",
+            "baile-dos",
+            "ajedrez",
+            "ajedrez-uno",
+            "consulta"
+          ],
+          "highlight": [
+            "baile-dos"
           ],
           "output": "2"
         }

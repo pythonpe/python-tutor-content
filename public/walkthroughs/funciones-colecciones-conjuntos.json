@@ -1,0 +1,112 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/funciones-colecciones-conjuntos.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Colección de estampas",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "set() crea un conjunto vacío. No hay diseños registrados.",
+          "show": [
+            "vacio",
+            "cero"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Luna no estaba. add la incorpora al conjunto.",
+          "show": [
+            "llega-luna",
+            "flecha-luna",
+            "luna",
+            "uno"
+          ],
+          "highlight": [
+            "luna"
+          ],
+          "animate": [
+            "flecha-luna"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Sol es un diseño distinto. Ahora el conjunto tiene dos elementos.",
+          "show": [
+            "llega-sol",
+            "flecha-sol",
+            "luna",
+            "sol",
+            "dos"
+          ],
+          "highlight": [
+            "sol"
+          ],
+          "animate": [
+            "flecha-sol"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "Luna ya estaba. add deja el conjunto intacto: no aparece otra ficha.",
+          "show": [
+            "repite-luna",
+            "luna",
+            "sol",
+            "dos"
+          ],
+          "highlight": [
+            "repite-luna"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "len cuenta dos diseños. print muestra 2.",
+          "show": [
+            "cuenta",
+            "luna",
+            "sol",
+            "dos"
+          ],
+          "highlight": [
+            "dos"
+          ],
+          "output": "2"
+        },
+        {
+          "line": 6,
+          "explanation": "Luna está en el conjunto. La segunda línea de salida es True.",
+          "show": [
+            "consulta-luna",
+            "luna",
+            "sol",
+            "dos"
+          ],
+          "highlight": [
+            "luna"
+          ],
+          "output": "2\nTrue"
+        },
+        {
+          "line": 7,
+          "explanation": "Estrella no está en el conjunto. La última línea de salida es False.",
+          "show": [
+            "consulta-estrella",
+            "luna",
+            "sol",
+            "dos"
+          ],
+          "highlight": [
+            "consulta-estrella"
+          ],
+          "output": "2\nTrue\nFalse"
+        }
+      ]
+    }
+  ]
+}

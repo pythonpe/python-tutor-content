@@ -1,57 +1,44 @@
 [
   {
-    "id": "diccionarios-conjuntos-membresia",
-    "title": "Una colección para pertenencia",
-    "prompt": "Solo te interesa saber qué códigos distintos aparecieron y si un código ya se vio. ¿Qué colección representa eso directamente?",
+    "id": "diccionarios-leer-puntos",
+    "title": "Puntos por equipo",
+    "prompt": "¿Qué muestra el código?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "Diccionario de frecuencias"
+        "text": "5"
       },
       {
         "id": "opcion-2",
-        "text": "Lista ordenada a mano"
+        "text": "3"
       },
       {
         "id": "opcion-3",
-        "text": "Conjunto"
+        "text": "Se genera un KeyError."
       }
     ],
-    "answerId": "opcion-3",
+    "answerId": "opcion-1",
     "hints": [
-      "El problema necesita unicidad y pertenencia."
+      "Busca la clave «rojo» antes de leer su valor."
     ],
-    "retry": "El problema necesita unicidad y pertenencia.",
-    "explanation": "Un conjunto guarda una sola copia de cada código y permite consultarlo con in."
+    "retry": "Busca la clave «rojo» antes de leer su valor.",
+    "explanation": "La clave «rojo» tiene asociado el valor 5.",
+    "code": "puntos = {\"azul\": 3, \"rojo\": 5}\nprint(puntos[\"rojo\"])"
   },
   {
-    "id": "diccionarios-conjuntos-unicos",
-    "title": "Ciudades únicas",
-    "prompt": "Devuelve el número de ciudades distintas con contar_distintas(ciudades).",
+    "id": "diccionarios-actualizar-puntos",
+    "title": "Un punto más",
+    "prompt": "Completa la función para sumar un punto a un equipo existente. Devuelve el diccionario con el puntaje actualizado.",
     "type": "code",
-    "starter": "def contar_distintas(ciudades):\n    return len(ciudades)",
-    "check": "contar_distintas(['Lima', 'Cusco', 'Lima']) == 2 and contar_distintas([]) == 0 and contar_distintas(['Ica', 'Ica']) == 1",
+    "starter": "def sumar_punto(puntos, equipo):\n    return puntos",
+    "check": "sumar_punto({'azul': 3, 'rojo': 5}, 'rojo') == {'azul': 3, 'rojo': 6} and sumar_punto({'azul': 0}, 'azul') == {'azul': 1}",
     "hints": [
-      "Un conjunto conserva una sola copia de cada valor.",
-      "Convierte ciudades con set() antes de tomar su longitud."
+      "Lee el puntaje con la clave recibida en equipo.",
+      "Suma 1 al puntaje y vuelve a asignarlo a esa misma clave."
     ],
-    "retry": "Un conjunto conserva una sola copia de cada valor.",
-    "success": "El conteo ignora las apariciones repetidas."
-  },
-  {
-    "id": "diccionarios-conjuntos-frecuencias",
-    "title": "Mensajes por canal",
-    "prompt": "Escribe contar_canales(canales) para devolver un diccionario con el número de apariciones de cada canal.",
-    "type": "code",
-    "starter": "def contar_canales(canales):\n    return {}",
-    "check": "contar_canales(['a', 'b', 'a']) == {'a': 2, 'b': 1} and contar_canales([]) == {} and contar_canales(['x']) == {'x': 1}",
-    "hints": [
-      "Crea un diccionario antes de recorrer canales.",
-      "Para cada canal, suma 1 a lo que devuelve get(canal, 0)."
-    ],
-    "retry": "Crea un diccionario antes de recorrer canales.",
-    "success": "Tu función cuenta cada canal y acepta listas vacías."
+    "retry": "Lee el puntaje con la clave recibida en equipo.",
+    "success": "Cambiaste el puntaje del equipo indicado."
   },
   {
     "id": "diccionarios-conjuntos-faltante",
@@ -79,5 +66,19 @@
     "retry": "Observa qué valor por defecto recibió get().",
     "explanation": "get() devuelve el segundo argumento cuando la clave no existe.",
     "code": "notas = {\"Ana\": 16}\nprint(notas.get(\"Luis\", 0))"
+  },
+  {
+    "id": "diccionarios-conjuntos-frecuencias",
+    "title": "Mensajes por canal",
+    "prompt": "Escribe contar_canales(canales) para devolver un diccionario con el número de apariciones de cada canal.",
+    "type": "code",
+    "starter": "def contar_canales(canales):\n    return {}",
+    "check": "contar_canales(['a', 'b', 'a']) == {'a': 2, 'b': 1} and contar_canales([]) == {} and contar_canales(['x']) == {'x': 1}",
+    "hints": [
+      "Crea un diccionario antes de recorrer canales.",
+      "Para cada canal, suma 1 a lo que devuelve get(canal, 0)."
+    ],
+    "retry": "Crea un diccionario antes de recorrer canales.",
+    "success": "Tu función cuenta cada canal y acepta listas vacías."
   }
 ]
