@@ -11,8 +11,8 @@
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 4,
-          "explanation": "Cada línea tiene una categoría y un monto en céntimos.",
+          "line": 30,
+          "explanation": "El CSV está dentro de la cadena datos. StringIO lo ofrece a DictReader como texto en memoria; no se abre un archivo.",
           "show": [
             "paso-1"
           ],
@@ -21,8 +21,8 @@
           ]
         },
         {
-          "line": 6,
-          "explanation": "DictReader usa el encabezado para crear los diccionarios de cada fila.",
+          "line": 21,
+          "explanation": "DictReader usa el encabezado para crear una fila por vuelta. La primera contiene Comida y 500.",
           "show": [
             "paso-1",
             "paso-2",
@@ -36,8 +36,8 @@
           ]
         },
         {
-          "line": 9,
-          "explanation": "Las dos filas de Comida se suman y Bus conserva su propio total.",
+          "line": 22,
+          "explanation": "normalizar_fila limpia la categoría y convierte el monto. Esta fila válida produce ('Comida', 500), no None.",
           "show": [
             "paso-1",
             "paso-2",
@@ -53,8 +53,8 @@
           ]
         },
         {
-          "line": 10,
-          "explanation": "El diccionario permite leer cada total por su categoría.",
+          "line": 27,
+          "explanation": "La fila Comida siguiente suma 350 al total anterior: 500 + 350 = 850. Bus conserva su propio total de 200.",
           "show": [
             "paso-1",
             "paso-2",
@@ -69,8 +69,52 @@
           ],
           "animate": [
             "enlace-4"
+          ]
+        },
+        {
+          "line": 24,
+          "explanation": "Bus,error, la categoría vacía y Bus,0 se descartan. El contador llega a 3, pero no conserva la causa de cada rechazo.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "paso-5",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4",
+            "enlace-5"
           ],
-          "output": "{'Comida': 850, 'Bus': 200}"
+          "highlight": [
+            "paso-5"
+          ],
+          "animate": [
+            "enlace-5"
+          ]
+        },
+        {
+          "line": 33,
+          "explanation": "Al terminar, print() muestra el resumen por categoría y, después, la cantidad de filas rechazadas.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "paso-5",
+            "paso-6",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4",
+            "enlace-5",
+            "enlace-6"
+          ],
+          "highlight": [
+            "paso-6"
+          ],
+          "animate": [
+            "enlace-6"
+          ],
+          "output": "{'Comida': 850, 'Bus': 200}\n3"
         }
       ]
     }
