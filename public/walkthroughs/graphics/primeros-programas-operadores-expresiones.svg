@@ -1,36 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Operadores, expresiones y precedencia</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Guardar el precio</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">precio = 4</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 216">
+  <title>De precio y cantidad a total</title>
+  <desc>Primero se obtiene un subtotal de 12 al multiplicar 4 por 3, con el envío aún pendiente. Después se suma 2 y se asigna 14 a total. La salida se muestra aparte.</desc>
+  <g data-part="precio" data-hidden="true">
+    <rect data-style="surface" x="12" y="8" width="141" height="48" rx="9"/>
+    <text data-style="caption" x="26" y="28" font-size="14">precio</text>
+    <text data-style="label" x="127" y="39" text-anchor="middle" font-size="22">4</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="cantidad" data-hidden="true">
+    <rect data-style="surface" x="167" y="8" width="141" height="48" rx="9"/>
+    <text data-style="caption" x="181" y="28" font-size="14">cantidad</text>
+    <text data-style="label" x="282" y="39" text-anchor="middle" font-size="22">3</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Leer la cantidad</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">cantidad = 3</text>
+  <g data-part="multiplicacion" data-hidden="true">
+    <rect data-style="surface" x="12" y="72" width="141" height="63" rx="9"/>
+    <text data-style="caption" x="26" y="94" font-size="14">Subtotal</text>
+    <text data-style="label" x="26" y="120" font-size="20">4 * 3 = 12</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="envio-pendiente" data-hidden="true">
+    <rect data-style="surface" x="167" y="72" width="141" height="63" rx="9"/>
+    <text data-style="caption" x="181" y="94" font-size="14">Envío pendiente</text>
+    <text data-style="label" x="181" y="120" font-size="20">+ 2</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Calcular el total</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">4 × 3 + 2 = 14</text>
+  <g data-part="suma" data-hidden="true">
+    <rect data-style="surface" x="12" y="72" width="296" height="63" rx="9"/>
+    <text data-style="caption" x="26" y="94" font-size="14">Subtotal más envío</text>
+    <text data-style="label" x="26" y="120" font-size="20">12 + 2 = 14</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="flecha-total" data-hidden="true">
+    <line data-style="connector" x1="160" y1="135" x2="160" y2="153" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="155,150 165,150 160,158"/>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Mostrar el total</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">14</text>
+  <g data-part="total" data-hidden="true">
+    <rect data-style="surface" x="12" y="158" width="296" height="48" rx="9"/>
+    <text data-style="caption" x="26" y="186" font-size="16">Valor de total</text>
+    <text data-style="label" x="274" y="190" text-anchor="middle" font-size="24">14</text>
   </g>
 </svg>

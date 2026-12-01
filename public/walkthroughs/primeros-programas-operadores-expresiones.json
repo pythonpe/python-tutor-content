@@ -12,64 +12,34 @@
       "steps": [
         {
           "line": 1,
-          "explanation": "Cada unidad cuesta 4.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
+          "explanation": "Python asigna 4 a precio. Cada unidad cuesta cuatro soles.",
+          "show": ["precio"],
+          "highlight": ["precio"]
         },
         {
           "line": 2,
-          "explanation": "La compra trae 3 unidades.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
+          "explanation": "Python asigna 3 a cantidad. Ahora tiene el precio por unidad y cuántas unidades se compran.",
+          "show": ["precio", "cantidad"],
+          "highlight": ["cantidad"]
         },
         {
           "line": 3,
-          "explanation": "Primero van los 12 de las unidades. Después se suman los 2 del envío.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
+          "explanation": "La multiplicación tiene prioridad. Python calcula 4 por 3 y obtiene un subtotal de 12. Aún falta sumar los 2 del envío: total todavía no tiene valor y no hay salida.",
+          "show": ["precio", "cantidad", "multiplicacion", "envio-pendiente"],
+          "highlight": ["multiplicacion"]
+        },
+        {
+          "line": 3,
+          "explanation": "En la misma línea, Python suma 12 más 2 y asigna 14 a total. La asignación aún no muestra nada en la salida.",
+          "show": ["precio", "cantidad", "suma", "flecha-total", "total"],
+          "highlight": ["suma", "total"],
+          "animate": ["flecha-total"]
         },
         {
           "line": 4,
-          "explanation": "print muestra el resultado de la expresión.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
+          "explanation": "La función print muestra el valor de total, que sigue siendo 14.",
+          "show": ["precio", "cantidad", "total"],
+          "highlight": ["total"],
           "output": "14"
         }
       ]
