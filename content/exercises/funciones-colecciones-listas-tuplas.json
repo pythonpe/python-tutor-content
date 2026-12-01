@@ -48,10 +48,10 @@
     "starter": "def intercambiar(punto):\n    return punto",
     "check": "intercambiar((2, 5)) == (5, 2) and intercambiar((0, 3)) == (3, 0)",
     "hints": [
-      "Puedes guardar los dos elementos con fila, columna = punto.",
-      "Construye una nueva tupla con el orden invertido."
+      "Lee la columna con punto[1] y la fila con punto[0].",
+      "Devuelve una nueva tupla con la columna primero. También puedes desempaquetar con fila, columna = punto."
     ],
-    "retry": "Puedes guardar los dos elementos con fila, columna = punto.",
+    "retry": "Devuelve primero el valor del índice 1 y luego el del índice 0.",
     "success": "Tu función devuelve el par intercambiado."
   },
   {

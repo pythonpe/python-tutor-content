@@ -1,0 +1,96 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/funciones-colecciones-listas-tuplas-coordenadas.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Coordenadas",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Python asigna la tupla (2, 5) a punto.",
+          "show": [
+            "fila",
+            "columna"
+          ],
+          "highlight": [
+            "fila",
+            "columna"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "punto[1] da 5. Ese valor irá en la primera posición de la nueva tupla.",
+          "show": [
+            "fila",
+            "columna",
+            "llevar-columna",
+            "nuevo-cero",
+            "en-preparacion"
+          ],
+          "highlight": [
+            "columna",
+            "nuevo-cero"
+          ],
+          "animate": [
+            "llevar-columna"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "punto[0] da 2. Ese valor irá en la segunda posición.",
+          "show": [
+            "fila",
+            "columna",
+            "llevar-fila",
+            "nuevo-cero",
+            "nuevo-uno",
+            "en-preparacion"
+          ],
+          "highlight": [
+            "fila",
+            "nuevo-uno"
+          ],
+          "animate": [
+            "llevar-fila"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Python asigna la nueva tupla (5, 2) a invertido. punto sigue asociado a (2, 5).",
+          "show": [
+            "fila",
+            "columna",
+            "nuevo-cero",
+            "nuevo-uno",
+            "asignada"
+          ],
+          "highlight": [
+            "nuevo-cero",
+            "nuevo-uno"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "print muestra las dos tuplas: la original y la nueva.",
+          "show": [
+            "fila",
+            "columna",
+            "nuevo-cero",
+            "nuevo-uno",
+            "asignada"
+          ],
+          "highlight": [
+            "nuevo-cero",
+            "nuevo-uno"
+          ],
+          "output": "(2, 5) (5, 2)"
+        }
+      ]
+    }
+  ]
+}

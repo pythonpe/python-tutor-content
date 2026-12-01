@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 256">
+  <title>Construir una tupla en orden inverso</title>
+  <desc>Los valores salen de la tupla original por índice para construir una nueva. La tupla original no cambia.</desc>
+  <g data-part="titulo">
+    <text data-style="label" x="180" y="25" text-anchor="middle" font-size="17">punto · original</text>
+  </g>
+  <g data-part="titulo-nuevo">
+    <text data-style="label" x="180" y="218" text-anchor="middle" font-size="17">invertido · nueva tupla</text>
+  </g>
+  <g data-part="fila" data-hidden="true">
+    <rect data-style="surface" x="54" y="43" width="96" height="40" rx="7"/>
+    <text data-style="label" x="102.0" y="68" text-anchor="middle" font-size="17">2</text>
+    <text data-style="caption" x="102.0" y="103" text-anchor="middle" font-size="13">índice 0</text>
+  </g>
+  <g data-part="columna" data-hidden="true">
+    <rect data-style="surface" x="210" y="43" width="96" height="40" rx="7"/>
+    <text data-style="label" x="258.0" y="68" text-anchor="middle" font-size="17">5</text>
+    <text data-style="caption" x="258.0" y="103" text-anchor="middle" font-size="13">índice 1</text>
+  </g>
+  <g data-part="fondo-nuevo">
+    <rect data-style="surface" x="54" y="158" width="96" height="40" rx="7"/>
+    <rect data-style="surface" x="210" y="158" width="96" height="40" rx="7"/>
+  </g>
+  <g data-part="llevar-columna" data-hidden="true">
+    <polygon points="257.7,108.0 109.4,152.7 108.5,149.9 102.0,156.0 110.8,157.5 109.9,154.6 258.3,110.0"/>
+  </g>
+  <g data-part="llevar-fila" data-hidden="true">
+    <polygon points="101.7,110.0 250.1,154.6 249.2,157.5 258.0,156.0 251.5,149.9 250.6,152.7 102.3,108.0"/>
+  </g>
+  <g data-part="nuevo-cero" data-hidden="true">
+    <rect data-style="surface" x="54" y="158" width="96" height="40" rx="7"/>
+    <text data-style="label" x="102.0" y="183" text-anchor="middle" font-size="17">5</text>
+  </g>
+  <g data-part="nuevo-uno" data-hidden="true">
+    <rect data-style="surface" x="210" y="158" width="96" height="40" rx="7"/>
+    <text data-style="label" x="258.0" y="183" text-anchor="middle" font-size="17">2</text>
+  </g>
+  <g data-part="en-preparacion" data-hidden="true">
+    <text data-style="caption" x="180" y="240" text-anchor="middle" font-size="13">Todavía no se asigna a invertido</text>
+  </g>
+  <g data-part="asignada" data-hidden="true">
+    <text data-style="caption" x="180" y="240" text-anchor="middle" font-size="13">punto no cambia</text>
+  </g>
+</svg>

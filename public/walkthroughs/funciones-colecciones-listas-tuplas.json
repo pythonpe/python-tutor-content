@@ -7,70 +7,88 @@
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
+      "label": "Asientos",
       "graphic": "ejemplo",
       "steps": [
         {
           "line": 1,
-          "explanation": "La lista empieza con dos asientos, en ese orden.",
+          "explanation": "La lista empieza con A1 en el índice 0 y A2 en el 1.",
           "show": [
-            "paso-1"
+            "a1",
+            "a2",
+            "longitud-dos"
           ],
           "highlight": [
-            "paso-1"
+            "a1",
+            "a2"
           ]
         },
         {
           "line": 2,
-          "explanation": "append incorpora A3 en la siguiente posición.",
+          "explanation": "append agrega A3 al final. Aparece el índice 2 y la longitud pasa de 2 a 3.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "a1",
+            "a2",
+            "a3",
+            "longitud-tres"
           ],
           "highlight": [
-            "paso-2"
+            "a3"
           ],
           "animate": [
-            "enlace-2"
+            "a3"
           ]
         },
         {
           "line": 3,
-          "explanation": "El índice cero trae el primer asiento.",
+          "explanation": "La asignación al índice 0 reemplaza A1 por B1. La longitud sigue siendo 3.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "b1",
+            "a2",
+            "a3",
+            "longitud-tres"
           ],
           "highlight": [
-            "paso-3"
+            "b1"
           ],
           "animate": [
-            "enlace-3"
+            "b1"
           ]
         },
         {
           "line": 4,
-          "explanation": "A1 sigue al inicio y el total ya es tres.",
+          "explanation": "El índice -1 selecciona el último elemento. El valor A3 se asigna a ultimo sin cambiar la lista.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "b1",
+            "a2",
+            "a3",
+            "longitud-tres",
+            "ultimo",
+            "leer-ultimo"
           ],
           "highlight": [
-            "paso-4"
+            "a3",
+            "ultimo"
           ],
           "animate": [
-            "enlace-4"
+            "leer-ultimo"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "print muestra A3 y la longitud 3.",
+          "show": [
+            "b1",
+            "a2",
+            "a3",
+            "longitud-tres",
+            "ultimo"
           ],
-          "output": "A1 3"
+          "highlight": [
+            "ultimo",
+            "longitud-tres"
+          ],
+          "output": "A3 3"
         }
       ]
     }
