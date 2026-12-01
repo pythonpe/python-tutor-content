@@ -20,6 +20,12 @@ La lista empieza con dos asientos, en los índices `0` y `1`. `asientos.append("
 
 ## Tuplas: leer y construir otra
 
+> **¿Por qué usar una tupla si también podría usar una lista?**
+>
+> Para los asientos disponibles, una lista tiene sentido: puedes agregar o quitar asientos. Para la ubicación de un asiento, una tupla como `(2, 5)` mantiene juntas la fila y la columna sin que puedas reemplazar una por accidente. Si alguien se cambia de asiento, puedes escribir `punto = (3, 5)`: cambias la ubicación elegida, no modificas la tupla anterior.
+>
+> Un adelanto del siguiente tema: `(2, 5)` puede servir como clave de un diccionario para buscar quién ocupa ese asiento. La lista `[2, 5]` no puede usarse como clave.
+
 ```python
 punto = (2, 5)
 invertido = (punto[1], punto[0])
