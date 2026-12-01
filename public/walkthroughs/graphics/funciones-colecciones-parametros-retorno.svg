@@ -1,36 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Parámetros, retorno y alcance</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Llamar a velocidad</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">distancia = 60, horas = 2</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 284">
+  <title>La llamada a velocidad y su alcance local</title>
+  <desc>Los argumentos entran de izquierda a derecha. El valor devuelto vuelve de derecha a izquierda. El nombre resultado es local y no se traslada al código de afuera.</desc>
+  <g data-part="fuera">
+    <rect data-style="surface" x="7" y="8" width="151" height="268" rx="10"/>
+    <text data-style="label" x="82" y="34" font-size="14" text-anchor="middle">Fuera de la función</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="dentro">
+    <rect data-style="surface" x="202" y="8" width="151" height="268" rx="10"/>
+    <text data-style="label" x="277" y="34" font-size="14" text-anchor="middle">Dentro de velocidad</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Calcular dentro de la función</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">resultado = 30.0</text>
+  <g data-part="definicion" data-hidden="true">
+    <rect data-style="surface" x="207" y="65" width="141" height="50" rx="7"/>
+    <text data-style="caption" x="277" y="82" font-size="12" text-anchor="middle">Función definida</text>
+    <text data-style="label" x="277" y="102" font-size="14" text-anchor="middle">Cuerpo sin ejecutar</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="argumentos" data-hidden="true">
+    <rect data-style="surface" x="12" y="65" width="141" height="50" rx="7"/>
+    <text data-style="caption" x="82" y="82" font-size="12" text-anchor="middle">Llamada</text>
+    <text data-style="label" x="82" y="102" font-size="14" text-anchor="middle">velocidad(60, 2)</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Devolver el cálculo</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">return 30.0</text>
+  <g data-part="entra" data-hidden="true">
+    <polygon points="155,90 196,90 196,86 204,91.5 196,97 196,93 155,93"/>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="parametros" data-hidden="true">
+    <rect data-style="surface" x="207" y="65" width="141" height="50" rx="7"/>
+    <text data-style="label" x="277" y="83" font-size="14" text-anchor="middle">distancia = 60</text>
+    <text data-style="label" x="277" y="103" font-size="14" text-anchor="middle">horas = 2</text>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Usar el resultado</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">media = 30.0</text>
+  <g data-part="resultado" data-hidden="true">
+    <rect data-style="surface" x="207" y="136" width="141" height="50" rx="7"/>
+    <text data-style="caption" x="277" y="153" font-size="12" text-anchor="middle">Nombre local</text>
+    <text data-style="label" x="277" y="173" font-size="14" text-anchor="middle">resultado = 30.0</text>
+  </g>
+  <g data-part="vuelve" data-hidden="true">
+    <polygon points="205,160 164,160 164,156 156,161.5 164,167 164,163 205,163"/>
+  </g>
+  <g data-part="retorno" data-hidden="true">
+    <rect data-style="surface" x="12" y="136" width="141" height="50" rx="7"/>
+    <text data-style="caption" x="82" y="153" font-size="12" text-anchor="middle">Valor devuelto</text>
+    <text data-style="label" x="82" y="173" font-size="14" text-anchor="middle">30.0</text>
+  </g>
+  <g data-part="media" data-hidden="true">
+    <rect data-style="surface" x="12" y="136" width="141" height="50" rx="7"/>
+    <text data-style="caption" x="82" y="153" font-size="12" text-anchor="middle">Asignación</text>
+    <text data-style="label" x="82" y="173" font-size="14" text-anchor="middle">media = 30.0</text>
+  </g>
+  <g data-part="terminada" data-hidden="true">
+    <text data-style="caption" x="277" y="90" font-size="14" text-anchor="middle">La llamada terminó</text>
+    <text data-style="caption" x="277" y="112" font-size="11" text-anchor="middle">Sus nombres eran locales</text>
+  </g>
+  <g data-part="mostrar" data-hidden="true">
+    <rect data-style="surface" x="12" y="207" width="141" height="50" rx="7"/>
+    <text data-style="caption" x="82" y="224" font-size="12" text-anchor="middle">Mostrar en pantalla</text>
+    <text data-style="label" x="82" y="244" font-size="14" text-anchor="middle">print(media)</text>
+  </g>
+  <g data-part="flecha-mostrar" data-hidden="true">
+    <polygon points="81,188 84,188 84,198 88,198 82.5,205 77,198 81,198"/>
   </g>
 </svg>

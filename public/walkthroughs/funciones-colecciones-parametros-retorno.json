@@ -11,64 +11,84 @@
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 5,
-          "explanation": "Los dos argumentos se asignan a los parámetros en ese orden.",
+          "line": 1,
+          "explanation": "Python define velocidad. Todavía no ejecuta el cuerpo ni asigna valores a los parámetros.",
           "show": [
-            "paso-1"
+            "definicion"
           ],
           "highlight": [
-            "paso-1"
+            "definicion"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "La llamada pasa 60 a distancia y 2 a horas, en ese orden. La asignación a media espera el valor devuelto.",
+          "show": [
+            "argumentos",
+            "entra",
+            "parametros"
+          ],
+          "highlight": [
+            "parametros"
+          ],
+          "animate": [
+            "entra"
           ]
         },
         {
           "line": 2,
-          "explanation": "El nombre resultado se usa dentro de velocidad.",
+          "explanation": "Dentro de velocidad, 60 / 2 da 30.0. Python asigna ese valor al nombre local resultado.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "argumentos",
+            "parametros",
+            "resultado"
           ],
           "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
+            "resultado"
           ]
         },
         {
           "line": 3,
-          "explanation": "La llamada entrega el número 30.0 a la línea que la inició.",
+          "explanation": "return devuelve el valor 30.0 a la llamada. El nombre resultado no pasa al código de afuera.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "argumentos",
+            "parametros",
+            "resultado",
+            "retorno",
+            "vuelve"
           ],
           "highlight": [
-            "paso-3"
+            "retorno"
           ],
           "animate": [
-            "enlace-3"
+            "vuelve"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "La llamada terminó. Python asigna el valor devuelto a media. Todavía no hay nada en la salida.",
+          "show": [
+            "media",
+            "terminada"
+          ],
+          "highlight": [
+            "media"
           ]
         },
         {
           "line": 6,
-          "explanation": "El valor devuelto quedó en media. Ahora podemos mostrarlo.",
+          "explanation": "print(media) muestra el 30.0 que ya estaba asignado a media.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "media",
+            "terminada",
+            "mostrar",
+            "flecha-mostrar"
           ],
           "highlight": [
-            "paso-4"
+            "mostrar"
           ],
           "animate": [
-            "enlace-4"
+            "flecha-mostrar"
           ],
           "output": "30.0"
         }
