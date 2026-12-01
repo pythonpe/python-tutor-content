@@ -1,52 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 323">
-  <title>Árbol de decisiones para clasificar una nota</title>
-  <desc>Una nota de 16 o más es alta. Si no alcanza 16 pero llega a 11, está aprobada. El resto queda para practicar.</desc>
-  <g data-part="entrada">
-    <rect data-style="surface" x="36" y="8" width="140" height="38" rx="9" stroke-width="2"/>
-    <text data-style="label" x="106" y="33" text-anchor="middle" font-size="18">Leer nota</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 348">
+  <title>Cómo Python elige una rama según la nota</title>
+  <desc>Una condición falsa lleva a la siguiente comprobación. Una condición verdadera lleva a su bloque y deja sin evaluar las condiciones restantes.</desc>
+  <g data-part="nota-16" data-hidden="true">
+    <rect data-style="surface" x="12" y="8" width="316" height="36" rx="7"/>
+    <text data-style="label" x="170" y="31" text-anchor="middle" font-size="16">nota = 16</text>
   </g>
-  <g data-part="a-primera">
-    <line data-style="connector" x1="106" y1="46" x2="106" y2="61" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="101,58 111,58 106,67"/>
+  <g data-part="nota-11" data-hidden="true">
+    <rect data-style="surface" x="12" y="8" width="316" height="36" rx="7"/>
+    <text data-style="label" x="170" y="31" text-anchor="middle" font-size="16">nota = 11</text>
+  </g>
+  <g data-part="nota-10" data-hidden="true">
+    <rect data-style="surface" x="12" y="8" width="316" height="36" rx="7"/>
+    <text data-style="label" x="170" y="31" text-anchor="middle" font-size="16">nota = 10</text>
+  </g>
+  <g data-part="a-primera" data-hidden="true">
+    <line data-style="connector" x1="90" y1="44" x2="90" y2="56" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="86,53 94,53 90,60"/>
   </g>
   <g data-part="primera">
-    <polygon data-style="surface" points="106,67 197,102 106,137 15,102" stroke-width="2"/>
-    <text data-style="label" x="106" y="108" text-anchor="middle" font-size="18">nota ≥ 16</text>
+    <rect data-style="surface" x="12" y="60" width="156" height="56" rx="7"/>
+    <text data-style="label" x="90" y="81" text-anchor="middle" font-size="16">if nota &gt;= 16</text>
   </g>
-  <g data-part="a-alta">
-    <line data-style="connector" x1="197" y1="102" x2="227" y2="102" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="225,97 225,107 234,102"/>
-    <text data-style="caption" x="213" y="92" text-anchor="middle" font-size="16">Sí</text>
+  <g data-part="a-alta" data-hidden="true">
+    <line data-style="connector" x1="168" y1="88" x2="201" y2="88" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="198,84 198,92 205,88"/>
   </g>
-  <g data-part="alta">
-    <rect data-style="surface" x="234" y="81" width="96" height="42" rx="9" stroke-width="2"/>
-    <text data-style="label" x="282" y="108" text-anchor="middle" font-size="18">alto</text>
+  <g data-part="alta" data-hidden="true">
+    <rect data-style="surface" x="205" y="64" width="123" height="48" rx="7"/>
+    <text data-style="label" x="266" y="93" text-anchor="middle" font-size="15">nivel = "alto"</text>
   </g>
-  <g data-part="a-segunda">
-    <line data-style="connector" x1="106" y1="137" x2="106" y2="166" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="101,164 111,164 106,173"/>
-    <text data-style="caption" x="121" y="159" font-size="16">No</text>
+  <g data-part="a-segunda" data-hidden="true">
+    <line data-style="connector" x1="90" y1="116" x2="90" y2="138" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="86,135 94,135 90,142"/>
   </g>
   <g data-part="segunda">
-    <polygon data-style="surface" points="106,173 197,208 106,243 15,208" stroke-width="2"/>
-    <text data-style="label" x="106" y="214" text-anchor="middle" font-size="18">nota ≥ 11</text>
+    <rect data-style="surface" x="12" y="142" width="156" height="56" rx="7"/>
+    <text data-style="label" x="90" y="163" text-anchor="middle" font-size="16">elif nota &gt;= 11</text>
   </g>
-  <g data-part="a-aprobada">
-    <line data-style="connector" x1="197" y1="208" x2="227" y2="208" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="225,203 225,213 234,208"/>
-    <text data-style="caption" x="213" y="198" text-anchor="middle" font-size="16">Sí</text>
+  <g data-part="a-aprobada" data-hidden="true">
+    <line data-style="connector" x1="168" y1="170" x2="201" y2="170" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="198,166 198,174 205,170"/>
   </g>
-  <g data-part="aprobada">
-    <rect data-style="surface" x="234" y="187" width="96" height="42" rx="9" stroke-width="2"/>
-    <text data-style="label" x="282" y="214" text-anchor="middle" font-size="18">aprobado</text>
+  <g data-part="aprobada" data-hidden="true">
+    <rect data-style="surface" x="205" y="146" width="123" height="48" rx="7"/>
+    <text data-style="label" x="266" y="175" text-anchor="middle" font-size="13">nivel = "aprobado"</text>
   </g>
-  <g data-part="a-baja">
-    <line data-style="connector" x1="106" y1="243" x2="106" y2="268" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="101,266 111,266 106,275"/>
-    <text data-style="caption" x="121" y="263" font-size="16">No</text>
+  <g data-part="a-baja" data-hidden="true">
+    <line data-style="connector" x1="90" y1="198" x2="90" y2="220" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="86,217 94,217 90,224"/>
   </g>
   <g data-part="baja">
-    <rect data-style="surface" x="36" y="275" width="140" height="40" rx="9" stroke-width="2"/>
-    <text data-style="label" x="106" y="301" text-anchor="middle" font-size="18">practicar</text>
+    <rect data-style="surface" x="12" y="224" width="156" height="56" rx="7"/>
+    <text data-style="label" x="90" y="245" text-anchor="middle" font-size="16">else</text>
+  </g>
+  <g data-part="a-practicar" data-hidden="true">
+    <line data-style="connector" x1="168" y1="252" x2="201" y2="252" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="198,248 198,256 205,252"/>
+  </g>
+  <g data-part="practicar" data-hidden="true">
+    <rect data-style="surface" x="205" y="228" width="123" height="48" rx="7"/>
+    <text data-style="label" x="266" y="257" text-anchor="middle" font-size="13">nivel = "practicar"</text>
+  </g>
+  <g data-part="primera-si" data-hidden="true">
+    <text data-style="caption" x="90" y="102" text-anchor="middle" font-size="15">True</text>
+  </g>
+  <g data-part="primera-no" data-hidden="true">
+    <text data-style="caption" x="90" y="102" text-anchor="middle" font-size="15">False</text>
+  </g>
+  <g data-part="segunda-si" data-hidden="true">
+    <text data-style="caption" x="90" y="184" text-anchor="middle" font-size="15">True</text>
+  </g>
+  <g data-part="segunda-no" data-hidden="true">
+    <text data-style="caption" x="90" y="184" text-anchor="middle" font-size="15">False</text>
+  </g>
+  <g data-part="segunda-omitida" data-hidden="true">
+    <text data-style="caption" x="90" y="184" text-anchor="middle" font-size="15">No se evalúa</text>
+  </g>
+  <g data-part="baja-omitida" data-hidden="true">
+    <text data-style="caption" x="90" y="266" text-anchor="middle" font-size="15">No se ejecuta</text>
+  </g>
+  <g data-part="baja-elegida" data-hidden="true">
+    <text data-style="caption" x="90" y="266" text-anchor="middle" font-size="15">Caso restante</text>
+  </g>
+  <g data-part="imprimir" data-hidden="true">
+    <rect data-style="surface" x="12" y="296" width="316" height="40" rx="7"/>
+    <text data-style="label" x="170" y="322" text-anchor="middle" font-size="15">Fuera de la cadena: print(nivel)</text>
   </g>
 </svg>

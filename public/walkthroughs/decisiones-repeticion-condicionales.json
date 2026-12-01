@@ -12,36 +12,57 @@
       "steps": [
         {
           "line": 1,
-          "explanation": "La nota coincide con el umbral alto.",
+          "explanation": "Python asigna 16 a nota.",
+          "show": [
+            "nota-16"
+          ],
           "highlight": [
-            "entrada"
+            "nota-16"
           ]
         },
         {
           "line": 2,
-          "explanation": "El if incluye exactamente 16.",
+          "explanation": "16 >= 16 da True.",
+          "show": [
+            "nota-16",
+            "a-primera",
+            "primera-si"
+          ],
           "highlight": [
             "primera"
-          ],
-          "animate": [
-            "a-primera"
           ]
         },
         {
           "line": 3,
-          "explanation": "La primera rama se cumple. Python pasa de largo las demás.",
+          "explanation": "Python asigna \"alto\" a nivel. No evalúa la condición del elif ni ejecuta else.",
+          "show": [
+            "nota-16",
+            "a-primera",
+            "primera-si",
+            "a-alta",
+            "alta",
+            "segunda-omitida",
+            "baja-omitida"
+          ],
           "highlight": [
             "alta"
-          ],
-          "animate": [
-            "a-alta"
           ]
         },
         {
           "line": 8,
-          "explanation": "Se muestra el nivel que guardó la rama if.",
+          "explanation": "Python sigue fuera de la cadena y print muestra el valor de nivel.",
+          "show": [
+            "nota-16",
+            "a-primera",
+            "primera-si",
+            "a-alta",
+            "alta",
+            "segunda-omitida",
+            "baja-omitida",
+            "imprimir"
+          ],
           "highlight": [
-            "alta"
+            "imprimir"
           ],
           "output": "alto"
         }
@@ -49,48 +70,85 @@
     },
     {
       "id": "nota-aprobada",
-      "label": "Nota 15",
+      "label": "Nota 11",
       "graphic": "decisiones",
       "steps": [
         {
           "line": 1,
-          "explanation": "La nota queda por debajo de 16.",
+          "explanation": "Python asigna 11 a nota.",
+          "show": [
+            "nota-11"
+          ],
           "highlight": [
-            "entrada"
+            "nota-11"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "11 >= 16 da False. Python no ejecuta el bloque de if.",
+          "show": [
+            "nota-11",
+            "a-primera",
+            "primera-no"
+          ],
+          "highlight": [
+            "primera"
           ]
         },
         {
           "line": 4,
-          "explanation": "El if dio falso y el elif sí se cumple.",
+          "explanation": "11 >= 11 da True.",
+          "show": [
+            "nota-11",
+            "a-primera",
+            "primera-no",
+            "a-segunda",
+            "segunda-si"
+          ],
           "highlight": [
             "segunda"
-          ],
-          "animate": [
-            "a-segunda"
           ]
         },
         {
           "line": 5,
-          "explanation": "La segunda rama guarda el nivel aprobado.",
+          "explanation": "Python asigna \"aprobado\" a nivel y no ejecuta else.",
+          "show": [
+            "nota-11",
+            "a-primera",
+            "primera-no",
+            "a-segunda",
+            "segunda-si",
+            "a-aprobada",
+            "aprobada",
+            "baja-omitida"
+          ],
           "highlight": [
             "aprobada"
-          ],
-          "animate": [
-            "a-aprobada"
           ]
         },
         {
           "line": 8,
-          "explanation": "Se muestra lo guardado por elif.",
+          "explanation": "Python sigue fuera de la cadena y print muestra el valor de nivel.",
+          "show": [
+            "nota-11",
+            "a-primera",
+            "primera-no",
+            "a-segunda",
+            "segunda-si",
+            "a-aprobada",
+            "aprobada",
+            "baja-omitida",
+            "imprimir"
+          ],
           "highlight": [
-            "aprobada"
+            "imprimir"
           ],
           "output": "aprobado"
         }
       ],
       "replacement": {
         "line": 1,
-        "code": "nota = 15"
+        "code": "nota = 11"
       }
     },
     {
@@ -100,36 +158,91 @@
       "steps": [
         {
           "line": 1,
-          "explanation": "Diez está por debajo de ambos cortes.",
+          "explanation": "Python asigna 10 a nota.",
+          "show": [
+            "nota-10"
+          ],
           "highlight": [
-            "entrada"
+            "nota-10"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "10 >= 16 da False. Python no ejecuta el bloque de if.",
+          "show": [
+            "nota-10",
+            "a-primera",
+            "primera-no"
+          ],
+          "highlight": [
+            "primera"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "10 >= 11 da False. Python tampoco ejecuta el bloque de elif.",
+          "show": [
+            "nota-10",
+            "a-primera",
+            "primera-no",
+            "a-segunda",
+            "segunda-no"
+          ],
+          "highlight": [
+            "segunda"
           ]
         },
         {
           "line": 6,
-          "explanation": "Python llega a else después de probar las otras ramas.",
-          "highlight": [
-            "segunda"
+          "explanation": "Las dos condiciones dieron False. Python entra en else sin evaluar otra condición.",
+          "show": [
+            "nota-10",
+            "a-primera",
+            "primera-no",
+            "a-segunda",
+            "segunda-no",
+            "a-baja",
+            "baja-elegida"
           ],
-          "animate": [
-            "a-segunda"
+          "highlight": [
+            "baja"
           ]
         },
         {
           "line": 7,
-          "explanation": "Esta rama cubre las notas menores que 11.",
-          "highlight": [
-            "baja"
+          "explanation": "El bloque de else asigna \"practicar\" a nivel.",
+          "show": [
+            "nota-10",
+            "a-primera",
+            "primera-no",
+            "a-segunda",
+            "segunda-no",
+            "a-baja",
+            "baja-elegida",
+            "a-practicar",
+            "practicar"
           ],
-          "animate": [
-            "a-baja"
+          "highlight": [
+            "practicar"
           ]
         },
         {
           "line": 8,
-          "explanation": "El programa muestra el texto del caso restante.",
+          "explanation": "Python sigue fuera de la cadena y print muestra el valor de nivel.",
+          "show": [
+            "nota-10",
+            "a-primera",
+            "primera-no",
+            "a-segunda",
+            "segunda-no",
+            "a-baja",
+            "baja-elegida",
+            "a-practicar",
+            "practicar",
+            "imprimir"
+          ],
           "highlight": [
-            "baja"
+            "imprimir"
           ],
           "output": "practicar"
         }
