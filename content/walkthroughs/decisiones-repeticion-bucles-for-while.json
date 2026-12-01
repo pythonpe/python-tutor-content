@@ -7,70 +7,179 @@
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
+      "label": "Rango de 1 a 3",
       "graphic": "ejemplo",
       "steps": [
         {
           "line": 1,
-          "explanation": "range(1, 4) produce tres valores. El límite 4 queda fuera.",
+          "explanation": "range(1, 4) da 1, 2 y 3. El límite 4 queda fuera.",
           "show": [
-            "paso-1"
+            "rango"
           ],
           "highlight": [
-            "paso-1"
+            "inicio"
+          ]
+        },
+        {
+          "line": 1,
+          "explanation": "Python pide el primer valor del rango. Hay un valor disponible: 1.",
+          "show": [
+            "rango",
+            "a-condicion"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-condicion"
+          ]
+        },
+        {
+          "line": 1,
+          "explanation": "El siguiente valor es 1. Python lo asigna a paso.",
+          "show": [
+            "paso-1",
+            "a-cuerpo"
+          ],
+          "highlight": [
+            "primera"
+          ],
+          "animate": [
+            "a-cuerpo"
           ]
         },
         {
           "line": 2,
-          "explanation": "La variable paso recibe el primer valor y print muestra 1.",
+          "explanation": "Python ejecuta el mismo print(paso) y añade 1 a la salida.",
           "show": [
             "paso-1",
-            "paso-2",
-            "enlace-2"
+            "a-segunda"
           ],
           "highlight": [
-            "paso-2"
+            "segunda"
           ],
           "animate": [
-            "enlace-2"
+            "a-segunda"
+          ],
+          "output": "1"
+        },
+        {
+          "line": 1,
+          "explanation": "Python vuelve al encabezado para pedir el siguiente valor.",
+          "show": [
+            "retorno-1",
+            "a-retorno"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-retorno"
+          ],
+          "output": "1"
+        },
+        {
+          "line": 1,
+          "explanation": "El siguiente valor es 2. Python lo asigna a paso.",
+          "show": [
+            "paso-2",
+            "a-cuerpo"
+          ],
+          "highlight": [
+            "primera"
+          ],
+          "animate": [
+            "a-cuerpo"
           ],
           "output": "1"
         },
         {
           "line": 2,
-          "explanation": "La variable recibe 2 y la salida conserva el 1.",
+          "explanation": "Python ejecuta el mismo print(paso) y añade 2 a la salida.",
           "show": [
-            "paso-1",
             "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "a-segunda"
           ],
           "highlight": [
-            "paso-3"
+            "segunda"
           ],
           "animate": [
-            "enlace-3"
+            "a-segunda"
+          ],
+          "output": "1\n2"
+        },
+        {
+          "line": 1,
+          "explanation": "Python vuelve al encabezado para pedir el siguiente valor.",
+          "show": [
+            "retorno-2",
+            "a-retorno"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-retorno"
+          ],
+          "output": "1\n2"
+        },
+        {
+          "line": 1,
+          "explanation": "El siguiente valor es 3. Python lo asigna a paso.",
+          "show": [
+            "paso-3",
+            "a-cuerpo"
+          ],
+          "highlight": [
+            "primera"
+          ],
+          "animate": [
+            "a-cuerpo"
           ],
           "output": "1\n2"
         },
         {
           "line": 2,
-          "explanation": "Se muestra 3. El rango ya no tiene valores pendientes.",
+          "explanation": "Python ejecuta el mismo print(paso) y añade 3 a la salida.",
           "show": [
-            "paso-1",
-            "paso-2",
             "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "a-segunda"
           ],
           "highlight": [
-            "paso-4"
+            "segunda"
           ],
           "animate": [
-            "enlace-4"
+            "a-segunda"
+          ],
+          "output": "1\n2\n3"
+        },
+        {
+          "line": 1,
+          "explanation": "Python vuelve al encabezado para pedir el siguiente valor.",
+          "show": [
+            "retorno-3",
+            "a-retorno"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-retorno"
+          ],
+          "output": "1\n2\n3"
+        },
+        {
+          "line": 1,
+          "explanation": "Ya no quedan valores. Python sale del bucle sin ejecutar print otra vez.",
+          "show": [
+            "agotado",
+            "a-salida"
+          ],
+          "highlight": [
+            "salida"
+          ],
+          "animate": [
+            "a-salida"
           ],
           "output": "1\n2\n3"
         }

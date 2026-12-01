@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 433">
+  <title>Repetir mientras se cumpla una condición</title>
+  <desc>El diagrama completo muestra el cuerpo, la flecha de retorno y la salida del bucle. La flecha negra más gruesa marca el tramo activo.</desc>
+  <g data-part="base-a-condicion">
+    <path d="M135.35 51H136.65V74H135.35ZM140 74L136 81L132 74Z"/>
+  </g>
+  <g data-part="base-a-cuerpo">
+    <path d="M135.35 159H136.65V185H135.35ZM140 185L136 192L132 185Z"/>
+  </g>
+  <g data-part="base-a-segunda">
+    <path d="M135.35 238H136.65V259H135.35ZM140 259L136 266L132 259Z"/>
+  </g>
+  <g data-part="base-a-retorno">
+    <path d="M135.35 312H136.65V347H135.35ZM22 346.35H136.65V347.65H22ZM21.35 120H22.65V347.65H21.35ZM21.35 119.35H31V120.65H21.35ZM31 116L38 120L31 124Z"/>
+  </g>
+  <g data-part="base-a-salida">
+    <path d="M234 119.35H300V120.65H234ZM299.35 119.35H300.65V185H299.35ZM304 185L300 192L296 185Z"/>
+  </g>
+  <g data-part="a-condicion" data-hidden="true">
+    <path d="M134.5 51H137.5V74H134.5ZM140 74L136 81L132 74Z"/>
+  </g>
+  <g data-part="a-cuerpo" data-hidden="true">
+    <path d="M134.5 159H137.5V185H134.5ZM140 185L136 192L132 185Z"/>
+  </g>
+  <g data-part="a-segunda" data-hidden="true">
+    <path d="M134.5 238H137.5V259H134.5ZM140 259L136 266L132 259Z"/>
+  </g>
+  <g data-part="a-retorno" data-hidden="true">
+    <path d="M134.5 312H137.5V347H134.5ZM22 345.5H137.5V348.5H22ZM20.5 120H23.5V348.5H20.5ZM20.5 118.5H31V121.5H20.5ZM31 116L38 120L31 124Z"/>
+  </g>
+  <g data-part="a-salida" data-hidden="true">
+    <path d="M234 118.5H300V121.5H234ZM298.5 118.5H301.5V185H298.5ZM304 185L300 192L296 185Z"/>
+  </g>
+  <g data-part="inicio-3" data-hidden="true">
+    <rect data-style="surface" x="56" y="11" width="160" height="40" rx="16"/>
+    <text data-style="label" x="136" y="37" text-anchor="middle" font-size="15">intentos = 3</text>
+  </g>
+  <g data-part="inicio-0" data-hidden="true">
+    <rect data-style="surface" x="56" y="11" width="160" height="40" rx="16"/>
+    <text data-style="label" x="136" y="37" text-anchor="middle" font-size="15">intentos = 0</text>
+  </g>
+  <g data-part="condicion">
+    <polygon data-style="surface" points="136,81 234,120 136,159 38,120"/>
+    <text data-style="label" x="136" y="125" text-anchor="middle" font-size="15">¿intentos &gt; 0?</text>
+  </g>
+  <g data-part="primera">
+    <rect data-style="surface" x="52" y="192" width="168" height="46" rx="7"/>
+    <text data-style="label" x="136" y="212" text-anchor="middle" font-size="14">print(intentos)</text>
+  </g>
+  <g data-part="segunda">
+    <rect data-style="surface" x="52" y="266" width="168" height="46" rx="7"/>
+    <text data-style="label" x="136" y="286" text-anchor="middle" font-size="14">Restar 1 a intentos</text>
+    <text data-style="caption" x="136" y="303" text-anchor="middle" font-size="12">intentos = intentos - 1</text>
+  </g>
+  <g data-part="salida">
+    <polygon data-style="surface" points="255,192 357,192 345,238 243,238"/>
+    <text data-style="label" x="300" y="211" text-anchor="middle" font-size="12">Fuera del bucle</text>
+    <text data-style="label" x="300" y="228" text-anchor="middle" font-size="13">print("Listo")</text>
+  </g>
+  <g data-part="etiquetas">
+    <text data-style="caption" x="154" y="182" text-anchor="middle" font-size="13">Sí</text>
+    <text data-style="caption" x="263" y="112" text-anchor="middle" font-size="13">No</text>
+    <text data-style="caption" x="136" y="370" text-anchor="middle" font-size="13">Volver a comprobar</text>
+  </g>
+  <g data-part="estado">
+    <rect data-style="surface" x="25" y="383" width="310" height="40" rx="7"/>
+  </g>
+  <g data-part="valor-0" data-hidden="true">
+    <text data-style="label" x="180" y="408" text-anchor="middle" font-size="14">intentos = 0</text>
+  </g>
+  <g data-part="prueba-0" data-hidden="true">
+    <text data-style="label" x="180" y="408" text-anchor="middle" font-size="14">0 &gt; 0 → False</text>
+  </g>
+  <g data-part="valor-1" data-hidden="true">
+    <text data-style="label" x="180" y="408" text-anchor="middle" font-size="14">intentos = 1</text>
+  </g>
+  <g data-part="prueba-1" data-hidden="true">
+    <text data-style="label" x="180" y="408" text-anchor="middle" font-size="14">1 &gt; 0 → True</text>
+  </g>
+  <g data-part="valor-2" data-hidden="true">
+    <text data-style="label" x="180" y="408" text-anchor="middle" font-size="14">intentos = 2</text>
+  </g>
+  <g data-part="prueba-2" data-hidden="true">
+    <text data-style="label" x="180" y="408" text-anchor="middle" font-size="14">2 &gt; 0 → True</text>
+  </g>
+  <g data-part="valor-3" data-hidden="true">
+    <text data-style="label" x="180" y="408" text-anchor="middle" font-size="14">intentos = 3</text>
+  </g>
+  <g data-part="prueba-3" data-hidden="true">
+    <text data-style="label" x="180" y="408" text-anchor="middle" font-size="14">3 &gt; 0 → True</text>
+  </g>
+</svg>

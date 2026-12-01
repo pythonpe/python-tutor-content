@@ -1,0 +1,255 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/decisiones-repeticion-bucles-for-while-cuenta-atras.svg"
+  },
+  "scenarios": [
+    {
+      "id": "intentos-3",
+      "label": "Empieza en 3",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Python asigna 3 a intentos.",
+          "show": [
+            "inicio-3",
+            "valor-3"
+          ],
+          "highlight": [
+            "inicio-3"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "3 > 0 da True; el bloque se ejecuta.",
+          "show": [
+            "inicio-3",
+            "prueba-3",
+            "a-condicion"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-condicion"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Python muestra 3.",
+          "show": [
+            "inicio-3",
+            "valor-3",
+            "a-cuerpo"
+          ],
+          "highlight": [
+            "primera"
+          ],
+          "animate": [
+            "a-cuerpo"
+          ],
+          "output": "3"
+        },
+        {
+          "line": 4,
+          "explanation": "Python resta 1. Ahora intentos vale 2.",
+          "show": [
+            "inicio-3",
+            "valor-2",
+            "a-segunda"
+          ],
+          "highlight": [
+            "segunda"
+          ],
+          "animate": [
+            "a-segunda"
+          ],
+          "output": "3"
+        },
+        {
+          "line": 2,
+          "explanation": "Python vuelve a la condición. 2 > 0 da True.",
+          "show": [
+            "inicio-3",
+            "prueba-2",
+            "a-retorno"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-retorno"
+          ],
+          "output": "3"
+        },
+        {
+          "line": 3,
+          "explanation": "Python muestra 2.",
+          "show": [
+            "inicio-3",
+            "valor-2",
+            "a-cuerpo"
+          ],
+          "highlight": [
+            "primera"
+          ],
+          "animate": [
+            "a-cuerpo"
+          ],
+          "output": "3\n2"
+        },
+        {
+          "line": 4,
+          "explanation": "Python resta 1. Ahora intentos vale 1.",
+          "show": [
+            "inicio-3",
+            "valor-1",
+            "a-segunda"
+          ],
+          "highlight": [
+            "segunda"
+          ],
+          "animate": [
+            "a-segunda"
+          ],
+          "output": "3\n2"
+        },
+        {
+          "line": 2,
+          "explanation": "Python vuelve a la condición. 1 > 0 da True.",
+          "show": [
+            "inicio-3",
+            "prueba-1",
+            "a-retorno"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-retorno"
+          ],
+          "output": "3\n2"
+        },
+        {
+          "line": 3,
+          "explanation": "Python muestra 1.",
+          "show": [
+            "inicio-3",
+            "valor-1",
+            "a-cuerpo"
+          ],
+          "highlight": [
+            "primera"
+          ],
+          "animate": [
+            "a-cuerpo"
+          ],
+          "output": "3\n2\n1"
+        },
+        {
+          "line": 4,
+          "explanation": "Python resta 1. Ahora intentos vale 0.",
+          "show": [
+            "inicio-3",
+            "valor-0",
+            "a-segunda"
+          ],
+          "highlight": [
+            "segunda"
+          ],
+          "animate": [
+            "a-segunda"
+          ],
+          "output": "3\n2\n1"
+        },
+        {
+          "line": 2,
+          "explanation": "Python vuelve a la condición. 0 > 0 da False.",
+          "show": [
+            "inicio-3",
+            "prueba-0",
+            "a-retorno"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-retorno"
+          ],
+          "output": "3\n2\n1"
+        },
+        {
+          "line": 5,
+          "explanation": "Python sale del bucle sin imprimir 0 y muestra Listo.",
+          "show": [
+            "inicio-3",
+            "prueba-0",
+            "a-salida"
+          ],
+          "highlight": [
+            "salida"
+          ],
+          "animate": [
+            "a-salida"
+          ],
+          "output": "3\n2\n1\nListo"
+        }
+      ]
+    },
+    {
+      "id": "intentos-0",
+      "label": "Empieza en 0",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Python asigna 0 a intentos.",
+          "show": [
+            "inicio-0",
+            "valor-0"
+          ],
+          "highlight": [
+            "inicio-0"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "0 > 0 da False; el bloque no se ejecuta.",
+          "show": [
+            "inicio-0",
+            "prueba-0",
+            "a-condicion"
+          ],
+          "highlight": [
+            "condicion"
+          ],
+          "animate": [
+            "a-condicion"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Python sale del bucle sin imprimir 0 y muestra Listo.",
+          "show": [
+            "inicio-0",
+            "prueba-0",
+            "a-salida"
+          ],
+          "highlight": [
+            "salida"
+          ],
+          "animate": [
+            "a-salida"
+          ],
+          "output": "Listo"
+        }
+      ],
+      "replacement": {
+        "line": 1,
+        "code": "intentos = 0"
+      }
+    }
+  ]
+}

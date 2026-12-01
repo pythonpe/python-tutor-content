@@ -28,24 +28,24 @@
   {
     "id": "bucles-for-while-rango",
     "title": "Los primeros pares",
-    "prompt": "Usa range() para guardar los pares de 2 a 10, incluidos ambos, en la lista pares.",
+    "prompt": "Usa for y range() para imprimir los pares de 2 a 10, incluidos ambos. Muestra un número por línea.",
     "type": "code",
-    "starter": "pares = []\n# Agrega los valores con un bucle",
-    "check": "pares == [2, 4, 6, 8, 10]",
+    "starter": "# Escribe el bucle aquí",
+    "check": "_output == \"2\\n4\\n6\\n8\\n10\"",
     "hints": [
       "range() acepta inicio, límite y salto.",
       "Usa un límite mayor que 10 y un salto de 2."
     ],
     "retry": "range() acepta inicio, límite y salto.",
-    "success": "Recorriste los cinco números pares."
+    "success": "Mostraste los cinco números pares en orden."
   },
   {
     "id": "bucles-for-while-cuenta-atras",
     "title": "Cuenta atrás",
-    "prompt": "Usa while para guardar 3, 2 y 1 en cuenta. Actualiza intentos después de agregar cada valor.",
+    "prompt": "Usa while para imprimir 3, 2 y 1, uno por línea. Resta 1 a intentos después de mostrar cada valor.",
     "type": "code",
-    "starter": "intentos = 3\ncuenta = []\n# Escribe el bucle",
-    "check": "cuenta == [3, 2, 1] and intentos == 0",
+    "starter": "intentos = 3\n# Escribe el bucle aquí",
+    "check": "_output == \"3\\n2\\n1\" and intentos == 0",
     "hints": [
       "Continúa mientras intentos sea mayor que cero.",
       "Resta 1 dentro del bloque en cada vuelta."
