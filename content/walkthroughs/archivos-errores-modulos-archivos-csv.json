@@ -1,0 +1,93 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/archivos-errores-modulos-archivos-csv.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 6,
+          "explanation": "La primera llamada a writerow() escribe el encabezado: item,monto.",
+          "show": [
+            "encabezado"
+          ],
+          "highlight": [
+            "encabezado"
+          ]
+        },
+        {
+          "line": 7,
+          "explanation": "La segunda llamada escribe la fila pan,7. Al acabar el bloque el archivo se cierra.",
+          "show": [
+            "tabla"
+          ],
+          "highlight": [
+            "tabla"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "DictReader prepara el lector. El encabezado se usará como nombres de columnas al recorrerlo.",
+          "show": [
+            "tabla"
+          ],
+          "highlight": [
+            "tabla"
+          ]
+        },
+        {
+          "line": 11,
+          "explanation": "En la primera vuelta, la fila pan,7 llega como diccionario: el valor de monto es la cadena \"7\".",
+          "show": [
+            "tabla",
+            "flecha-dict",
+            "diccionario"
+          ],
+          "highlight": [
+            "diccionario"
+          ],
+          "animate": [
+            "flecha-dict"
+          ]
+        },
+        {
+          "line": 12,
+          "explanation": "fila[\"monto\"] obtiene \"7\"; int() lo convierte al número 7 y lo guarda en monto.",
+          "show": [
+            "tabla",
+            "flecha-dict",
+            "diccionario",
+            "flecha-int",
+            "numero"
+          ],
+          "highlight": [
+            "numero"
+          ],
+          "animate": [
+            "flecha-int"
+          ]
+        },
+        {
+          "line": 13,
+          "explanation": "print() muestra el número 7.",
+          "show": [
+            "tabla",
+            "flecha-dict",
+            "diccionario",
+            "flecha-int",
+            "numero"
+          ],
+          "highlight": [
+            "numero"
+          ],
+          "output": "7"
+        }
+      ]
+    }
+  ]
+}

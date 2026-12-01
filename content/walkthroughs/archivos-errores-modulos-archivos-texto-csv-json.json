@@ -11,66 +11,85 @@
       "graphic": "ejemplo",
       "steps": [
         {
+          "line": 2,
+          "explanation": "El modo \"w\" deja el archivo vacío. Si no existía, lo crea.",
+          "show": [
+            "vacio"
+          ],
+          "highlight": [
+            "vacio"
+          ]
+        },
+        {
           "line": 3,
-          "explanation": "Se abre un archivo virtual para guardar el resultado.",
+          "explanation": "write() guarda el texto en el archivo; todavía no hay salida en la consola.",
           "show": [
-            "paso-1"
+            "escrito"
           ],
           "highlight": [
-            "paso-1"
+            "escrito"
           ]
         },
         {
-          "line": 4,
-          "explanation": "json.dump escribe la estructura como texto JSON.",
+          "line": 3,
+          "explanation": "Al terminar el bloque, with cierra el archivo. El texto queda guardado.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "cerrado"
           ],
           "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
+            "cerrado"
           ]
         },
         {
-          "line": 7,
-          "explanation": "json.load reconstruye el diccionario desde el archivo.",
+          "line": 5,
+          "explanation": "El modo \"r\" vuelve a abrir el mismo archivo sin borrar el contenido.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "lectura"
           ],
           "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
+            "lectura"
           ]
         },
         {
-          "line": 9,
-          "explanation": "Python accede a la clave nota del objeto recuperado.",
+          "line": 6,
+          "explanation": "read() devuelve una cadena y la asignación guarda su valor en mensaje.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "lectura",
+            "flecha-leer",
+            "variable"
           ],
           "highlight": [
-            "paso-4"
+            "variable"
           ],
           "animate": [
-            "enlace-4"
+            "flecha-leer"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Al salir del segundo bloque, el archivo se cierra. mensaje conserva la cadena.",
+          "show": [
+            "cierre-final",
+            "flecha-leer",
+            "variable"
           ],
-          "output": "17"
+          "highlight": [
+            "cierre-final"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "print() muestra el valor de mensaje.",
+          "show": [
+            "cierre-final",
+            "flecha-leer",
+            "variable",
+            "consola"
+          ],
+          "highlight": [
+            "consola"
+          ],
+          "output": "Traer cartón"
         }
       ]
     }

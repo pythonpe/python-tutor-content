@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 313">
+  <title>Un diccionario guardado como JSON</title>
+  <desc>El texto del archivo usa false. Al recuperar el diccionario, Python vuelve a tener False.</desc>
+  <g data-part="original" data-hidden="true">
+    <rect data-style="surface" x="15" y="6" width="310" height="73" rx="7"/>
+    <text data-style="caption" x="170" y="27" text-anchor="middle" font-size="14">Diccionario en Python: proyecto</text>
+    <text data-style="label" x="170" y="47" text-anchor="middle" font-size="15">"materiales": ["cartón", "colores"]</text>
+    <text data-style="label" x="170" y="67" text-anchor="middle" font-size="15">"terminado": False</text>
+  </g>
+  <g data-part="flecha-dump" data-hidden="true">
+    <polygon points="168,82 172,82 172,103 176,103 170,110 164,103 168,103"/>
+  </g>
+  <g data-part="archivo" data-hidden="true">
+    <rect data-style="surface" x="15" y="112" width="310" height="73" rx="7"/>
+    <text data-style="caption" x="170" y="133" text-anchor="middle" font-size="14">Texto en proyecto.json</text>
+    <text data-style="label" x="170" y="153" text-anchor="middle" font-size="15">"materiales": ["cartón", "colores"]</text>
+    <text data-style="label" x="170" y="173" text-anchor="middle" font-size="15">"terminado": false</text>
+  </g>
+  <g data-part="flecha-load" data-hidden="true">
+    <polygon points="168,188 172,188 172,210 176,210 170,217 164,210 168,210"/>
+  </g>
+  <g data-part="copia" data-hidden="true">
+    <rect data-style="surface" x="15" y="219" width="310" height="73" rx="7"/>
+    <text data-style="caption" x="170" y="240" text-anchor="middle" font-size="14">Diccionario en Python: copia</text>
+    <text data-style="label" x="170" y="260" text-anchor="middle" font-size="15">"materiales": ["cartón", "colores"]</text>
+    <text data-style="label" x="170" y="280" text-anchor="middle" font-size="15">"terminado": False</text>
+  </g>
+</svg>

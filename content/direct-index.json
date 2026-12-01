@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": "direct-c2016a0cf09e6338",
+  "revision": "direct-ac6f5d90c6f53319",
   "learningPaths": [
     {
       "id": "python-basico",
@@ -173,11 +173,27 @@
       "topics": [
         {
           "id": "archivos-texto-csv-json",
-          "title": "Lectura y escritura de texto, CSV y JSON",
-          "summary": "Elige un formato y recupera los datos que guardaste.",
+          "title": "Archivos de texto",
+          "summary": "Guarda un mensaje y vuelve a leerlo.",
           "file": "topics/archivos-errores-modulos-archivos-texto-csv-json.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/archivos-errores-modulos-archivos-texto-csv-json.json"
+        },
+        {
+          "id": "archivos-csv",
+          "title": "Archivos CSV",
+          "summary": "Lee filas por el nombre de sus columnas.",
+          "file": "topics/archivos-errores-modulos-archivos-csv.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/archivos-errores-modulos-archivos-csv.json"
+        },
+        {
+          "id": "archivos-json",
+          "title": "Archivos JSON",
+          "summary": "Guarda y recupera datos con estructura.",
+          "file": "topics/archivos-errores-modulos-archivos-json.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/archivos-errores-modulos-archivos-json.json"
         },
         {
           "id": "validacion-excepciones",

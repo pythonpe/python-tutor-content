@@ -1,0 +1,28 @@
+[
+  {
+    "id": "archivos-texto-csv-json-json",
+    "title": "Datos con estructura",
+    "prompt": "¿Qué obtienes al leer JSON con json.load() si el archivo contiene {\"tareas\": [1, 2]}?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Un número entero."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Una sola cadena con llaves."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Un diccionario con una lista."
+      }
+    ],
+    "answerId": "opcion-3",
+    "hints": [
+      "Piensa en el tipo que corresponde a las llaves y al que corresponde a los corchetes."
+    ],
+    "retry": "Piensa en el tipo que corresponde a las llaves y al que corresponde a los corchetes.",
+    "explanation": "json.load decodifica el objeto como diccionario y el arreglo como lista."
+  }
+]

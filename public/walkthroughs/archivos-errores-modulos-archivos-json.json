@@ -1,0 +1,85 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/archivos-errores-modulos-archivos-json.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 4,
+          "explanation": "proyecto es un diccionario con una lista de materiales y el valor False.",
+          "show": [
+            "original"
+          ],
+          "highlight": [
+            "original"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "dump() escribe el diccionario como texto JSON en el archivo. En el texto, False se escribe false.",
+          "show": [
+            "original",
+            "flecha-dump",
+            "archivo"
+          ],
+          "highlight": [
+            "archivo"
+          ],
+          "animate": [
+            "flecha-dump"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "Se vuelve a abrir el mismo archivo, ahora en modo de lectura.",
+          "show": [
+            "original",
+            "flecha-dump",
+            "archivo"
+          ],
+          "highlight": [
+            "archivo"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "load() devuelve un diccionario. La lista vuelve a ser una lista de Python y false vuelve a ser False.",
+          "show": [
+            "original",
+            "flecha-dump",
+            "archivo",
+            "flecha-load",
+            "copia"
+          ],
+          "highlight": [
+            "copia"
+          ],
+          "animate": [
+            "flecha-load"
+          ]
+        },
+        {
+          "line": 11,
+          "explanation": "Se toma el primer material de la lista y print() muestra cartón.",
+          "show": [
+            "original",
+            "flecha-dump",
+            "archivo",
+            "flecha-load",
+            "copia"
+          ],
+          "highlight": [
+            "copia"
+          ],
+          "output": "cartón"
+        }
+      ]
+    }
+  ]
+}

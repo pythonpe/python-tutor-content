@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300">
+  <title>Del encabezado CSV a un número</title>
+  <desc>El encabezado da nombre a los campos. La columna monto se lee como cadena y se convierte con int.</desc>
+  <g data-part="encabezado" data-hidden="true">
+    <rect data-style="surface" x="15" y="7" width="310" height="53" rx="7"/>
+    <text data-style="caption" x="170" y="28" text-anchor="middle" font-size="14">Texto en compras.csv</text>
+    <text data-style="label" x="170" y="48" text-anchor="middle" font-size="15">item,monto</text>
+  </g>
+  <g data-part="tabla" data-hidden="true">
+    <rect data-style="surface" x="15" y="7" width="310" height="73" rx="7"/>
+    <text data-style="caption" x="170" y="28" text-anchor="middle" font-size="14">Texto en compras.csv</text>
+    <text data-style="label" x="170" y="48" text-anchor="middle" font-size="15">item,monto</text>
+    <text data-style="label" x="170" y="68" text-anchor="middle" font-size="15">pan,7</text>
+  </g>
+  <g data-part="flecha-dict" data-hidden="true">
+    <polygon points="168,84 172,84 172,100 176,100 170,107 164,100 168,100"/>
+  </g>
+  <g data-part="diccionario" data-hidden="true">
+    <rect data-style="surface" x="15" y="109" width="310" height="53" rx="7"/>
+    <text data-style="caption" x="170" y="130" text-anchor="middle" font-size="14">Fila en Python</text>
+    <text data-style="label" x="170" y="150" text-anchor="middle" font-size="15">{"item": "pan", "monto": "7"}</text>
+  </g>
+  <g data-part="flecha-int" data-hidden="true">
+    <polygon points="168,165 172,165 172,185 176,185 170,192 164,185 168,185"/>
+  </g>
+  <g data-part="numero" data-hidden="true">
+    <rect data-style="surface" x="15" y="194" width="310" height="53" rx="7"/>
+    <text data-style="caption" x="170" y="215" text-anchor="middle" font-size="14">Conversión con int()</text>
+    <text data-style="label" x="170" y="235" text-anchor="middle" font-size="15">"7" → 7</text>
+  </g>
+</svg>

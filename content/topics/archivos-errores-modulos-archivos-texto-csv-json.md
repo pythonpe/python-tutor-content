@@ -1,22 +1,24 @@
-# Lectura y escritura de texto, CSV y JSON
+# Archivos de texto
 
-Un archivo de texto puede guardar líneas simples. CSV organiza datos en filas y columnas. JSON conserva estructuras como listas y diccionarios. En el Tutor puedes practicar creando los archivos dentro del ejercicio.
+Quieres guardar un recordatorio para el próximo día de clase. Una cadena como `"Traer cartón"` es el mensaje que tienes ahora en el programa. Para guardar ese texto y volver a leerlo, necesitas un archivo.
 
-Usa with al abrir un archivo y especifica UTF-8 para manejar tildes. csv.DictReader interpreta las filas según el encabezado. Con json puedes pasar de datos de Python a texto y recuperarlos después.
+`open()` abre el archivo indicado por la ruta. El modo `"w"` abre para escribir: crea el archivo si no existe o lo vacía si ya existe. El modo `"r"` abre para leer y necesita que el archivo exista. Usa `encoding="utf-8"` al escribir y al leer para que se interpreten igual caracteres como `ó`.
+
+En `with open(...) as archivo:`, `archivo` es el nombre que usas para trabajar con el archivo abierto. Al salir de las líneas con sangría del bloque `with`, Python cierra el archivo automáticamente; no lo borra.
 
 ```python
-import json
+ruta = "/tmp/tutor-recordatorio.txt"
+with open(ruta, "w", encoding="utf-8") as archivo:
+    archivo.write("Traer cartón")
 
-with open("/tmp/tutor-demo-nota.json", "w", encoding="utf-8") as archivo:
-    json.dump({"nota": 17}, archivo)
+with open(ruta, "r", encoding="utf-8") as archivo:
+    mensaje = archivo.read()
 
-with open("/tmp/tutor-demo-nota.json", encoding="utf-8") as archivo:
-    datos = json.load(archivo)
-
-print(datos["nota"])
+print(mensaje)
 ```
 
 [Recorrido paso a paso](../walkthroughs/archivos-errores-modulos-archivos-texto-csv-json.json)
 
-> [!TIP]
-> Separa cada ejemplo en dos partes. Primero guarda el archivo y luego comprueba que puedes leer los mismos datos.
+`archivo.write()` guarda la cadena en el archivo. Luego abrimos la misma ruta en modo `"r"`: `archivo.read()` devuelve el texto como una cadena y la asignación lo guarda en `mensaje`. `print(mensaje)` muestra `Traer cartón`, no el nombre del archivo.
+
+En el Tutor, `/tmp/tutor-recordatorio.txt` está en el sistema de archivos virtual de Python, no en la carpeta de descargas de tu equipo. El ejemplo escribe y lee en la misma ejecución.

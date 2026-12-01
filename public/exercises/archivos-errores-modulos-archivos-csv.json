@@ -1,0 +1,16 @@
+[
+  {
+    "id": "archivos-texto-csv-json-columnas",
+    "title": "Sumar una columna CSV",
+    "prompt": "Completa sumar_montos(texto_csv) para leer la columna monto y devolver la suma de sus enteros.",
+    "type": "code",
+    "starter": "import csv\nimport io\n\ndef sumar_montos(texto_csv):\n    return 0",
+    "check": "sumar_montos('monto\\n4\\n9\\n') == 13 and sumar_montos('monto\\n') == 0 and sumar_montos('item,monto\\npan,7\\n') == 7",
+    "hints": [
+      "Usa io.StringIO(texto_csv) como entrada de csv.DictReader(). La primera línea contiene los nombres de las columnas.",
+      "Cada monto llega como texto. Usa int() antes de sumarlo. Si no hay filas de datos, devuelve 0."
+    ],
+    "retry": "Usa io.StringIO(texto_csv) como entrada de csv.DictReader(). La primera línea contiene los nombres de las columnas.",
+    "success": "La función suma la columna aunque el CSV tenga otras columnas."
+  }
+]
