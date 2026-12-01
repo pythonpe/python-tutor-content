@@ -69,15 +69,15 @@
   {
     "id": "acumuladores-control-primera",
     "title": "Primer número negativo",
-    "prompt": "Escribe primer_negativo(numeros) para devolver el primer número negativo, o None si no hay ninguno.",
+    "prompt": "Recorre numeros y guarda en primero el primer número negativo. Sal del bucle con break en cuanto lo encuentres. Si no hay negativos, primero debe conservar None.",
     "type": "code",
-    "starter": "def primer_negativo(numeros):\n    return None",
-    "check": "primer_negativo([5, -2, -9]) == -2 and primer_negativo([-1]) == -1 and primer_negativo([0, 3]) is None and primer_negativo([]) is None",
+    "starter": "numeros = [5, -2, -9]\nprimero = None\n# Escribe el bucle aquí",
+    "check": "primero == -2",
     "hints": [
-      "En cuanto encuentres el primero, puedes salir de la función con return.",
-      "Devuelve None después del bucle si nunca encontraste un negativo."
+      "Cuando numero < 0, guarda numero en primero antes de ejecutar break.",
+      "Predice qué queda en primero con numeros = [0, 3]. Pruébalo y vuelve a la lista inicial para comprobar tu solución."
     ],
-    "retry": "En cuanto encuentres el primero, puedes salir de la función con return.",
-    "success": "Encontraste la primera coincidencia y cubriste la lista vacía."
+    "retry": "Guarda el primer negativo y sal del bucle antes de llegar al siguiente.",
+    "success": "Encontraste -2 y no lo reemplazaste por -9."
   }
 ]

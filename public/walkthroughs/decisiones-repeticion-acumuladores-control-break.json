@@ -1,0 +1,125 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/decisiones-repeticion-acumuladores-control-break.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "break",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Python inicializa total en 0 una sola vez.",
+          "show": [
+            "estado-inicial"
+          ],
+          "highlight": [
+            "inicio"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "El for toma el primer importe: 4.",
+          "show": [
+            "estado-4-0",
+            "inicio-for"
+          ],
+          "highlight": [
+            "for"
+          ],
+          "animate": [
+            "inicio-for"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "4 == 0 da False. Se omite el bloque del if.",
+          "show": [
+            "estado-4-0",
+            "for-if"
+          ],
+          "highlight": [
+            "if"
+          ],
+          "animate": [
+            "for-if"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Python calcula 0 + 4 y guarda 4 en total.",
+          "show": [
+            "estado-4-4",
+            "if-suma"
+          ],
+          "highlight": [
+            "suma"
+          ],
+          "animate": [
+            "if-suma"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "El for toma el siguiente importe: 0. El total conserva el 4.",
+          "show": [
+            "estado-0-4",
+            "suma-for"
+          ],
+          "highlight": [
+            "for"
+          ],
+          "animate": [
+            "suma-for"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "0 == 0 da True. Esta vez Python entra en el bloque del if.",
+          "show": [
+            "estado-0-4",
+            "for-if"
+          ],
+          "highlight": [
+            "if"
+          ],
+          "animate": [
+            "for-if"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "break termina el bucle antes de la suma. El importe 3 no se procesa.",
+          "show": [
+            "estado-0-4",
+            "if-salto"
+          ],
+          "highlight": [
+            "salto"
+          ],
+          "animate": [
+            "if-salto"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Python continúa fuera del bucle y print muestra 4.",
+          "show": [
+            "estado-0-4",
+            "salto-destino"
+          ],
+          "highlight": [
+            "imprimir"
+          ],
+          "animate": [
+            "salto-destino"
+          ],
+          "output": "4"
+        }
+      ]
+    }
+  ]
+}

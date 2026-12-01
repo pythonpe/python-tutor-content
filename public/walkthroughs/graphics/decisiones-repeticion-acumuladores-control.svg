@@ -1,36 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Acumuladores, break y continue</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Inicializar el acumulador</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">total = 0</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 488">
+  <title>Sumar importes con continue</title>
+  <desc>El diagrama completo muestra cómo continue omite la suma y vuelve al for.</desc>
+  <g data-part="base-inicio-for">
+    <path d="M119.375 50H120.625V68H119.375ZM124 68L120 75L116 68Z"/>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="base-for-if">
+    <path d="M119.375 132H120.625V153H119.375ZM124 153L120 160L116 153Z"/>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Sumar el primer importe</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">total = 4</text>
+  <g data-part="base-for-salida">
+    <path d="M213 102.375H343V103.625H213ZM342.375 102.375H343.625V352H342.375ZM307 351.375H343.625V352.625H307ZM306.375 351.375H307.625V367H306.375ZM311 367L307 374L303 367Z"/>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="base-if-salto">
+    <path d="M209 193.375H234V194.625H209ZM234 190L241 194L234 198Z"/>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Saltar el importe cero</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">total = 4</text>
+  <g data-part="base-if-suma">
+    <path d="M119.375 228H120.625V247H119.375ZM124 247L120 254L116 247Z"/>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="base-suma-for">
+    <path d="M119.375 300H120.625V329H119.375ZM16 328.375H120.625V329.625H16ZM15.375 103H16.625V329.625H15.375ZM15.375 102.375H20V103.625H15.375ZM20 99L27 103L20 107Z"/>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Mostrar la suma final</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">4 + 3 = 7</text>
+  <g data-part="base-salto-destino">
+    <path d="M281.375 217H282.625V329H281.375ZM120 328.375H282.625V329.625H120Z"/>
+  </g>
+  <g data-part="inicio-for" data-hidden="true">
+    <path d="M118.5 50H121.5V68H118.5ZM124 68L120 75L116 68Z"/>
+  </g>
+  <g data-part="for-if" data-hidden="true">
+    <path d="M118.5 132H121.5V153H118.5ZM124 153L120 160L116 153Z"/>
+  </g>
+  <g data-part="for-salida" data-hidden="true">
+    <path d="M213 101.5H343V104.5H213ZM341.5 101.5H344.5V352H341.5ZM307 350.5H344.5V353.5H307ZM305.5 350.5H308.5V367H305.5ZM311 367L307 374L303 367Z"/>
+  </g>
+  <g data-part="if-salto" data-hidden="true">
+    <path d="M209 192.5H234V195.5H209ZM234 190L241 194L234 198Z"/>
+  </g>
+  <g data-part="if-suma" data-hidden="true">
+    <path d="M118.5 228H121.5V247H118.5ZM124 247L120 254L116 247Z"/>
+  </g>
+  <g data-part="suma-for" data-hidden="true">
+    <path d="M118.5 300H121.5V329H118.5ZM16 327.5H121.5V330.5H16ZM14.5 103H17.5V330.5H14.5ZM14.5 101.5H20V104.5H14.5ZM20 99L27 103L20 107Z"/>
+  </g>
+  <g data-part="salto-destino" data-hidden="true">
+    <path d="M280.5 217H283.5V329H280.5ZM16 327.5H283.5V330.5H16ZM14.5 103H17.5V330.5H14.5ZM14.5 101.5H20V104.5H14.5ZM20 99L27 103L20 107Z"/>
+  </g>
+  <g data-part="inicio">
+    <rect data-style="surface" x="48" y="10" width="144" height="40" rx="16"/>
+    <text data-style="label" x="120" y="35" text-anchor="middle" font-size="15">total = 0</text>
+  </g>
+  <g data-part="for">
+    <polygon data-style="surface" points="120,75 213,103 120,132 27,103"/>
+    <text data-style="label" x="120" y="108" text-anchor="middle" font-size="14">¿Hay otro importe?</text>
+  </g>
+  <g data-part="if">
+    <polygon data-style="surface" points="120,160 209,194 120,228 31,194"/>
+    <text data-style="label" x="120" y="199" text-anchor="middle" font-size="14">¿importe == 0?</text>
+  </g>
+  <g data-part="salto">
+    <rect data-style="surface" x="241" y="171" width="82" height="46" rx="7"/>
+    <text data-style="label" x="282" y="199" text-anchor="middle" font-size="14">continue</text>
+  </g>
+  <g data-part="suma">
+    <rect data-style="surface" x="44" y="254" width="152" height="46" rx="7"/>
+    <text data-style="label" x="120" y="283" text-anchor="middle" font-size="14">total += importe</text>
+  </g>
+  <g data-part="imprimir">
+    <polygon data-style="surface" points="238,374 343,374 333,416 228,416"/>
+    <text data-style="label" x="285" y="400" text-anchor="middle" font-size="14">print(total)</text>
+  </g>
+  <g data-part="etiquetas">
+    <text data-style="caption" x="140" y="152" text-anchor="middle" font-size="12">Sí</text>
+    <text data-style="caption" x="240" y="95" text-anchor="middle" font-size="12">No</text>
+    <text data-style="caption" x="225" y="186" text-anchor="middle" font-size="12">Sí</text>
+    <text data-style="caption" x="140" y="248" text-anchor="middle" font-size="12">No</text>
+    <text data-style="caption" x="80" y="349" text-anchor="middle" font-size="12">Siguiente vuelta</text>
+    <text data-style="caption" x="285" y="431" text-anchor="middle" font-size="12">Fuera del bucle</text>
+  </g>
+  <g data-part="estado">
+    <rect data-style="surface" x="25" y="438" width="310" height="38" rx="7"/>
+  </g>
+  <g data-part="estado-inicial" data-hidden="true">
+    <text data-style="label" x="180" y="462" text-anchor="middle" font-size="14">importe: aún sin valor · total = 0</text>
+  </g>
+  <g data-part="estado-agotado" data-hidden="true">
+    <text data-style="label" x="180" y="462" text-anchor="middle" font-size="14">No quedan importes · total = 7</text>
+  </g>
+  <g data-part="estado-4-0" data-hidden="true">
+    <text data-style="label" x="180" y="462" text-anchor="middle" font-size="14">importe = 4 · total = 0</text>
+  </g>
+  <g data-part="estado-4-4" data-hidden="true">
+    <text data-style="label" x="180" y="462" text-anchor="middle" font-size="14">importe = 4 · total = 4</text>
+  </g>
+  <g data-part="estado-0-4" data-hidden="true">
+    <text data-style="label" x="180" y="462" text-anchor="middle" font-size="14">importe = 0 · total = 4</text>
+  </g>
+  <g data-part="estado-3-4" data-hidden="true">
+    <text data-style="label" x="180" y="462" text-anchor="middle" font-size="14">importe = 3 · total = 4</text>
+  </g>
+  <g data-part="estado-3-7" data-hidden="true">
+    <text data-style="label" x="180" y="462" text-anchor="middle" font-size="14">importe = 3 · total = 7</text>
   </g>
 </svg>

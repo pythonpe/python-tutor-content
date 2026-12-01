@@ -7,68 +7,171 @@
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
+      "label": "continue",
       "graphic": "ejemplo",
       "steps": [
         {
           "line": 1,
-          "explanation": "Se prepara el total una vez, antes de recorrer los datos.",
+          "explanation": "Python inicializa total en 0 una sola vez.",
           "show": [
-            "paso-1"
+            "estado-inicial"
           ],
           "highlight": [
-            "paso-1"
+            "inicio"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "El for toma el primer importe: 4.",
+          "show": [
+            "estado-4-0",
+            "inicio-for"
+          ],
+          "highlight": [
+            "for"
+          ],
+          "animate": [
+            "inicio-for"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "4 == 0 da False. Se omite el bloque del if.",
+          "show": [
+            "estado-4-0",
+            "for-if"
+          ],
+          "highlight": [
+            "if"
+          ],
+          "animate": [
+            "for-if"
           ]
         },
         {
           "line": 5,
-          "explanation": "El 4 pasa el filtro y se agrega al total.",
+          "explanation": "Python calcula 0 + 4 y guarda 4 en total.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "estado-4-4",
+            "if-suma"
           ],
           "highlight": [
-            "paso-2"
+            "suma"
           ],
           "animate": [
-            "enlace-2"
+            "if-suma"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "El for toma el siguiente importe: 0. El total conserva el 4.",
+          "show": [
+            "estado-0-4",
+            "suma-for"
+          ],
+          "highlight": [
+            "for"
+          ],
+          "animate": [
+            "suma-for"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "0 == 0 da True. Esta vez Python entra en el bloque del if.",
+          "show": [
+            "estado-0-4",
+            "for-if"
+          ],
+          "highlight": [
+            "if"
+          ],
+          "animate": [
+            "for-if"
           ]
         },
         {
           "line": 4,
-          "explanation": "continue omite la suma en esta vuelta y el total se mantiene.",
+          "explanation": "continue omite la suma de esta vuelta.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "estado-0-4",
+            "if-salto"
           ],
           "highlight": [
-            "paso-3"
+            "salto"
           ],
           "animate": [
-            "enlace-3"
+            "if-salto"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Python vuelve al for y toma 3. No sumó el 0.",
+          "show": [
+            "estado-3-4",
+            "salto-destino"
+          ],
+          "highlight": [
+            "for"
+          ],
+          "animate": [
+            "salto-destino"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "3 == 0 da False. Se omite el bloque del if.",
+          "show": [
+            "estado-3-4",
+            "for-if"
+          ],
+          "highlight": [
+            "if"
+          ],
+          "animate": [
+            "for-if"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Python calcula 4 + 3 y guarda 7 en total. Todavía no lo imprime.",
+          "show": [
+            "estado-3-7",
+            "if-suma"
+          ],
+          "highlight": [
+            "suma"
+          ],
+          "animate": [
+            "if-suma"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Python vuelve al for. Como no quedan importes, termina el bucle.",
+          "show": [
+            "estado-agotado",
+            "suma-for"
+          ],
+          "highlight": [
+            "for"
+          ],
+          "animate": [
+            "suma-for"
           ]
         },
         {
           "line": 6,
-          "explanation": "La última vuelta suma 3. Fuera del bucle se muestra 7.",
+          "explanation": "Fuera del bucle, print muestra el total: 7.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "estado-agotado",
+            "for-salida"
           ],
           "highlight": [
-            "paso-4"
+            "imprimir"
           ],
           "animate": [
-            "enlace-4"
+            "for-salida"
           ],
           "output": "7"
         }
