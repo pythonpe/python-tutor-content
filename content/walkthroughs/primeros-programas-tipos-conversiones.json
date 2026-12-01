@@ -31,9 +31,7 @@
           "highlight": [
             "paso-2"
           ],
-          "animate": [
-            "enlace-2"
-          ]
+          "animate": ["enlace-2", "paso-2"]
         },
         {
           "line": 3,

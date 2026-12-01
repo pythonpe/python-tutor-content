@@ -28,7 +28,7 @@
           "explanation": "En esa misma línea, Python asigna el resultado al nombre de la izquierda. Ahora cuadernos vale 3. Aún no hay salida.",
           "show": ["valor-tres", "calculo", "asignar-resultado"],
           "highlight": ["valor-tres"],
-          "animate": ["asignar-resultado"]
+          "animate": ["asignar-resultado", "valor-tres"]
         },
         {
           "line": 3,

@@ -26,7 +26,8 @@
           "line": 3,
           "explanation": "La multiplicación tiene prioridad. Python calcula 4 por 3 y obtiene un subtotal de 12. Aún falta sumar los 2 del envío: total todavía no tiene valor y no hay salida.",
           "show": ["precio", "cantidad", "multiplicacion", "envio-pendiente"],
-          "highlight": ["multiplicacion"]
+          "highlight": ["multiplicacion"],
+          "animate": ["multiplicacion"]
         },
         {
           "line": 3,

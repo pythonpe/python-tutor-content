@@ -32,7 +32,8 @@
           ],
           "highlight": [
             "recortado"
-          ]
+          ],
+          "animate": ["conector"]
         },
         {
           "line": 3,
@@ -67,7 +68,8 @@
           "highlight": [
             "inserciones",
             "saludo"
-          ]
+          ],
+          "animate": ["inserciones"]
         },
         {
           "line": 5,

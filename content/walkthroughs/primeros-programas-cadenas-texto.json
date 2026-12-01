@@ -34,7 +34,8 @@
           "highlight": [
             "primero",
             "inicial"
-          ]
+          ],
+          "animate": ["primero"]
         },
         {
           "line": 3,
@@ -53,7 +54,8 @@
             "tramo",
             "limite",
             "primer-nombre"
-          ]
+          ],
+          "animate": ["tramo"]
         },
         {
           "line": 4,
