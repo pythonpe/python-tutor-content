@@ -30,6 +30,9 @@
           ],
           "highlight": [
             "primera"
+          ],
+          "animate": [
+            "a-primera"
           ]
         },
         {
@@ -46,6 +49,9 @@
           ],
           "highlight": [
             "alta"
+          ],
+          "animate": [
+            "a-alta"
           ]
         },
         {
@@ -93,6 +99,9 @@
           ],
           "highlight": [
             "primera"
+          ],
+          "animate": [
+            "a-primera"
           ]
         },
         {
@@ -107,6 +116,9 @@
           ],
           "highlight": [
             "segunda"
+          ],
+          "animate": [
+            "a-segunda"
           ]
         },
         {
@@ -124,6 +136,9 @@
           ],
           "highlight": [
             "aprobada"
+          ],
+          "animate": [
+            "a-aprobada"
           ]
         },
         {
@@ -176,6 +191,9 @@
           ],
           "highlight": [
             "primera"
+          ],
+          "animate": [
+            "a-primera"
           ]
         },
         {
@@ -190,6 +208,9 @@
           ],
           "highlight": [
             "segunda"
+          ],
+          "animate": [
+            "a-segunda"
           ]
         },
         {
@@ -206,6 +227,9 @@
           ],
           "highlight": [
             "baja"
+          ],
+          "animate": [
+            "a-baja"
           ]
         },
         {
@@ -224,6 +248,9 @@
           ],
           "highlight": [
             "practicar"
+          ],
+          "animate": [
+            "a-practicar"
           ]
         },
         {
