@@ -1,0 +1,94 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/primeros-programas-limpiar-texto-mensajes.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "El nombre original tiene dos espacios al principio, uno entre las palabras y dos al final.",
+          "show": [
+            "nombre",
+            "original",
+            "leyenda"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "strip devuelve otra cadena: quita los espacios de los extremos y conserva el del medio. nombre no cambia.",
+          "show": [
+            "nombre",
+            "original",
+            "leyenda",
+            "limpio",
+            "recortado",
+            "conector"
+          ],
+          "highlight": [
+            "recortado"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Python asigna el entero 2 a mensajes. Aún no se muestra nada.",
+          "show": [
+            "nombre",
+            "original",
+            "leyenda",
+            "limpio",
+            "recortado",
+            "conector",
+            "mensajes"
+          ],
+          "highlight": [
+            "mensajes"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "La f-string inserta Ana María donde dice limpio y 2 donde dice mensajes. Python guarda el resultado en saludo, sin mostrarlo todavía.",
+          "show": [
+            "nombre",
+            "original",
+            "leyenda",
+            "limpio",
+            "recortado",
+            "conector",
+            "mensajes",
+            "saludo",
+            "inserciones"
+          ],
+          "highlight": [
+            "inserciones",
+            "saludo"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "print muestra el contenido de saludo sin cambiar las variables.",
+          "show": [
+            "nombre",
+            "original",
+            "leyenda",
+            "limpio",
+            "recortado",
+            "conector",
+            "mensajes",
+            "saludo",
+            "inserciones"
+          ],
+          "highlight": [
+            "saludo"
+          ],
+          "output": "Hola, Ana María. Tienes 2 mensajes."
+        }
+      ]
+    }
+  ]
+}

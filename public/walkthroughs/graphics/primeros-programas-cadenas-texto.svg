@@ -1,36 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Cadenas de texto y f-strings</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Leer el texto original</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">"  Ana  "</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 216">
+  <title>Índices de Ana María</title>
+  <desc>Cada carácter ocupa una celda con su índice. El corte termina antes del espacio del índice 3.</desc>
+  <g data-part="nombre" data-hidden="true">
+    <text data-style="caption" x="16" y="21" font-size="15">Valor de nombre</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="caracteres" data-hidden="true">
+    <rect data-style="surface" x="16" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="31.0" y="50" font-size="17" text-anchor="middle">A</text>
+    <rect data-style="surface" x="48" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="63.0" y="50" font-size="17" text-anchor="middle">n</text>
+    <rect data-style="surface" x="80" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="95.0" y="50" font-size="17" text-anchor="middle">a</text>
+    <rect data-style="surface" x="112" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="127.0" y="50" font-size="17" text-anchor="middle">␣</text>
+    <rect data-style="surface" x="144" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="159.0" y="50" font-size="17" text-anchor="middle">M</text>
+    <rect data-style="surface" x="176" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="191.0" y="50" font-size="17" text-anchor="middle">a</text>
+    <rect data-style="surface" x="208" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="223.0" y="50" font-size="17" text-anchor="middle">r</text>
+    <rect data-style="surface" x="240" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="255.0" y="50" font-size="17" text-anchor="middle">í</text>
+    <rect data-style="surface" x="272" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="287.0" y="50" font-size="17" text-anchor="middle">a</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Limpiar los bordes</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">limpio = "Ana"</text>
+  <g data-part="indices" data-hidden="true">
+    <text data-style="caption" x="31" y="76" font-size="14" text-anchor="middle">0</text>
+    <text data-style="caption" x="63" y="76" font-size="14" text-anchor="middle">1</text>
+    <text data-style="caption" x="95" y="76" font-size="14" text-anchor="middle">2</text>
+    <text data-style="caption" x="127" y="76" font-size="14" text-anchor="middle">3</text>
+    <text data-style="caption" x="159" y="76" font-size="14" text-anchor="middle">4</text>
+    <text data-style="caption" x="191" y="76" font-size="14" text-anchor="middle">5</text>
+    <text data-style="caption" x="223" y="76" font-size="14" text-anchor="middle">6</text>
+    <text data-style="caption" x="255" y="76" font-size="14" text-anchor="middle">7</text>
+    <text data-style="caption" x="287" y="76" font-size="14" text-anchor="middle">8</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="leyenda" data-hidden="true">
+    <text data-style="caption" x="16" y="96" font-size="14">␣ = espacio</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Tomar el primer carácter</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">inicial = "A"</text>
+  <g data-part="primero" data-hidden="true">
+    <rect data-style="surface" x="16" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="31" y="50" font-size="17" text-anchor="middle">A</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="tramo" data-hidden="true">
+    <rect data-style="surface" x="16" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="31" y="50" font-size="17" text-anchor="middle">A</text>
+    <rect data-style="surface" x="48" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="63" y="50" font-size="17" text-anchor="middle">n</text>
+    <rect data-style="surface" x="80" y="29" width="30" height="30" rx="4"/>
+    <text data-style="label" x="95" y="50" font-size="17" text-anchor="middle">a</text>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Armar el mensaje</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">Hola, Ana (A)</text>
+  <g data-part="limite" data-hidden="true">
+    <text data-style="caption" x="128" y="97" font-size="13">el índice 3 queda fuera</text>
+  </g>
+  <g data-part="inicial" data-hidden="true">
+    <rect data-style="surface" x="16" y="105" width="288" height="49" rx="4"/>
+    <text data-style="caption" x="26" y="123" font-size="13">Valor de inicial</text>
+    <text data-style="label" x="26" y="143" font-size="16">"A"</text>
+  </g>
+  <g data-part="primer-nombre" data-hidden="true">
+    <rect data-style="surface" x="16" y="160" width="288" height="49" rx="4"/>
+    <text data-style="caption" x="26" y="178" font-size="13">Valor de primer_nombre</text>
+    <text data-style="label" x="26" y="198" font-size="16">"Ana"</text>
   </g>
 </svg>

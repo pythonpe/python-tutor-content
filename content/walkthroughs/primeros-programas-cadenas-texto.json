@@ -12,65 +12,84 @@
       "steps": [
         {
           "line": 1,
-          "explanation": "Hay espacios a ambos lados de Ana.",
+          "explanation": "Python asigna al nombre la cadena Ana María. El espacio entre las dos palabras también tiene un índice.",
           "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
+            "nombre",
+            "indices",
+            "leyenda",
+            "caracteres"
           ]
         },
         {
           "line": 2,
-          "explanation": "strip devuelve una nueva cadena sin esos espacios.",
+          "explanation": "El índice 0 selecciona la A. Python asigna ese carácter a inicial.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "nombre",
+            "indices",
+            "leyenda",
+            "caracteres",
+            "inicial",
+            "primero"
           ],
           "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
+            "primero",
+            "inicial"
           ]
         },
         {
           "line": 3,
-          "explanation": "El índice 0 selecciona el primer carácter de limpio.",
+          "explanation": "El corte toma los índices 0, 1 y 2 y se detiene antes del 3. El espacio del índice 3 queda fuera.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "nombre",
+            "indices",
+            "leyenda",
+            "caracteres",
+            "limite",
+            "tramo",
+            "primer-nombre",
+            "inicial"
           ],
           "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
+            "tramo",
+            "limite",
+            "primer-nombre"
           ]
         },
         {
           "line": 4,
-          "explanation": "La f-string inserta los valores en el texto.",
+          "explanation": "Python muestra el valor de inicial.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "nombre",
+            "indices",
+            "leyenda",
+            "caracteres",
+            "limite",
+            "tramo",
+            "primer-nombre",
+            "inicial"
           ],
           "highlight": [
-            "paso-4"
+            "inicial"
           ],
-          "animate": [
-            "enlace-4"
+          "output": "A"
+        },
+        {
+          "line": 5,
+          "explanation": "Python muestra el valor de primer_nombre debajo de la inicial.",
+          "show": [
+            "nombre",
+            "indices",
+            "leyenda",
+            "caracteres",
+            "limite",
+            "tramo",
+            "primer-nombre",
+            "inicial"
           ],
-          "output": "Hola, Ana (A)"
+          "highlight": [
+            "primer-nombre"
+          ],
+          "output": "A\nAna"
         }
       ]
     }

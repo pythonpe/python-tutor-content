@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 257">
+  <title>Del nombre original al saludo</title>
+  <desc>Las marcas de espacio muestran qué conserva strip. Las llaves de la plantilla indican de dónde salen el nombre y la cantidad.</desc>
+  <g data-part="nombre" data-hidden="true">
+    <text data-style="caption" x="16" y="19" font-size="15">nombre · original</text>
+  </g>
+  <g data-part="original" data-hidden="true">
+    <rect data-style="surface" x="16" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="26.0" y="47" font-size="17" text-anchor="middle">␣</text>
+    <rect data-style="surface" x="38" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="48.0" y="47" font-size="17" text-anchor="middle">␣</text>
+    <rect data-style="surface" x="60" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="70.0" y="47" font-size="17" text-anchor="middle">A</text>
+    <rect data-style="surface" x="82" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="92.0" y="47" font-size="17" text-anchor="middle">n</text>
+    <rect data-style="surface" x="104" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="114.0" y="47" font-size="17" text-anchor="middle">a</text>
+    <rect data-style="surface" x="126" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="136.0" y="47" font-size="17" text-anchor="middle">␣</text>
+    <rect data-style="surface" x="148" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="158.0" y="47" font-size="17" text-anchor="middle">M</text>
+    <rect data-style="surface" x="170" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="180.0" y="47" font-size="17" text-anchor="middle">a</text>
+    <rect data-style="surface" x="192" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="202.0" y="47" font-size="17" text-anchor="middle">r</text>
+    <rect data-style="surface" x="214" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="224.0" y="47" font-size="17" text-anchor="middle">í</text>
+    <rect data-style="surface" x="236" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="246.0" y="47" font-size="17" text-anchor="middle">a</text>
+    <rect data-style="surface" x="258" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="268.0" y="47" font-size="17" text-anchor="middle">␣</text>
+    <rect data-style="surface" x="280" y="26" width="20" height="30" rx="4"/>
+    <text data-style="label" x="290.0" y="47" font-size="17" text-anchor="middle">␣</text>
+  </g>
+  <g data-part="leyenda" data-hidden="true">
+    <text data-style="caption" x="16" y="74" font-size="14">␣ = espacio</text>
+  </g>
+  <g data-part="conector" data-hidden="true">
+    <line data-style="connector" x1="161" y1="58" x2="161" y2="78" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="156,76 166,76 161,83"/>
+    <text data-style="caption" x="174" y="76" font-size="14">strip()</text>
+  </g>
+  <g data-part="limpio" data-hidden="true">
+    <text data-style="caption" x="16" y="99" font-size="15">limpio · sin espacios en los extremos</text>
+  </g>
+  <g data-part="recortado" data-hidden="true">
+    <rect data-style="surface" x="60" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="70.0" y="126" font-size="17" text-anchor="middle">A</text>
+    <rect data-style="surface" x="82" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="92.0" y="126" font-size="17" text-anchor="middle">n</text>
+    <rect data-style="surface" x="104" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="114.0" y="126" font-size="17" text-anchor="middle">a</text>
+    <rect data-style="surface" x="126" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="136.0" y="126" font-size="17" text-anchor="middle">␣</text>
+    <rect data-style="surface" x="148" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="158.0" y="126" font-size="17" text-anchor="middle">M</text>
+    <rect data-style="surface" x="170" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="180.0" y="126" font-size="17" text-anchor="middle">a</text>
+    <rect data-style="surface" x="192" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="202.0" y="126" font-size="17" text-anchor="middle">r</text>
+    <rect data-style="surface" x="214" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="224.0" y="126" font-size="17" text-anchor="middle">í</text>
+    <rect data-style="surface" x="236" y="105" width="20" height="30" rx="4"/>
+    <text data-style="label" x="246.0" y="126" font-size="17" text-anchor="middle">a</text>
+  </g>
+  <g data-part="mensajes" data-hidden="true">
+    <text data-style="label" x="16" y="156" font-size="16">mensajes: 2</text>
+  </g>
+  <g data-part="inserciones" data-hidden="true">
+    <text data-style="caption" x="16" y="181" font-size="14">{limpio} → Ana María</text>
+    <text data-style="caption" x="172" y="181" font-size="14">{mensajes} → 2</text>
+  </g>
+  <g data-part="saludo" data-hidden="true">
+    <rect data-style="surface" x="16" y="191" width="288" height="49" rx="4"/>
+    <text data-style="caption" x="26" y="209" font-size="13">Valor de saludo</text>
+    <text data-style="label" x="26" y="229" font-size="14">Hola, Ana María. Tienes 2 mensajes.</text>
+  </g>
+</svg>

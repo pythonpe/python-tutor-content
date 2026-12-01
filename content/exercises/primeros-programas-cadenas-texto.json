@@ -1,58 +1,17 @@
 [
   {
-    "id": "cadenas-texto-cortar",
-    "title": "Sigla de un código",
-    "prompt": "Limpia los espacios del código base y deja sus tres primeros caracteres en sigla.",
+    "id": "cadenas-texto-primer-caracter",
+    "title": "Una inicial",
+    "prompt": "Toma el primer carácter de nombre y guárdalo en inicial.",
     "type": "code",
-    "starter": "base = \"  MAT202  \"\nsigla = \"\"",
-    "check": "sigla == 'MAT'",
+    "starter": "nombre = \"Lucía\"\ninicial = \"\"",
+    "check": "inicial == 'L'",
     "hints": [
-      "Limpia los espacios antes de recortar.",
-      "Usa [:3] para tomar hasta el índice 2."
+      "La primera posición tiene índice 0.",
+      "Usa nombre[0]."
     ],
-    "retry": "Limpia los espacios antes de recortar.",
-    "success": "La sigla queda lista para usar."
-  },
-  {
-    "id": "cadenas-texto-metodo",
-    "title": "El original queda disponible",
-    "prompt": "¿Qué se muestra?",
-    "type": "choice",
-    "options": [
-      {
-        "id": "opcion-1",
-        "text": "Hola"
-      },
-      {
-        "id": "opcion-2",
-        "text": "None"
-      },
-      {
-        "id": "opcion-3",
-        "text": "hola"
-      }
-    ],
-    "answerId": "opcion-1",
-    "hints": [
-      "Observa si el valor devuelto por lower() se guarda."
-    ],
-    "retry": "Observa si el valor devuelto por lower() se guarda.",
-    "explanation": "lower() devuelve un resultado nuevo. La variable texto sigue guardando Hola.",
-    "code": "texto = \"Hola\"\ntexto.lower()\nprint(texto)"
-  },
-  {
-    "id": "cadenas-texto-mensaje",
-    "title": "Presentación del curso",
-    "prompt": "Usa el curso y el ciclo dados para construir mensaje con el texto exacto \"Ciclo 2 · Programación\".",
-    "type": "code",
-    "starter": "curso = \"Programación\"\nciclo = 2\nmensaje = \"\"",
-    "check": "mensaje == 'Ciclo 2 · Programación'",
-    "hints": [
-      "Una f-string permite insertar texto y números.",
-      "Prueba f\"Ciclo {ciclo} · {curso}\"."
-    ],
-    "retry": "Una f-string permite insertar texto y números.",
-    "success": "Combinaste los dos valores en un mensaje preciso."
+    "retry": "Comprueba que tomaste un solo carácter y que empezaste en el índice 0.",
+    "success": "Guardaste la inicial L."
   },
   {
     "id": "cadenas-texto-corte",
@@ -80,5 +39,19 @@
     "retry": "Cuenta los índices a partir de cero.",
     "explanation": "El corte empieza en el índice 1, incluye 2 y 3, y se detiene antes de 4.",
     "code": "print(\"Python\"[1:4])"
+  },
+  {
+    "id": "cadenas-texto-corte-hasta-final",
+    "title": "Después del espacio",
+    "prompt": "Recorta nombre a partir del índice 4 hasta el final. Guarda el resultado en apellido.",
+    "type": "code",
+    "starter": "nombre = \"Ana Ruiz\"\napellido = \"\"",
+    "check": "apellido == 'Ruiz'",
+    "hints": [
+      "El índice 4 corresponde a R.",
+      "Puedes dejar en blanco el final del corte: nombre[4:]."
+    ],
+    "retry": "Evita incluir el espacio anterior a R y toma hasta el final.",
+    "success": "El corte recuperó Ruiz sin el espacio anterior."
   }
 ]

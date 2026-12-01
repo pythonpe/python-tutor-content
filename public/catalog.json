@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": "direct-2253438caab5fbb7",
+  "revision": "direct-fd36e9656fe88ef0",
   "learningPaths": [
     {
       "id": "python-basico",
@@ -79,14 +79,25 @@
         },
         {
           "id": "cadenas-texto",
-          "title": "Cadenas de texto y f-strings",
-          "summary": "Limpia, recorta y combina texto.",
+          "title": "Cadenas de texto: caracteres, índices y cortes",
+          "summary": "Encuentra caracteres por su posición y extrae tramos de una cadena.",
           "file": "topics/primeros-programas-cadenas-texto.md",
           "icon": {
             "file": "icons/topic.415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a.svg",
             "sha256": "415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a"
           },
           "exercisesFile": "exercises/primeros-programas-cadenas-texto.json"
+        },
+        {
+          "id": "limpiar-texto-mensajes",
+          "title": "Limpiar texto y construir mensajes",
+          "summary": "Limpia cadenas y combina texto y números con f-strings.",
+          "file": "topics/primeros-programas-limpiar-texto-mensajes.md",
+          "icon": {
+            "file": "icons/topic.415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a.svg",
+            "sha256": "415c364b420312e6bba6b7802fc354d25c126644859c0df8e25245ddd6add62a"
+          },
+          "exercisesFile": "exercises/primeros-programas-limpiar-texto-mensajes.json"
         }
       ]
     },
