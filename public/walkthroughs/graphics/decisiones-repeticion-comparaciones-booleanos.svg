@@ -1,36 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Comparaciones y operadores lógicos</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Revisar los cupos</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">2 &gt; 0 → True</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 256">
+  <title>Cómo se evalúa la regla de reserva</title>
+  <desc>La comparación de cupos y la negación de inscrito aportan los dos valores que combina and. El resultado se asigna a puede_reservar.</desc>
+  <g data-part="cupos" data-hidden="true">
+    <rect data-style="surface" x="12" y="8" width="150" height="39" rx="7"/>
+    <text data-style="label" x="87" y="33" text-anchor="middle" font-size="16">cupos = 2</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="inscrito" data-hidden="true">
+    <rect data-style="surface" x="178" y="8" width="150" height="39" rx="7"/>
+    <text data-style="label" x="253" y="33" text-anchor="middle" font-size="16">inscrito = False</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Leer el estado</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">inscrito = False</text>
+  <g data-part="flecha-cupos" data-hidden="true">
+    <line data-style="connector" x1="87" y1="47" x2="87" y2="61" stroke-width="2"/><polygon data-style="arrowhead" points="83,59 91,59 87,65"/>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="flecha-not" data-hidden="true">
+    <line data-style="connector" x1="253" y1="47" x2="253" y2="61" stroke-width="2"/><polygon data-style="arrowhead" points="249,59 257,59 253,65"/>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Combinar las condiciones</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">True and True → True</text>
+  <g data-part="comparacion" data-hidden="true">
+    <rect data-style="surface" x="12" y="65" width="150" height="57" rx="7"/>
+    <text data-style="label" x="87" y="88" text-anchor="middle" font-size="16">cupos &gt; 0</text>
+    <text data-style="caption" x="87" y="109" text-anchor="middle" font-size="15">2 &gt; 0 → True</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="negacion" data-hidden="true">
+    <rect data-style="surface" x="178" y="65" width="150" height="57" rx="7"/>
+    <text data-style="label" x="253" y="88" text-anchor="middle" font-size="16">not inscrito</text>
+    <text data-style="caption" x="253" y="109" text-anchor="middle" font-size="15">not False → True</text>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Mostrar el resultado</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">True</text>
+  <g data-part="entradas-and" data-hidden="true">
+    <line data-style="connector" x1="87" y1="122" x2="87" y2="140" stroke-width="2"/><polygon data-style="arrowhead" points="83,138 91,138 87,144"/>
+    <line data-style="connector" x1="253" y1="122" x2="253" y2="140" stroke-width="2"/><polygon data-style="arrowhead" points="249,138 257,138 253,144"/>
+  </g>
+  <g data-part="conjuncion" data-hidden="true">
+    <rect data-style="surface" x="12" y="144" width="316" height="40" rx="7"/>
+    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">True and True → True</text>
+  </g>
+  <g data-part="flecha-asignacion" data-hidden="true">
+    <line data-style="connector" x1="170" y1="184" x2="170" y2="200" stroke-width="2"/><polygon data-style="arrowhead" points="166,198 174,198 170,204"/>
+  </g>
+  <g data-part="asignacion" data-hidden="true">
+    <rect data-style="surface" x="12" y="204" width="316" height="40" rx="7"/>
+    <text data-style="label" x="170" y="229" text-anchor="middle" font-size="16">puede_reservar = True</text>
   </g>
 </svg>

@@ -12,63 +12,106 @@
       "steps": [
         {
           "line": 1,
-          "explanation": "Hay lugares disponibles.",
+          "explanation": "Python asigna 2 a cupos. Todavía no hace ninguna comparación.",
           "show": [
-            "paso-1"
+            "cupos"
           ],
           "highlight": [
-            "paso-1"
+            "cupos"
           ]
         },
         {
           "line": 2,
-          "explanation": "La persona todavía no tiene una reserva. Por eso not inscrito da True.",
+          "explanation": "Python asigna False a inscrito: la persona no está inscrita.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "cupos",
+            "inscrito"
           ],
           "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
+            "inscrito"
           ]
         },
         {
           "line": 3,
-          "explanation": "Las dos condiciones se cumplen a la vez.",
+          "explanation": "Python evalúa primero cupos > 0. Como 2 es mayor que 0, la comparación da True.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "cupos",
+            "inscrito",
+            "flecha-cupos",
+            "comparacion"
           ],
           "highlight": [
-            "paso-3"
+            "comparacion"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Como la primera condición dio True, Python evalúa not inscrito. Al invertir False obtiene True.",
+          "show": [
+            "cupos",
+            "inscrito",
+            "flecha-cupos",
+            "comparacion",
+            "flecha-not",
+            "negacion"
           ],
-          "animate": [
-            "enlace-3"
+          "highlight": [
+            "negacion"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "and combina los dos valores: True and True da True.",
+          "show": [
+            "cupos",
+            "inscrito",
+            "flecha-cupos",
+            "comparacion",
+            "flecha-not",
+            "negacion",
+            "entradas-and",
+            "conjuncion"
+          ],
+          "highlight": [
+            "conjuncion"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Python asigna el resultado a puede_reservar. Todavía no se ha mostrado nada.",
+          "show": [
+            "cupos",
+            "inscrito",
+            "flecha-cupos",
+            "comparacion",
+            "flecha-not",
+            "negacion",
+            "entradas-and",
+            "conjuncion",
+            "flecha-asignacion",
+            "asignacion"
+          ],
+          "highlight": [
+            "asignacion"
           ]
         },
         {
           "line": 4,
-          "explanation": "La regla indica que la persona puede reservar.",
+          "explanation": "print muestra el valor de puede_reservar.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "cupos",
+            "inscrito",
+            "flecha-cupos",
+            "comparacion",
+            "flecha-not",
+            "negacion",
+            "entradas-and",
+            "conjuncion",
+            "flecha-asignacion",
+            "asignacion"
           ],
           "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
+            "asignacion"
           ],
           "output": "True"
         }
