@@ -28,7 +28,7 @@
   {
     "id": "validacion-excepciones-parsear",
     "title": "Cantidad válida",
-    "prompt": "Escribe cantidad_positiva(texto). Devuelve un entero mayor que cero o None si texto es inválido o representa cero o un negativo.",
+    "prompt": "Escribe cantidad_positiva(texto), donde texto es una cadena. Intenta convertirla con int() y captura ValueError si no se puede convertir. Devuelve el entero si es mayor que cero; en los demás casos, devuelve None.",
     "type": "code",
     "starter": "def cantidad_positiva(texto):\n    return None",
     "check": "cantidad_positiva('4') == 4 and cantidad_positiva(' 9 ') == 9 and cantidad_positiva('tres') is None and cantidad_positiva('0') is None and cantidad_positiva('-1') is None",
@@ -37,7 +37,7 @@
       "Captura ValueError y usa una condición para descartar enteros no positivos."
     ],
     "retry": "Primero convierte el texto dentro de try.",
-    "success": "La función distingue un error de conversión de un entero fuera del rango."
+    "success": "Los resultados coinciden. La prueba comprueba lo que devuelve la función; revisa que tu except capture ValueError en lugar de usar except sin tipo."
   },
   {
     "id": "validacion-excepciones-division",

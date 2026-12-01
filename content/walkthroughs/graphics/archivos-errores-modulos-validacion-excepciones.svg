@@ -1,36 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Validación y excepciones</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Leer el dato recibido</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">texto = "dos"</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 424">
+  <title>La conversión y la regla toman rutas distintas</title>
+  <desc>Si int convierte el texto, se comprueba la cantidad. Si lanza ValueError, se ejecuta el except. Las tres rutas llegan a print.</desc>
+  <g data-part="base-inicio">
+    <rect x="179.4" y="42.4" width="1.2" height="20.2"/>
+    <polygon points="176.5,62 183.5,62 180,67"/>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="flecha-inicio" data-hidden="true">
+    <rect x="178.5" y="41.5" width="3" height="21"/>
+    <polygon points="175,61 185,61 180,67"/>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Intentar la conversión</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">int("dos") → ValueError</text>
+  <g data-part="base-rango">
+    <rect x="158.4" y="109.4" width="1.2" height="23.2"/>
+    <rect x="113.4" y="131.4" width="46.2" height="1.2"/>
+    <rect x="113.4" y="131.4" width="1.2" height="29.2"/>
+    <polygon points="110.5,160 117.5,160 114,165"/>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="flecha-rango" data-hidden="true">
+    <rect x="157.5" y="108.5" width="3" height="25"/>
+    <rect x="112.5" y="130.5" width="48" height="3"/>
+    <rect x="112.5" y="130.5" width="3" height="30"/>
+    <polygon points="109,159 119,159 114,165"/>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Aplicar la alternativa</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">cantidad = None</text>
+  <g data-part="base-except">
+    <rect x="200.4" y="109.4" width="1.2" height="23.2"/>
+    <rect x="200.4" y="131.4" width="94.2" height="1.2"/>
+    <rect x="293.4" y="131.4" width="1.2" height="38.2"/>
+    <polygon points="290.5,169 297.5,169 294,174"/>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="flecha-except" data-hidden="true">
+    <rect x="199.5" y="108.5" width="3" height="25"/>
+    <rect x="199.5" y="130.5" width="96" height="3"/>
+    <rect x="292.5" y="130.5" width="3" height="39"/>
+    <polygon points="289,168 299,168 294,174"/>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Mostrar el resultado</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">None</text>
+  <g data-part="base-ret-ok">
+    <rect x="86.4" y="229.4" width="1.2" height="19.2"/>
+    <rect x="58.4" y="247.4" width="29.2" height="1.2"/>
+    <rect x="58.4" y="247.4" width="1.2" height="22.2"/>
+    <polygon points="55.5,269 62.5,269 59,274"/>
+  </g>
+  <g data-part="flecha-ret-ok" data-hidden="true">
+    <rect x="85.5" y="228.5" width="3" height="21"/>
+    <rect x="57.5" y="246.5" width="31" height="3"/>
+    <rect x="57.5" y="246.5" width="3" height="23"/>
+    <polygon points="54,268 64,268 59,274"/>
+  </g>
+  <g data-part="base-ret-cero">
+    <rect x="140.4" y="229.4" width="1.2" height="19.2"/>
+    <rect x="140.4" y="247.4" width="34.2" height="1.2"/>
+    <rect x="173.4" y="247.4" width="1.2" height="22.2"/>
+    <polygon points="170.5,269 177.5,269 174,274"/>
+  </g>
+  <g data-part="flecha-ret-cero" data-hidden="true">
+    <rect x="139.5" y="228.5" width="3" height="21"/>
+    <rect x="139.5" y="246.5" width="36" height="3"/>
+    <rect x="172.5" y="246.5" width="3" height="23"/>
+    <polygon points="169,268 179,268 174,274"/>
+  </g>
+  <g data-part="base-ret-error">
+    <rect x="293.4" y="214.4" width="1.2" height="55.2"/>
+    <polygon points="290.5,269 297.5,269 294,274"/>
+  </g>
+  <g data-part="flecha-ret-error" data-hidden="true">
+    <rect x="292.5" y="213.5" width="3" height="56"/>
+    <polygon points="289,268 299,268 294,274"/>
+  </g>
+  <g data-part="base-print-ok">
+    <rect x="58.4" y="316.4" width="1.2" height="26.2"/>
+    <rect x="58.4" y="341.4" width="87.2" height="1.2"/>
+    <rect x="144.4" y="341.4" width="1.2" height="21.2"/>
+    <polygon points="141.5,362 148.5,362 145,367"/>
+  </g>
+  <g data-part="flecha-print-ok" data-hidden="true">
+    <rect x="57.5" y="315.5" width="3" height="28"/>
+    <rect x="57.5" y="340.5" width="89" height="3"/>
+    <rect x="143.5" y="340.5" width="3" height="22"/>
+    <polygon points="140,361 150,361 145,367"/>
+  </g>
+  <g data-part="base-print-cero">
+    <rect x="173.4" y="316.4" width="1.2" height="46.2"/>
+    <polygon points="170.5,362 177.5,362 174,367"/>
+  </g>
+  <g data-part="flecha-print-cero" data-hidden="true">
+    <rect x="172.5" y="315.5" width="3" height="47"/>
+    <polygon points="169,361 179,361 174,367"/>
+  </g>
+  <g data-part="base-print-error">
+    <rect x="293.4" y="316.4" width="1.2" height="26.2"/>
+    <rect x="214.4" y="341.4" width="80.2" height="1.2"/>
+    <rect x="214.4" y="341.4" width="1.2" height="21.2"/>
+    <polygon points="211.5,362 218.5,362 215,367"/>
+  </g>
+  <g data-part="flecha-print-error" data-hidden="true">
+    <rect x="292.5" y="315.5" width="3" height="28"/>
+    <rect x="213.5" y="340.5" width="82" height="3"/>
+    <rect x="213.5" y="340.5" width="3" height="22"/>
+    <polygon points="210,361 220,361 215,367"/>
+  </g>
+  <g data-part="leyendas">
+    <text data-style="caption" x="114" y="124" text-anchor="middle" font-size="11">Sin excepción</text>
+    <text data-style="caption" x="286" y="123" text-anchor="middle" font-size="11">ValueError</text>
+    <text data-style="caption" x="54" y="240" text-anchor="middle" font-size="11">No</text>
+    <text data-style="caption" x="161" y="240" text-anchor="middle" font-size="11">Sí</text>
+  </g>
+  <g data-part="entrada-aceptada" data-hidden="true">
+    <rect data-style="surface" x="107" y="5" width="146" height="35" rx="7"/>
+    <text data-style="label" x="180.0" y="27.5" text-anchor="middle" font-size="13">texto = "4"</text>
+  </g>
+  <g data-part="entrada-fuera-de-rango" data-hidden="true">
+    <rect data-style="surface" x="107" y="5" width="146" height="35" rx="7"/>
+    <text data-style="label" x="180.0" y="27.5" text-anchor="middle" font-size="13">texto = "0"</text>
+  </g>
+  <g data-part="entrada-no-convertible" data-hidden="true">
+    <rect data-style="surface" x="107" y="5" width="146" height="35" rx="7"/>
+    <text data-style="label" x="180.0" y="27.5" text-anchor="middle" font-size="13">texto = "dos"</text>
+  </g>
+  <g data-part="conversion">
+    <rect data-style="surface" x="107" y="69" width="146" height="39" rx="7"/>
+    <text data-style="label" x="180.0" y="93.5" text-anchor="middle" font-size="13">cantidad = int(texto)</text>
+  </g>
+  <g data-part="rombo">
+    <polygon data-style="surface" points="114,166 215,202 114,238 13,202"/>
+    <text data-style="label" x="114" y="203" text-anchor="middle" font-size="13">¿cantidad &lt;= 0?</text>
+  </g>
+  <g data-part="decision-0" data-hidden="true">
+    <text data-style="caption" x="114" y="221" text-anchor="middle" font-size="11">Sí: True</text>
+  </g>
+  <g data-part="decision-4" data-hidden="true">
+    <text data-style="caption" x="114" y="221" text-anchor="middle" font-size="11">No: False</text>
+  </g>
+  <g data-part="except">
+    <rect data-style="surface" x="237" y="176" width="114" height="37" rx="7"/>
+    <text data-style="label" x="294.0" y="199.5" text-anchor="middle" font-size="11">except ValueError:</text>
+  </g>
+  <g data-part="ret-ok">
+    <rect data-style="surface" x="5" y="276" width="108" height="39" rx="7"/>
+    <text data-style="label" x="59.0" y="300.5" text-anchor="middle" font-size="12">return cantidad</text>
+  </g>
+  <g data-part="ret-cero">
+    <rect data-style="surface" x="122" y="276" width="104" height="39" rx="7"/>
+    <text data-style="label" x="174.0" y="300.5" text-anchor="middle" font-size="13">return None</text>
+  </g>
+  <g data-part="ret-error">
+    <rect data-style="surface" x="242" y="276" width="104" height="39" rx="7"/>
+    <text data-style="label" x="294.0" y="300.5" text-anchor="middle" font-size="13">return None</text>
+  </g>
+  <g data-part="salida-base">
+    <polygon data-style="surface" points="114,369 258,369 246,417 102,417"/>
+    <text data-style="label" x="180.0" y="398.0" text-anchor="middle" font-size="13">print()</text>
+  </g>
+  <g data-part="salida-ok" data-hidden="true">
+    <polygon data-style="surface" points="114,369 258,369 246,417 102,417"/>
+    <text data-style="label" x="180.0" y="386" text-anchor="middle" font-size="13">print()</text>
+    <text data-style="label" x="180.0" y="403" text-anchor="middle" font-size="13">Muestra 4</text>
+  </g>
+  <g data-part="salida-none" data-hidden="true">
+    <polygon data-style="surface" points="114,369 258,369 246,417 102,417"/>
+    <text data-style="label" x="180.0" y="386" text-anchor="middle" font-size="13">print()</text>
+    <text data-style="label" x="180.0" y="403" text-anchor="middle" font-size="13">Muestra None</text>
   </g>
 </svg>

@@ -6,71 +6,272 @@
   },
   "scenarios": [
     {
-      "id": "ejemplo",
-      "label": "Ejemplo",
+      "id": "aceptada",
+      "label": "“4” · Se acepta",
       "graphic": "ejemplo",
+      "replacement": {
+        "line": 11,
+        "code": "texto = \"4\""
+      },
       "steps": [
         {
-          "line": 1,
-          "explanation": "La respuesta contiene letras.",
+          "line": 11,
+          "explanation": "Se asigna \"4\" a texto. La llamada usará esa cadena.",
           "show": [
-            "paso-1"
+            "entrada-aceptada"
           ],
           "highlight": [
-            "paso-1"
+            "entrada-aceptada"
           ]
         },
         {
           "line": 3,
-          "explanation": "La cadena no representa un entero y Python salta al except.",
+          "explanation": "int(\"4\") devuelve 4. Python lo asigna a cantidad y no entra en el except.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "entrada-aceptada",
+            "flecha-inicio"
           ],
           "highlight": [
-            "paso-2"
+            "conversion"
           ],
           "animate": [
-            "enlace-2"
+            "flecha-inicio"
+          ]
+        },
+        {
+          "line": 7,
+          "explanation": "4 <= 0 da False: la cantidad cumple la regla.",
+          "show": [
+            "entrada-aceptada",
+            "flecha-inicio",
+            "flecha-rango",
+            "decision-4"
+          ],
+          "highlight": [
+            "decision-4"
+          ],
+          "animate": [
+            "flecha-rango"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "La función devuelve 4. Todavía no hay salida.",
+          "show": [
+            "entrada-aceptada",
+            "flecha-inicio",
+            "flecha-rango",
+            "decision-4",
+            "flecha-ret-ok"
+          ],
+          "highlight": [
+            "ret-ok"
+          ],
+          "animate": [
+            "flecha-ret-ok"
+          ]
+        },
+        {
+          "line": 12,
+          "explanation": "print() muestra 4, el valor que devolvió la función.",
+          "show": [
+            "entrada-aceptada",
+            "flecha-inicio",
+            "flecha-rango",
+            "decision-4",
+            "flecha-ret-ok",
+            "flecha-print-ok",
+            "salida-ok"
+          ],
+          "highlight": [
+            "salida-ok"
+          ],
+          "animate": [
+            "flecha-print-ok"
+          ],
+          "output": "4",
+          "hide": [
+            "salida-base"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuera-de-rango",
+      "label": "“0” · Fuera de rango",
+      "graphic": "ejemplo",
+      "replacement": {
+        "line": 11,
+        "code": "texto = \"0\""
+      },
+      "steps": [
+        {
+          "line": 11,
+          "explanation": "Se asigna \"0\" a texto. La llamada usará esa cadena.",
+          "show": [
+            "entrada-fuera-de-rango"
+          ],
+          "highlight": [
+            "entrada-fuera-de-rango"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "int(\"0\") devuelve 0. Python lo asigna a cantidad y no entra en el except.",
+          "show": [
+            "entrada-fuera-de-rango",
+            "flecha-inicio"
+          ],
+          "highlight": [
+            "conversion"
+          ],
+          "animate": [
+            "flecha-inicio"
+          ]
+        },
+        {
+          "line": 7,
+          "explanation": "0 <= 0 da True: la cantidad no cumple la regla.",
+          "show": [
+            "entrada-fuera-de-rango",
+            "flecha-inicio",
+            "flecha-rango",
+            "decision-0"
+          ],
+          "highlight": [
+            "decision-0"
+          ],
+          "animate": [
+            "flecha-rango"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "El if devuelve None por el rango, no por una excepción.",
+          "show": [
+            "entrada-fuera-de-rango",
+            "flecha-inicio",
+            "flecha-rango",
+            "decision-0",
+            "flecha-ret-cero"
+          ],
+          "highlight": [
+            "ret-cero"
+          ],
+          "animate": [
+            "flecha-ret-cero"
+          ]
+        },
+        {
+          "line": 12,
+          "explanation": "print() muestra None, el valor que devolvió la función.",
+          "show": [
+            "entrada-fuera-de-rango",
+            "flecha-inicio",
+            "flecha-rango",
+            "decision-0",
+            "flecha-ret-cero",
+            "flecha-print-cero",
+            "salida-none"
+          ],
+          "highlight": [
+            "salida-none"
+          ],
+          "animate": [
+            "flecha-print-cero"
+          ],
+          "output": "None",
+          "hide": [
+            "salida-base"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-convertible",
+      "label": "“dos” · No se puede convertir",
+      "graphic": "ejemplo",
+      "replacement": {
+        "line": 11,
+        "code": "texto = \"dos\""
+      },
+      "steps": [
+        {
+          "line": 11,
+          "explanation": "Se asigna \"dos\" a texto. La llamada usará esa cadena.",
+          "show": [
+            "entrada-no-convertible"
+          ],
+          "highlight": [
+            "entrada-no-convertible"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "int(\"dos\") lanza ValueError. La asignación a cantidad no se completa.",
+          "show": [
+            "entrada-no-convertible",
+            "flecha-inicio"
+          ],
+          "highlight": [
+            "conversion"
+          ],
+          "animate": [
+            "flecha-inicio"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El tipo de la excepción coincide con except ValueError. No se comprobará el rango.",
+          "show": [
+            "entrada-no-convertible",
+            "flecha-inicio",
+            "flecha-except"
+          ],
+          "highlight": [
+            "except"
+          ],
+          "animate": [
+            "flecha-except"
           ]
         },
         {
           "line": 5,
-          "explanation": "Guardamos None para indicar que no hubo un valor válido.",
+          "explanation": "return None termina la llamada desde el except. Todavía no hay salida.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "entrada-no-convertible",
+            "flecha-inicio",
+            "flecha-except",
+            "flecha-ret-error"
           ],
           "highlight": [
-            "paso-3"
+            "ret-error"
           ],
           "animate": [
-            "enlace-3"
+            "flecha-ret-error"
           ]
         },
         {
-          "line": 6,
-          "explanation": "El programa continúa después de manejar el error.",
+          "line": 12,
+          "explanation": "print() muestra None, el valor que devolvió la función.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "entrada-no-convertible",
+            "flecha-inicio",
+            "flecha-except",
+            "flecha-ret-error",
+            "flecha-print-error",
+            "salida-none"
           ],
           "highlight": [
-            "paso-4"
+            "salida-none"
           ],
           "animate": [
-            "enlace-4"
+            "flecha-print-error"
           ],
-          "output": "None"
+          "output": "None",
+          "hide": [
+            "salida-base"
+          ]
         }
       ]
     }
