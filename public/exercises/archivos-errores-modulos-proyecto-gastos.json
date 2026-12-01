@@ -2,7 +2,7 @@
   {
     "id": "proyecto-gastos-validar",
     "title": "Limpiar una fila de gastos",
-    "prompt": "Completa normalizar_fila(fila). Elimina espacios de categoria, convierte monto a un entero positivo y devuelve (categoria, monto). Devuelve None si la categoría está vacía o el monto no es válido. Las dos claves siempre existen.",
+    "prompt": "Completa normalizar_fila(fila). Elimina espacios de categoria, convierte monto a un entero positivo y devuelve (categoria, monto). Devuelve None si la categoría está vacía o el monto no es válido. Las dos claves siempre existen y pueden contener texto o None.",
     "type": "code",
     "starter": "def normalizar_fila(fila):\n    return None",
     "check": "normalizar_fila({'categoria': ' Bus ', 'monto': '250'}) == ('Bus', 250) and all(normalizar_fila(fila) is None for fila in [{'categoria': ' ', 'monto': '1'}, {'categoria': 'Bus', 'monto': 'no'}, {'categoria': 'Bus', 'monto': '0'}])",
@@ -42,16 +42,16 @@
   {
     "id": "proyecto-gastos-resumen",
     "title": "Entregar un resumen de gastos",
-    "prompt": "Completa resumir_gastos(texto). Lee un CSV con los encabezados categoria y monto, agrupa los montos enteros positivos y devuelve (totales, rechazadas). Descarta categorías vacías y filas con monto ausente o inválido.",
+    "prompt": "Completa resumir_gastos(texto). Lee un CSV con los encabezados categoria y monto, llama a la función normalizar_fila() que ya tienes, y devuelve (totales, rechazadas). Suma únicamente los montos de las filas que la función acepta.",
     "type": "code",
-    "starter": "import csv\nfrom io import StringIO\n\ndef resumir_gastos(texto):\n    return {}, 0",
+    "starter": "import csv\nfrom io import StringIO\n\ndef normalizar_fila(fila):\n    categoria = fila.get(\"categoria\")\n    monto_texto = fila.get(\"monto\")\n    if categoria is None or monto_texto is None:\n        return None\n\n    categoria = categoria.strip()\n    if categoria == \"\":\n        return None\n\n    try:\n        monto = int(monto_texto)\n    except ValueError:\n        return None\n\n    if monto <= 0:\n        return None\n    return categoria, monto\n\n\ndef resumir_gastos(texto):\n    return {}, 0",
     "check": "resumir_gastos('categoria,monto\\n Comida ,500\\nComida,350\\nBus,200\\nBus,error\\n,80\\nBus,0\\n') == ({'Comida': 850, 'Bus': 200}, 3) and resumir_gastos('monto,categoria\\n30,Otro\\n') == ({'Otro': 30}, 0) and resumir_gastos('categoria,monto\\nSoloCategoria\\n') == ({}, 1) and resumir_gastos('categoria,monto\\n') == ({}, 0)",
     "hints": [
-      "Recorre las filas con DictReader y decide si son válidas antes de sumar.",
-      "En una fila rechazada, incrementa el contador y usa continue."
+      "Lee las filas con csv.DictReader(StringIO(texto)) y llama a normalizar_fila(fila) en cada vuelta.",
+      "Si la función devuelve None, incrementa el contador y usa continue. Si devuelve una tupla, suma el monto al total anterior."
     ],
-    "retry": "Recorre las filas con DictReader y decide si son válidas antes de sumar.",
-    "success": "Generaste un resumen por categoría y contabilizaste las filas descartadas."
+    "retry": "Llama a normalizar_fila(fila) antes de decidir si sumas el monto.",
+    "success": "Los totales y el contador coinciden con lo esperado. La prueba verifica el resultado; revisa también que resumir_gastos() llame a normalizar_fila()."
   },
   {
     "id": "proyecto-gastos-estructura",

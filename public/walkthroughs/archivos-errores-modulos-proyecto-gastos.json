@@ -11,110 +11,266 @@
       "graphic": "ejemplo",
       "steps": [
         {
+          "line": 41,
+          "explanation": "El CSV tiene tres filas de datos. El encabezado indica los nombres de las columnas.",
+          "show": [
+            "fila-ninguna",
+            "valor-pendiente",
+            "total-sin-iniciar",
+            "cuenta-sin-iniciar"
+          ]
+        },
+        {
+          "line": 26,
+          "explanation": "Antes de recorrer el CSV, totales es un diccionario vacío y rechazadas empieza en 0.",
+          "show": [
+            "fila-ninguna",
+            "valor-pendiente",
+            "total-vacio",
+            "cuenta-0"
+          ]
+        },
+        {
+          "line": 28,
+          "explanation": "DictReader lee la primera fila. Los campos aún son cadenas.",
+          "show": [
+            "fila-primera",
+            "valor-pendiente",
+            "total-vacio",
+            "cuenta-0",
+            "a-primera"
+          ],
+          "highlight": [
+            "fila-primera"
+          ],
+          "animate": [
+            "a-primera"
+          ]
+        },
+        {
+          "line": 29,
+          "explanation": "normalizar_fila devuelve una tupla con la categoría limpia y el monto convertido a entero.",
+          "show": [
+            "fila-primera",
+            "valor-500",
+            "total-vacio",
+            "cuenta-0",
+            "a-normalizar"
+          ],
+          "highlight": [
+            "valor-500"
+          ],
+          "animate": [
+            "a-normalizar"
+          ]
+        },
+        {
           "line": 30,
-          "explanation": "El CSV está dentro de la cadena datos. StringIO lo ofrece a DictReader como texto en memoria; no se abre un archivo.",
+          "explanation": "El resultado es una tupla, no None. La rama de rechazo no se ejecuta.",
           "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
+            "fila-primera",
+            "valor-500",
+            "total-vacio",
+            "cuenta-0"
           ]
         },
         {
-          "line": 21,
-          "explanation": "DictReader usa el encabezado para crear una fila por vuelta. La primera contiene Comida y 500.",
+          "line": 36,
+          "explanation": "get() devuelve 0 porque Comida todavía no tiene un total. Se suma 500.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "fila-primera",
+            "valor-500",
+            "total-500",
+            "cuenta-0",
+            "a-sumar"
           ],
           "highlight": [
-            "paso-2"
+            "total-500"
           ],
           "animate": [
-            "enlace-2"
+            "a-sumar"
           ]
         },
         {
-          "line": 22,
-          "explanation": "normalizar_fila limpia la categoría y convierte el monto. Esta fila válida produce ('Comida', 500), no None.",
+          "line": 28,
+          "explanation": "DictReader lee la segunda fila. Los campos aún son cadenas.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "fila-segunda",
+            "valor-pendiente",
+            "total-500",
+            "cuenta-0",
+            "a-primera"
           ],
           "highlight": [
-            "paso-3"
+            "fila-segunda"
           ],
           "animate": [
-            "enlace-3"
+            "a-primera"
           ]
         },
         {
-          "line": 27,
-          "explanation": "La fila Comida siguiente suma 350 al total anterior: 500 + 350 = 850. Bus conserva su propio total de 200.",
+          "line": 29,
+          "explanation": "normalizar_fila devuelve una tupla con la categoría limpia y el monto convertido a entero.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "fila-segunda",
+            "valor-350",
+            "total-500",
+            "cuenta-0",
+            "a-normalizar"
           ],
           "highlight": [
-            "paso-4"
+            "valor-350"
           ],
           "animate": [
-            "enlace-4"
+            "a-normalizar"
           ]
         },
         {
-          "line": 24,
-          "explanation": "Bus,error, la categoría vacía y Bus,0 se descartan. El contador llega a 3, pero no conserva la causa de cada rechazo.",
+          "line": 30,
+          "explanation": "El resultado es una tupla, no None. La rama de rechazo no se ejecuta.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "paso-5",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4",
-            "enlace-5"
-          ],
-          "highlight": [
-            "paso-5"
-          ],
-          "animate": [
-            "enlace-5"
+            "fila-segunda",
+            "valor-350",
+            "total-500",
+            "cuenta-0"
           ]
         },
         {
-          "line": 33,
-          "explanation": "Al terminar, print() muestra el resumen por categoría y, después, la cantidad de filas rechazadas.",
+          "line": 36,
+          "explanation": "Esta vuelta suma 350 al valor anterior de Comida: 500 + 350 = 850.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "paso-5",
-            "paso-6",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4",
-            "enlace-5",
-            "enlace-6"
+            "fila-segunda",
+            "valor-350",
+            "total-850",
+            "cuenta-0",
+            "a-sumar"
           ],
           "highlight": [
-            "paso-6"
+            "total-850"
           ],
           "animate": [
-            "enlace-6"
+            "a-sumar"
+          ]
+        },
+        {
+          "line": 28,
+          "explanation": "La tercera fila contiene Bus y el texto error.",
+          "show": [
+            "fila-tercera",
+            "valor-pendiente",
+            "total-850",
+            "cuenta-0",
+            "a-primera"
           ],
-          "output": "{'Comida': 850, 'Bus': 200}\n3"
+          "highlight": [
+            "fila-tercera"
+          ],
+          "animate": [
+            "a-primera"
+          ]
+        },
+        {
+          "line": 29,
+          "explanation": "int() no puede convertir error. normalizar_fila maneja ValueError y devuelve None.",
+          "show": [
+            "fila-tercera",
+            "valor-error",
+            "total-850",
+            "cuenta-0",
+            "a-normalizar"
+          ],
+          "highlight": [
+            "valor-error"
+          ],
+          "animate": [
+            "a-normalizar"
+          ]
+        },
+        {
+          "line": 30,
+          "explanation": "Esta vez el resultado sí es None: se ejecuta la rama de rechazo.",
+          "show": [
+            "fila-tercera",
+            "valor-error",
+            "total-850",
+            "cuenta-0"
+          ]
+        },
+        {
+          "line": 31,
+          "explanation": "El contador sube a 1. El diccionario aún contiene el mismo total.",
+          "show": [
+            "fila-tercera",
+            "valor-error",
+            "total-850",
+            "cuenta-1",
+            "a-contar"
+          ],
+          "highlight": [
+            "cuenta-1"
+          ],
+          "animate": [
+            "a-contar"
+          ]
+        },
+        {
+          "line": 32,
+          "explanation": "continue vuelve al for y se salta la suma de esta fila.",
+          "show": [
+            "fila-tercera",
+            "valor-error",
+            "total-850",
+            "cuenta-1",
+            "a-volver"
+          ],
+          "highlight": [
+            "fila-tercera"
+          ],
+          "animate": [
+            "a-volver"
+          ]
+        },
+        {
+          "line": 28,
+          "explanation": "El lector ya no tiene más filas. El bucle termina sin procesar otra fila.",
+          "show": [
+            "fila-fin",
+            "valor-pendiente",
+            "total-850",
+            "cuenta-1"
+          ]
+        },
+        {
+          "line": 38,
+          "explanation": "resumir_gastos devuelve el diccionario y el contador, sin imprimirlos.",
+          "show": [
+            "fila-fin",
+            "valor-pendiente",
+            "total-850",
+            "cuenta-1"
+          ]
+        },
+        {
+          "line": 43,
+          "explanation": "El primer print() muestra los totales: Comida tiene 850 céntimos.",
+          "show": [
+            "fila-fin",
+            "valor-pendiente",
+            "total-850",
+            "cuenta-1"
+          ],
+          "output": "{'Comida': 850}"
+        },
+        {
+          "line": 44,
+          "explanation": "El segundo print() muestra el contador: se descartó una fila.",
+          "show": [
+            "fila-fin",
+            "valor-pendiente",
+            "total-850",
+            "cuenta-1"
+          ],
+          "output": "{'Comida': 850}\n1"
         }
       ]
     }

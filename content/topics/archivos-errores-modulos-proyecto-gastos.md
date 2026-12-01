@@ -1,21 +1,36 @@
 # Proyecto de integración: gastos
 
-Vas a procesar un CSV de gastos en céntimos. Cada fila tiene una categoría y un monto. El programa suma los montos válidos y cuenta cuántas filas descarta; no conserva el motivo de cada descarte.
+Después de una feria escolar, tienes una tabla de gastos en céntimos. Quieres saber cuánto se gastó **por categoría** y cuántas filas no se pudieron usar. El programa cuenta los descartes, pero no guarda el motivo de cada uno. `StringIO()` permite leer la cadena del ejemplo como un CSV sin crear un archivo.
 
-El ejemplo usa `StringIO` para mantener el CSV en memoria: no abre un archivo del equipo. `normalizar_fila` limpia y valida una fila; si no pasa las reglas, devuelve `None`. `resumir_gastos` recorre las filas, suma los montos válidos por categoría y lleva el contador de filas descartadas.
+## Primero, comprobar una fila
+
+`csv.DictReader()` entrega cada fila como un diccionario. Antes de sumar, `normalizar_fila()` comprueba que los campos estén presentes, limpia la categoría con `strip()` y convierte el monto con `int()`. Si todo está bien, devuelve una tupla `(categoria, monto)`; si no, devuelve `None`.
+
+Prueba la función sola: `normalizar_fila({"categoria": " Comida ", "monto": "500"})` devuelve `("Comida", 500)`. Si le das `{"categoria": "Bus", "monto": "error"}`, `int()` lanza `ValueError` y la función devuelve `None`.
+
+En el CSV, `Bus` y `Bus,` no son iguales: para el encabezado `categoria,monto`, en el primer caso `DictReader` pone `None` en `monto` porque falta el campo. En el segundo pone `""` porque el campo está presente pero vacío. La primera comprobación descarta el campo ausente; el `except ValueError` se ocupa del texto que no se puede convertir, incluida la cadena vacía.
+
+## Luego, resumir todas las filas
+
+`resumir_gastos()` llama a `normalizar_fila()` en cada vuelta. Si recibe `None`, incrementa `rechazadas` y usa `continue` para volver al `for` sin tocar `totales`. Si recibe una tupla, separa la categoría y el monto. `totales.get(categoria, 0)` trae el total anterior, o `0` si la categoría todavía no está en el diccionario.
 
 ```python
 import csv
 from io import StringIO
 
 def normalizar_fila(fila):
-    categoria = (fila.get("categoria") or "").strip()
-    if not categoria:
+    categoria = fila.get("categoria")
+    monto_texto = fila.get("monto")
+    if categoria is None or monto_texto is None:
+        return None
+
+    categoria = categoria.strip()
+    if categoria == "":
         return None
 
     try:
-        monto = int(fila.get("monto") or "")
-    except (ValueError, TypeError):
+        monto = int(monto_texto)
+    except ValueError:
         return None
 
     if monto <= 0:
@@ -34,17 +49,31 @@ def resumir_gastos(texto):
             continue
 
         categoria, monto = resultado
-        totales[categoria] = totales.get(categoria, 0) + monto
+        total_anterior = totales.get(categoria, 0)
+        totales[categoria] = total_anterior + monto
 
     return totales, rechazadas
 
 
-datos = "categoria,monto\nComida,500\nComida,350\nBus,200\nBus,error\n,80\nBus,0\n"
+datos = "categoria,monto\n Comida ,500\nComida,350\nBus,error\n"
 totales, rechazadas = resumir_gastos(datos)
 print(totales)
 print(rechazadas)
 ```
 
-[Recorrido paso a paso](../walkthroughs/archivos-errores-modulos-proyecto-gastos.json)
+[Sigue las tres filas en el recorrido](../walkthroughs/archivos-errores-modulos-proyecto-gastos.json)
 
-Las dos filas de `Comida` muestran cómo el diccionario conserva el total anterior y le suma el nuevo monto. Las otras tres filas se descartan: una tiene un monto que no se puede convertir, otra no tiene categoría y la última tiene un monto que no es positivo. El contador permite saber que hubo tres rechazos, pero no cuál fue la causa de cada uno.
+La primera fila deja `{'Comida': 500}`. La segunda suma `350` a esa misma clave. La tercera aumenta `rechazadas` a `1` sin cambiar el total. Al final, los dos `print()` muestran `{'Comida': 850}` y `1`, en líneas separadas.
+
+## Probar otros casos
+
+Prueba una entrada a la vez reemplazando la cadena de `datos`. Compárala con lo que devuelve `resumir_gastos()`:
+
+| Cadena CSV | Resultado esperado |
+| --- | --- |
+| `"categoria,monto\nBus\n"` | `({}, 1)`: falta el monto. |
+| `"categoria,monto\nBus,\n"` | `({}, 1)`: el monto está vacío. |
+| `"categoria,monto\n,80\n"` | `({}, 1)`: falta una categoría válida. |
+| `"categoria,monto\nBus,0\n"` | `({}, 1)`: el monto es un entero, pero no es positivo. |
+| `"monto,categoria\n30,Otro\n"` | `({'Otro': 30}, 0)`: se leen las columnas por nombre. |
+| `"categoria,monto\n"` | `({}, 0)`: el encabezado no cuenta como una fila de datos. |
