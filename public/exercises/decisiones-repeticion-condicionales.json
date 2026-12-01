@@ -29,16 +29,16 @@
   {
     "id": "condicionales-tres-rutas",
     "title": "Precio de envío",
-    "prompt": "Con peso hasta 1 kg el envío cuesta 4, hasta 5 kg cuesta 8 y por encima cuesta 12. Escribe calcular_envio(peso) y devuelve el costo.",
+    "prompt": "Asigna a costo el precio de envío según peso: hasta 1 kg cuesta 4, más de 1 y hasta 5 kg cuesta 8, y por encima de 5 kg cuesta 12. Usa if, elif y else. Mantén el valor inicial de peso para comprobar el límite de 5 kg.",
     "type": "code",
-    "starter": "def calcular_envio(peso):\n    return 4",
-    "check": "[calcular_envio(n) for n in (0.5, 1, 3, 5, 6)] == [4, 4, 8, 8, 12]",
+    "starter": "peso = 5\ncosto = 0",
+    "check": "costo == 8",
     "hints": [
-      "Comienza con el límite de menor peso.",
-      "Prueba por separado peso igual a 1, a 5 y mayor de 5."
+      "Con <=, empieza por el límite menor: peso <= 1.",
+      "Antes de comprobar con 5, prueba con 1 y 6: ¿qué costo debería quedar en cada caso?"
     ],
     "retry": "Comienza con el límite de menor peso.",
-    "success": "La función cubre los tres tramos."
+    "success": "En el límite de 5 kg, el costo es 8."
   },
   {
     "id": "condicionales-sangria",
@@ -75,7 +75,8 @@
     "check": "clima == 'caluroso'",
     "hints": [
       "El 26 pertenece al caso caluroso.",
-      "Usa if temperatura >= 26 seguido de else."
+      "Usa if temperatura >= 26 seguido de else.",
+      "Antes de cambiar temperatura a 25, predice qué texto quedaría en clima. Pruébalo y vuelve a 26 para comprobar el límite."
     ],
     "retry": "El 26 pertenece al caso caluroso.",
     "success": "Clasificaste bien el valor límite."
