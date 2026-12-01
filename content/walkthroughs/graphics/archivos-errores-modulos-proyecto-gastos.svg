@@ -4,7 +4,7 @@
   <g data-part="paso-1" data-hidden="true">
     <rect data-style="surface" x="12" y="8" width="336" height="72" rx="9" stroke-width="2"/>
     <text data-style="label" x="180" y="30" text-anchor="middle" font-size="16">CSV guardado en una cadena</text>
-    <text data-style="caption" x="180" y="52" text-anchor="middle" font-size="13">Comida 500 ×2 · Bus 200</text>
+    <text data-style="caption" x="180" y="52" text-anchor="middle" font-size="13">Comida 500 · Comida 350 · Bus 200</text>
     <text data-style="caption" x="180" y="70" text-anchor="middle" font-size="13">Bus error · categoría vacía · Bus 0</text>
   </g>
   <g data-part="enlace-2" data-hidden="true">
