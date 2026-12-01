@@ -10,10 +10,10 @@
     <text data-style="label" x="253" y="33" text-anchor="middle" font-size="16">inscrito = False</text>
   </g>
   <g data-part="flecha-cupos" data-hidden="true">
-    <line data-style="connector" x1="87" y1="47" x2="87" y2="61" stroke-width="2"/><polygon data-style="arrowhead" points="83,59 91,59 87,65"/>
+    <polygon points="86,47 88,47 88,59 91,59 87,65 83,59 86,59"/>
   </g>
   <g data-part="flecha-not" data-hidden="true">
-    <line data-style="connector" x1="253" y1="47" x2="253" y2="61" stroke-width="2"/><polygon data-style="arrowhead" points="249,59 257,59 253,65"/>
+    <polygon points="252,47 254,47 254,59 257,59 253,65 249,59 252,59"/>
   </g>
   <g data-part="comparacion" data-hidden="true">
     <rect data-style="surface" x="12" y="65" width="150" height="57" rx="7"/>
@@ -26,15 +26,15 @@
     <text data-style="caption" x="253" y="109" text-anchor="middle" font-size="15">not False → True</text>
   </g>
   <g data-part="entradas-and" data-hidden="true">
-    <line data-style="connector" x1="87" y1="122" x2="87" y2="140" stroke-width="2"/><polygon data-style="arrowhead" points="83,138 91,138 87,144"/>
-    <line data-style="connector" x1="253" y1="122" x2="253" y2="140" stroke-width="2"/><polygon data-style="arrowhead" points="249,138 257,138 253,144"/>
+    <polygon points="86,122 88,122 88,138 91,138 87,144 83,138 86,138"/>
+    <polygon points="252,122 254,122 254,138 257,138 253,144 249,138 252,138"/>
   </g>
   <g data-part="conjuncion" data-hidden="true">
     <rect data-style="surface" x="12" y="144" width="316" height="40" rx="7"/>
     <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">True and True → True</text>
   </g>
   <g data-part="flecha-asignacion" data-hidden="true">
-    <line data-style="connector" x1="170" y1="184" x2="170" y2="200" stroke-width="2"/><polygon data-style="arrowhead" points="166,198 174,198 170,204"/>
+    <polygon points="169,184 171,184 171,198 174,198 170,204 166,198 169,198"/>
   </g>
   <g data-part="asignacion" data-hidden="true">
     <rect data-style="surface" x="12" y="204" width="316" height="40" rx="7"/>

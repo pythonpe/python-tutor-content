@@ -14,48 +14,42 @@
     <text data-style="label" x="170" y="31" text-anchor="middle" font-size="16">nota = 10</text>
   </g>
   <g data-part="a-primera" data-hidden="true">
-    <line data-style="connector" x1="90" y1="44" x2="90" y2="56" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="86,53 94,53 90,60"/>
+    <polygon points="89,44 91,44 91,53 94,53 90,60 86,53 89,53"/>
   </g>
   <g data-part="primera">
     <rect data-style="surface" x="12" y="60" width="156" height="56" rx="7"/>
     <text data-style="label" x="90" y="81" text-anchor="middle" font-size="16">if nota &gt;= 16</text>
   </g>
   <g data-part="a-alta" data-hidden="true">
-    <line data-style="connector" x1="168" y1="88" x2="201" y2="88" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="198,84 198,92 205,88"/>
+    <polygon points="168,89 168,87 198,87 198,84 205,88 198,92 198,89"/>
   </g>
   <g data-part="alta" data-hidden="true">
     <rect data-style="surface" x="205" y="64" width="123" height="48" rx="7"/>
     <text data-style="label" x="266" y="93" text-anchor="middle" font-size="15">nivel = "alto"</text>
   </g>
   <g data-part="a-segunda" data-hidden="true">
-    <line data-style="connector" x1="90" y1="116" x2="90" y2="138" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="86,135 94,135 90,142"/>
+    <polygon points="89,116 91,116 91,135 94,135 90,142 86,135 89,135"/>
   </g>
   <g data-part="segunda">
     <rect data-style="surface" x="12" y="142" width="156" height="56" rx="7"/>
     <text data-style="label" x="90" y="163" text-anchor="middle" font-size="16">elif nota &gt;= 11</text>
   </g>
   <g data-part="a-aprobada" data-hidden="true">
-    <line data-style="connector" x1="168" y1="170" x2="201" y2="170" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="198,166 198,174 205,170"/>
+    <polygon points="168,171 168,169 198,169 198,166 205,170 198,174 198,171"/>
   </g>
   <g data-part="aprobada" data-hidden="true">
     <rect data-style="surface" x="205" y="146" width="123" height="48" rx="7"/>
     <text data-style="label" x="266" y="175" text-anchor="middle" font-size="13">nivel = "aprobado"</text>
   </g>
   <g data-part="a-baja" data-hidden="true">
-    <line data-style="connector" x1="90" y1="198" x2="90" y2="220" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="86,217 94,217 90,224"/>
+    <polygon points="89,198 91,198 91,217 94,217 90,224 86,217 89,217"/>
   </g>
   <g data-part="baja">
     <rect data-style="surface" x="12" y="224" width="156" height="56" rx="7"/>
     <text data-style="label" x="90" y="245" text-anchor="middle" font-size="16">else</text>
   </g>
   <g data-part="a-practicar" data-hidden="true">
-    <line data-style="connector" x1="168" y1="252" x2="201" y2="252" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="198,248 198,256 205,252"/>
+    <polygon points="168,253 168,251 198,251 198,248 205,252 198,256 198,253"/>
   </g>
   <g data-part="practicar" data-hidden="true">
     <rect data-style="surface" x="205" y="228" width="123" height="48" rx="7"/>
