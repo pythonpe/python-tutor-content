@@ -43,7 +43,6 @@
             "a-primera",
             "primera-si",
             "a-alta",
-            "alta",
             "segunda-omitida",
             "baja-omitida"
           ],
@@ -62,15 +61,17 @@
             "a-primera",
             "primera-si",
             "a-alta",
-            "alta",
             "segunda-omitida",
             "baja-omitida",
-            "imprimir"
+            "salida-alto"
           ],
           "highlight": [
             "imprimir"
           ],
-          "output": "alto"
+          "output": "alto",
+          "animate": [
+            "salida-alto"
+          ]
         }
       ]
     },
@@ -131,7 +132,6 @@
             "a-segunda",
             "segunda-si",
             "a-aprobada",
-            "aprobada",
             "baja-omitida"
           ],
           "highlight": [
@@ -151,14 +151,16 @@
             "a-segunda",
             "segunda-si",
             "a-aprobada",
-            "aprobada",
             "baja-omitida",
-            "imprimir"
+            "salida-aprobado"
           ],
           "highlight": [
             "imprimir"
           ],
-          "output": "aprobado"
+          "output": "aprobado",
+          "animate": [
+            "salida-aprobado"
+          ]
         }
       ],
       "replacement": {
@@ -222,11 +224,7 @@
             "primera-no",
             "a-segunda",
             "segunda-no",
-            "a-baja",
-            "baja-elegida"
-          ],
-          "highlight": [
-            "baja"
+            "a-baja"
           ],
           "animate": [
             "a-baja"
@@ -241,16 +239,10 @@
             "primera-no",
             "a-segunda",
             "segunda-no",
-            "a-baja",
-            "baja-elegida",
-            "a-practicar",
-            "practicar"
+            "a-baja"
           ],
           "highlight": [
             "practicar"
-          ],
-          "animate": [
-            "a-practicar"
           ]
         },
         {
@@ -263,15 +255,15 @@
             "a-segunda",
             "segunda-no",
             "a-baja",
-            "baja-elegida",
-            "a-practicar",
-            "practicar",
-            "imprimir"
+            "salida-practicar"
           ],
           "highlight": [
             "imprimir"
           ],
-          "output": "practicar"
+          "output": "practicar",
+          "animate": [
+            "salida-practicar"
+          ]
         }
       ],
       "replacement": {
