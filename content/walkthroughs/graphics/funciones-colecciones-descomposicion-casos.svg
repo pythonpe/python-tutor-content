@@ -1,36 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Descomposición y casos límite</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Probar el caso habitual</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">[12, 16]</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 328">
+  <title>De las notas iniciales al promedio</title>
+  <desc>La lista que devuelve aprobadas pasa como argumento a promedio. Si está vacía, promedio devuelve None.</desc>
+  <g data-part="mapa">
+    <rect data-style="surface" x="35" y="57" width="270" height="42" rx="7"/>
+    <text data-style="label" x="170" y="83" text-anchor="middle" font-size="17">aprobadas()</text>
+    <rect data-style="surface" x="35" y="202" width="270" height="42" rx="7"/>
+    <text data-style="label" x="170" y="228" text-anchor="middle" font-size="17">promedio()</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="origen-normal" data-hidden="true">
+    <text data-style="caption" x="170" y="17" text-anchor="middle" font-size="13">Notas iniciales</text>
+    <text data-style="label" x="170" y="35" text-anchor="middle" font-size="17">[10, 11, 12]</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Calcular el promedio</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">28 / 2 = 14.0</text>
+  <g data-part="origen-vacio" data-hidden="true">
+    <text data-style="caption" x="170" y="17" text-anchor="middle" font-size="13">Notas iniciales</text>
+    <text data-style="label" x="170" y="35" text-anchor="middle" font-size="17">[10]</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="flecha-entrada" data-hidden="true">
+    <polygon points="168,39 172,39 172,47 176,47 170,55 164,47 168,47"/>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Detectar el caso vacío</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">not [] → True</text>
+  <g data-part="flecha-retorno" data-hidden="true">
+    <polygon points="168,102 172,102 172,116 176,116 170,124 164,116 168,116"/>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="flecha-argumento" data-hidden="true">
+    <polygon points="168,178 172,178 172,192 176,192 170,200 164,192 168,192"/>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Comprobar ambos resultados</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">14.0 y None</text>
+  <g data-part="flecha-media" data-hidden="true">
+    <polygon points="168,247 172,247 172,261 176,261 170,269 164,261 168,261"/>
+  </g>
+  <g data-part="lista-normal" data-hidden="true">
+    <rect data-style="surface" x="35" y="126" width="270" height="49" rx="7"/>
+    <text data-style="caption" x="170" y="144" text-anchor="middle" font-size="13">Notas aprobadas</text>
+    <text data-style="label" x="170" y="164" text-anchor="middle" font-size="17">[11, 12]</text>
+  </g>
+  <g data-part="lista-vacia" data-hidden="true">
+    <rect data-style="surface" x="35" y="126" width="270" height="49" rx="7"/>
+    <text data-style="caption" x="170" y="144" text-anchor="middle" font-size="13">Notas aprobadas</text>
+    <text data-style="label" x="170" y="164" text-anchor="middle" font-size="17">[]</text>
+  </g>
+  <g data-part="resultado-normal" data-hidden="true">
+    <rect data-style="surface" x="35" y="271" width="270" height="49" rx="7"/>
+    <text data-style="caption" x="170" y="289" text-anchor="middle" font-size="13">Valor devuelto</text>
+    <text data-style="label" x="170" y="309" text-anchor="middle" font-size="17">11.5</text>
+  </g>
+  <g data-part="resultado-vacio" data-hidden="true">
+    <rect data-style="surface" x="35" y="271" width="270" height="49" rx="7"/>
+    <text data-style="caption" x="170" y="289" text-anchor="middle" font-size="13">Valor devuelto</text>
+    <text data-style="label" x="170" y="309" text-anchor="middle" font-size="17">None</text>
   </g>
 </svg>

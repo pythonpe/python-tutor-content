@@ -68,7 +68,7 @@
   {
     "id": "descomposicion-casos-combinar",
     "title": "Costo de una lista de compras",
-    "prompt": "Completa subtotal(precio, unidades) y costo_total(compras). compras trae pares (precio, unidades). Devuelve 0 si está vacía.",
+    "prompt": "Completa subtotal(precio, unidades) y costo_total(compras). Cada compra es un par (precio, unidades). En costo_total(), llama a subtotal() para cada compra y acumula lo que devuelve. Si compras está vacía, devuelve 0.",
     "type": "code",
     "starter": "def subtotal(precio, unidades):\n    return 0\n\ndef costo_total(compras):\n    return 0",
     "check": "subtotal(3, 4) == 12 and costo_total([(2, 5), (3, 2)]) == 16 and costo_total([]) == 0 and costo_total([(7, 0)]) == 0",
@@ -77,6 +77,6 @@
       "Recorre compras y acumula una llamada a subtotal por cada par."
     ],
     "retry": "Calcula primero el subtotal de un solo par.",
-    "success": "Probaste el cálculo pequeño y la composición para varias compras."
+    "success": "Los subtotales y totales coinciden con lo esperado. Revisa que costo_total() llame a subtotal(): la comprobación automática verifica los resultados, no cómo se calcularon."
   }
 ]

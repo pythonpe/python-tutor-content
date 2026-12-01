@@ -6,73 +6,206 @@
   },
   "scenarios": [
     {
-      "id": "ejemplo",
-      "label": "Ejemplo",
+      "id": "con-aprobadas",
+      "label": "Hay notas aprobadas",
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 6,
-          "explanation": "Llamamos a promedio con dos notas que sí se pueden promediar.",
+          "line": 13,
+          "explanation": "Se asigna la lista de notas iniciales.",
           "show": [
-            "paso-1"
+            "origen-normal"
           ],
           "highlight": [
-            "paso-1"
+            "origen-normal"
           ]
         },
         {
-          "line": 4,
-          "explanation": "El retorno normal se puede verificar con un cálculo pequeño.",
+          "line": 14,
+          "explanation": "Python empieza por la llamada de adentro: aprobadas recibe [10, 11, 12].",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "origen-normal",
+            "flecha-entrada"
           ],
           "highlight": [
-            "paso-2"
+            "flecha-entrada"
           ],
           "animate": [
-            "enlace-2"
-          ],
-          "output": "14.0"
+            "flecha-entrada"
+          ]
         },
         {
-          "line": 2,
-          "explanation": "En la segunda llamada no hay notas, así que se toma la rama especial.",
+          "line": 6,
+          "explanation": "El 10 queda fuera. El 11 y el 12 cumplen la regla. aprobadas devuelve [11, 12].",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "origen-normal",
+            "flecha-entrada",
+            "flecha-retorno",
+            "lista-normal"
           ],
           "highlight": [
-            "paso-3"
+            "lista-normal"
           ],
           "animate": [
-            "enlace-3"
-          ],
-          "output": "14.0"
+            "flecha-retorno"
+          ]
         },
         {
-          "line": 7,
-          "explanation": "La rama vacía devuelve None y el programa muestra los dos resultados.",
+          "line": 9,
+          "explanation": "La lista devuelta pasa a promedio. Su longitud es 2.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "origen-normal",
+            "flecha-entrada",
+            "flecha-retorno",
+            "lista-normal",
+            "flecha-argumento"
           ],
           "highlight": [
-            "paso-4"
+            "lista-normal"
           ],
           "animate": [
-            "enlace-4"
+            "flecha-argumento"
+          ]
+        },
+        {
+          "line": 11,
+          "explanation": "promedio suma 11 + 12, divide entre 2 y devuelve 11.5.",
+          "show": [
+            "origen-normal",
+            "flecha-entrada",
+            "flecha-retorno",
+            "lista-normal",
+            "flecha-argumento",
+            "flecha-media",
+            "resultado-normal"
           ],
-          "output": "14.0\nNone"
+          "highlight": [
+            "resultado-normal"
+          ],
+          "animate": [
+            "flecha-media"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "Con el valor devuelto, print muestra 11.5.",
+          "show": [
+            "origen-normal",
+            "flecha-entrada",
+            "flecha-retorno",
+            "lista-normal",
+            "flecha-argumento",
+            "flecha-media",
+            "resultado-normal"
+          ],
+          "highlight": [
+            "resultado-normal"
+          ],
+          "output": "11.5"
+        }
+      ]
+    },
+    {
+      "id": "sin-aprobadas",
+      "label": "Ninguna nota aprueba",
+      "graphic": "ejemplo",
+      "replacement": {
+        "line": 13,
+        "code": "notas = [10]"
+      },
+      "steps": [
+        {
+          "line": 13,
+          "explanation": "Se asigna la lista de notas iniciales.",
+          "show": [
+            "origen-vacio"
+          ],
+          "highlight": [
+            "origen-vacio"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "Python empieza por la llamada de adentro: aprobadas recibe [10].",
+          "show": [
+            "origen-vacio",
+            "flecha-entrada"
+          ],
+          "highlight": [
+            "flecha-entrada"
+          ],
+          "animate": [
+            "flecha-entrada"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Ninguna nota alcanza 11. aprobadas devuelve [].",
+          "show": [
+            "origen-vacio",
+            "flecha-entrada",
+            "flecha-retorno",
+            "lista-vacia"
+          ],
+          "highlight": [
+            "lista-vacia"
+          ],
+          "animate": [
+            "flecha-retorno"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "La lista devuelta pasa a promedio. Su longitud es 0.",
+          "show": [
+            "origen-vacio",
+            "flecha-entrada",
+            "flecha-retorno",
+            "lista-vacia",
+            "flecha-argumento"
+          ],
+          "highlight": [
+            "lista-vacia"
+          ],
+          "animate": [
+            "flecha-argumento"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "La lista está vacía. promedio devuelve None sin dividir.",
+          "show": [
+            "origen-vacio",
+            "flecha-entrada",
+            "flecha-retorno",
+            "lista-vacia",
+            "flecha-argumento",
+            "flecha-media",
+            "resultado-vacio"
+          ],
+          "highlight": [
+            "resultado-vacio"
+          ],
+          "animate": [
+            "flecha-media"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "Con el valor devuelto, print muestra None.",
+          "show": [
+            "origen-vacio",
+            "flecha-entrada",
+            "flecha-retorno",
+            "lista-vacia",
+            "flecha-argumento",
+            "flecha-media",
+            "resultado-vacio"
+          ],
+          "highlight": [
+            "resultado-vacio"
+          ],
+          "output": "None"
         }
       ]
     }
