@@ -1,6 +1,5 @@
 {
   "type": "svg",
-  "code": true,
   "graphics": {
     "ejemplo": "walkthroughs/graphics/archivos-errores-modulos-proyecto-gastos.svg"
   },
@@ -11,7 +10,6 @@
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 41,
           "explanation": "El CSV tiene tres filas de datos. El encabezado indica los nombres de las columnas.",
           "show": [
             "fila-ninguna",
@@ -21,7 +19,6 @@
           ]
         },
         {
-          "line": 26,
           "explanation": "Antes de recorrer el CSV, totales es un diccionario vacío y rechazadas empieza en 0.",
           "show": [
             "fila-ninguna",
@@ -31,7 +28,6 @@
           ]
         },
         {
-          "line": 28,
           "explanation": "DictReader lee la primera fila. Los campos aún son cadenas.",
           "show": [
             "fila-primera",
@@ -48,7 +44,6 @@
           ]
         },
         {
-          "line": 29,
           "explanation": "normalizar_fila devuelve una tupla con la categoría limpia y el monto convertido a entero.",
           "show": [
             "fila-primera",
@@ -65,7 +60,6 @@
           ]
         },
         {
-          "line": 30,
           "explanation": "El resultado es una tupla, no None. La rama de rechazo no se ejecuta.",
           "show": [
             "fila-primera",
@@ -75,7 +69,6 @@
           ]
         },
         {
-          "line": 36,
           "explanation": "get() devuelve 0 porque Comida todavía no tiene un total. Se suma 500.",
           "show": [
             "fila-primera",
@@ -92,7 +85,6 @@
           ]
         },
         {
-          "line": 28,
           "explanation": "DictReader lee la segunda fila. Los campos aún son cadenas.",
           "show": [
             "fila-segunda",
@@ -109,7 +101,6 @@
           ]
         },
         {
-          "line": 29,
           "explanation": "normalizar_fila devuelve una tupla con la categoría limpia y el monto convertido a entero.",
           "show": [
             "fila-segunda",
@@ -126,7 +117,6 @@
           ]
         },
         {
-          "line": 30,
           "explanation": "El resultado es una tupla, no None. La rama de rechazo no se ejecuta.",
           "show": [
             "fila-segunda",
@@ -136,7 +126,6 @@
           ]
         },
         {
-          "line": 36,
           "explanation": "Esta vuelta suma 350 al valor anterior de Comida: 500 + 350 = 850.",
           "show": [
             "fila-segunda",
@@ -153,7 +142,6 @@
           ]
         },
         {
-          "line": 28,
           "explanation": "La tercera fila contiene Bus y el texto error.",
           "show": [
             "fila-tercera",
@@ -170,7 +158,6 @@
           ]
         },
         {
-          "line": 29,
           "explanation": "int() no puede convertir error. normalizar_fila maneja ValueError y devuelve None.",
           "show": [
             "fila-tercera",
@@ -187,7 +174,6 @@
           ]
         },
         {
-          "line": 30,
           "explanation": "Esta vez el resultado sí es None: se ejecuta la rama de rechazo.",
           "show": [
             "fila-tercera",
@@ -197,7 +183,6 @@
           ]
         },
         {
-          "line": 31,
           "explanation": "El contador sube a 1. El diccionario aún contiene el mismo total.",
           "show": [
             "fila-tercera",
@@ -214,7 +199,6 @@
           ]
         },
         {
-          "line": 32,
           "explanation": "continue vuelve al for y se salta la suma de esta fila.",
           "show": [
             "fila-tercera",
@@ -231,7 +215,6 @@
           ]
         },
         {
-          "line": 28,
           "explanation": "El lector ya no tiene más filas. El bucle termina sin procesar otra fila.",
           "show": [
             "fila-fin",
@@ -241,7 +224,6 @@
           ]
         },
         {
-          "line": 38,
           "explanation": "resumir_gastos devuelve el diccionario y el contador, sin imprimirlos.",
           "show": [
             "fila-fin",
@@ -251,7 +233,6 @@
           ]
         },
         {
-          "line": 43,
           "explanation": "El primer print() muestra los totales: Comida tiene 850 céntimos.",
           "show": [
             "fila-fin",
@@ -262,7 +243,6 @@
           "output": "{'Comida': 850}"
         },
         {
-          "line": 44,
           "explanation": "El segundo print() muestra el contador: se descartó una fila.",
           "show": [
             "fila-fin",
