@@ -8,6 +8,8 @@ Después de una feria escolar, tienes una tabla de gastos en céntimos. Quieres 
 
 Prueba la función sola: `normalizar_fila({"categoria": " Comida ", "monto": "500"})` devuelve `("Comida", 500)`. Si le das `{"categoria": "Bus", "monto": "error"}`, `int()` lanza `ValueError` y la función devuelve `None`.
 
+[1. Preparar una fila](../walkthroughs/archivos-errores-modulos-proyecto-gastos-preparar-fila.json)
+
 En el CSV, `Bus` y `Bus,` no son iguales: para el encabezado `categoria,monto`, en el primer caso `DictReader` pone `None` en `monto` porque falta el campo. En el segundo pone `""` porque el campo está presente pero vacío. La primera comprobación descarta el campo ausente; el `except ValueError` se ocupa del texto que no se puede convertir, incluida la cadena vacía.
 
 ## Luego, resumir todas las filas
@@ -61,7 +63,7 @@ print(totales)
 print(rechazadas)
 ```
 
-[Sigue las tres filas en el recorrido](../walkthroughs/archivos-errores-modulos-proyecto-gastos.json)
+[2. Acumular y contar los descartes](../walkthroughs/archivos-errores-modulos-proyecto-gastos.json)
 
 La primera fila deja `{'Comida': 500}`. La segunda suma `350` a esa misma clave. La tercera aumenta `rechazadas` a `1` sin cambiar el total. Al final, los dos `print()` muestran `{'Comida': 850}` y `1`, en líneas separadas.
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 184">
+  <title>Preparar una fila</title>
+  <desc>La función devuelve una tupla si la fila es válida, o None si el monto no se puede convertir.</desc>
+  <g data-part="comida" data-hidden="true">
+    <rect data-style="surface" x="29" y="12" width="302" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="31" text-anchor="middle" font-size="13">Campos de la fila: categoría y monto</text>
+    <text data-style="label" x="180.0" y="54" text-anchor="middle" font-size="15">"␣Comida␣" · "500"</text>
+  </g>
+  <g data-part="bus" data-hidden="true">
+    <rect data-style="surface" x="29" y="12" width="302" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="31" text-anchor="middle" font-size="13">Campos de la fila: categoría y monto</text>
+    <text data-style="label" x="180.0" y="54" text-anchor="middle" font-size="15">"Bus" · "error"</text>
+  </g>
+  <g data-part="leyenda">
+    <text data-style="caption" x="180" y="87" text-anchor="middle" font-size="12">␣ marca un espacio</text>
+  </g>
+  <g data-part="flecha-normalizar" data-hidden="true">
+    <polygon points="178.5,93 181.5,93 181.5,109 185,109 180,116 175,109 178.5,109"/>
+  </g>
+  <g data-part="pendiente" data-hidden="true">
+    <rect data-style="surface" x="29" y="120" width="302" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="139" text-anchor="middle" font-size="13">Devuelve normalizar_fila()</text>
+    <text data-style="label" x="180.0" y="162" text-anchor="middle" font-size="15">—</text>
+  </g>
+  <g data-part="valida" data-hidden="true">
+    <rect data-style="surface" x="29" y="120" width="302" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="139" text-anchor="middle" font-size="13">Devuelve normalizar_fila()</text>
+    <text data-style="label" x="180.0" y="162" text-anchor="middle" font-size="15">("Comida", 500)</text>
+  </g>
+  <g data-part="invalida" data-hidden="true">
+    <rect data-style="surface" x="29" y="120" width="302" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="139" text-anchor="middle" font-size="13">Devuelve normalizar_fila()</text>
+    <text data-style="label" x="180.0" y="162" text-anchor="middle" font-size="15">None</text>
+  </g>
+</svg>

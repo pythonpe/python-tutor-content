@@ -1,0 +1,63 @@
+{
+  "type": "svg",
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/archivos-errores-modulos-proyecto-gastos-preparar-fila.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "explanation": "En la fila de comida, tanto la categoría como el monto llegan como texto. El signo ␣ marca un espacio.",
+          "show": [
+            "comida",
+            "pendiente"
+          ],
+          "highlight": [
+            "comida"
+          ]
+        },
+        {
+          "explanation": "strip() quita los espacios e int() convierte \"500\" en 500. La función devuelve (\"Comida\", 500).",
+          "show": [
+            "comida",
+            "flecha-normalizar",
+            "valida"
+          ],
+          "highlight": [
+            "valida"
+          ],
+          "animate": [
+            "flecha-normalizar"
+          ]
+        },
+        {
+          "explanation": "Ahora llega la fila de bus. La categoría está presente, pero el monto es el texto \"error\".",
+          "show": [
+            "bus",
+            "pendiente"
+          ],
+          "highlight": [
+            "bus"
+          ]
+        },
+        {
+          "explanation": "int() lanza ValueError. La función lo maneja y devuelve None: esta fila no puede sumarse.",
+          "show": [
+            "bus",
+            "flecha-normalizar",
+            "invalida"
+          ],
+          "highlight": [
+            "invalida"
+          ],
+          "animate": [
+            "flecha-normalizar"
+          ]
+        }
+      ]
+    }
+  ]
+}

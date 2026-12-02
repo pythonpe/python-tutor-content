@@ -1,107 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380">
-  <title>Tres vueltas para resumir los gastos</title>
-  <desc>La fila actual pasa a la función de validación. Una tupla actualiza los totales; None incrementa el contador y vuelve al bucle.</desc>
-  <g data-part="csv">
-    <rect data-style="surface" x="30" y="8" width="300" height="100" rx="7"/>
-    <text data-style="caption" x="180" y="29" text-anchor="middle" font-size="13">CSV en memoria</text>
-    <text data-style="label" x="180" y="49" text-anchor="middle" font-size="13">␣Comida␣,500</text>
-    <text data-style="label" x="180" y="65" text-anchor="middle" font-size="13">Comida,350</text>
-    <text data-style="label" x="180" y="81" text-anchor="middle" font-size="13">Bus,error</text>
-    <text data-style="caption" x="180" y="99" text-anchor="middle" font-size="11">␣ marca un espacio</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 169">
+  <title>Acumular y contar los descartes</title>
+  <desc>Las filas válidas actualizan los totales; las rechazadas solo incrementan el contador.</desc>
+  <g data-part="inicio" data-hidden="true">
+    <rect data-style="surface" x="30" y="12" width="300" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="31" text-anchor="middle" font-size="13">Resultado de normalizar_fila()</text>
+    <text data-style="label" x="180.0" y="54" text-anchor="middle" font-size="15">—</text>
   </g>
-  <g data-part="fila-ninguna" data-hidden="true">
-    <rect data-style="surface" x="30" y="138" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="158" text-anchor="middle" font-size="13">Campos de la fila: categoría y monto</text>
-    <text data-style="label" x="180.0" y="180" text-anchor="middle" font-size="15">—</text>
+  <g data-part="primera" data-hidden="true">
+    <rect data-style="surface" x="30" y="12" width="300" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="31" text-anchor="middle" font-size="13">Primera fila</text>
+    <text data-style="label" x="180.0" y="54" text-anchor="middle" font-size="15">("Comida", 500)</text>
   </g>
-  <g data-part="fila-primera" data-hidden="true">
-    <rect data-style="surface" x="30" y="138" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="158" text-anchor="middle" font-size="13">Campos de la fila: categoría y monto</text>
-    <text data-style="label" x="180.0" y="180" text-anchor="middle" font-size="15">"␣Comida␣" · "500"</text>
+  <g data-part="segunda" data-hidden="true">
+    <rect data-style="surface" x="30" y="12" width="300" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="31" text-anchor="middle" font-size="13">Segunda fila</text>
+    <text data-style="label" x="180.0" y="54" text-anchor="middle" font-size="15">("Comida", 350)</text>
   </g>
-  <g data-part="fila-segunda" data-hidden="true">
-    <rect data-style="surface" x="30" y="138" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="158" text-anchor="middle" font-size="13">Campos de la fila: categoría y monto</text>
-    <text data-style="label" x="180.0" y="180" text-anchor="middle" font-size="15">"Comida" · "350"</text>
+  <g data-part="tercera" data-hidden="true">
+    <rect data-style="surface" x="30" y="12" width="300" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="31" text-anchor="middle" font-size="13">Tercera fila</text>
+    <text data-style="label" x="180.0" y="54" text-anchor="middle" font-size="15">None</text>
   </g>
-  <g data-part="fila-tercera" data-hidden="true">
-    <rect data-style="surface" x="30" y="138" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="158" text-anchor="middle" font-size="13">Campos de la fila: categoría y monto</text>
-    <text data-style="label" x="180.0" y="180" text-anchor="middle" font-size="15">"Bus" · "error"</text>
+  <g data-part="fin" data-hidden="true">
+    <rect data-style="surface" x="30" y="12" width="300" height="56" rx="7"/>
+    <text data-style="caption" x="180.0" y="31" text-anchor="middle" font-size="13">Después del bucle</text>
+    <text data-style="label" x="180.0" y="54" text-anchor="middle" font-size="15">No quedan filas</text>
   </g>
-  <g data-part="fila-fin" data-hidden="true">
-    <rect data-style="surface" x="30" y="138" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="158" text-anchor="middle" font-size="13">Campos de la fila: categoría y monto</text>
-    <text data-style="label" x="180.0" y="180" text-anchor="middle" font-size="15">No quedan filas</text>
+  <g data-part="cero" data-hidden="true">
+    <rect data-style="surface" x="30" y="105" width="172" height="56" rx="7"/>
+    <text data-style="caption" x="116.0" y="124" text-anchor="middle" font-size="13">totales</text>
+    <text data-style="label" x="116.0" y="147" text-anchor="middle" font-size="15">{}</text>
   </g>
-  <g data-part="valor-pendiente" data-hidden="true">
-    <rect data-style="surface" x="30" y="224" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="244" text-anchor="middle" font-size="13">Devuelve normalizar_fila()</text>
-    <text data-style="label" x="180.0" y="266" text-anchor="middle" font-size="15">—</text>
+  <g data-part="quinientos" data-hidden="true">
+    <rect data-style="surface" x="30" y="105" width="172" height="56" rx="7"/>
+    <text data-style="caption" x="116.0" y="124" text-anchor="middle" font-size="13">totales</text>
+    <text data-style="label" x="116.0" y="147" text-anchor="middle" font-size="15">{"Comida": 500}</text>
   </g>
-  <g data-part="valor-500" data-hidden="true">
-    <rect data-style="surface" x="30" y="224" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="244" text-anchor="middle" font-size="13">Devuelve normalizar_fila()</text>
-    <text data-style="label" x="180.0" y="266" text-anchor="middle" font-size="15">("Comida", 500)</text>
-  </g>
-  <g data-part="valor-350" data-hidden="true">
-    <rect data-style="surface" x="30" y="224" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="244" text-anchor="middle" font-size="13">Devuelve normalizar_fila()</text>
-    <text data-style="label" x="180.0" y="266" text-anchor="middle" font-size="15">("Comida", 350)</text>
-  </g>
-  <g data-part="valor-error" data-hidden="true">
-    <rect data-style="surface" x="30" y="224" width="300" height="56" rx="7"/>
-    <text data-style="caption" x="180.0" y="244" text-anchor="middle" font-size="13">Devuelve normalizar_fila()</text>
-    <text data-style="label" x="180.0" y="266" text-anchor="middle" font-size="15">None</text>
-  </g>
-  <g data-part="total-sin-iniciar" data-hidden="true">
-    <rect data-style="surface" x="30" y="316" width="176" height="56" rx="7"/>
-    <text data-style="caption" x="118.0" y="336" text-anchor="middle" font-size="13">totales</text>
-    <text data-style="label" x="118.0" y="358" text-anchor="middle" font-size="15">—</text>
-  </g>
-  <g data-part="total-vacio" data-hidden="true">
-    <rect data-style="surface" x="30" y="316" width="176" height="56" rx="7"/>
-    <text data-style="caption" x="118.0" y="336" text-anchor="middle" font-size="13">totales</text>
-    <text data-style="label" x="118.0" y="358" text-anchor="middle" font-size="15">{}</text>
-  </g>
-  <g data-part="total-500" data-hidden="true">
-    <rect data-style="surface" x="30" y="316" width="176" height="56" rx="7"/>
-    <text data-style="caption" x="118.0" y="336" text-anchor="middle" font-size="13">totales</text>
-    <text data-style="label" x="118.0" y="358" text-anchor="middle" font-size="15">{"Comida": 500}</text>
-  </g>
-  <g data-part="total-850" data-hidden="true">
-    <rect data-style="surface" x="30" y="316" width="176" height="56" rx="7"/>
-    <text data-style="caption" x="118.0" y="336" text-anchor="middle" font-size="13">totales</text>
-    <text data-style="label" x="118.0" y="358" text-anchor="middle" font-size="15">{"Comida": 850}</text>
-  </g>
-  <g data-part="cuenta-sin-iniciar" data-hidden="true">
-    <rect data-style="surface" x="220" y="316" width="110" height="56" rx="7"/>
-    <text data-style="caption" x="275.0" y="336" text-anchor="middle" font-size="13">rechazadas</text>
-    <text data-style="label" x="275.0" y="358" text-anchor="middle" font-size="15">—</text>
+  <g data-part="total" data-hidden="true">
+    <rect data-style="surface" x="30" y="105" width="172" height="56" rx="7"/>
+    <text data-style="caption" x="116.0" y="124" text-anchor="middle" font-size="13">totales</text>
+    <text data-style="label" x="116.0" y="147" text-anchor="middle" font-size="15">{"Comida": 850}</text>
   </g>
   <g data-part="cuenta-0" data-hidden="true">
-    <rect data-style="surface" x="220" y="316" width="110" height="56" rx="7"/>
-    <text data-style="caption" x="275.0" y="336" text-anchor="middle" font-size="13">rechazadas</text>
-    <text data-style="label" x="275.0" y="358" text-anchor="middle" font-size="15">0</text>
+    <rect data-style="surface" x="218" y="105" width="112" height="56" rx="7"/>
+    <text data-style="caption" x="274.0" y="124" text-anchor="middle" font-size="13">rechazadas</text>
+    <text data-style="label" x="274.0" y="147" text-anchor="middle" font-size="15">0</text>
   </g>
   <g data-part="cuenta-1" data-hidden="true">
-    <rect data-style="surface" x="220" y="316" width="110" height="56" rx="7"/>
-    <text data-style="caption" x="275.0" y="336" text-anchor="middle" font-size="13">rechazadas</text>
-    <text data-style="label" x="275.0" y="358" text-anchor="middle" font-size="15">1</text>
+    <rect data-style="surface" x="218" y="105" width="112" height="56" rx="7"/>
+    <text data-style="caption" x="274.0" y="124" text-anchor="middle" font-size="13">rechazadas</text>
+    <text data-style="label" x="274.0" y="147" text-anchor="middle" font-size="15">1</text>
   </g>
-  <g data-part="a-primera" data-hidden="true">
-    <polygon points="178.5,111 181.5,111 181.5,128 185,128 180,135 175,128 178.5,128"/>
+  <g data-part="flecha-suma" data-hidden="true">
+    <polygon points="114.5,72 117.5,72 117.5,94 121,94 116,101 111,94 114.5,94"/>
   </g>
-  <g data-part="a-normalizar" data-hidden="true">
-    <polygon points="178.5,197 181.5,197 181.5,214 185,214 180,221 175,214 178.5,214"/>
+  <g data-part="flecha-cuenta" data-hidden="true">
+    <polygon points="272.5,72 275.5,72 275.5,94 279,94 274,101 269,94 272.5,94"/>
   </g>
-  <g data-part="a-sumar" data-hidden="true">
-    <polygon points="116.5,283 119.5,283 119.5,306 123,306 118,313 113,306 116.5,306"/>
-  </g>
-  <g data-part="a-contar" data-hidden="true">
-    <polygon points="273.5,283 276.5,283 276.5,306 280,306 275,313 270,306 273.5,306"/>
-  </g>
-  <g data-part="a-volver" data-hidden="true">
-    <polygon points="30,259 12,259 12,166 22,166 22,162 28,168 22,174 22,169 15,169 15,256 30,256"/>
+  <g data-part="flecha-volver" data-hidden="true">
+    <polygon points="331,133 348,133 348,39 338,39 338,35 332,41 338,47 338,42 345,42 345,130 331,130"/>
+    <text data-style="caption" x="180" y="91" text-anchor="middle" font-size="12">continue vuelve al bucle</text>
   </g>
 </svg>
