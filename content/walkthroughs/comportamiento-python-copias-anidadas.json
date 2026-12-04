@@ -12,63 +12,74 @@
       "steps": [
         {
           "line": 1,
-          "explanation": "La lista exterior contiene dos listas internas.",
+          "explanation": "Cada índice de la lista exterior original apunta a una lista interna distinta.",
           "show": [
-            "paso-1"
+            "original",
+            "ramas",
+            "desde-original-0",
+            "desde-original-1",
+            "antes"
           ],
           "highlight": [
-            "paso-1"
+            "original"
           ]
         },
         {
           "line": 2,
-          "explanation": "Se crea otro exterior y se reutilizan sus elementos.",
+          "explanation": "La copia superficial crea otro exterior. Los índices de ambos exteriores apuntan a las mismas dos listas internas.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "original",
+            "ramas",
+            "desde-original-0",
+            "desde-original-1",
+            "copia",
+            "desde-copia-0",
+            "desde-copia-1",
+            "antes"
           ],
           "highlight": [
-            "paso-2"
+            "copia"
           ],
           "animate": [
-            "enlace-2"
+            "desde-copia-0",
+            "desde-copia-1"
           ]
         },
         {
           "line": 3,
-          "explanation": "La lista interna compartida recibe C.",
+          "explanation": "append modifica la primera lista interna en el lugar. Se agrega C sin cambiar ninguno de los vínculos.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "original",
+            "ramas",
+            "desde-original-0",
+            "desde-original-1",
+            "copia",
+            "desde-copia-0",
+            "desde-copia-1",
+            "despues"
           ],
           "highlight": [
-            "paso-3"
+            "despues"
           ],
           "animate": [
-            "enlace-3"
+            "despues"
           ]
         },
         {
           "line": 4,
-          "explanation": "El cambio también se observa al seguir el vínculo desde original.",
+          "explanation": "Al consultar el índice 0 desde original se llega a la misma lista interna modificada. Ahora se imprime su contenido.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "original",
+            "ramas",
+            "desde-original-0",
+            "desde-original-1",
+            "copia",
+            "desde-copia-0",
+            "desde-copia-1",
+            "despues"
           ],
           "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
+            "desde-original-0"
           ],
           "output": "['A', 'C']"
         }

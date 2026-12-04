@@ -12,66 +12,69 @@
       "steps": [
         {
           "line": 6,
-          "explanation": "La llamada prepara el recorrido. El cuerpo todavía no entregó nada.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
-        },
-        {
-          "line": 4,
-          "explanation": "Al pedir el primer valor, la función salta el 1 y se pausa al entregar 2.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
+          "explanation": "La llamada a pares() crea el generador y cursor queda asociado a él. Todavía no se ejecuta el cuerpo ni se examina ningún número.",
+          "show": ["creado", "sin-pedir", "uno-pendiente", "dos-pendiente", "cuatro-pendiente"]
         },
         {
           "line": 7,
-          "explanation": "El primer next devuelve el dato encontrado.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ],
+          "explanation": "El primer next(cursor) pone en marcha el cuerpo. print() aún espera el resultado de la petición.",
+          "show": ["ejecutando", "primera-peticion", "pedir", "uno-pendiente", "dos-pendiente", "cuatro-pendiente"],
+          "animate": ["pedir"]
+        },
+        {
+          "line": 3,
+          "explanation": "Con numero igual a 1, el if da False. No se ejecuta yield y la misma petición sigue buscando un par.",
+          "show": ["ejecutando", "primera-peticion", "uno-descartado", "dos-pendiente", "cuatro-pendiente"]
+        },
+        {
+          "line": 2,
+          "explanation": "El for toma el siguiente número, 2. El primer next(cursor) sigue en curso: todavía no ha recibido ningún valor.",
+          "show": ["ejecutando", "primera-peticion", "uno-descartado", "dos-examinando", "cuatro-pendiente"]
+        },
+        {
+          "line": 4,
+          "explanation": "Con numero igual a 2, el if da True. yield entrega el 2 a quien lo pidió y deja suspendido el cuerpo. El 4 aún no se ha examinado.",
+          "show": ["pausa-dos", "recibe-dos", "entregar", "uno-descartado", "dos-entregado", "cuatro-pendiente"],
+          "animate": ["entregar"]
+        },
+        {
+          "line": 7,
+          "explanation": "print() muestra el 2 que devolvió next(). El generador sigue suspendido en el mismo yield; no se ha hecho otra petición.",
+          "show": ["pausa-dos", "muestra-dos", "uno-descartado", "dos-entregado", "cuatro-pendiente"],
           "output": "2"
         },
         {
           "line": 8,
-          "explanation": "La función continúa desde su pausa y encuentra el 4.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
+          "explanation": "El segundo next(cursor) reanuda el mismo cuerpo justo después de yield. El bucle puede tomar ahora el número siguiente.",
+          "show": ["ejecutando", "segunda-peticion", "pedir", "uno-descartado", "dos-entregado", "cuatro-pendiente"],
+          "animate": ["pedir"],
+          "output": "2"
+        },
+        {
+          "line": 4,
+          "explanation": "El 4 también pasa el filtro. El generador lo entrega y vuelve a quedar suspendido en el mismo yield, ahora con numero igual a 4.",
+          "show": ["pausa-cuatro", "recibe-cuatro", "entregar", "uno-descartado", "dos-entregado", "cuatro-entregado"],
+          "animate": ["entregar"],
+          "output": "2"
+        },
+        {
+          "line": 8,
+          "explanation": "print() muestra 4. El generador todavía está suspendido: no ha terminado el cuerpo.",
+          "show": ["pausa-cuatro", "muestra-cuatro", "uno-descartado", "dos-entregado", "cuatro-entregado"],
           "output": "2\n4"
+        },
+        {
+          "line": 9,
+          "explanation": "La tercera petición reanuda el cuerpo. El bucle no encuentra otro número y la función termina sin ejecutar otro yield. El generador queda agotado.",
+          "show": ["agotado", "tercera-peticion", "pedir", "uno-descartado", "dos-entregado", "cuatro-entregado"],
+          "animate": ["pedir"],
+          "output": "2\n4"
+        },
+        {
+          "line": 9,
+          "explanation": "Como el generador no entregó otro valor, next() devuelve su valor por defecto, «fin». print() muestra ese texto y el generador sigue agotado.",
+          "show": ["agotado", "muestra-fin", "uno-descartado", "dos-entregado", "cuatro-entregado"],
+          "output": "2\n4\nfin"
         }
       ]
     }

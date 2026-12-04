@@ -1,0 +1,16 @@
+{
+  "type": "svg",
+  "graphics": {"revisiones": "walkthroughs/graphics/estructuras-algoritmos-medir-antes-optimizar.svg"},
+  "scenarios": [
+    {
+      "id": "fallo",
+      "label": "El código no está en la lista",
+      "graphic": "revisiones",
+      "steps": [
+        {"explanation": "Buscamos −1 en una lista con 4 códigos no negativos. Como no está, comprobamos los 4 elementos.", "show": ["cuatro"], "highlight": ["cuatro"]},
+        {"explanation": "Repetimos la búsqueda de −1 en un lote de 8 códigos, también sin coincidencias. Duplicamos el tamaño y pasamos de 4 a 8 revisiones.", "show": ["cuatro", "ocho"], "highlight": ["ocho"]},
+        {"explanation": "Si el lote tiene 16 códigos y ninguno es −1, contamos 16 revisiones. La longitud de las barras representa cuántos elementos comprobamos, no cuánto tarda el programa.", "show": ["cuatro", "ocho", "dieciseis"], "highlight": ["dieciseis"]}
+      ]
+    }
+  ]
+}

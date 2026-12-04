@@ -1,36 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Argumentos por defecto y desempaquetado</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Definir el valor por defecto</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">lista = None</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 231">
+  <title>Una lista por defecto, varias referencias</title>
+  <desc>La lista permanece en la misma caja. Las flechas indican cuándo el parámetro y los nombres de fuera apuntan a ella.</desc>
+  <text data-style="caption" x="155" y="17" text-anchor="middle" font-size="13">En el cuerpo de guardar</text>
+  <g data-part="parametro" data-hidden="true">
+    <rect data-style="surface" x="92" y="24" width="126" height="30" rx="7"/>
+    <text data-style="label" x="155" y="44" text-anchor="middle" font-size="14">pendientes</text>
+    <path d="M154 54 H156 V71 H160 L155 78 L150 71 H154 Z"/>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="lista" data-hidden="true">
+    <rect data-style="surface" x="35" y="79" width="240" height="64" rx="8" stroke-width="2"/>
+    <text data-style="label" x="155" y="102" text-anchor="middle" font-size="14">Lista del valor por defecto</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Crear una lista en la llamada</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">lista = []</text>
+  <g data-part="vacia" data-hidden="true"><text data-style="label" x="155" y="126" text-anchor="middle" font-size="15">[]</text></g>
+  <g data-part="leer" data-hidden="true"><text data-style="label" x="155" y="126" text-anchor="middle" font-size="15">['leer']</text></g>
+  <g data-part="escribir" data-hidden="true"><text data-style="label" x="155" y="126" text-anchor="middle" font-size="15">['leer', 'escribir']</text></g>
+  <g data-part="primera" data-hidden="true">
+    <path d="M79 176 V152 H75 L80 145 L85 152 H81 V176 Z"/>
+    <rect data-style="surface" x="25" y="176" width="110" height="30" rx="7"/>
+    <text data-style="label" x="80" y="196" text-anchor="middle" font-size="14">primera</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="segunda" data-hidden="true">
+    <path d="M229 176 V152 H225 L230 145 L235 152 H231 V176 Z"/>
+    <rect data-style="surface" x="175" y="176" width="110" height="30" rx="7"/>
+    <text data-style="label" x="230" y="196" text-anchor="middle" font-size="14">segunda</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Probar la primera llamada</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">['leer']</text>
-  </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
-  </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Probar otra llamada</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">['escribir']</text>
-  </g>
+  <text data-style="caption" x="155" y="224" text-anchor="middle" font-size="13">Fuera de la función</text>
 </svg>

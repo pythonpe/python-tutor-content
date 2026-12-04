@@ -1,36 +1,36 @@
 [
   {
     "id": "gestores-contexto-cadena",
-    "title": "Leer un archivo virtual seguro",
-    "prompt": "Completa primera_linea(ruta). Devuelve la primera línea sin los caracteres de fin de línea. Abre el archivo con with y UTF-8.",
+    "title": "Leer la primera línea de un archivo virtual",
+    "prompt": "Completa primera_linea(ruta) dentro del with que ya abre el archivo virtual con UTF-8. Devuelve solo la primera línea, sin sus caracteres de fin de línea. Conserva los espacios finales. Si el archivo está vacío, devuelve una cadena vacía.",
     "type": "code",
-    "starter": "def primera_linea(ruta):\n    return \"\"",
-    "check": "(lambda p: (p.write_text('árbol\\nhoja\\n', encoding='utf-8'), primera_linea(p))[-1])(__import__('pathlib').Path('/tmp/tutor-contexto.txt')) == 'árbol'",
+    "starter": "def primera_linea(ruta):\n    with open(ruta, encoding=\"utf-8\") as archivo:\n        return \"\"",
+    "check": "(lambda espacio: (exec(\"from pathlib import Path\\nfrom tempfile import TemporaryDirectory\\nfrom unittest.mock import patch\\nfrom builtins import open as abrir_real\\narchivos = []\\ndef abrir_vigilado(*args, **kwargs):\\n    archivo = abrir_real(*args, **kwargs)\\n    archivos.append(archivo)\\n    return archivo\\nwith TemporaryDirectory() as carpeta:\\n    ruta = Path(carpeta) / 'lectura.txt'\\n    resultados = []\\n    with patch.dict(primera_linea.__globals__, open=abrir_vigilado):\\n        try:\\n            for texto in ('árbol\\\\nhoja\\\\n', '  río  \\\\r\\\\nmar', '', 'sola'):\\n                ruta.write_bytes(texto.encode('utf-8'))\\n                antes = len(archivos)\\n                linea = primera_linea(str(ruta))\\n                abiertos_en_llamada = archivos[antes:]\\n                resultados.append((linea, bool(abiertos_en_llamada) and all(a.closed for a in abiertos_en_llamada)))\\n        finally:\\n            for archivo in archivos:\\n                archivo.close()\", espacio), espacio['resultados'])[1])({'primera_linea': primera_linea}) == [('árbol', True), ('  río  ', True), ('', True), ('sola', True)]",
     "hints": [
-      "Usa readline() dentro del bloque with.",
-      "Quita solo los caracteres de fin de línea con rstrip(\"\\r\\n\")."
+      "Llama a archivo.readline() dentro del bloque with para obtener una sola línea.",
+      "Aplica rstrip(\"\\r\\n\") a la cadena leída y devuelve el resultado. No uses strip(): quitaría espacios."
     ],
-    "retry": "Usa readline() dentro del bloque with.",
-    "success": "La función lee la primera línea y cierra el archivo."
+    "retry": "Conserva la apertura con with del código inicial. Devuelve la primera línea, no la imprimas, y comprueba que conservas los espacios finales.",
+    "success": "La función devolvió el texto esperado y el archivo quedó cerrado al volver de cada llamada. La comprobación observa el resultado y el cierre, no la sintaxis."
   },
   {
     "id": "gestores-contexto-evento",
     "title": "Registrar una sesión",
-    "prompt": "Completa sesion(eventos) como gestor de contexto. Agrega \"entrada\" al entrar y \"salida\" al salir, incluso si el cuerpo lanza un error. Deja que el error se propague.",
+    "prompt": "Completa sesion(eventos) como gestor de contexto. Agrega \"entrada\" a la lista eventos al entrar y \"salida\" al salir, tanto si el bloque termina normalmente como si lanza un error. Si hay un error, deja que llegue al código que usa with.",
     "type": "code",
     "starter": "from contextlib import contextmanager\n\n@contextmanager\ndef sesion(eventos):\n    yield",
-    "check": "(lambda espacio: (exec(\"log = []\\nwith sesion(log):\\n    log.append('normal')\\ntry:\\n    with sesion(log):\\n        raise ValueError('fallo')\\nexcept ValueError:\\n    log.append('propagado')\", espacio), espacio['log'])[1])({'sesion': sesion}) == ['entrada', 'normal', 'salida', 'entrada', 'salida', 'propagado']",
+    "check": "(lambda espacio: (exec(\"log = []\\nwith sesion(log):\\n    log.append('normal')\\nfor fallo in (ValueError('fallo'), RuntimeError('otro fallo')):\\n    try:\\n        with sesion(log):\\n            raise fallo\\n    except (ValueError, RuntimeError) as recibido:\\n        if recibido is fallo:\\n            log.append('propagado')\", espacio), espacio['log'])[1])({'sesion': sesion}) == ['entrada', 'normal', 'salida', 'entrada', 'salida', 'propagado', 'entrada', 'salida', 'propagado']",
     "hints": [
       "Usa append() antes de yield para registrar la entrada.",
       "Envuelve yield con try y registra la salida en finally."
     ],
-    "retry": "Usa append() antes de yield para registrar la entrada.",
-    "success": "El gestor registra la entrada y ejecuta la limpieza al salir."
+    "retry": "Comprueba que \"salida\" se agregue aun si el bloque falla, y que el mismo error llegue al código que usa el gestor.",
+    "success": "La lista registra la entrada y la salida en ambos casos. Si el bloque falla, el error original llega después de registrar la salida."
   },
   {
     "id": "gestores-contexto-valor",
     "title": "Recibir un recurso",
-    "prompt": "En un gestor con contextmanager, ¿qué valor recibe recurso en with abrir() as recurso:?",
+    "prompt": "En el ejemplo del tema, ¿qué recibe archivo en la línea with abrir(\"árbol\\nhoja\\n\") as archivo:?",
     "type": "choice",
     "options": [
       {
@@ -48,28 +48,28 @@
     ],
     "answerId": "opcion-2",
     "hints": [
-      "Identifica el momento en que el gestor cede el control."
+      "Sigue el objeto creado por StringIO hasta la línea yield recurso."
     ],
     "retry": "Identifica el momento en que el gestor cede el control.",
-    "explanation": "yield entrega el recurso al cuerpo. as indica cómo llamarlo dentro del bloque."
+    "explanation": "yield recurso entrega el mismo flujo que creó abrir. as archivo le da un nombre para usarlo en el bloque; no crea una copia."
   },
   {
     "id": "gestores-contexto-salida",
     "title": "Limpieza con error",
-    "prompt": "Si el cuerpo de with lanza una excepción, ¿se ejecuta el finally que rodea yield en el gestor?",
+    "prompt": "En el ejemplo de abrir, si el bloque with lanza ValueError, ¿cuándo se ejecuta el finally que cierra el flujo?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "Solo si el bloque imprime un resultado."
+        "text": "Después de que el except externo recibe el error."
       },
       {
         "id": "opcion-2",
-        "text": "Sí. El gestor recupera el control al salir del bloque."
+        "text": "Al salir del bloque, antes de que el except externo reciba el error."
       },
       {
         "id": "opcion-3",
-        "text": "No, la excepción salta todo el gestor."
+        "text": "No se ejecuta: la excepción salta todo el gestor."
       }
     ],
     "answerId": "opcion-2",
@@ -77,6 +77,6 @@
       "El propósito de finally es garantizar la limpieza al salir."
     ],
     "retry": "El propósito de finally es garantizar la limpieza al salir.",
-    "explanation": "Al abandonar el cuerpo, el control vuelve al gestor y se ejecuta finally."
+    "explanation": "El control vuelve al gestor al salir del bloque. finally cierra el flujo y, como el gestor no captura el error, este llega al except externo."
   }
 ]

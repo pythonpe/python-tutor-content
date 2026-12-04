@@ -1,36 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Complejidad temporal y espacial</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Preparar el conjunto</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">vistos = set()</text>
-  </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
-  </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Procesar los dos primeros</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">vistos contiene 2 y 7</text>
-  </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
-  </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Procesar el último dato</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">2 ya estaba en vistos</text>
-  </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
-  </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Contar valores únicos</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">2</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 222">
+  <title>Visitas del bucle y valores guardados</title>
+  <desc>La flecha señala el dato actual. Las visitas suben en cada vuelta, pero el último 2 no añade un valor al conjunto. Las posiciones de los valores guardados no representan un orden del conjunto.</desc>
+  <rect data-style="surface" x="4" y="4" width="280" height="108" rx="8"/>
+  <text data-style="label" x="16" y="28" font-size="17">Entrada: datos</text>
+  <g data-part="entrada-1"><rect data-style="surface" x="16" y="40" width="48" height="33" rx="6"/><text data-style="label" x="40" y="63" text-anchor="middle" font-size="20">2</text></g>
+  <g data-part="entrada-2"><rect data-style="surface" x="74" y="40" width="48" height="33" rx="6"/><text data-style="label" x="98" y="63" text-anchor="middle" font-size="20">7</text></g>
+  <g data-part="entrada-3"><rect data-style="surface" x="132" y="40" width="48" height="33" rx="6"/><text data-style="label" x="156" y="63" text-anchor="middle" font-size="20">2</text></g>
+  <path data-part="cursor-1" data-hidden="true" d="M40 80 L32 89 H37 V101 H43 V89 H48 Z"/>
+  <path data-part="cursor-2" data-hidden="true" d="M98 80 L90 89 H95 V101 H101 V89 H106 Z"/>
+  <path data-part="cursor-3" data-hidden="true" d="M156 80 L148 89 H153 V101 H159 V89 H164 Z"/>
+  <text data-style="caption" x="231" y="53" text-anchor="middle" font-size="16">Visitas</text>
+  <text data-style="label" data-part="visitas-0" data-hidden="true" x="231" y="84" text-anchor="middle" font-size="24">0</text>
+  <text data-style="label" data-part="visitas-1" data-hidden="true" x="231" y="84" text-anchor="middle" font-size="24">1</text>
+  <text data-style="label" data-part="visitas-2" data-hidden="true" x="231" y="84" text-anchor="middle" font-size="24">2</text>
+  <text data-style="label" data-part="visitas-3" data-hidden="true" x="231" y="84" text-anchor="middle" font-size="24">3</text>
+  <rect data-style="surface" x="4" y="122" width="280" height="96" rx="8"/>
+  <text data-style="label" x="16" y="148" font-size="17">Conjunto: vistos</text>
+  <text data-style="caption" data-part="vacio" data-hidden="true" x="16" y="186" font-size="17">Vacío</text>
+  <g data-part="valor-2" data-hidden="true"><rect data-style="surface" x="16" y="163" width="48" height="33" rx="6"/><text data-style="label" x="40" y="186" text-anchor="middle" font-size="20">2</text></g>
+  <g data-part="valor-7" data-hidden="true"><rect data-style="surface" x="74" y="163" width="48" height="33" rx="6"/><text data-style="label" x="98" y="186" text-anchor="middle" font-size="20">7</text></g>
+  <text data-style="caption" x="231" y="166" text-anchor="middle" font-size="16">Guardados</text>
+  <text data-style="label" data-part="guardados-0" data-hidden="true" x="231" y="198" text-anchor="middle" font-size="24">0</text>
+  <text data-style="label" data-part="guardados-1" data-hidden="true" x="231" y="198" text-anchor="middle" font-size="24">1</text>
+  <g data-part="guardados-2" data-hidden="true"><text data-style="label" x="231" y="198" text-anchor="middle" font-size="24">2</text></g>
 </svg>

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "unittest-dobles-reloj",
+    "title": "Fijar el reloj en la prueba",
+    "prompt": "Completa esta_vigente(limite, hoy). hoy es una función que devuelve una fecha. Devuelve si hoy() es anterior o igual a limite.",
+    "type": "code",
+    "starter": "def esta_vigente(limite, hoy):\n    return True",
+    "check": "all((lambda limite, hoy, esperado: (lambda llamadas: esta_vigente(limite, lambda: (llamadas.append(True), hoy)[1]) is esperado and bool(llamadas))([]))(d(2026, 3, limite), d(2026, 3, hoy), esperado) for d in [__import__('datetime').date] for limite, hoy, esperado in [(2, 1, True), (2, 2, True), (2, 3, False), (4, 3, True)])",
+    "hints": [
+      "Llama a hoy en lugar de consultar la fecha real.",
+      "Usa <= para incluir el día límite."
+    ],
+    "retry": "Llama a hoy en lugar de consultar la fecha real.",
+    "success": "Los cuatro casos dan el resultado esperado y la función consulta el reloj suministrado."
+  },
+  {
+    "id": "unittest-dobles-doble",
+    "title": "Un servicio controlado",
+    "prompt": "Quieres probar la regla que decide si se envía un aviso, sin depender de la red. ¿Qué sustituto elegirías para la consulta remota?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Un temporizador que vuelva a intentar la consulta al servidor real."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Una función u objeto que devuelve una respuesta conocida."
+      },
+      {
+        "id": "opcion-3",
+        "text": "El servidor real con datos que cambian a diario."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Una respuesta controlada hace que el mismo caso se pueda repetir."
+    ],
+    "retry": "Una respuesta controlada hace que el mismo caso se pueda repetir.",
+    "explanation": "La función u objeto con respuesta conocida aísla la regla. La prueba no comprueba que el servidor real responda igual."
+  },
+  {
+    "id": "dobles-integracion-escritura",
+    "title": "Guardar solo un recordatorio futuro",
+    "prompt": "Completa agregar_recordatorio(texto, fecha, hoy, guardar). Si fecha es anterior o igual a hoy(), devuelve False sin llamar a guardar. Si es posterior, llama a guardar(texto, fecha) una sola vez y devuelve True.",
+    "type": "code",
+    "starter": "from datetime import date\n\ndef agregar_recordatorio(texto, fecha, hoy, guardar):\n    return False",
+    "check": "all((lambda log, reloj, texto, fecha, hoy, esperado: agregar_recordatorio(texto, fecha, lambda: (reloj.append(True), hoy)[1], lambda t, f: log.append((t, f))) is esperado and bool(reloj) and log == ([(texto, fecha)] if esperado else []))([], [], texto, date(2026, 4, dia), date(2026, 4, actual), esperado) for texto, dia, actual, esperado in [('leer', 12, 10, True), ('regar', 10, 9, True), ('leer', 10, 10, False), ('regar', 9, 10, False)])",
+    "hints": [
+      "Compara la fecha con hoy() antes de guardar.",
+      "El validador usa un doble de guardar que registra las llamadas: verifica si el servicio le pasó el texto y la fecha."
+    ],
+    "retry": "Compara la fecha con hoy() antes de guardar.",
+    "success": "El registro confirma una sola escritura para la fecha futura y ninguna para las fechas rechazadas."
+  },
+  {
+    "id": "dobles-integracion-frontera",
+    "type": "choice",
+    "title": "Detectar una escritura incorrecta",
+    "prompt": "El servicio llama correctamente a guardar(texto, fecha), pero guardar añade (fecha, texto) a la lista. ¿Qué comprobación detecta ese fallo?",
+    "options": [
+      {
+        "id": "llamada",
+        "text": "Sustituir guardar por un doble y verificar los argumentos que recibe.",
+        "retry": "Los argumentos llegan bien; el fallo ocurre dentro de la implementación que sustituiste."
+      },
+      {
+        "id": "escritura",
+        "text": "Usar guardar real y comparar la lista con el contenido esperado."
+      },
+      {
+        "id": "retorno",
+        "text": "Usar guardar real y verificar solo que el servicio devuelve True.",
+        "retry": "True indica que el servicio aceptó la fecha, no que respetó el orden de los campos."
+      }
+    ],
+    "answerId": "escritura",
+    "hints": [
+      "Busca una comprobación que observe el contenido escrito, no solo la llamada o el valor de retorno."
+    ],
+    "retry": "¿Qué comprobación alcanza el lugar donde se invirtieron los campos?",
+    "explanation": "Con guardar real, la comparación encuentra (fecha, texto) donde esperaba (texto, fecha)."
+  }
+]

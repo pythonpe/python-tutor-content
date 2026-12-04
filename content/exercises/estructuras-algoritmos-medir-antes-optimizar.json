@@ -1,0 +1,58 @@
+[
+  {
+    "id": "medicion-comprobar-equivalencia",
+    "type": "choice",
+    "title": "Comprobar antes de medir",
+    "prompt": "La lista contiene los códigos 17, 23 y 17. Quieres sustituirla por un conjunto para autorizar o rechazar pulseras. ¿Cómo compruebas tanto un acierto como un fallo antes de cronometrar?",
+    "options": [
+      {"id": "solo-fallo", "text": "Consulta −1 en las dos versiones y comprueba que ambas devuelvan False."},
+      {"id": "solo-coincidencia", "text": "Consulta 17 y −1 en ambas versiones y comprueba solo que den la misma respuesta para cada código."},
+      {"id": "casos-esperados", "text": "Consulta 17 y −1 en ambas versiones y comprueba que cada una devuelva True para 17 y False para −1."}
+    ],
+    "answerId": "casos-esperados",
+    "hints": ["Si las dos versiones siempre devolvieran False, coincidirían incluso cuando deberían aceptar una pulsera."],
+    "retry": "Usa las mismas entradas en ambas versiones y verifica la respuesta que corresponde a cada una.",
+    "explanation": "El 17 está autorizado y −1 no. Comparar con las dos respuestas esperadas detecta incluso que ambas versiones cometan el mismo error."
+  },
+  {
+    "id": "medicion-coste-excluido",
+    "type": "choice",
+    "title": "Medir la tarea completa",
+    "prompt": "Vas a hacer una sola consulta por lote. Supón que, al ejecutar la prueba de la lección, la consulta del conjunto tarda menos. El conjunto se construyó antes del cronómetro. ¿Qué medirías para decidir qué versión conviene?",
+    "options": [
+      {"id": "completa", "text": "La consulta en la lista disponible frente a la construcción del conjunto más la misma consulta."},
+      {"id": "consulta", "text": "Solo la consulta con ambas colecciones ya preparadas, como antes."},
+      {"id": "crecimiento", "text": "Nada más: el crecimiento promedio de la consulta decide por sí solo."}
+    ],
+    "answerId": "completa",
+    "hints": ["Pregunta qué trabajo paga cada versión para responder una vez."],
+    "retry": "Incluye el trabajo que haría cada versión desde que recibe la lista hasta que responde.",
+    "explanation": "Con una consulta por lote, construir el conjunto es parte del trabajo medido. Un resultado de la consulta aislada no incluye ese coste."
+  },
+  {
+    "id": "medicion-interpretar-muestras",
+    "type": "choice",
+    "title": "Interpretar una tanda de consultas",
+    "prompt": "Con el mismo lote de 1000 códigos ya preparados, cronometras una tanda de 1000 búsquedas fallidas en cada colección. La tanda de la lista tarda 6 ms y la del conjunto, 0,2 ms. ¿Qué respaldan esos dos tiempos por sí solos?",
+    "options": [
+      {"id": "cualquier-entrada", "text": "El conjunto tardará menos en cualquier lote, incluso si tienes que construirlo para consultar una sola vez."},
+      {"id": "tanda", "text": "En esas tandas, las consultas al conjunto tardaron menos que las consultas a la lista."},
+      {"id": "crecimiento", "text": "Los dos tiempos demuestran cómo crece el trabajo de cada versión cuando aumenta el tamaño del lote."}
+    ],
+    "answerId": "tanda",
+    "hints": ["En la prueba solo cambió la colección; el tamaño, la consulta y la cantidad de repeticiones fueron los mismos."],
+    "retry": "Distingue lo que se midió en un tamaño de lo que habría que comprobar cambiando el tamaño o incluyendo la preparación.",
+    "explanation": "Con los datos ya preparados, el conjunto tardó menos en esa medición. La tanda no mide construir el conjunto y un solo tamaño no demuestra cómo crece el trabajo."
+  },
+  {
+    "id": "medicion-revisiones-lineales",
+    "type": "code",
+    "title": "Contar revisiones, no milisegundos",
+    "prompt": "Completa buscar_con_recuento(datos, objetivo). Recorre los datos desde el comienzo y devuelve (encontrado, revisiones): un booleano y el número de elementos comparados con el objetivo. Cuenta también la comparación que encuentra el objetivo y detén la búsqueda en el primer acierto. Usa el bucle del código inicial: los datos pueden llegar de uno en uno, sin índices. La comprobación revisa el resultado y, en un caso, qué elementos se leen y se comparan; no mide tiempos.",
+    "starter": "def buscar_con_recuento(datos, objetivo):\n    revisiones = 0\n    for dato in datos:\n        # Cuenta la revisión y comprueba el objetivo.\n        pass\n    return False, revisiones",
+    "check": "(all(\n    type(resultado) is tuple and resultado == esperado and type(resultado[0]) is bool and type(resultado[1]) is int\n    for datos, objetivo, esperado in [\n        (range(4), -1, (False, 4)), (range(8), -1, (False, 8)), (range(16), -1, (False, 16)),\n        ([7, 2, 7], 7, (True, 1)), ([2, 7], 7, (True, 2)), ([], 7, (False, 0))\n    ]\n    for resultado in (buscar_con_recuento(datos, objetivo),)\n) and (lambda leidos, comparados: buscar_con_recuento(\n    ((leidos.append(codigo), type('CodigoPrueba', (), {\n        '__eq__': lambda self, otro, codigo=codigo: (comparados.append(codigo), codigo == otro)[1]\n    })())[1] for codigo in (2, 7, 7)), 7\n) == (True, 2) and leidos == comparados == [2, 7])([], []))",
+    "hints": ["Cada vuelta compara un elemento: suma una revisión antes de decidir si hay acierto.", "Devuelve el par con True dentro del bucle si hay coincidencia; al agotarlo, devuelve el par con False."],
+    "retry": "En un fallo cuenta todos los elementos; en un acierto cuenta hasta la primera coincidencia, incluida.",
+    "success": "El recuento distingue el fallo que agota la entrada del acierto que termina la búsqueda."
+  }
+]

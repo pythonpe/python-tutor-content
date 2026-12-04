@@ -1,82 +1,63 @@
 [
   {
-    "id": "busqueda-recursion-binaria",
-    "title": "Encontrar un número ordenado",
-    "prompt": "Completa buscar(numeros, objetivo) con búsqueda binaria. numeros está ordenada y sus valores son únicos. Devuelve el índice, o -1 si falta.",
-    "type": "code",
-    "starter": "def buscar(numeros, objetivo):\n    return -1",
-    "check": "buscar([1, 4, 9, 16], 9) == 2 and buscar([1, 4, 9, 16], 1) == 0 and buscar([1, 4, 9, 16], 16) == 3 and buscar([1, 4], 3) == -1 and buscar([], 2) == -1",
-    "hints": [
-      "Mantén el intervalo de búsqueda con dos índices.",
-      "Después de comparar, excluye el centro al elegir la mitad restante."
+    "id": "busqueda-recursion-base",
+    "type": "choice",
+    "title": "Dónde se detiene la recursión",
+    "prompt": "Sigues la búsqueda de X en [\"A\", \"B\"]. ¿Qué hace la llamada que recibe el índice 2?",
+    "code": "def buscar_desde(tarjetas, objetivo, indice=0):\n    if indice == len(tarjetas):\n        return -1\n    if tarjetas[indice] == objetivo:\n        return indice\n    return buscar_desde(tarjetas, objetivo, indice + 1)",
+    "options": [
+      {"id": "opcion-1", "text": "Pide revisar el índice 3 porque todavía no ha encontrado la X.", "retry": "Antes de avanzar, comprueba si el índice 2 ya es igual a la longitud."},
+      {"id": "opcion-2", "text": "Intenta leer la tarjeta del índice 2 y da un IndexError.", "retry": "Sigue el orden del código: hay un return antes del acceso si el índice y la longitud coinciden."},
+      {"id": "opcion-3", "text": "Devuelve -1 sin leer otra tarjeta ni hacer otra llamada."}
     ],
-    "retry": "Mantén el intervalo de búsqueda con dos índices.",
-    "success": "La búsqueda cubre ambos extremos y el caso sin coincidencia."
+    "answerId": "opcion-3",
+    "hints": ["La lista tiene longitud 2, pero su último índice es 1."],
+    "retry": "Comprueba qué condición se cumple al llegar al índice 2.",
+    "explanation": "El índice 2 es igual a la longitud. Ese caso base devuelve -1 antes de intentar leer la lista."
+  },
+  {
+    "id": "busqueda-recursion-retorno",
+    "type": "choice",
+    "title": "El resultado vuelve a quien llamó",
+    "prompt": "Con la función de la lección, ¿qué valor devuelve la llamada que empezó en el índice 0?",
+    "code": "buscar_desde([\"B\", \"C\", \"A\", \"A\"], \"A\")",
+    "options": [
+      {"id": "indice-cero", "text": "0, porque ese era su propio índice.", "retry": "La llamada con índice 0 no ejecuta return indice; devuelve lo que recibe de la llamada siguiente."},
+      {"id": "indice-dos", "text": "2, porque el índice de la primera A vuelve por las llamadas pendientes."},
+      {"id": "indice-tres", "text": "3, porque las llamadas siguen hasta la última A.", "retry": "Al encontrar la primera A se ejecuta return indice antes de hacer otra llamada."}
+    ],
+    "answerId": "indice-dos",
+    "hints": ["Averigua qué índice recibe la primera llamada que encuentra la A y sigue su valor de retorno."],
+    "retry": "Lee qué expresión aparece después del último return.",
+    "explanation": "La llamada con índice 2 encuentra la A y devuelve 2. La llamada con índice 1 recibe ese 2 y lo devuelve a la del índice 0, que también devuelve 2."
+  },
+  {
+    "id": "busqueda-recursion-cache",
+    "type": "choice",
+    "title": "Una petición que no repite trabajo",
+    "prompt": "Ejecutas el ejemplo de caminos(3) con la caché inicialmente vacía. caminos(2) ya terminó. ¿Qué ocurre cuando caminos(3) pide caminos(1) para obtener su segundo sumando?",
+    "options": [
+      {"id": "repite-base", "text": "Vuelve a ejecutar el caso base; solo se guardan los resultados de las sumas.", "retry": "La caché guarda también los valores devueltos por los casos base."},
+      {"id": "omite-suma", "text": "Devuelve 1 de inmediato como resultado de caminos(3).", "retry": "El valor guardado responde a caminos(1). La llamada con n = 3 aún tiene que sumar 2 + 1."},
+      {"id": "usa-valor", "text": "Recibe el 1 guardado sin volver a ejecutar el cuerpo para n = 1 y termina la suma."}
+    ],
+    "answerId": "usa-valor",
+    "hints": ["¿Cuál fue el primer sumando que pidió caminos(2)?"],
+    "retry": "Distingue la petición de caminos(1) de la suma pendiente en caminos(3).",
+    "explanation": "Al calcular caminos(2) ya se guardó el resultado de caminos(1). Ahora la caché devuelve ese 1 y caminos(3) puede sumar 2 + 1."
   },
   {
     "id": "busqueda-recursion-escalones",
-    "title": "Formas de subir escalones",
-    "prompt": "Completa caminos(n) para contar formas de subir n escalones avanzando 1 o 2 por movimiento. caminos(0) y caminos(1) devuelven 1. Usa @cache para reutilizar resultados.",
     "type": "code",
-    "starter": "from functools import cache\n\n@cache\ndef caminos(n):\n    return 1",
-    "check": "[caminos(n) for n in (0, 1, 2, 5, 30)] == [1, 1, 2, 8, 1346269]",
+    "title": "Formas de subir escalones",
+    "prompt": "Completa caminos(n) para contar las formas de subir n escalones con pasos de uno o dos. Para n = 0 y n = 1 devuelve 1 sin hacer otra llamada. Para n mayor, haz las dos llamadas recursivas y suma lo que devuelven. Conserva @cache; no agregues impresiones ni llamadas aparte.",
+    "starter": "from functools import cache\n\n@cache\ndef caminos(n):\n    # Resuelve los casos base antes de hacer otras llamadas.\n    return 1",
+    "check": "hasattr(caminos, 'cache_info') and caminos.cache_clear() is None and caminos(5) == 8 and caminos.cache_info().misses == 6 and caminos.cache_info().hits > 0 and [caminos(n) for n in (0, 1, 2, 30)] == [1, 1, 2, 1346269]",
     "hints": [
-      "Define los casos de 0 y 1 antes de las llamadas recursivas.",
-      "Suma los resultados con n - 1 y n - 2."
+      "Para 0 hay una forma: no dar ningún paso. Para 1 hay una forma: dar un paso de uno.",
+      "Si n es mayor que 1, el último paso viene de n - 1 o de n - 2. Devuelve la suma de caminos(n - 1) y caminos(n - 2)."
     ],
-    "retry": "Define los casos de 0 y 1 antes de las llamadas recursivas.",
-    "success": "La recursión cubre los casos base y reutiliza subproblemas."
-  },
-  {
-    "id": "busqueda-recursion-requisito",
-    "title": "Una condición para descartar mitades",
-    "prompt": "¿Qué necesita la búsqueda binaria para descartar media lista después de comparar?",
-    "type": "choice",
-    "options": [
-      {
-        "id": "opcion-1",
-        "text": "Que la lista esté ordenada según el mismo criterio."
-      },
-      {
-        "id": "opcion-2",
-        "text": "Que el objetivo esté siempre en la primera mitad."
-      },
-      {
-        "id": "opcion-3",
-        "text": "Que la lista tenga un número par de elementos."
-      }
-    ],
-    "answerId": "opcion-1",
-    "hints": [
-      "Piensa qué sabes de los valores a la izquierda del centro."
-    ],
-    "retry": "Piensa qué sabes de los valores a la izquierda del centro.",
-    "explanation": "El orden garantiza en qué lado podrían estar los valores menores o mayores que el centro."
-  },
-  {
-    "id": "busqueda-recursion-base",
-    "title": "Dónde se detiene la recursión",
-    "prompt": "¿Qué es un caso base?",
-    "type": "choice",
-    "options": [
-      {
-        "id": "opcion-1",
-        "text": "La primera llamada, aunque siga llamando a la función."
-      },
-      {
-        "id": "opcion-2",
-        "text": "El último valor que se guarda siempre en una lista."
-      },
-      {
-        "id": "opcion-3",
-        "text": "Un caso que devuelve su respuesta sin otra llamada recursiva."
-      }
-    ],
-    "answerId": "opcion-3",
-    "hints": [
-      "Busca una entrada para la que ya conozcas la respuesta."
-    ],
-    "retry": "Busca una entrada para la que ya conozcas la respuesta.",
-    "explanation": "El caso base detiene una rama y permite devolver un resultado."
+    "retry": "Revisa los casos de 0 y 1, las dos llamadas para n mayor y el @cache. Al empezar con 5 y la caché vacía, se calculan los seis resultados de 0 a 5 y se reutilizan algunos.",
+    "success": "Las cantidades coinciden. Para 5, hubo seis peticiones sin resultado guardado y al menos una reutilización. El validador no inspecciona el cuerpo: revisa que uses las dos llamadas recursivas."
   }
 ]

@@ -2,81 +2,67 @@
   {
     "id": "unittest-dobles-verificar",
     "title": "La parte que compara",
-    "prompt": "¿Qué método comprueba que dos resultados sean iguales en TestCase?",
+    "prompt": "En una prueba obtienes False y esperas True. ¿Qué llamada compara ambos valores y muestra que son distintos?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "assertEqual(esperado, obtenido)"
+        "text": "self.assertEqual(False, True)"
       },
       {
         "id": "opcion-2",
-        "text": "assertTrue(esperado, obtenido)"
+        "text": "self.assertTrue(False, True)"
       },
       {
         "id": "opcion-3",
-        "text": "show(esperado, obtenido)"
+        "text": "self.assertEqual(False, False)"
       }
     ],
     "answerId": "opcion-1",
     "hints": [
-      "Busca una aserción que reciba ambos valores para compararlos."
+      "Busca una aserción cuyo segundo argumento sea el valor esperado."
     ],
-    "retry": "Busca una aserción que reciba ambos valores para compararlos.",
-    "explanation": "assertEqual compara dos valores y falla si no son iguales."
-  },
-  {
-    "id": "unittest-dobles-reloj",
-    "title": "Fijar el reloj en la prueba",
-    "prompt": "Completa esta_vigente(limite, hoy). hoy es una función que devuelve una fecha. Devuelve si la fecha que devuelve hoy es anterior o igual a limite.",
-    "type": "code",
-    "starter": "def esta_vigente(limite, hoy):\n    return True",
-    "check": "(lambda d: esta_vigente(d(2026, 3, 2), lambda: d(2026, 3, 1)) and esta_vigente(d(2026, 3, 2), lambda: d(2026, 3, 2)) and not esta_vigente(d(2026, 3, 2), lambda: d(2026, 3, 3)))(__import__('datetime').date)",
-    "hints": [
-      "Llama a hoy en lugar de consultar la fecha real.",
-      "Usa <= para incluir el día límite."
-    ],
-    "retry": "Llama a hoy en lugar de consultar la fecha real.",
-    "success": "La función se puede probar con una fecha fija antes, durante y después del límite."
-  },
-  {
-    "id": "unittest-dobles-doble",
-    "title": "Un servicio controlado",
-    "prompt": "¿Qué usarías para probar un aviso que depende de una consulta remota?",
-    "type": "choice",
-    "options": [
-      {
-        "id": "opcion-1",
-        "text": "Un temporizador que repite la misma prueba hasta que pase."
-      },
-      {
-        "id": "opcion-2",
-        "text": "Un objeto de prueba que devuelve una respuesta conocida."
-      },
-      {
-        "id": "opcion-3",
-        "text": "El servidor real con datos que cambian a diario."
-      }
-    ],
-    "answerId": "opcion-2",
-    "hints": [
-      "Piensa qué opción te permite controlar exactamente el resultado de la consulta."
-    ],
-    "retry": "Piensa qué opción te permite controlar exactamente el resultado de la consulta.",
-    "explanation": "Una respuesta controlada hace que el mismo caso se pueda repetir."
+    "retry": "El segundo argumento debe ser el valor esperado, no un mensaje.",
+    "explanation": "assertEqual compara el valor obtenido con el esperado. assertTrue comprueba solo el primer valor; el segundo argumento es un mensaje."
   },
   {
     "id": "unittest-dobles-aserciones",
-    "title": "Probar el último cupo",
-    "prompt": "Crea una clase PruebaCupos que herede de unittest.TestCase. Escribe test_ultimo para aceptar 2 reservas de una capacidad de 3 y test_lleno para rechazar 3 de 3. Conserva la función hay_cupo.",
+    "title": "Probar último cupo y sistema lleno",
+    "prompt": "Completa los métodos test_ultimo y test_lleno de PruebaCupos para comprobar hay_cupo(4, 5) y hay_cupo(5, 5), respectivamente. No cambies hay_cupo. Las dos pruebas deben pasar con la regla original.",
     "type": "code",
-    "starter": "import unittest\n\ndef hay_cupo(reservados, capacidad):\n    return reservados < capacidad\n\nclass PruebaCupos(unittest.TestCase):\n    pass",
-    "check": "issubclass(PruebaCupos, unittest.TestCase) and (lambda r: (unittest.defaultTestLoader.loadTestsFromTestCase(PruebaCupos).run(r), r.testsRun == 2 and r.wasSuccessful())[-1])(unittest.TestResult()) and (lambda r: (exec(\"global hay_cupo\\noriginal = hay_cupo\\ntry:\\n    hay_cupo = lambda reservados, capacidad: reservados <= capacidad\\n    unittest.defaultTestLoader.loadTestsFromTestCase(PruebaCupos).run(resultado)\\nfinally:\\n    hay_cupo = original\", globals(), {'resultado': r}), len(r.failures) == 1 and not r.errors)[-1])(unittest.TestResult())",
+    "starter": "import unittest\n\ndef hay_cupo(reservados, capacidad):\n    return reservados < capacidad\n\nclass PruebaCupos(unittest.TestCase):\n    def test_ultimo(self):\n        pass\n\n    def test_lleno(self):\n        pass",
+    "check": "(exec(\"def comprobar_cupos():\\n    global hay_cupo\\n    original = hay_cupo\\n    if not issubclass(PruebaCupos, unittest.TestCase):\\n        return False\\n    def probar(regla):\\n        global hay_cupo\\n        hay_cupo = regla\\n        resultado = unittest.defaultTestLoader.loadTestsFromTestCase(PruebaCupos).run(unittest.TestResult())\\n        return resultado\\n    try:\\n        bien = probar(original)\\n        lleno = probar(lambda reservados, capacidad: (reservados, capacidad) == (5, 5) or original(reservados, capacidad))\\n        ultimo = probar(lambda reservados, capacidad: (reservados, capacidad) != (4, 5) and original(reservados, capacidad))\\n        return (bien.testsRun == 2 and bien.wasSuccessful() and not bien.skipped\\n                and not lleno.errors and not ultimo.errors\\n                and [prueba.id().rsplit('.', 1)[-1] for prueba, _ in lleno.failures] == ['test_lleno']\\n                and [prueba.id().rsplit('.', 1)[-1] for prueba, _ in ultimo.failures] == ['test_ultimo'])\\n    finally:\\n        hay_cupo = original\\n\", globals()), comprobar_cupos())[-1]",
     "hints": [
-      "Escribe un método test_ para cada regla que quieras comprobar.",
-      "Usa assertTrue para el último cupo y assertFalse para el sistema lleno."
+      "Escribe un método test_ para cada regla.",
+      "Usa assertTrue para el último cupo y assertFalse cuando está lleno."
     ],
-    "retry": "Escribe un método test_ para cada regla que quieras comprobar.",
-    "success": "Las dos pruebas pasan con la regla correcta y una detecta el error en el límite."
+    "retry": "En test_ultimo comprueba que quedan plazas con 4 de 5; en test_lleno comprueba que no quedan plazas con 5 de 5. Llama a hay_cupo en cada prueba.",
+    "success": "Las dos pruebas pasan con la regla correcta y cada prueba detecta un error distinto en el límite."
+  },
+  {
+    "id": "unittest-dobles-aislar-consulta",
+    "title": "Una consulta bajo control",
+    "prompt": "¿Qué comprueba test_sin_cupo cuando contar_reservas_de_prueba devuelve 5?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "decision",
+        "text": "Que admite_reserva rechaza otra reserva cuando el recuento que recibe alcanza la capacidad."
+      },
+      {
+        "id": "consulta-real",
+        "text": "Que la consulta real devuelve correctamente cinco reservas."
+      },
+      {
+        "id": "funcion-sin-llamar",
+        "text": "Que admite_reserva compara el objeto función con la capacidad, sin llamarlo."
+      }
+    ],
+    "answerId": "decision",
+    "hints": [
+      "Sigue la llamada a contar_reservas() dentro de admite_reserva."
+    ],
+    "retry": "Distingue la decisión que se prueba de la consulta que se reemplaza.",
+    "explanation": "admite_reserva llama al doble y compara 5 con 5. La consulta real no se ejecuta."
   }
 ]

@@ -1,78 +1,20 @@
 {
   "type": "svg",
   "code": true,
-  "graphics": {
-    "ejemplo": "walkthroughs/graphics/comportamiento-python-comprensiones-orden.svg"
-  },
-  "scenarios": [
-    {
-      "id": "ejemplo",
-      "label": "Ejemplo",
-      "graphic": "ejemplo",
-      "steps": [
-        {
-          "line": 1,
-          "explanation": "Cada par trae el nombre y el dato que usaremos como clave.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
-        },
-        {
-          "line": 2,
-          "explanation": "La edad 19 queda fuera de la comprensión.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
-        },
-        {
-          "line": 3,
-          "explanation": "key usa el segundo elemento de cada par para comparar.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
-        },
-        {
-          "line": 4,
-          "explanation": "sorted devuelve los pares, ordenados por las edades.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
-          "output": "[('Ana', 21), ('Gil', 24)]"
-        }
-      ]
-    }
-  ]
+  "graphics": {"ejemplo": "walkthroughs/graphics/comportamiento-python-comprensiones-orden.svg"},
+  "scenarios": [{
+    "id": "ejemplo",
+    "label": "Filtrar y transformar",
+    "graphic": "ejemplo",
+    "steps": [
+      {"line": 1, "explanation": "La lista de entrada es [1, 2, 3]. Python todavía no empieza a construir la lista de dobles.", "highlight": ["entrada"]},
+      {"line": 2, "explanation": "Python toma el 1. Como no es mayor que 1, no lo multiplica y la lista en construcción sigue vacía.", "show": ["actual-1", "vacia"], "highlight": ["actual-1"]},
+      {"line": 2, "explanation": "Ahora toma el 2. El 2 pasa el filtro, pero todavía no se ha añadido un valor a la lista.", "show": ["actual-2", "vacia"], "highlight": ["actual-2"]},
+      {"line": 2, "explanation": "Python calcula 2 × 2 y añade el 4 antes de tomar el siguiente elemento.", "show": ["actual-2", "agrega-4", "parcial"], "highlight": ["parcial"], "animate": ["agrega-4"]},
+      {"line": 2, "explanation": "Ahora toma el 3 y comprueba que pasa el filtro. En la lista en construcción ya está el 4 de la vuelta anterior.", "show": ["actual-3", "parcial"], "highlight": ["actual-3"]},
+      {"line": 2, "explanation": "Python calcula 3 × 2 y añade el 6 a la lista en construcción.", "show": ["actual-3", "agrega-6", "parcial-final"], "highlight": ["parcial-final"], "animate": ["agrega-6"]},
+      {"line": 2, "explanation": "Ya no quedan medidas por recorrer. Python asigna la lista terminada [4, 6] a dobles. Aún no se ha mostrado nada.", "show": ["completa"], "highlight": ["completa"]},
+      {"line": 3, "explanation": "La llamada a print() muestra [4, 6]. La lista de entrada sigue intacta.", "show": ["completa"], "highlight": ["completa"], "output": "[4, 6]"}
+    ]
+  }]
 }

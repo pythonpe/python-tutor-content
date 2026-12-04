@@ -1,0 +1,81 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "cola": "walkthroughs/graphics/estructuras-algoritmos-pilas-colas-prioridad-cola.svg"
+  },
+  "scenarios": [
+    {
+      "id": "cola",
+      "label": "Cola (FIFO)",
+      "graphic": "cola",
+      "steps": [
+        {
+          "line": 3,
+          "explanation": "Zoe llegó antes que Luz. Si sacaras ahora, saldría Zoe: está al frente de la cola.",
+          "show": [
+            "zoe",
+            "luz",
+            "siguiente-zoe",
+            "extracciones-ninguna"
+          ],
+          "highlight": [
+            "zoe"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "Ana entra por la derecha, detrás de Luz. Zoe sigue al frente: todavía saldría primero.",
+          "show": [
+            "zoe",
+            "luz",
+            "ana",
+            "siguiente-zoe",
+            "extracciones-ninguna"
+          ],
+          "highlight": [
+            "zoe"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "popleft() quita a Zoe y guarda su nombre en primera. Luz queda al frente.",
+          "show": [
+            "luz",
+            "ana",
+            "siguiente-luz",
+            "extracciones-zoe"
+          ],
+          "highlight": [
+            "luz"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "El segundo popleft() quita a Luz y guarda su nombre en segunda. Solo queda Ana.",
+          "show": [
+            "ana",
+            "siguiente-ana",
+            "extracciones-zoe-luz"
+          ],
+          "highlight": [
+            "ana"
+          ]
+        },
+        {
+          "line": 7,
+          "explanation": "print() muestra los dos nombres que se extrajeron, sin quitar a Ana.",
+          "show": [
+            "ana",
+            "siguiente-ana",
+            "extracciones-zoe-luz"
+          ],
+          "highlight": [
+            "ana"
+          ],
+          "output": "Cola: Zoe Luz"
+        }
+      ]
+    }
+  ]
+}

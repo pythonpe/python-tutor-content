@@ -1,0 +1,18 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {"ejemplo": "walkthroughs/graphics/comportamiento-python-igualdad-hash-claves.svg"},
+  "scenarios": [{
+    "id": "ejemplo",
+    "label": "Ejemplo",
+    "graphic": "ejemplo",
+    "steps": [
+      {"line": 1, "explanation": "La primera llamada a tuple() crea una tupla con el texto «aula» y el entero 3.", "show": ["primera"], "highlight": ["primera"]},
+      {"line": 2, "explanation": "La segunda llamada crea otro objeto con los mismos componentes.", "show": ["primera", "segunda"], "highlight": ["segunda"]},
+      {"line": 3, "explanation": "El diccionario se crea con una sola entrada: la clave es la primera tupla y el valor es «revisada».", "show": ["primera", "segunda", "insercion", "entrada", "revisada"], "highlight": ["revisada"], "animate": ["insercion"]},
+      {"line": 4, "explanation": "La segunda tupla es hasheable e igual a la primera. La asignación cambia «revisada» por «lista» en la misma entrada.", "show": ["primera", "segunda", "actualizacion", "entrada", "lista"], "highlight": ["lista"], "animate": ["actualizacion"]},
+      {"line": 5, "explanation": "Se imprime True para la igualdad y False para la identidad. El diccionario no cambia.", "show": ["primera", "segunda", "actualizacion", "entrada", "lista"], "output": "True False"},
+      {"line": 6, "explanation": "Se imprime cuántas entradas hay y se lee con la primera tupla el valor actualizado: 1 lista.", "show": ["primera", "segunda", "actualizacion", "entrada", "lista"], "output": "True False\n1 lista"}
+    ]
+  }]
+}

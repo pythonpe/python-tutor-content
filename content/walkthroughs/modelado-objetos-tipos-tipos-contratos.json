@@ -2,76 +2,250 @@
   "type": "svg",
   "code": true,
   "graphics": {
-    "ejemplo": "walkthroughs/graphics/modelado-objetos-tipos-tipos-contratos.svg"
+    "escena": "walkthroughs/graphics/modelado-objetos-tipos-tipos-contratos.svg"
   },
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
-      "graphic": "ejemplo",
+      "label": "Ana: nota de cero",
+      "graphic": "escena",
       "steps": [
         {
-          "line": 1,
-          "explanation": "La firma explica qué entra y cuáles son los resultados posibles.",
+          "line": 7,
+          "explanation": "El valor asignado a nombre es \"Ana\".",
           "show": [
-            "paso-1"
+            "ana"
           ],
           "highlight": [
-            "paso-1"
+            "ana"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "Python llama a buscar() antes de poder imprimir su resultado.",
+          "show": [
+            "ana"
+          ],
+          "highlight": [
+            "ana"
           ]
         },
         {
           "line": 2,
-          "explanation": "get devuelve el valor guardado o None si falta la clave.",
+          "explanation": "\"Ana\" es texto. La condición if not es falsa y se omite el raise.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "ana",
+            "si",
+            "a"
           ],
           "highlight": [
-            "paso-2"
+            "si"
           ],
           "animate": [
-            "enlace-2"
+            "a"
           ]
         },
         {
           "line": 4,
-          "explanation": "Ana aparece en el diccionario y la función devuelve su nota.",
+          "explanation": "get() encuentra la clave y buscar() devuelve 0, una nota válida.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "ana",
+            "si",
+            "a",
+            "nota",
+            "b"
           ],
           "highlight": [
-            "paso-3"
+            "nota"
           ],
           "animate": [
-            "enlace-3"
-          ],
-          "output": "18"
+            "b"
+          ]
         },
         {
-          "line": 5,
-          "explanation": "Luz no aparece. La ausencia también está descrita en el tipo.",
+          "line": 9,
+          "explanation": "Con el resultado de buscar(), print() muestra 0.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "ana",
+            "si",
+            "a",
+            "nota",
+            "b"
           ],
           "highlight": [
-            "paso-4"
+            "nota"
+          ],
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "nombre-ausente",
+      "label": "Luz: nombre ausente",
+      "graphic": "escena",
+      "replacement": {
+        "line": 7,
+        "code": "nombre = \"Luz\""
+      },
+      "steps": [
+        {
+          "line": 7,
+          "explanation": "El valor asignado a nombre es \"Luz\".",
+          "show": [
+            "luz"
+          ],
+          "highlight": [
+            "luz"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "Python llama a buscar() antes de poder imprimir su resultado.",
+          "show": [
+            "luz"
+          ],
+          "highlight": [
+            "luz"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "\"Luz\" es texto. La condición if not es falsa y se omite el raise.",
+          "show": [
+            "luz",
+            "si",
+            "a"
+          ],
+          "highlight": [
+            "si"
           ],
           "animate": [
-            "enlace-4"
+            "a"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "get() no encuentra la clave. buscar() devuelve None sin lanzar una excepción.",
+          "show": [
+            "luz",
+            "si",
+            "a",
+            "ausente",
+            "b"
           ],
-          "output": "18\nNone"
+          "highlight": [
+            "ausente"
+          ],
+          "animate": [
+            "b"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "Con el resultado de buscar(), print() muestra None.",
+          "show": [
+            "luz",
+            "si",
+            "a",
+            "ausente",
+            "b"
+          ],
+          "highlight": [
+            "ausente"
+          ],
+          "output": "None"
+        }
+      ]
+    },
+    {
+      "id": "tipo-incorrecto",
+      "label": "123: tipo incorrecto",
+      "graphic": "escena",
+      "replacement": {
+        "line": 7,
+        "code": "nombre = 123"
+      },
+      "steps": [
+        {
+          "line": 7,
+          "explanation": "El valor asignado a nombre es 123.",
+          "show": [
+            "numero"
+          ],
+          "highlight": [
+            "numero"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "La anotación no impide la llamada: Python entra en buscar() con 123.",
+          "show": [
+            "numero"
+          ],
+          "highlight": [
+            "numero"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "123 no es texto. La condición if not es verdadera y se ejecuta su bloque.",
+          "show": [
+            "numero",
+            "no",
+            "a"
+          ],
+          "highlight": [
+            "no"
+          ],
+          "animate": [
+            "a"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "raise lanza TypeError antes de llegar a get(). La llamada no devuelve un valor para imprimir.",
+          "show": [
+            "numero",
+            "no",
+            "a",
+            "error",
+            "b"
+          ],
+          "highlight": [
+            "error"
+          ],
+          "animate": [
+            "b"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "except captura TypeError y guarda la excepción en error. Todavía no hay salida.",
+          "show": [
+            "numero",
+            "no",
+            "a",
+            "error",
+            "b"
+          ],
+          "highlight": [
+            "error"
+          ]
+        },
+        {
+          "line": 11,
+          "explanation": "Ahora se ejecuta el print() del except y se muestra el mensaje del error.",
+          "show": [
+            "numero",
+            "no",
+            "a",
+            "error",
+            "b"
+          ],
+          "highlight": [
+            "error"
+          ],
+          "output": "El nombre debe ser texto"
         }
       ]
     }

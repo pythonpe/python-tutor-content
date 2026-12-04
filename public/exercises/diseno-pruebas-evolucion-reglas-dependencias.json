@@ -2,81 +2,53 @@
   {
     "id": "reglas-dependencias-colaborador",
     "title": "Cambiar la fuente de datos",
-    "prompt": "¿Qué ganas si una función recibe cargar como dependencia?",
+    "prompt": "Pasas a evaluar otra función que devuelve el mismo registro que cargar_siete. ¿Qué pasa con la decisión?",
     "type": "choice",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "Puedes probar la misma regla con una fuente de ejemplo o una real."
-      },
-      {
-        "id": "opcion-2",
-        "text": "Python se encarga de validar todo el archivo por ti."
-      },
-      {
-        "id": "opcion-3",
-        "text": "La regla desaparece y cargar toma todas las decisiones."
-      }
+      { "id": "opcion-1", "text": "Sigue dando True: la misma regla recibe siete días y ninguna multa." },
+      { "id": "opcion-2", "text": "Da False: evaluar solo acepta el nombre cargar_siete.", "retry": "Dentro de evaluar, cargar es un parámetro. No se comprueba el nombre de la función recibida." },
+      { "id": "opcion-3", "text": "Devuelve el diccionario: el resultado de cargar pasa a ser el resultado de evaluar.", "retry": "El diccionario queda en registro. Mira qué devuelve evaluar en su última línea." }
     ],
     "answerId": "opcion-1",
-    "hints": [
-      "Fíjate qué parte conoce de dónde llegan los datos."
-    ],
-    "retry": "Fíjate qué parte conoce de dónde llegan los datos.",
-    "explanation": "La función que carga datos se puede reemplazar sin cambiar el cálculo."
+    "hints": ["Sigue los dos valores desde el diccionario hasta los argumentos de puede_prestar."],
+    "retry": "Distingue lo que devuelve cargar de lo que devuelve evaluar.",
+    "explanation": "evaluar llama a la función que recibe y pasa los dos valores del registro a puede_prestar. Con los mismos valores, la regla devuelve True aunque la función tenga otro nombre."
   },
   {
     "id": "reglas-dependencias-fuente",
     "title": "Intercambiar la fuente",
-    "prompt": "Completa costo_estimado(cargar). Llama a cargar una vez. El diccionario devuelto contiene horas y precio_por_hora. Devuelve el producto de ambos.",
+    "prompt": "Completa costo_estimado(cargar). Llama una sola vez a la función recibida, guarda el diccionario que devuelve y retorna el producto de los campos horas y precio_por_hora. Si hay cero horas, el costo es cero.",
     "type": "code",
     "starter": "def costo_estimado(cargar):\n    return 0",
-    "check": "(lambda llamadas: costo_estimado(lambda: (llamadas.append(1), {'horas': 4, 'precio_por_hora': 5})[1]) == 20 and llamadas == [1])([]) and costo_estimado(lambda: {'horas': 3, 'precio_por_hora': 8}) == 24",
-    "hints": [
-      "Llama a la función recibida y conserva el resultado.",
-      "Multiplica los dos campos del diccionario."
-    ],
-    "retry": "Llama a la función recibida y conserva el resultado.",
-    "success": "El cálculo respeta fuentes distintas y carga una sola vez."
+    "check": "all((lambda llamadas: costo_estimado(lambda: (llamadas.append(1), registro)[1]) == esperado and llamadas == [1])([]) for registro, esperado in [({'horas': 4, 'precio_por_hora': 5}, 20), ({'horas': 3, 'precio_por_hora': 8}, 24), ({'horas': 0, 'precio_por_hora': 9}, 0)])",
+    "hints": ["Igual que en evaluar, guarda el resultado de llamar a cargar() antes de leer los campos.", "Multiplica los valores de las claves 'horas' y 'precio_por_hora' del mismo diccionario.", "Para probar el intercambio por tu cuenta, define dos funciones sin parámetros que devuelvan registros distintos, una con cero horas. Pasa cada función sin paréntesis a costo_estimado y muestra el resultado."],
+    "retry": "Comprueba el producto y que llames a cargar una sola vez por cada cálculo, también con cero horas.",
+    "success": "Las tres fuentes dieron el costo esperado (incluidas cero horas) y se llamó a cada una una sola vez."
   },
   {
     "id": "reglas-dependencias-regla",
     "title": "Aplicar una tarifa pura",
-    "prompt": "Completa tarifa(dias, tramo). Devuelve dias * tramo cuando dias es mayor que cero, o 0 en otros casos. La función debe funcionar con varios tramos.",
+    "prompt": "Completa tarifa(dias, tramo) usando solo sus argumentos. tramo es el importe por día. Si dias es mayor que cero, devuelve dias * tramo. Con cero días o menos, devuelve 0. Comprueba la regla sin leer datos de otra fuente.",
     "type": "code",
-    "starter": "def tarifa(dias, tramo):\n    return dias * 4",
-    "check": "tarifa(3, 4) == 12 and tarifa(2, 5) == 10 and tarifa(0, 9) == 0 and tarifa(-1, 9) == 0",
-    "hints": [
-      "Los valores necesarios ya llegan como argumentos.",
-      "Devuelve 0 cuando dias sea menor o igual a 0."
-    ],
-    "retry": "Los valores necesarios ya llegan como argumentos.",
-    "success": "La decisión se puede comprobar con distintas entradas pequeñas."
+    "starter": "def tarifa(dias, tramo):\n    return dias * tramo",
+    "check": "all(tarifa(dias, tramo) == esperado for dias, tramo, esperado in [(3, 4, 12), (2, 5, 10), (1, 9, 9), (0, 9, 0), (-1, 9, 0), (-2, 7, 0)])",
+    "hints": ["Los valores necesarios ya llegan como argumentos, tal como en puede_prestar.", "Usa una condición para decidir si multiplicas o devuelves cero."],
+    "retry": "Compara qué retorna tu función con un día, cero días y un día negativo.",
+    "success": "La comprobación confirmó los resultados en seis casos, incluidos cero días y dos duraciones negativas."
   },
   {
     "id": "reglas-dependencias-propia",
     "title": "Elegir qué aislar",
-    "prompt": "¿Qué función es más fácil de probar con datos pequeños y sin archivos?",
+    "prompt": "Quieres comprobar solo si una solicitud de siete días sin multa cumple la regla. ¿Qué llamada prueba la decisión sin pasar por ninguna fuente de datos?",
     "type": "choice",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "calcular_total(), que lee siempre un archivo fijo."
-      },
-      {
-        "id": "opcion-2",
-        "text": "calcular_total(precios), que recibe una lista."
-      },
-      {
-        "id": "opcion-3",
-        "text": "calcular_total(), que espera datos de la consola."
-      }
+      { "id": "opcion-1", "text": "evaluar(cargar_siete)", "retry": "Es una comprobación útil, pero también ejecuta la fuente cargar_siete y extrae los campos del registro." },
+      { "id": "opcion-2", "text": "puede_prestar(7, False)" },
+      { "id": "opcion-3", "text": "cargar_siete()", "retry": "La fuente devuelve el registro, no decide si se permite el préstamo." }
     ],
     "answerId": "opcion-2",
-    "hints": [
-      "Elige la opción en la que el caso de prueba controla los datos."
-    ],
-    "retry": "Elige la opción en la que el caso de prueba controla los datos.",
-    "explanation": "Recibir los precios como argumento permite suministrar varias listas directamente."
+    "hints": ["Busca la función que recibe los dos datos como valores, no la que recibe una función."],
+    "retry": "Elige la llamada que recibe los dos valores y devuelve una decisión.",
+    "explanation": "puede_prestar(7, False) aplica la regla directamente. No se llama a evaluar ni a ninguna función que cargue datos."
   }
 ]

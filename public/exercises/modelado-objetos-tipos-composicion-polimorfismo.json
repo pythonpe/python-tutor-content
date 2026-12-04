@@ -2,42 +2,28 @@
   {
     "id": "composicion-polimorfismo-interfaz",
     "title": "Una operación compartida",
-    "prompt": "¿Qué necesita un canal nuevo para funcionar con una función que solo llama a canal.enviar(texto)?",
+    "prompt": "Si el avisador recibe otro canal en el constructor, ¿qué debe ofrecer ese objeto para que la misma llamada de avisar funcione y el aviso siga siendo texto?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "Un método enviar que acepte ese texto."
+        "text": "Un método enviar que acepte el texto y devuelva otro texto."
       },
       {
         "id": "opcion-2",
-        "text": "Heredar obligatoriamente de la clase del primer canal."
+        "text": "Heredar obligatoriamente de CanalPantalla."
       },
       {
         "id": "opcion-3",
-        "text": "Tener exactamente los mismos atributos."
+        "text": "Tener los mismos atributos que CanalPantalla."
       }
     ],
     "answerId": "opcion-1",
     "hints": [
-      "Identifica la única operación que hace la función."
+      "Revisa la llamada que hace Avisador.avisar()."
     ],
-    "retry": "Identifica la única operación que hace la función.",
-    "explanation": "La llamada funciona si el objeto ofrece la operación esperada con una firma compatible."
-  },
-  {
-    "id": "composicion-polimorfismo-especializar",
-    "title": "Personalizar un canal",
-    "prompt": "Haz que CanalUrgente herede de Canal. Redefine enviar() para devolver \"URGENTE: \" seguido del mensaje.",
-    "type": "code",
-    "starter": "class Canal:\n    def enviar(self, texto):\n        return texto\n\nclass CanalUrgente(Canal):\n    pass",
-    "check": "issubclass(CanalUrgente, Canal) and CanalUrgente().enviar('Hoy') == 'URGENTE: Hoy' and Canal().enviar('Hoy') == 'Hoy'",
-    "hints": [
-      "Escribe enviar también en la clase hija.",
-      "Conserva la firma y cambia el texto que devuelve."
-    ],
-    "retry": "Escribe enviar también en la clase hija.",
-    "success": "La clase hija especializa la operación y la base sigue igual."
+    "retry": "Busca la operación que usa el avisador y qué espera como retorno.",
+    "explanation": "Los dos canales del ejemplo aceptan un mensaje en su método enviar y devuelven el aviso como texto. Avisador usa esa operación, no los atributos de una clase en particular."
   },
   {
     "id": "composicion-polimorfismo-contiene",
@@ -62,21 +48,21 @@
     "hints": [
       "La reserva tiene acceso a un reloj por medio de un atributo."
     ],
-    "retry": "La reserva tiene acceso a un reloj por medio de un atributo.",
+    "retry": "Distingue tener un reloj como colaborador de ser un tipo de reloj.",
     "explanation": "Reserva usa un objeto Reloj como colaborador."
   },
   {
     "id": "composicion-polimorfismo-delegar",
     "title": "Usar cualquier canal",
-    "prompt": "Completa enviar_aviso(canal, texto). Devuelve el resultado de canal.enviar(texto) y funciona con cualquier objeto que ofrezca ese método.",
+    "prompt": "Completa enviar_aviso(canal, texto): llama al método enviar del canal recibido con el mensaje texto y devuelve lo que obtengas. No elijas ni crees un canal dentro de la función.",
     "type": "code",
     "starter": "def enviar_aviso(canal, texto):\n    return texto",
-    "check": "enviar_aviso(type('Mayus', (), {'enviar': lambda self, t: t.upper()})(), 'hola') == 'HOLA' and enviar_aviso(type('Eco', (), {'enviar': lambda self, t: t + t})(), 'a') == 'aa'",
+    "check": "(lambda llamadas, recibo_a, recibo_b: enviar_aviso(type('CanalA', (), {'enviar': lambda self, t: (llamadas.append(('a', t)), recibo_a)[1]})(), 'hola') == recibo_a and enviar_aviso(type('CanalB', (), {'enviar': lambda self, t: (llamadas.append(('b', t)), recibo_b)[1]})(), 'hay cupos') == recibo_b and llamadas == [('a', 'hola'), ('b', 'hay cupos')])([], 'Aviso recibido', 'Registro preparado')",
     "hints": [
       "La función recibe un objeto que ya sabe enviar.",
-      "Delega el trabajo llamando a su método enviar."
+      "Como en el método avisar, devuelve el resultado de enviar. Aquí el canal ya está en el parámetro canal."
     ],
-    "retry": "La función recibe un objeto que ya sabe enviar.",
-    "success": "La función usa la misma operación con canales diferentes."
+    "retry": "Comprueba que llamas una vez a enviar con el texto recibido. La función debe devolver su resultado; mostrarlo no basta.",
+    "success": "Cada canal recibió su mensaje una sola vez y la función devolvió el texto que produjo ese canal."
   }
 ]

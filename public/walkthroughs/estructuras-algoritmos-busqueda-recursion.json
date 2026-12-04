@@ -1,78 +1,25 @@
 {
   "type": "svg",
   "code": true,
-  "graphics": {
-    "ejemplo": "walkthroughs/graphics/estructuras-algoritmos-busqueda-recursion.svg"
-  },
-  "scenarios": [
-    {
-      "id": "ejemplo",
-      "label": "Ejemplo",
-      "graphic": "ejemplo",
-      "steps": [
-        {
-          "line": 9,
-          "explanation": "La llamada necesita caminos(2) y caminos(1).",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
-        },
-        {
-          "line": 6,
-          "explanation": "Al llegar a 1 o 0, la función responde sin seguir llamándose.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
-        },
-        {
-          "line": 7,
-          "explanation": "Al sumar para llegar a 3, caminos(1) ya está guardado por cache.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
-        },
-        {
-          "line": 9,
-          "explanation": "La suma final es 2 + 1.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
-          "output": "3"
-        }
-      ]
-    }
-  ]
+  "graphics": {"arbol": "walkthroughs/graphics/estructuras-algoritmos-busqueda-recursion.svg"},
+  "scenarios": [{
+    "id": "cache-vacia",
+    "label": "Tres escalones, con caché",
+    "graphic": "arbol",
+    "steps": [
+      {"line": 9, "explanation": "Antes de que print() pueda mostrar algo, Python pide el resultado de caminos(3). La caché está vacía.", "show": ["tres", "vacia"], "highlight": ["tres"]},
+      {"line": 5, "explanation": "Como no hay resultado guardado, se ejecuta el cuerpo para n = 3. La condición n <= 1 es falsa: hay que calcular la suma.", "show": ["tres", "vacia"], "highlight": ["tres"]},
+      {"line": 7, "explanation": "caminos(3) pide primero caminos(2). La llamada con n = 3 queda pendiente: aún no tiene su primer sumando.", "show": ["tres", "vacia", "dos"], "highlight": ["dos"]},
+      {"line": 5, "explanation": "Tampoco hay un resultado guardado para n = 2. En el cuerpo, n <= 1 es falsa, así que esta llamada también tiene que sumar.", "show": ["tres", "vacia", "dos"], "highlight": ["dos"]},
+      {"line": 5, "explanation": "Para su primer sumando, caminos(2) pide caminos(1). Como aún no está en la caché, entra al cuerpo: ahora n <= 1 es verdadera.", "show": ["tres", "dos", "vacia", "uno-base"], "highlight": ["uno-base"]},
+      {"line": 6, "explanation": "El caso base devuelve 1 a caminos(2). La caché guarda ese resultado para n = 1.", "show": ["tres", "dos", "uno-base", "vuelve-uno", "guarda-uno"], "highlight": ["uno-base"], "animate": ["vuelve-uno"]},
+      {"line": 5, "explanation": "Para su segundo sumando, caminos(2) pide caminos(0). No hay resultado guardado para n = 0; en el cuerpo, n <= 1 también es verdadera.", "show": ["tres", "dos", "uno-base", "vuelve-uno", "guarda-uno", "cero"], "highlight": ["cero"]},
+      {"line": 6, "explanation": "El caso base para n = 0 también devuelve 1 a caminos(2). La caché guarda otro resultado, esta vez para n = 0.", "show": ["tres", "dos", "uno-base", "vuelve-uno", "guarda-uno", "cero", "vuelve-cero", "guarda-cero"], "highlight": ["cero"], "animate": ["vuelve-cero"]},
+      {"line": 7, "explanation": "caminos(2) suma 1 + 1 y devuelve 2 a caminos(3). La caché guarda ese 2 para n = 2. A caminos(3) aún le falta su segundo sumando.", "show": ["tres", "dos", "uno-base", "vuelve-uno", "guarda-uno", "cero", "vuelve-cero", "guarda-cero", "total-dos", "vuelve-dos", "primer-sumando", "guarda-dos"], "highlight": ["total-dos", "primer-sumando"], "animate": ["vuelve-dos"]},
+      {"line": 7, "explanation": "caminos(3) pide caminos(1) para el segundo sumando. La caché encuentra el 1 guardado: no se entra al cuerpo para n = 1 ni se vuelve a evaluar n <= 1.", "show": ["tres", "dos", "uno-base", "vuelve-uno", "guarda-uno", "cero", "vuelve-cero", "guarda-cero", "total-dos", "vuelve-dos", "primer-sumando", "guarda-dos", "uno-cache", "lee-cache"], "highlight": ["uno-cache", "guarda-uno"], "animate": ["lee-cache"]},
+      {"line": 7, "explanation": "El 1 guardado llega a caminos(3). Ya tiene los dos sumandos: 2 + 1.", "show": ["tres", "dos", "uno-base", "vuelve-uno", "guarda-uno", "cero", "vuelve-cero", "guarda-cero", "total-dos", "vuelve-dos", "guarda-dos", "uno-cache", "lee-cache", "vuelve-cache", "suma-lista"], "highlight": ["suma-lista"], "animate": ["vuelve-cache"]},
+      {"line": 7, "explanation": "caminos(3) suma 2 + 1 y devuelve 3 a quien lo llamó. La caché guarda ese 3 para n = 3. Devolver no es imprimir: la salida todavía está vacía.", "show": ["tres", "dos", "uno-base", "vuelve-uno", "guarda-uno", "cero", "vuelve-cero", "guarda-cero", "total-dos", "vuelve-dos", "guarda-dos", "uno-cache", "lee-cache", "vuelve-cache", "total-tres", "guarda-tres"], "highlight": ["total-tres", "guarda-tres"]},
+      {"line": 9, "explanation": "Con el valor de la llamada ya disponible, print() muestra 3.", "show": ["tres", "dos", "uno-base", "vuelve-uno", "guarda-uno", "cero", "vuelve-cero", "guarda-cero", "total-dos", "vuelve-dos", "guarda-dos", "uno-cache", "lee-cache", "vuelve-cache", "total-tres", "guarda-tres"], "output": "3"}
+    ]
+  }]
 }

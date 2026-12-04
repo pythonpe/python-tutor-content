@@ -1,0 +1,42 @@
+[
+  {
+    "id": "clases-dataclasses-datos",
+    "title": "Duración de una sesión",
+    "prompt": "La dataclass `Sesion` ya tiene los campos `titulo` y `minutos`. Completa `horas()` para que lea `self.minutos` y devuelva la duración en horas sin redondearla. Por ejemplo, 90 minutos son 1.5 horas.",
+    "type": "code",
+    "starter": "from dataclasses import dataclass\n\n@dataclass\nclass Sesion:\n    titulo: str\n    minutos: int\n\n    def horas(self):\n        return 0",
+    "check": "__import__('dataclasses').is_dataclass(Sesion) and all(Sesion(titulo, minutos).horas() == minutos / 60 for titulo, minutos in (('Inicio', 0), ('Pausa', 15), ('Sesión', 59), ('Tutoría', 90), ('Taller', 125)))",
+    "hints": [
+      "`self` es la instancia sobre la que llamas a `horas()`.",
+      "Devuelve `self.minutos / 60`."
+    ],
+    "retry": "Comprueba que `horas()` devuelve el cociente con `/`, en lugar de imprimirlo o redondearlo.",
+    "success": "Las duraciones comprobadas son correctas. Revisa también que tu método lea `self.minutos`: la comprobación compara resultados, no cómo los calculas."
+  },
+  {
+    "id": "clases-dataclasses-metodo",
+    "title": "Datos con comportamiento",
+    "prompt": "¿Puedes definir un método propio en una dataclass?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "No, solo puedes declarar campos."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Sí, igual que en una clase normal."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Solo si todos los campos son números."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Piensa qué agrega el decorador a una clase."
+    ],
+    "retry": "Piensa qué agrega el decorador a una clase.",
+    "explanation": "El decorador puede generar métodos como `__init__()`, pero puedes definir un método propio como `horas()` y leer los campos de esa instancia con `self`."
+  }
+]

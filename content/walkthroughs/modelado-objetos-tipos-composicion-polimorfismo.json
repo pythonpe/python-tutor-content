@@ -2,75 +2,134 @@
   "type": "svg",
   "code": true,
   "graphics": {
-    "ejemplo": "walkthroughs/graphics/modelado-objetos-tipos-composicion-polimorfismo.svg"
+    "escena": "walkthroughs/graphics/modelado-objetos-tipos-composicion-polimorfismo.svg"
   },
   "scenarios": [
     {
-      "id": "ejemplo",
-      "label": "Ejemplo",
-      "graphic": "ejemplo",
+      "id": "pantalla",
+      "label": "Pantalla",
+      "graphic": "escena",
       "steps": [
         {
-          "line": 8,
-          "explanation": "La función recibe un objeto que sabe enviar un mensaje.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
+          "line": 16,
+          "explanation": "canal apunta a la nueva instancia de CanalPantalla. Aún no existe el avisador.",
+          "show": ["exterior", "pantalla"],
+          "highlight": ["pantalla"]
         },
         {
-          "line": 6,
-          "explanation": "avisar llama a la operación del canal que recibió.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
+          "line": 17,
+          "explanation": "Avisador(canal) inicia la creación del avisador y pasa el canal ya creado a __init__. El parámetro canal recibe ese mismo objeto.",
+          "show": ["exterior", "pantalla", "avisador", "paso-canal"],
+          "highlight": ["avisador"],
+          "animate": ["paso-canal"]
+        },
+        {
+          "line": 11,
+          "explanation": "self.canal = canal guarda la referencia en el avisador. La flecha de referencia no representa una llamada.",
+          "show": ["exterior", "pantalla", "avisador", "ref-canal"],
+          "highlight": ["avisador"],
+          "animate": ["ref-canal"]
+        },
+        {
+          "line": 18,
+          "explanation": "La expresión dentro de print() llama a avisar(). En ese método, texto recibe «Hay cupos». Aún no se imprime nada.",
+          "show": ["exterior", "pantalla", "avisador", "ref-canal", "llama-avisar"],
+          "highlight": ["avisador"],
+          "animate": ["llama-avisar"]
+        },
+        {
+          "line": 14,
+          "explanation": "El avisador sigue la referencia self.canal y llama a enviar() de CanalPantalla con «Hay cupos».",
+          "show": ["exterior", "pantalla", "avisador", "ref-canal", "llama-enviar"],
+          "highlight": ["pantalla"],
+          "animate": ["llama-enviar"]
         },
         {
           "line": 3,
-          "explanation": "Este canal agrega el prefijo Clase.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
+          "explanation": "enviar() devuelve «Pantalla: Hay cupos» a avisar(). El texto todavía no es una salida.",
+          "show": ["exterior", "pantalla", "avisador", "ref-canal", "devuelve-pantalla"],
+          "highlight": ["pantalla"],
+          "animate": ["devuelve-pantalla"]
         },
         {
-          "line": 8,
-          "explanation": "Otro canal con el mismo método podría generar un texto diferente.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
-          "output": "Clase: Hay cupos"
+          "line": 14,
+          "explanation": "El return de avisar() entrega «Pantalla: Hay cupos» a la expresión que llamó al método. Ese valor será el argumento de print().",
+          "show": ["exterior", "pantalla", "avisador", "ref-canal", "propaga-pantalla"],
+          "highlight": ["exterior"],
+          "animate": ["propaga-pantalla"]
+        },
+        {
+          "line": 18,
+          "explanation": "Ahora print() muestra «Pantalla: Hay cupos».",
+          "show": ["exterior", "pantalla", "avisador", "ref-canal"],
+          "highlight": ["exterior"],
+          "output": "Pantalla: Hay cupos"
+        }
+      ]
+    },
+    {
+      "id": "registro",
+      "label": "Registro",
+      "graphic": "escena",
+      "replacement": {
+        "line": 16,
+        "code": "canal = CanalRegistro()"
+      },
+      "steps": [
+        {
+          "line": 16,
+          "explanation": "canal apunta a la nueva instancia de CanalRegistro. Aún no existe el avisador.",
+          "show": ["exterior", "registro"],
+          "highlight": ["registro"]
+        },
+        {
+          "line": 17,
+          "explanation": "Avisador(canal) inicia la creación del avisador y pasa el canal ya creado a __init__. El parámetro canal recibe ese mismo objeto.",
+          "show": ["exterior", "registro", "avisador", "paso-canal"],
+          "highlight": ["avisador"],
+          "animate": ["paso-canal"]
+        },
+        {
+          "line": 11,
+          "explanation": "self.canal = canal guarda la referencia en el avisador. La flecha de referencia no representa una llamada.",
+          "show": ["exterior", "registro", "avisador", "ref-canal"],
+          "highlight": ["avisador"],
+          "animate": ["ref-canal"]
+        },
+        {
+          "line": 18,
+          "explanation": "La expresión dentro de print() llama a avisar(). En ese método, texto recibe «Hay cupos». Aún no se imprime nada.",
+          "show": ["exterior", "registro", "avisador", "ref-canal", "llama-avisar"],
+          "highlight": ["avisador"],
+          "animate": ["llama-avisar"]
+        },
+        {
+          "line": 14,
+          "explanation": "El avisador sigue la referencia self.canal y llama a enviar() de CanalRegistro con «Hay cupos».",
+          "show": ["exterior", "registro", "avisador", "ref-canal", "llama-enviar"],
+          "highlight": ["registro"],
+          "animate": ["llama-enviar"]
+        },
+        {
+          "line": 7,
+          "explanation": "enviar() devuelve «Registro: Hay cupos» a avisar(). El texto todavía no es una salida.",
+          "show": ["exterior", "registro", "avisador", "ref-canal", "devuelve-registro"],
+          "highlight": ["registro"],
+          "animate": ["devuelve-registro"]
+        },
+        {
+          "line": 14,
+          "explanation": "El return de avisar() entrega «Registro: Hay cupos» a la expresión que llamó al método. Ese valor será el argumento de print().",
+          "show": ["exterior", "registro", "avisador", "ref-canal", "propaga-registro"],
+          "highlight": ["exterior"],
+          "animate": ["propaga-registro"]
+        },
+        {
+          "line": 18,
+          "explanation": "Ahora print() muestra «Registro: Hay cupos».",
+          "show": ["exterior", "registro", "avisador", "ref-canal"],
+          "highlight": ["exterior"],
+          "output": "Registro: Hay cupos"
         }
       ]
     }

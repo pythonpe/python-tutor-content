@@ -1,0 +1,32 @@
+[
+  {
+    "id": "unicode-bytes-codificar-decodificar",
+    "title": "Ida y vuelta con UTF-8",
+    "prompt": "Completa `codificar(texto)` para devolver los bytes UTF-8 del texto y `recuperar(paquete)` para devolver el texto decodificado. Si el paquete no es UTF-8 válido, captura `UnicodeDecodeError` y devuelve `None`. No cambies los nombres de las funciones: se probarán con varios textos y paquetes.",
+    "type": "code",
+    "starter": "def codificar(texto):\n    return None  # Devuelve los bytes del texto\n\ndef recuperar(paquete):\n    return None  # Devuelve el texto o None si no es UTF-8\n\nsaludo = \"café\"\npaquete = codificar(saludo)\nprint(recuperar(paquete) if paquete is not None else \"Falta codificar\")\n",
+    "check": "all(type(resultado) is bytes and resultado == esperado for resultado, esperado in [(codificar('café'), b'caf\\xc3\\xa9'), (codificar('ñ'), b'\\xc3\\xb1'), (codificar('cafe'), b'cafe'), (codificar('café' + 'ñ'), b'caf\\xc3\\xa9\\xc3\\xb1')]) and all(type(resultado) is str and resultado == esperado for resultado, esperado in [(recuperar(b'caf\\xc3\\xa9'), 'café'), (recuperar(b'\\xc3\\xb1'), 'ñ'), (recuperar(b'cafe'), 'cafe'), (recuperar(b'caf\\xc3\\xa9' + b'\\xc3\\xb1'), 'caféñ')]) and recuperar(b'\\xff') is None and recuperar(b'caf\\xc3') is None",
+    "hints": [
+      "En `codificar`, llama a `encode(\"utf-8\")` sobre `texto` y devuelve el resultado.",
+      "En `recuperar`, pon `return paquete.decode(\"utf-8\")` dentro de `try`. En `except UnicodeDecodeError`, usa `return None`."
+    ],
+    "retry": "Comprueba que `codificar()` devuelva bytes y que `recuperar()` devuelva texto para paquetes válidos y `None` para los inválidos. Una excepción sin capturar no equivale a devolver `None`.",
+    "success": "Los casos probados convierten el texto a bytes UTF-8, recuperan el texto válido y devuelven `None` ante bytes inválidos. La comprobación evalúa los resultados; revisa que captures `UnicodeDecodeError`, no cualquier excepción."
+  },
+  {
+    "id": "unicode-bytes-tipos",
+    "title": "Texto o bytes",
+    "prompt": "¿Qué tipo devuelve `\"ñ\".encode(\"utf-8\")`?",
+    "type": "choice",
+    "options": [
+      {"id": "texto", "text": "str: la misma cadena de texto"},
+      {"id": "bytes", "text": "bytes: una secuencia de bytes"},
+      {"id": "entero", "text": "int: el número Unicode del carácter"}
+    ],
+    "answerId": "bytes",
+    "hints": ["La operación codifica el texto; no devuelve otro texto."],
+    "retry": "`encode()` produce bytes; `decode()` vuelve a producir texto.",
+    "explanation": "`encode(\"utf-8\")` convierte un `str` en `bytes` usando UTF-8.",
+    "code": "print(type(\"ñ\".encode(\"utf-8\")).__name__)"
+  }
+]

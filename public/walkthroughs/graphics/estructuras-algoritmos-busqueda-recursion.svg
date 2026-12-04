@@ -1,36 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Búsqueda binaria, recursión y memoización</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Pedir el caso de 3 pasos</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">caminos(3)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 355">
+  <title>Llamadas y retornos de caminos(3) con caché</title>
+  <desc>Las flechas hacia abajo muestran llamadas y las flechas hacia arriba devuelven resultados. La segunda petición de caminos(1) recibe el valor guardado desde la caché sin volver a ejecutar el caso base.</desc>
+  <text data-style="caption" x="175" y="17" text-anchor="middle" font-size="15">↓ Llamadas · ↑ Retornos</text>
+
+  <g data-part="tres" data-hidden="true">
+    <rect data-style="surface" x="103" y="29" width="144" height="51" rx="7"/>
+    <text data-style="label" x="175" y="50" text-anchor="middle" font-size="16">caminos(3)</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="primer-sumando" data-hidden="true">
+    <text data-style="label" x="175" y="70" text-anchor="middle" font-size="15">2 + …</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Resolver los casos base</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">caminos(1) = 1</text>
+  <g data-part="suma-lista" data-hidden="true">
+    <text data-style="label" x="175" y="70" text-anchor="middle" font-size="15">2 + 1</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="total-tres" data-hidden="true">
+    <text data-style="label" x="175" y="70" text-anchor="middle" font-size="15">devuelve 3</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Reutilizar un resultado</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">caminos(2) = 2</text>
+
+  <g data-part="dos" data-hidden="true">
+    <path d="M126 80 L74 111 L72 107 L66 118 L79 116 L76 113 L128 82 Z"/>
+    <rect data-style="surface" x="11" y="118" width="140" height="53" rx="7"/>
+    <text data-style="label" x="81" y="140" text-anchor="middle" font-size="16">caminos(2)</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="total-dos" data-hidden="true">
+    <text data-style="label" x="81" y="160" text-anchor="middle" font-size="15">devuelve 2</text>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Mostrar el total</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">3</text>
+  <g data-part="vuelve-dos" data-hidden="true">
+    <path d="M95 118 L147 89 L149 93 L156 81 L143 83 L145 87 L93 116 Z"/>
+  </g>
+
+  <g data-part="uno-base" data-hidden="true">
+    <path d="M47 171 L35 203 L31 201 L33 213 L42 205 L38 204 L50 172 Z"/>
+    <rect data-style="surface" x="5" y="213" width="97" height="51" rx="7"/>
+    <text data-style="label" x="53" y="234" text-anchor="middle" font-size="15">caminos(1)</text>
+  </g>
+  <g data-part="vuelve-uno" data-hidden="true">
+    <path d="M56 213 L71 181 L75 183 L74 171 L64 179 L68 180 L53 212 Z"/>
+    <text data-style="caption" x="53" y="254" text-anchor="middle" font-size="14">Devuelve 1</text>
+  </g>
+  <g data-part="cero" data-hidden="true">
+    <path d="M91 171 L130 205 L127 208 L140 213 L136 201 L133 203 L93 169 Z"/>
+    <rect data-style="surface" x="111" y="213" width="97" height="51" rx="7"/>
+    <text data-style="label" x="160" y="234" text-anchor="middle" font-size="15">caminos(0)</text>
+  </g>
+  <g data-part="vuelve-cero" data-hidden="true">
+    <path d="M170 213 L129 179 L132 176 L119 171 L124 183 L127 181 L168 215 Z"/>
+    <text data-style="caption" x="160" y="254" text-anchor="middle" font-size="14">Devuelve 1</text>
+  </g>
+
+  <g data-part="uno-cache" data-hidden="true">
+    <path d="M224 80 L279 112 L282 108 L289 118 L276 117 L278 114 L222 82 Z"/>
+    <rect data-style="surface" x="207" y="118" width="138" height="53" rx="7"/>
+    <text data-style="label" x="276" y="140" text-anchor="middle" font-size="16">caminos(1)</text>
+    <text data-style="caption" x="276" y="160" text-anchor="middle" font-size="15">Caché: da 1</text>
+  </g>
+  <g data-part="vuelve-cache" data-hidden="true">
+    <path d="M257 118 L203 89 L201 93 L194 81 L207 83 L204 87 L259 116 Z"/>
+  </g>
+  <g data-part="lee-cache" data-hidden="true">
+    <path d="M274 286 V183 H270 L276 172 L282 183 H278 V286 Z"/>
+    <text data-style="caption" x="287" y="234" font-size="14">lee n = 1</text>
+  </g>
+
+  <rect data-style="surface" x="6" y="286" width="338" height="62" rx="7"/>
+  <text data-style="label" x="175" y="309" text-anchor="middle" font-size="15">Caché · argumento → resultado</text>
+  <g data-part="vacia" data-hidden="true">
+    <text data-style="caption" x="175" y="333" text-anchor="middle" font-size="15">vacía</text>
+  </g>
+  <g data-part="guarda-cero" data-hidden="true">
+    <text data-style="label" x="47" y="333" text-anchor="middle" font-size="15">0 → 1</text>
+  </g>
+  <g data-part="guarda-uno" data-hidden="true">
+    <text data-style="label" x="132" y="333" text-anchor="middle" font-size="15">1 → 1</text>
+  </g>
+  <g data-part="guarda-dos" data-hidden="true">
+    <text data-style="label" x="218" y="333" text-anchor="middle" font-size="15">2 → 2</text>
+  </g>
+  <g data-part="guarda-tres" data-hidden="true">
+    <text data-style="label" x="303" y="333" text-anchor="middle" font-size="15">3 → 3</text>
   </g>
 </svg>

@@ -20,10 +20,10 @@
     ],
     "answerId": "opcion-2",
     "hints": [
-      "Fíjate si la última asignación cambia un objeto o cambia qué objeto apunta a."
+      "Fíjate si la última asignación modifica la lista o cambia el objeto al que apunta a."
     ],
-    "retry": "Fíjate si la última asignación cambia un objeto o cambia qué objeto apunta a.",
-    "explanation": "La asignación a = [2] vincula a con otra lista. b mantiene su vínculo anterior.",
+    "retry": "Fíjate si la última asignación modifica la lista o cambia el objeto al que apunta a.",
+    "explanation": "La expresión [2] crea otra lista y a pasa a apuntar a ella. b sigue apuntando a [1].",
     "code": "a = [1]\nb = a\na = [2]\nprint(b)"
   },
   {
@@ -68,17 +68,17 @@
     "success": "La función distingue identidad de igualdad."
   },
   {
-    "id": "identidad-mutabilidad-duplicar",
-    "title": "Dos listas independientes",
-    "prompt": "Crea respaldo como una lista nueva con los mismos elementos iniciales de cursos. Agrega \"Física\" a cursos. respaldo debe conservar sus dos elementos originales.",
+    "id": "identidad-mutabilidad-mutar-o-reasignar",
+    "title": "¿Cambiar la lista o cambiar el vínculo?",
+    "prompt": "Completa actualizar(original, etiqueta, separar). Si separar es True, devuelve una lista nueva que contenga solo etiqueta, sin modificar original. Si es False, agrega etiqueta a la lista original y devuelve exactamente esa misma lista.",
     "type": "code",
-    "starter": "cursos = [\"Mate\", \"Historia\"]\nrespaldo = cursos\ncursos.append(\"Física\")",
-    "check": "respaldo == ['Mate', 'Historia'] and cursos == ['Mate', 'Historia', 'Física'] and respaldo is not cursos",
+    "starter": "def actualizar(original, etiqueta, separar):\n    otra = original\n    # Completa el cambio según el valor de separar.\n    return otra",
+    "check": "all((lambda entrada, valor, separar: (lambda resultado: (resultado == [valor] and resultado is not entrada and entrada == esperada) if separar else (resultado is entrada and entrada == esperada + [valor]))(actualizar(entrada, valor, separar)))(esperada.copy(), valor, separar) for esperada, valor in [(['a'], 'b'), ([], 'primera'), (['Mate', 'Historia'], 'Física')] for separar in (True, False))",
     "hints": [
-      "Una asignación simple crea otro nombre.",
-      "Usa copy() antes de modificar la lista."
+      "Antes del if, otra y original apuntan a la misma lista.",
+      "Para separar, reasigna otra a [etiqueta]. Para mutar, usa otra.append(etiqueta) sin reasignar."
     ],
-    "retry": "Una asignación simple crea otro nombre.",
-    "success": "Las listas tienen identidades separadas."
+    "retry": "Comprueba las dos ramas. Si separas, conserva la lista original; si mutas, devuelve ese mismo objeto.",
+    "success": "Una rama crea otra lista; la otra modifica y devuelve el objeto compartido."
   }
 ]

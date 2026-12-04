@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 360 218">
+  <title>Del orden del historial a la búsqueda por clave</title>
+  <desc>El historial conserva cuatro escaneos en orden. Una flecha llega hasta la clave al comprobar pertenencia y otra enlaza la clave con su valor al consultar el nombre.</desc>
+  <g data-part="titulares" data-hidden="true">
+    <text data-style="label" x="263" y="6" text-anchor="middle" font-size="16">titulares</text>
+    <text data-style="caption" x="217" y="33" text-anchor="middle" font-size="14">Clave</text>
+    <text data-style="caption" x="304" y="33" text-anchor="middle" font-size="14">Valor</text>
+    <g data-part="clave-a2"><rect data-style="surface" x="191" y="38" width="52" height="32" rx="7"/><text data-style="label" x="217" y="59" text-anchor="middle" font-size="16">A2</text></g>
+    <g data-part="clave-b7"><rect data-style="surface" x="191" y="80" width="52" height="32" rx="7"/><text data-style="label" x="217" y="101" text-anchor="middle" font-size="16">B7</text></g>
+    <g data-part="nombre-luz"><rect data-style="surface" x="273" y="38" width="62" height="32" rx="7"/><text data-style="label" x="304" y="59" text-anchor="middle" font-size="16">Luz</text></g>
+    <g data-part="nombre-sol"><rect data-style="surface" x="273" y="80" width="62" height="32" rx="7"/><text data-style="label" x="304" y="101" text-anchor="middle" font-size="16">Sol</text></g>
+  </g>
+  <g data-part="escaneos">
+    <text data-style="label" x="63" y="22" text-anchor="middle" font-size="16">escaneos</text>
+    <g data-part="fila-primer-b7"><rect data-style="surface" x="19" y="38" width="88" height="32" rx="7"/><text data-style="label" x="63" y="59" text-anchor="middle" font-size="16">B7</text></g>
+    <g data-part="fila-x1"><rect data-style="surface" x="19" y="80" width="88" height="32" rx="7"/><text data-style="label" x="63" y="101" text-anchor="middle" font-size="16">X1</text></g>
+    <g data-part="fila-segundo-b7"><rect data-style="surface" x="19" y="122" width="88" height="32" rx="7"/><text data-style="label" x="63" y="143" text-anchor="middle" font-size="16">B7</text></g>
+    <g data-part="fila-a2"><rect data-style="surface" x="19" y="164" width="88" height="32" rx="7"/><text data-style="label" x="63" y="185" text-anchor="middle" font-size="16">A2</text></g>
+  </g>
+  <g data-part="primer-b7" data-hidden="true">
+    <path data-style="connector" d="M107 54 H128 L159 96 H181" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="180,91 191,96 180,101"/>
+  </g>
+  <g data-part="ausente" data-hidden="true">
+    <path data-style="connector" d="M107 96 H156 M156 90 V102" stroke-width="2"/>
+    <text data-style="caption" x="177" y="145" font-size="16">X1 no es una clave</text>
+  </g>
+  <g data-part="segundo-b7" data-hidden="true">
+    <path data-style="connector" d="M107 138 H128 L159 96 H181" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="180,91 191,96 180,101"/>
+  </g>
+  <g data-part="ultimo-a2" data-hidden="true">
+    <path data-style="connector" d="M107 180 H151 L173 54 H181" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="180,49 191,54 180,59"/>
+  </g>
+  <g data-part="valor-luz" data-hidden="true">
+    <path data-style="connector" d="M243 54 H264" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="263,49 273,54 263,59"/>
+  </g>
+  <g data-part="valor-sol" data-hidden="true">
+    <path data-style="connector" d="M243 96 H264" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="263,91 273,96 263,101"/>
+  </g>
+</svg>

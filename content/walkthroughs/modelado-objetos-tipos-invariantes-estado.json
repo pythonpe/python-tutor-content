@@ -2,75 +2,116 @@
   "type": "svg",
   "code": true,
   "graphics": {
-    "ejemplo": "walkthroughs/graphics/modelado-objetos-tipos-invariantes-estado.svg"
+    "escena": "walkthroughs/graphics/modelado-objetos-tipos-invariantes-estado.svg"
   },
   "scenarios": [
     {
       "id": "ejemplo",
       "label": "Ejemplo",
-      "graphic": "ejemplo",
+      "graphic": "escena",
       "steps": [
         {
-          "line": 1,
-          "explanation": "La capacidad disponible comienza en dos.",
+          "line": 13,
+          "explanation": "El constructor deja disponibles los dos cupos.",
           "show": [
-            "paso-1"
+            "ini"
           ],
           "highlight": [
-            "paso-1"
+            "ini"
           ]
         },
         {
           "line": 8,
-          "explanation": "La primera cantidad cumple el límite y deja cero cupos.",
+          "explanation": "La cantidad es un entero positivo y cabe justo. No hay motivo para rechazar: la condición del if da False.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "ini",
+            "dos",
+            "pasa",
+            "prueba"
           ],
           "highlight": [
-            "paso-2"
+            "pasa"
           ],
           "animate": [
-            "enlace-2"
-          ]
-        },
-        {
-          "line": 9,
-          "explanation": "Ya no hay cupos. La segunda llamada conserva el estado.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
+            "prueba"
           ]
         },
         {
           "line": 10,
-          "explanation": "Los cupos disponibles se mantienen en cero o más.",
+          "explanation": "Se descuentan dos cupos: disponibles cambia de 2 a 0.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "fin",
+            "dos",
+            "pasa",
+            "prueba"
           ],
           "highlight": [
-            "paso-4"
+            "fin"
+          ]
+        },
+        {
+          "line": 11,
+          "explanation": "El método termina con True: la reserva se aceptó.",
+          "show": [
+            "fin",
+            "dos",
+            "pasa",
+            "prueba",
+            "acepta",
+            "retorno"
+          ],
+          "highlight": [
+            "acepta"
           ],
           "animate": [
-            "enlace-4"
+            "retorno"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "La segunda solicitud pide 1 y supera los 0 disponibles. Esta vez la condición del if da True.",
+          "show": [
+            "fin",
+            "uno",
+            "falla",
+            "prueba"
           ],
-          "output": "0"
+          "highlight": [
+            "falla"
+          ],
+          "animate": [
+            "prueba"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "return False termina la llamada sin llegar al descuento. El atributo sigue en 0.",
+          "show": [
+            "fin",
+            "uno",
+            "falla",
+            "prueba",
+            "rechaza",
+            "retorno"
+          ],
+          "highlight": [
+            "rechaza",
+            "fin"
+          ],
+          "animate": [
+            "retorno"
+          ]
+        },
+        {
+          "line": 16,
+          "explanation": "print() lee los dos retornos guardados por quien llamó (True y False) y luego el atributo disponibles (0).",
+          "show": [
+            "fin"
+          ],
+          "highlight": [
+            "fin"
+          ],
+          "output": "True False 0"
         }
       ]
     }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 262">
+  <title>Dataclasses y objetos de valor</title>
+  <desc>Los nombres compra y mapa apuntan a dos instancias distintas de Butaca con la misma fila y el mismo asiento.</desc>
+  <g data-part="a" data-hidden="true"><polyline data-style="connector" points="92,51 92,86"/><polygon data-style="arrowhead" points="92,86 97,76 87,76"/></g>
+  <g data-part="b" data-hidden="true"><polyline data-style="connector" points="268,51 268,86"/><polygon data-style="arrowhead" points="268,86 273,76 263,76"/></g>
+  <g data-part="compra" data-hidden="true"><rect data-style="surface" x="16" y="12" width="152" height="39" rx="8"/><text data-style="label" x="92" y="37" text-anchor="middle" font-size="18">compra</text></g>
+  <g data-part="mapa" data-hidden="true"><rect data-style="surface" x="192" y="12" width="152" height="39" rx="8"/><text data-style="label" x="268" y="37" text-anchor="middle" font-size="18">mapa</text></g>
+  <g data-part="c" data-hidden="true"><rect data-style="surface" x="16" y="86" width="152" height="91" rx="8"/><text data-style="caption" x="92" y="111" text-anchor="middle" font-size="15">Butaca · instancia 1</text><text data-style="label" x="92" y="138" text-anchor="middle" font-size="17">fila: 'B'</text><text data-style="label" x="92" y="161" text-anchor="middle" font-size="17">asiento: 7</text></g>
+  <g data-part="m" data-hidden="true"><rect data-style="surface" x="192" y="86" width="152" height="91" rx="8"/><text data-style="caption" x="268" y="111" text-anchor="middle" font-size="15">Butaca · instancia 2</text><text data-style="label" x="268" y="138" text-anchor="middle" font-size="17">fila: 'B'</text><text data-style="label" x="268" y="161" text-anchor="middle" font-size="17">asiento: 7</text></g>
+  <g data-part="identidad" data-hidden="true"><rect data-style="surface" x="16" y="196" width="152" height="54" rx="8"/><text data-style="label" x="92" y="219" text-anchor="middle" font-size="16">is → False</text><text data-style="caption" x="92" y="239" text-anchor="middle" font-size="14">Distintas instancias</text></g>
+  <g data-part="igualdad" data-hidden="true"><rect data-style="surface" x="192" y="196" width="152" height="54" rx="8"/><text data-style="label" x="268" y="219" text-anchor="middle" font-size="16">== → True</text><text data-style="caption" x="268" y="239" text-anchor="middle" font-size="14">Mismos valores</text></g>
+</svg>

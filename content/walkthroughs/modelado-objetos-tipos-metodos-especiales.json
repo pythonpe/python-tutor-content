@@ -1,0 +1,94 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "escena": "walkthroughs/graphics/modelado-objetos-tipos-metodos-especiales.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "escena",
+      "steps": [
+        {
+          "line": 9,
+          "explanation": "El argumento de print() es len(espera), sobre una instancia de ListaEspera.",
+          "show": [
+            "llamada"
+          ],
+          "highlight": [
+            "llamada"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Python busca el método especial __len__ en ListaEspera.",
+          "show": [
+            "llamada",
+            "metodo",
+            "a"
+          ],
+          "highlight": [
+            "metodo"
+          ],
+          "animate": [
+            "a"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Al evaluar len(self.nombres), Python cuenta dos elementos en la lista interna. Todavía no ha ejecutado el retorno del método.",
+          "show": [
+            "llamada",
+            "metodo",
+            "a",
+            "lista",
+            "b"
+          ],
+          "highlight": [
+            "lista"
+          ],
+          "animate": [
+            "b"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "__len__ devuelve el entero 2 a la llamada len(espera). Ahora print() tiene su argumento, pero aún no lo ha mostrado.",
+          "show": [
+            "llamada",
+            "metodo",
+            "a",
+            "lista",
+            "b",
+            "valor",
+            "c"
+          ],
+          "highlight": [
+            "valor"
+          ],
+          "animate": [
+            "c"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "print() muestra el 2 que recibió.",
+          "show": [
+            "llamada",
+            "metodo",
+            "a",
+            "lista",
+            "b",
+            "valor",
+            "c"
+          ],
+          "highlight": [
+            "valor"
+          ],
+          "output": "2"
+        }
+      ]
+    }
+  ]
+}

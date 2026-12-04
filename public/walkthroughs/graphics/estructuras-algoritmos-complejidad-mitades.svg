@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 144">
+  <title>Candidatos que quedan tras cada reducción</title>
+  <desc>Las celdas sin cruz representan los candidatos que quedan. Los dos contadores separan candidatos y rondas.</desc>
+  <rect data-style="surface" x="4" y="4" width="312" height="136" rx="8"/>
+  <text data-style="label" x="16" y="28" font-size="17">Candidatos al inicio</text>
+  <text data-style="caption" x="16" y="89" font-size="15">Sin cruz = aún quedan</text>
+  <text data-style="label" x="16" y="119" font-size="17">Quedan:</text>
+  <text data-style="label" x="170" y="119" font-size="17">Rondas:</text>
+  <g data-part="celda-1" data-hidden="true"><rect data-style="surface" x="16" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-1" data-hidden="true"><path d="M20 51 L24 54 L28 51 L29 53 L25 55 L29 58 L28 60 L24 57 L20 60 L19 58 L23 55 L19 53 Z"/></g>
+  <g data-part="celda-2" data-hidden="true"><rect data-style="surface" x="34" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-2" data-hidden="true"><path d="M38 51 L42 54 L46 51 L47 53 L43 55 L47 58 L46 60 L42 57 L38 60 L37 58 L41 55 L37 53 Z"/></g>
+  <g data-part="celda-3" data-hidden="true"><rect data-style="surface" x="52" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-3" data-hidden="true"><path d="M56 51 L60 54 L64 51 L65 53 L61 55 L65 58 L64 60 L60 57 L56 60 L55 58 L59 55 L55 53 Z"/></g>
+  <g data-part="celda-4" data-hidden="true"><rect data-style="surface" x="70" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-4" data-hidden="true"><path d="M74 51 L78 54 L82 51 L83 53 L79 55 L83 58 L82 60 L78 57 L74 60 L73 58 L77 55 L73 53 Z"/></g>
+  <g data-part="celda-5" data-hidden="true"><rect data-style="surface" x="88" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-5" data-hidden="true"><path d="M92 51 L96 54 L100 51 L101 53 L97 55 L101 58 L100 60 L96 57 L92 60 L91 58 L95 55 L91 53 Z"/></g>
+  <g data-part="celda-6" data-hidden="true"><rect data-style="surface" x="106" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-6" data-hidden="true"><path d="M110 51 L114 54 L118 51 L119 53 L115 55 L119 58 L118 60 L114 57 L110 60 L109 58 L113 55 L109 53 Z"/></g>
+  <g data-part="celda-7" data-hidden="true"><rect data-style="surface" x="124" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-7" data-hidden="true"><path d="M128 51 L132 54 L136 51 L137 53 L133 55 L137 58 L136 60 L132 57 L128 60 L127 58 L131 55 L127 53 Z"/></g>
+  <g data-part="celda-8" data-hidden="true"><rect data-style="surface" x="142" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-8" data-hidden="true"><path d="M146 51 L150 54 L154 51 L155 53 L151 55 L155 58 L154 60 L150 57 L146 60 L145 58 L149 55 L145 53 Z"/></g>
+  <g data-part="celda-9" data-hidden="true"><rect data-style="surface" x="160" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-9" data-hidden="true"><path d="M164 51 L168 54 L172 51 L173 53 L169 55 L173 58 L172 60 L168 57 L164 60 L163 58 L167 55 L163 53 Z"/></g>
+  <g data-part="celda-10" data-hidden="true"><rect data-style="surface" x="178" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-10" data-hidden="true"><path d="M182 51 L186 54 L190 51 L191 53 L187 55 L191 58 L190 60 L186 57 L182 60 L181 58 L185 55 L181 53 Z"/></g>
+  <g data-part="celda-11" data-hidden="true"><rect data-style="surface" x="196" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-11" data-hidden="true"><path d="M200 51 L204 54 L208 51 L209 53 L205 55 L209 58 L208 60 L204 57 L200 60 L199 58 L203 55 L199 53 Z"/></g>
+  <g data-part="celda-12" data-hidden="true"><rect data-style="surface" x="214" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-12" data-hidden="true"><path d="M218 51 L222 54 L226 51 L227 53 L223 55 L227 58 L226 60 L222 57 L218 60 L217 58 L221 55 L217 53 Z"/></g>
+  <g data-part="celda-13" data-hidden="true"><rect data-style="surface" x="232" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-13" data-hidden="true"><path d="M236 51 L240 54 L244 51 L245 53 L241 55 L245 58 L244 60 L240 57 L236 60 L235 58 L239 55 L235 53 Z"/></g>
+  <g data-part="celda-14" data-hidden="true"><rect data-style="surface" x="250" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-14" data-hidden="true"><path d="M254 51 L258 54 L262 51 L263 53 L259 55 L263 58 L262 60 L258 57 L254 60 L253 58 L257 55 L253 53 Z"/></g>
+  <g data-part="celda-15" data-hidden="true"><rect data-style="surface" x="268" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-15" data-hidden="true"><path d="M272 51 L276 54 L280 51 L281 53 L277 55 L281 58 L280 60 L276 57 L272 60 L271 58 L275 55 L271 53 Z"/></g>
+  <g data-part="celda-16" data-hidden="true"><rect data-style="surface" x="286" y="43" width="16" height="24" rx="2"/></g>
+  <g data-part="descartado-16" data-hidden="true"><path d="M290 51 L294 54 L298 51 L299 53 L295 55 L299 58 L298 60 L294 57 L290 60 L289 58 L293 55 L289 53 Z"/></g>
+  <g data-part="quedan-16" data-hidden="true"><text data-style="label" x="120" y="119" font-size="22" text-anchor="middle">16</text></g>
+  <g data-part="quedan-8" data-hidden="true"><text data-style="label" x="120" y="119" font-size="22" text-anchor="middle">8</text></g>
+  <g data-part="quedan-4" data-hidden="true"><text data-style="label" x="120" y="119" font-size="22" text-anchor="middle">4</text></g>
+  <g data-part="quedan-2" data-hidden="true"><text data-style="label" x="120" y="119" font-size="22" text-anchor="middle">2</text></g>
+  <g data-part="quedan-1" data-hidden="true"><text data-style="label" x="120" y="119" font-size="22" text-anchor="middle">1</text></g>
+  <g data-part="rondas-0" data-hidden="true"><text data-style="label" x="263" y="119" font-size="22" text-anchor="middle">0</text></g>
+  <g data-part="rondas-1" data-hidden="true"><text data-style="label" x="263" y="119" font-size="22" text-anchor="middle">1</text></g>
+  <g data-part="rondas-2" data-hidden="true"><text data-style="label" x="263" y="119" font-size="22" text-anchor="middle">2</text></g>
+  <g data-part="rondas-3" data-hidden="true"><text data-style="label" x="263" y="119" font-size="22" text-anchor="middle">3</text></g>
+  <g data-part="rondas-4" data-hidden="true"><text data-style="label" x="263" y="119" font-size="22" text-anchor="middle">4</text></g>
+</svg>

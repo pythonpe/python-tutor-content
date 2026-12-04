@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 214">
+  <title>Revisiones de una búsqueda fallida</title>
+  <desc>Las barras de 4, 8 y 16 revisiones tienen longitudes proporcionales. Cada búsqueda intenta encontrar −1 en una lista que no lo contiene.</desc>
+  <text data-style="label" x="180" y="24" text-anchor="middle" font-size="17">Buscar −1 en listas sin −1</text>
+  <text data-style="caption" x="16" y="57" font-size="15">Tamaño</text>
+  <text data-style="caption" x="101" y="57" font-size="15">Revisiones de elementos</text>
+  <line data-style="connector" x1="101" y1="65" x2="101" y2="201" stroke-width="1"/>
+  <g data-part="cuatro" data-hidden="true">
+    <text data-style="label" x="16" y="97" font-size="16">4</text>
+    <rect data-style="surface" x="101" y="78" width="52" height="27" rx="2"/>
+    <text data-style="label" x="164" y="97" font-size="16">4</text>
+  </g>
+  <g data-part="ocho" data-hidden="true">
+    <text data-style="label" x="16" y="142" font-size="16">8</text>
+    <rect data-style="surface" x="101" y="123" width="104" height="27" rx="2"/>
+    <text data-style="label" x="216" y="142" font-size="16">8</text>
+  </g>
+  <g data-part="dieciseis" data-hidden="true">
+    <text data-style="label" x="16" y="187" font-size="16">16</text>
+    <rect data-style="surface" x="101" y="168" width="208" height="27" rx="2"/>
+    <text data-style="label" x="320" y="187" font-size="16">16</text>
+  </g>
+</svg>

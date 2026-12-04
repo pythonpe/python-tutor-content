@@ -1,79 +1,22 @@
 {
   "type": "svg",
   "code": true,
-  "graphics": {
-    "ejemplo": "walkthroughs/graphics/comportamiento-python-argumentos-desempaquetado.svg"
-  },
-  "scenarios": [
-    {
-      "id": "ejemplo",
-      "label": "Ejemplo",
-      "graphic": "ejemplo",
-      "steps": [
-        {
-          "line": 1,
-          "explanation": "Si se omite la lista, el parámetro empieza con None.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
-        },
-        {
-          "line": 3,
-          "explanation": "Cada llamada sin lista recibe su propia colección.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
-        },
-        {
-          "line": 7,
-          "explanation": "La primera lista contiene solo leer.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ],
-          "output": "['leer']"
-        },
-        {
-          "line": 8,
-          "explanation": "La segunda llamada crea otra lista y conserva solo escribir.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
-          "output": "['leer']\n['escribir']"
-        }
-      ]
-    }
-  ]
+  "graphics": {"ejemplo": "walkthroughs/graphics/comportamiento-python-argumentos-desempaquetado.svg"},
+  "scenarios": [{
+    "id": "ejemplo",
+    "label": "Lista compartida",
+    "graphic": "ejemplo",
+    "steps": [
+      {"line": 1, "explanation": "Python ejecuta la definición: crea la lista vacía y la guarda como valor por defecto. El cuerpo aún no se ejecuta.", "show": ["lista", "vacia"]},
+      {"line": 5, "explanation": "La primera llamada omite la lista. Al entrar, pendientes se refiere a la lista del valor por defecto. primera aún no está asignada.", "show": ["lista", "vacia", "parametro"], "animate": ["parametro"]},
+      {"line": 2, "explanation": "append agrega 'leer' a la lista. Cambia su contenido, no su identidad.", "show": ["lista", "leer", "parametro"], "highlight": ["leer"]},
+      {"line": 3, "explanation": "return devuelve esa lista, no una copia. La asignación se completa al volver de la llamada.", "show": ["lista", "leer", "parametro"]},
+      {"line": 5, "explanation": "La llamada terminó. primera queda ligada a la lista devuelta; el parámetro de esa llamada ya no aparece.", "show": ["lista", "leer", "primera"], "animate": ["primera"]},
+      {"line": 6, "explanation": "En la segunda llamada, pendientes vuelve a referirse a la lista del valor por defecto. primera ya apunta a ella; segunda aún no está asignada.", "show": ["lista", "leer", "primera", "parametro"], "animate": ["parametro"]},
+      {"line": 2, "explanation": "append agrega 'escribir' a la misma lista. primera ya permite ver las dos tareas, aunque segunda aún no tiene valor.", "show": ["lista", "escribir", "primera", "parametro"], "highlight": ["escribir"]},
+      {"line": 3, "explanation": "return vuelve a devolver la misma lista, ahora con dos tareas.", "show": ["lista", "escribir", "primera", "parametro"]},
+      {"line": 6, "explanation": "Al terminar la llamada, segunda queda ligada a la misma lista que primera.", "show": ["lista", "escribir", "primera", "segunda"], "animate": ["segunda"]},
+      {"line": 7, "explanation": "print muestra dos veces el contenido actual de la única lista.", "show": ["lista", "escribir", "primera", "segunda"], "output": "['leer', 'escribir'] ['leer', 'escribir']"}
+    ]
+  }]
 }

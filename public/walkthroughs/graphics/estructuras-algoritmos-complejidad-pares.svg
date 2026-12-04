@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 226">
+  <title>Pares recorridos en dos bucles anidados</title>
+  <desc>La flecha marca la fila exterior. Cada ejecución del incremento pone un punto en una celda. Las filas y columnas numeran posiciones desde uno.</desc>
+  <rect data-style="surface" x="4" y="4" width="312" height="218" rx="8"/>
+  <text data-style="label" x="150" y="29" font-size="17" text-anchor="middle">Posición interior</text>
+  <text data-style="caption" x="16" y="55" font-size="15">Exterior</text>
+  <text data-style="label" x="265" y="100" font-size="17" text-anchor="middle">Pares</text>
+  <text data-style="label" x="106" y="56" font-size="17" text-anchor="middle">1</text>
+  <g data-part="columna-1" data-hidden="true"><path d="M106 71 L101 62 H111 Z"/></g>
+  <text data-style="label" x="45" y="97" font-size="17" text-anchor="middle">1</text>
+  <g data-part="fila-1" data-hidden="true"><path d="M57 90 H64 V85 L73 93 L64 101 V96 H57 Z"/></g>
+  <rect data-style="surface" x="88" y="73" width="36" height="38" rx="6"/>
+  <g data-part="par-1" data-hidden="true"><circle data-style="label" cx="106" cy="92" r="5"/></g>
+  <rect data-style="surface" x="131" y="73" width="36" height="38" rx="6"/>
+  <g data-part="par-2" data-hidden="true"><circle data-style="label" cx="149" cy="92" r="5"/></g>
+  <rect data-style="surface" x="174" y="73" width="36" height="38" rx="6"/>
+  <g data-part="par-3" data-hidden="true"><circle data-style="label" cx="192" cy="92" r="5"/></g>
+  <text data-style="label" x="149" y="56" font-size="17" text-anchor="middle">2</text>
+  <g data-part="columna-2" data-hidden="true"><path d="M149 71 L144 62 H154 Z"/></g>
+  <text data-style="label" x="45" y="143" font-size="17" text-anchor="middle">2</text>
+  <g data-part="fila-2" data-hidden="true"><path d="M57 136 H64 V131 L73 139 L64 147 V142 H57 Z"/></g>
+  <rect data-style="surface" x="88" y="119" width="36" height="38" rx="6"/>
+  <g data-part="par-4" data-hidden="true"><circle data-style="label" cx="106" cy="138" r="5"/></g>
+  <rect data-style="surface" x="131" y="119" width="36" height="38" rx="6"/>
+  <g data-part="par-5" data-hidden="true"><circle data-style="label" cx="149" cy="138" r="5"/></g>
+  <rect data-style="surface" x="174" y="119" width="36" height="38" rx="6"/>
+  <g data-part="par-6" data-hidden="true"><circle data-style="label" cx="192" cy="138" r="5"/></g>
+  <text data-style="label" x="192" y="56" font-size="17" text-anchor="middle">3</text>
+  <g data-part="columna-3" data-hidden="true"><path d="M192 71 L187 62 H197 Z"/></g>
+  <text data-style="label" x="45" y="189" font-size="17" text-anchor="middle">3</text>
+  <g data-part="fila-3" data-hidden="true"><path d="M57 182 H64 V177 L73 185 L64 193 V188 H57 Z"/></g>
+  <rect data-style="surface" x="88" y="165" width="36" height="38" rx="6"/>
+  <g data-part="par-7" data-hidden="true"><circle data-style="label" cx="106" cy="184" r="5"/></g>
+  <rect data-style="surface" x="131" y="165" width="36" height="38" rx="6"/>
+  <g data-part="par-8" data-hidden="true"><circle data-style="label" cx="149" cy="184" r="5"/></g>
+  <rect data-style="surface" x="174" y="165" width="36" height="38" rx="6"/>
+  <g data-part="par-9" data-hidden="true"><circle data-style="label" cx="192" cy="184" r="5"/></g>
+  <g data-part="total-0" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">0</text></g>
+  <g data-part="total-1" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">1</text></g>
+  <g data-part="total-2" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">2</text></g>
+  <g data-part="total-3" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">3</text></g>
+  <g data-part="total-4" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">4</text></g>
+  <g data-part="total-5" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">5</text></g>
+  <g data-part="total-6" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">6</text></g>
+  <g data-part="total-7" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">7</text></g>
+  <g data-part="total-8" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">8</text></g>
+  <g data-part="total-9" data-hidden="true"><text data-style="label" x="265" y="142" font-size="26" text-anchor="middle">9</text></g>
+</svg>

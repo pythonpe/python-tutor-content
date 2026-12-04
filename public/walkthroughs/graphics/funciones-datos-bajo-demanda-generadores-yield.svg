@@ -1,36 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Generadores y procesamiento incremental</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Crear el generador</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">cursor = pares(...)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 232">
+  <title>Qué pide el programa y dónde se detiene el generador</title>
+  <desc>Arriba, quien pide valores; abajo, el mismo generador cursor y el estado de los tres números.</desc>
+  <rect data-style="surface" x="12" y="8" width="316" height="54" rx="9" stroke-width="2"/>
+  <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Quien llama</text>
+  <g data-part="sin-pedir" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">Aún no pide un valor</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="primera-peticion" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">Primer next(cursor)</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Encontrar el primer par</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">yield 2</text>
+  <g data-part="segunda-peticion" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">Segundo next(cursor)</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="tercera-peticion" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">next(cursor, "fin")</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Observar el primer valor</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">2</text>
+  <g data-part="recibe-dos" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">Recibe 2 de next()</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="recibe-cuatro" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">Recibe 4 de next()</text>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Reanudar para el siguiente</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">4</text>
+  <g data-part="muestra-dos" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">print() muestra 2</text>
+  </g>
+  <g data-part="muestra-cuatro" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">print() muestra 4</text>
+  </g>
+  <g data-part="muestra-fin" data-hidden="true">
+    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="15">print() muestra fin (valor por defecto)</text>
+  </g>
+  <g data-part="pedir" data-hidden="true">
+    <polygon points="86,65 90,65 90,93 95,93 88,101 81,93 86,93"/>
+    <text data-style="label" x="102" y="88" font-size="14">Petición</text>
+  </g>
+  <g data-part="entregar" data-hidden="true">
+    <polygon points="250,101 246,101 246,73 241,73 248,65 255,73 250,73"/>
+    <text data-style="label" x="233" y="88" text-anchor="end" font-size="14">Valor entregado</text>
+  </g>
+  <rect data-style="surface" x="12" y="104" width="316" height="120" rx="9" stroke-width="2"/>
+  <text data-style="label" x="170" y="125" text-anchor="middle" font-size="16">Generador cursor</text>
+  <g data-part="creado" data-hidden="true">
+    <text data-style="caption" x="170" y="146" text-anchor="middle" font-size="15">Creado · cuerpo sin ejecutar</text>
+  </g>
+  <g data-part="ejecutando" data-hidden="true">
+    <text data-style="caption" x="170" y="146" text-anchor="middle" font-size="15">En ejecución</text>
+  </g>
+  <g data-part="pausa-dos" data-hidden="true">
+    <text data-style="caption" x="170" y="146" text-anchor="middle" font-size="15">Suspendido en yield · numero = 2</text>
+  </g>
+  <g data-part="pausa-cuatro" data-hidden="true">
+    <text data-style="caption" x="170" y="146" text-anchor="middle" font-size="15">Suspendido en yield · numero = 4</text>
+  </g>
+  <g data-part="agotado" data-hidden="true">
+    <text data-style="caption" x="170" y="146" text-anchor="middle" font-size="15">Agotado · el cuerpo terminó</text>
+  </g>
+  <rect data-style="surface" x="23" y="158" width="94" height="54" rx="6"/>
+  <rect data-style="surface" x="123" y="158" width="94" height="54" rx="6"/>
+  <rect data-style="surface" x="223" y="158" width="94" height="54" rx="6"/>
+  <text data-style="label" x="70" y="179" text-anchor="middle" font-size="16">1</text>
+  <text data-style="label" x="170" y="179" text-anchor="middle" font-size="16">2</text>
+  <text data-style="label" x="270" y="179" text-anchor="middle" font-size="16">4</text>
+  <g data-part="uno-pendiente" data-hidden="true">
+    <text data-style="caption" x="70" y="199" text-anchor="middle" font-size="14">Sin leer</text>
+  </g>
+  <g data-part="uno-descartado" data-hidden="true">
+    <text data-style="label" x="70" y="199" text-anchor="middle" font-size="14">Descartado</text>
+  </g>
+  <g data-part="dos-pendiente" data-hidden="true">
+    <text data-style="caption" x="170" y="199" text-anchor="middle" font-size="14">Sin leer</text>
+  </g>
+  <g data-part="dos-examinando" data-hidden="true">
+    <text data-style="label" x="170" y="199" text-anchor="middle" font-size="14">En el filtro</text>
+  </g>
+  <g data-part="dos-entregado" data-hidden="true">
+    <text data-style="label" x="170" y="199" text-anchor="middle" font-size="14">Entregado</text>
+  </g>
+  <g data-part="cuatro-pendiente" data-hidden="true">
+    <text data-style="caption" x="270" y="199" text-anchor="middle" font-size="14">Sin leer</text>
+  </g>
+  <g data-part="cuatro-entregado" data-hidden="true">
+    <text data-style="label" x="270" y="199" text-anchor="middle" font-size="14">Entregado</text>
   </g>
 </svg>

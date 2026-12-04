@@ -1,0 +1,27 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {"feria": "walkthroughs/graphics/estructuras-algoritmos-elegir-colecciones.svg"},
+  "scenarios": [
+    {
+      "id": "feria",
+      "label": "Historial de la feria",
+      "graphic": "feria",
+      "steps": [
+        {"line": 1, "explanation": "La lista conserva cuatro intentos en orden. B7 ocupa dos posiciones."},
+        {"line": 2, "explanation": "El diccionario asocia cada código autorizado con un nombre. A2 se insertó antes que B7, aunque en el historial aparece al final.", "show": ["titulares"]},
+        {"line": 3, "explanation": "El bucle toma B7 de la primera fila de escaneos. Ese es el valor de codigo en esta vuelta.", "show": ["titulares"], "highlight": ["fila-primer-b7"]},
+        {"line": 4, "explanation": "B7 está entre las claves del diccionario. La condición da True y todavía no se imprime nada.", "show": ["titulares", "primer-b7"], "highlight": ["fila-primer-b7", "clave-b7"]},
+        {"line": 5, "explanation": "Con la clave B7 se obtiene el valor Sol; print() lo muestra.", "show": ["titulares", "primer-b7", "valor-sol"], "highlight": ["fila-primer-b7", "nombre-sol"], "output": "Sol"},
+        {"line": 3, "explanation": "El bucle sigue con X1, el segundo escaneo de la lista.", "show": ["titulares"], "highlight": ["fila-x1"], "output": "Sol"},
+        {"line": 4, "explanation": "X1 no es una clave. La condición da False: no se consulta ningún valor ni se añade una línea a la salida.", "show": ["titulares", "ausente"], "highlight": ["fila-x1"], "output": "Sol"},
+        {"line": 3, "explanation": "La tercera fila vuelve a darle a codigo el valor B7. Es un escaneo distinto del primero.", "show": ["titulares"], "highlight": ["fila-segundo-b7"], "output": "Sol"},
+        {"line": 4, "explanation": "La condición vuelve a dar True para la misma clave B7.", "show": ["titulares", "segundo-b7"], "highlight": ["fila-segundo-b7", "clave-b7"], "output": "Sol"},
+        {"line": 5, "explanation": "Se obtiene Sol otra vez y se imprime en otra línea. La lista no elimina repeticiones.", "show": ["titulares", "segundo-b7", "valor-sol"], "highlight": ["fila-segundo-b7", "nombre-sol"], "output": "Sol\nSol"},
+        {"line": 3, "explanation": "El bucle toma A2 de la última fila del historial.", "show": ["titulares"], "highlight": ["fila-a2"], "output": "Sol\nSol"},
+        {"line": 4, "explanation": "A2 sí es una clave. Su posición en el diccionario no cambia el orden en que se procesan los escaneos.", "show": ["titulares", "ultimo-a2"], "highlight": ["fila-a2", "clave-a2"], "output": "Sol\nSol"},
+        {"line": 5, "explanation": "La consulta devuelve Luz y print() lo muestra. Luz aparece al final porque A2 se escaneó al final.", "show": ["titulares", "ultimo-a2", "valor-luz"], "highlight": ["fila-a2", "nombre-luz"], "output": "Sol\nSol\nLuz"}
+      ]
+    }
+  ]
+}

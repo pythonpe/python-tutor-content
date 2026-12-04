@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250">
+  <title>De los textos al código de respuesta</title>
+  <desc>La frontera lee dos textos. Si obtiene dos enteros, pasa el intervalo al motor y traduce el resultado. Si falla la conversión, responde sin pasar por el motor. La agenda se muestra debajo.</desc>
+  <g data-part="entrada">
+    <rect data-style="surface" x="37" y="5" width="317" height="49" rx="7" stroke-width="1.5"/>
+    <text data-style="label" x="196" y="23" text-anchor="middle" font-size="15">Frontera · entrada</text>
+  </g>
+  <g data-part="motor">
+    <rect data-style="surface" x="37" y="72" width="317" height="49" rx="7" stroke-width="1.5"/>
+    <text data-style="label" x="196" y="90" text-anchor="middle" font-size="15">Motor de reservas</text>
+  </g>
+  <g data-part="respuesta">
+    <rect data-style="surface" x="37" y="139" width="317" height="49" rx="7" stroke-width="1.5"/>
+    <text data-style="label" x="196" y="157" text-anchor="middle" font-size="15">Frontera · respuesta pública</text>
+  </g>
+  <g data-part="agenda">
+    <rect data-style="surface" x="37" y="196" width="317" height="49" rx="7" stroke-width="1.5"/>
+    <text data-style="label" x="196" y="214" text-anchor="middle" font-size="15">Agenda</text>
+  </g>
+  <g data-part="entrada-intervalo" data-hidden="true">
+    <text data-style="caption" x="196" y="42" text-anchor="middle" font-size="15">Textos: &quot;12&quot; y &quot;12&quot;</text>
+  </g>
+  <g data-part="entrada-vacia" data-hidden="true">
+    <text data-style="caption" x="196" y="42" text-anchor="middle" font-size="15">Textos: &quot;&quot; y &quot;12&quot;</text>
+  </g>
+  <g data-part="entrada-conflicto" data-hidden="true">
+    <text data-style="caption" x="196" y="42" text-anchor="middle" font-size="15">Textos: &quot;10&quot; y &quot;12&quot;</text>
+  </g>
+  <g data-part="entrada-exito" data-hidden="true">
+    <text data-style="caption" x="196" y="42" text-anchor="middle" font-size="15">Textos: &quot;11&quot; y &quot;12&quot;</text>
+  </g>
+  <g data-part="convertir-intervalo" data-hidden="true">
+    <text data-style="caption" x="196" y="42" text-anchor="middle" font-size="15">Enteros: 12 y 12</text>
+  </g>
+  <g data-part="convertir-conflicto" data-hidden="true">
+    <text data-style="caption" x="196" y="42" text-anchor="middle" font-size="15">Enteros: 10 y 12</text>
+  </g>
+  <g data-part="convertir-exito" data-hidden="true">
+    <text data-style="caption" x="196" y="42" text-anchor="middle" font-size="15">Enteros: 11 y 12</text>
+  </g>
+  <g data-part="convertir-falla" data-hidden="true">
+    <text data-style="caption" x="196" y="42" text-anchor="middle" font-size="15">int(&quot;&quot;) lanza ValueError</text>
+  </g>
+  <g data-part="motor-recibe" data-hidden="true">
+    <text data-style="caption" x="196" y="109" text-anchor="middle" font-size="15">Recibe el intervalo</text>
+  </g>
+  <g data-part="motor-omite" data-hidden="true">
+    <text data-style="caption" x="196" y="109" text-anchor="middle" font-size="15">El motor no se llama</text>
+  </g>
+  <g data-part="motor-intervalo" data-hidden="true">
+    <text data-style="caption" x="196" y="109" text-anchor="middle" font-size="15">Lanza IntervaloInvalido</text>
+  </g>
+  <g data-part="motor-conflicto" data-hidden="true">
+    <text data-style="caption" x="196" y="109" text-anchor="middle" font-size="15">Devuelve False</text>
+  </g>
+  <g data-part="motor-guarda" data-hidden="true">
+    <text data-style="caption" x="196" y="109" text-anchor="middle" font-size="15">Añade (11, 12)</text>
+  </g>
+  <g data-part="motor-exito" data-hidden="true">
+    <text data-style="caption" x="196" y="109" text-anchor="middle" font-size="15">Devuelve True</text>
+  </g>
+  <g data-part="publica-intervalo" data-hidden="true">
+    <text data-style="caption" x="196" y="176" text-anchor="middle" font-size="15">intervalo_invalido</text>
+  </g>
+  <g data-part="publica-vacia" data-hidden="true">
+    <text data-style="caption" x="196" y="176" text-anchor="middle" font-size="15">entrada_invalida</text>
+  </g>
+  <g data-part="publica-conflicto" data-hidden="true">
+    <text data-style="caption" x="196" y="176" text-anchor="middle" font-size="15">ocupado</text>
+  </g>
+  <g data-part="publica-exito" data-hidden="true">
+    <text data-style="caption" x="196" y="176" text-anchor="middle" font-size="15">reservado</text>
+  </g>
+  <g data-part="agenda-antes" data-hidden="true">
+    <text data-style="caption" x="196" y="233" text-anchor="middle" font-size="15">[(9, 11)]</text>
+  </g>
+  <g data-part="agenda-nueva" data-hidden="true">
+    <text data-style="caption" x="196" y="233" text-anchor="middle" font-size="15">[(9, 11), (11, 12)]</text>
+  </g>
+  <g data-part="bajar" data-hidden="true">
+    <polygon points="194,55 198,55 198,64 202,64 196,71 190,64 194,64"/>
+  </g>
+  <g data-part="traducir" data-hidden="true">
+    <polygon points="194,122 198,122 198,131 202,131 196,138 190,131 194,131"/>
+  </g>
+  <g data-part="saltar" data-hidden="true">
+    <polygon points="36,27 20,27 20,160 28,160 28,156 36,162 28,168 28,164 16,164 16,23 36,23"/>
+  </g>
+</svg>

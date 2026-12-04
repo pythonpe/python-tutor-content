@@ -1,0 +1,16 @@
+[
+  {
+    "id": "flujos-muestra",
+    "title": "Tomar una muestra sin agotar el origen",
+    "prompt": "Completa muestra(datos, limite). Recibirás un iterable de números y un límite entero no negativo válido para islice. Devuelve una lista con hasta limite números positivos multiplicados por diez, en el orden de origen. Usa una expresión generadora para filtrar y transformar, e islice para tomar la muestra. El límite cuenta resultados, no datos examinados. Con límite cero no avances el iterador; si hay menos coincidencias que el límite, devuelve las que encuentres hasta el final.",
+    "type": "code",
+    "starter": "from itertools import islice\n\ndef muestra(datos, limite):\n    return []",
+    "check": "(lambda it: muestra(it, 1) == [20] and next(it, None) == 4)(iter([0, 2, 4])) and (lambda it: muestra(it, 0) == [] and next(it, None) == 0)(iter([0, 3])) and (lambda it: muestra(it, 1) == [] and next(it, None) is None)(iter([0, -2])) and (lambda it: muestra(it, 2) == [30, 10] and next(it, None) == -4)(iter([3, 0, 1, -4, 2])) and muestra([-1, 3], 5) == [30] and muestra([], 2) == []",
+    "hints": [
+      "Aplica el filtro al recorrer datos: la expresión generadora entrega n * 10 solo cuando n > 0.",
+      "Pasa el generador y limite a islice. Convierte a lista solo ese iterador, no todo el flujo."
+    ],
+    "retry": "Prueba muestra(iter([0, 2, 4]), 1): debe devolver [20] y dejar el 4 sin leer. Con límite cero, ni siquiera debe examinar el primer dato.",
+    "success": "La lista y el consumo son correctos en los casos probados. La comprobación no distingue cómo los obtuviste: confirma que usaste una expresión generadora e islice."
+  }
+]

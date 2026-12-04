@@ -1,36 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Funciones, cierres y decoradores</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Configurar una función</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">prefijo = "Clase"</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 208">
+  <title>La llamada actual y los dos cierres</title>
+  <desc>Arriba, la operación actual. Abajo, las funciones ya asignadas y el prefijo de cada una.</desc>
+  <text data-style="caption" x="8" y="81">Funciones guardadas</text>
+  <g data-part="clase-pendiente">
+    <rect data-style="surface" x="8" y="88" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="108">clase</text>
+    <text data-style="label" x="20" y="129">Sin asignar</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="88" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="108">clase</text>
+    <text data-style="label" x="20" y="129">Cierre con prefijo = "Clase"</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Devolver la función interna</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">aviso → etiquetar</text>
+  <g data-part="taller-pendiente">
+    <rect data-style="surface" x="8" y="149" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="169">taller</text>
+    <text data-style="label" x="20" y="190">Sin asignar</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="149" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="169">taller</text>
+    <text data-style="label" x="20" y="190">Cierre con prefijo = "Taller"</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Llamarla con un texto</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">texto = "Hoy"</text>
+  <g data-part="entra-clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Primera llamada a con_prefijo()</text>
+    <text data-style="label" x="20" y="47">Entra con prefijo = "Clase"</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="crea-clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Crea la primera función</text>
+    <text data-style="label" x="20" y="47">Con acceso al prefijo "Clase"</text>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Mostrar el resultado</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">Clase: Hoy</text>
+  <g data-part="retorna-clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Devuelve la función</text>
+    <text data-style="label" x="20" y="47">etiquetar conserva prefijo = "Clase"</text>
+  </g>
+  <g data-part="asigna-clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Terminó la primera llamada</text>
+    <text data-style="label" x="20" y="47">clase recibe la función devuelta</text>
+  </g>
+  <g data-part="entra-taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Segunda llamada a con_prefijo()</text>
+    <text data-style="label" x="20" y="47">Entra con prefijo = "Taller"</text>
+  </g>
+  <g data-part="crea-taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Crea la segunda función</text>
+    <text data-style="label" x="20" y="47">Con acceso al prefijo "Taller"</text>
+  </g>
+  <g data-part="retorna-taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Devuelve otra función</text>
+    <text data-style="label" x="20" y="47">etiquetar conserva prefijo = "Taller"</text>
+  </g>
+  <g data-part="asigna-taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Ya terminaron ambas llamadas</text>
+    <text data-style="label" x="20" y="47">taller recibe la segunda función</text>
+  </g>
+  <g data-part="pasa-clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Entra en mostrar()</text>
+    <text data-style="label" x="20" y="47">formatear recibe la función de clase</text>
+  </g>
+  <g data-part="llama-clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Primer cierre: lee su prefijo</text>
+    <text data-style="label" x="20" y="47">"Clase" y "Hoy" → "Clase: Hoy"</text>
+  </g>
+  <g data-part="recibe-clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Vuelve a mostrar()</text>
+    <text data-style="label" x="20" y="47">aviso recibe "Clase: Hoy"</text>
+  </g>
+  <g data-part="imprime-clase" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">print(aviso)</text>
+    <text data-style="label" x="20" y="47">Muestra el primer aviso</text>
+  </g>
+  <g data-part="pasa-taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Entra de nuevo en mostrar()</text>
+    <text data-style="label" x="20" y="47">formatear recibe la función de taller</text>
+  </g>
+  <g data-part="llama-taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Segundo cierre: lee su prefijo</text>
+    <text data-style="label" x="20" y="47">"Taller" y "Hoy" → "Taller: Hoy"</text>
+  </g>
+  <g data-part="recibe-taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">Vuelve a mostrar()</text>
+    <text data-style="label" x="20" y="47">aviso recibe "Taller: Hoy"</text>
+  </g>
+  <g data-part="imprime-taller" data-hidden="true">
+    <rect data-style="surface" x="8" y="6" width="304" height="53" rx="7"/>
+    <text data-style="caption" x="20" y="26">print(aviso)</text>
+    <text data-style="label" x="20" y="47">Muestra el segundo aviso</text>
   </g>
 </svg>

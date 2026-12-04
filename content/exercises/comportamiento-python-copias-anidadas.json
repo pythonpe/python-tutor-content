@@ -1,5 +1,19 @@
 [
   {
+    "id": "identidad-mutabilidad-duplicar",
+    "title": "Dos listas independientes",
+    "prompt": "Completa duplicar_cursos(cursos). Devuelve una lista nueva con los elementos de la lista recibida, en el mismo orden. No modifiques cursos. Después de llamar a la función, el comprobador agrega un curso al original: el respaldo debe conservar solo los elementos iniciales.",
+    "type": "code",
+    "starter": "def duplicar_cursos(cursos):\n    return cursos",
+    "check": "all((lambda r, original: (lambda copia: copia is not r and copia == original and r == original and (r.append('Física') is None) and copia == original)(duplicar_cursos(r)))(datos.copy(), datos) for datos in (['Mate', 'Historia'], ['Arte'], []))",
+    "hints": [
+      "Devolver cursos no crea otra lista.",
+      "Devuelve cursos.copy() para trabajar con los datos que recibe la función."
+    ],
+    "retry": "Comprueba que devuelves una lista nueva con los datos recibidos, incluso si la lista está vacía.",
+    "success": "El respaldo conserva los elementos recibidos aunque la lista original cambie después."
+  },
+  {
     "id": "copias-anidadas-superficie",
     "title": "Copiar una matriz",
     "prompt": "¿Qué muestra este programa?",
@@ -29,16 +43,16 @@
   {
     "id": "copias-anidadas-profunda",
     "title": "Separar un borrador",
-    "prompt": "Escribe agregar_borrador(plan, tarea). Devuelve una copia profunda del plan y agrega tarea al final de copia[\"tareas\"]. El diccionario original debe quedar intacto.",
+    "prompt": "Completa agregar_borrador(plan, tarea). Devuelve una copia profunda del diccionario plan con tarea añadida al final de su lista de tareas. Conserva los demás datos y no modifiques el original. En los ajustes puede haber listas dentro de otras listas.",
     "type": "code",
     "starter": "def agregar_borrador(plan, tarea):\n    return plan",
-    "check": "(lambda p: agregar_borrador(p, 'leer') == {'tareas': ['leer'], 'ajustes': []} and p == {'tareas': [], 'ajustes': []} and agregar_borrador(p, 'leer')['ajustes'] is not p['ajustes'])({'tareas': [], 'ajustes': []})",
+    "check": "(lambda separadas: all((lambda p, original, t: (lambda n: n == dict(original, tareas=original['tareas'] + [t]) and p == original and separadas(separadas, p, n))(agregar_borrador(p, t)))(datos(), datos(), tarea) for datos, tarea in ((lambda: {'tareas': [], 'ajustes': [[]]}, 'leer'), (lambda: {'tareas': ['ordenar'], 'ajustes': [[['rápido']]], 'estado': {'modo': ['activo']}}, 'revisar'))))(lambda comprobar, a, b: (a is not b and all(comprobar(comprobar, a[k], b[k]) for k in a)) if isinstance(a, dict) else (a is not b and all(comprobar(comprobar, x, y) for x, y in zip(a, b))) if isinstance(a, list) else True)",
     "hints": [
       "La lista de tareas vive dentro del diccionario.",
       "Importa deepcopy desde copy y agrega la tarea a la copia."
     ],
-    "retry": "La lista de tareas vive dentro del diccionario.",
-    "success": "El borrador y el original quedan aislados."
+    "retry": "Comprueba que conservas los datos recibidos y separas también las listas dentro de ajustes.",
+    "success": "La comprobación confirma que las listas probadas quedan separadas y el plan original no cambia."
   },
   {
     "id": "copias-anidadas-aislar",
@@ -69,15 +83,15 @@
   {
     "id": "copias-anidadas-dirigida",
     "title": "Copiar una sola rama",
-    "prompt": "Completa sumar_revisor(registro, nombre). Devuelve un nuevo diccionario con una nueva lista revisores que incluya nombre. Conserva la misma lista etiquetas.",
+    "prompt": "Completa sumar_revisor(registro, nombre). Devuelve un nuevo diccionario que conserve los datos recibidos, pero con una nueva lista revisores que incluya nombre al final. No cambies el registro original y conserva la misma lista etiquetas.",
     "type": "code",
     "starter": "def sumar_revisor(registro, nombre):\n    return registro.copy()",
-    "check": "(lambda r: (lambda n: n is not r and n['revisores'] == ['Ana', 'Luis'] and n['etiquetas'] is r['etiquetas'] and r['revisores'] == ['Ana'])(sumar_revisor(r, 'Luis')))({'revisores': ['Ana'], 'etiquetas': ['tema']})",
+    "check": "all((lambda r, original, persona: (lambda n: n is not r and n == dict(original, revisores=original['revisores'] + [persona]) and r == original and n['revisores'] is not r['revisores'] and n['etiquetas'] is r['etiquetas'])(sumar_revisor(r, persona)))({'revisores': previos.copy(), 'etiquetas': etiquetas.copy(), **extra}, {'revisores': previos, 'etiquetas': etiquetas, **extra}, nombre) for previos, etiquetas, extra, nombre in ((['Ana'], ['tema'], {}, 'Luis'), ([], ['borrador'], {'estado': 'abierto'}, 'Eva')))",
     "hints": [
       "Copia el diccionario exterior.",
       "Construye una lista nueva solo para revisores."
     ],
-    "retry": "Copia el diccionario exterior.",
-    "success": "Copiaste el nivel exterior y la rama que cambia."
+    "retry": "Comprueba que copias el diccionario y la lista de revisores, pero no la lista de etiquetas.",
+    "success": "El nuevo registro conserva los datos y solo separa la lista de revisores."
   }
 ]

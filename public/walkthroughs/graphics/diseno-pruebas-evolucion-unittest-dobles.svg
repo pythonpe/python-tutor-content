@@ -1,36 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Pruebas unitarias y dobles de prueba</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 375">
+  <title>Recorrido: unittest-dobles</title>
+  <desc>Estados sucesivos del ejemplo; los conectores aparecen cuando avanza el recorrido.</desc>
   <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Leer la regla actual</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">reservados &lt; capacidad</text>
+    <rect data-style="surface" x="12" y="8" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="30" text-anchor="middle" font-size="15">Definir la regla</text>
+    <text data-style="caption" x="180" y="51" text-anchor="middle" font-size="14">reservados &lt; capacidad</text>
   </g>
   <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+    <line data-style="connector" x1="180" y1="62" x2="180" y2="74" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="175,72 185,72 180,79"/>
   </g>
   <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Probar un caso permitido</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">2 de 3 → True</text>
+    <rect data-style="surface" x="12" y="78" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="100" text-anchor="middle" font-size="15">Probar el último cupo</text>
+    <text data-style="caption" x="180" y="121" text-anchor="middle" font-size="14">4 de 5 → pasa</text>
   </g>
   <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+    <line data-style="connector" x1="180" y1="132" x2="180" y2="144" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="175,142 185,142 180,149"/>
   </g>
   <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Probar la frontera</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">3 de 3 → False</text>
+    <rect data-style="surface" x="12" y="148" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="170" text-anchor="middle" font-size="15">Probar el sistema lleno</text>
+    <text data-style="caption" x="180" y="191" text-anchor="middle" font-size="14">5 de 5 → False; &lt;= daría True</text>
   </g>
   <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+    <line data-style="connector" x1="180" y1="202" x2="180" y2="214" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="175,212 185,212 180,219"/>
   </g>
   <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Ver que ambas pasan</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">Dos casos comprobados</text>
+    <rect data-style="surface" x="12" y="218" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="240" text-anchor="middle" font-size="15">Probar entrada inválida</text>
+    <text data-style="caption" x="180" y="261" text-anchor="middle" font-size="14">ValueError esperado</text>
+  </g>
+  <g data-part="enlace-5" data-hidden="true">
+    <line data-style="connector" x1="180" y1="272" x2="180" y2="284" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="175,282 185,282 180,289"/>
+  </g>
+  <g data-part="paso-5" data-hidden="true">
+    <rect data-style="surface" x="12" y="288" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="310" text-anchor="middle" font-size="15">Runner completo</text>
+    <text data-style="caption" x="180" y="331" text-anchor="middle" font-size="14">4 pruebas: Correctas: True</text>
   </g>
 </svg>

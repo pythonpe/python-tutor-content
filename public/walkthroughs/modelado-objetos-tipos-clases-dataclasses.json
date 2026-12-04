@@ -2,75 +2,97 @@
   "type": "svg",
   "code": true,
   "graphics": {
-    "ejemplo": "walkthroughs/graphics/modelado-objetos-tipos-clases-dataclasses.svg"
+    "escena": "walkthroughs/graphics/modelado-objetos-tipos-clases-dataclasses.svg"
   },
   "scenarios": [
     {
       "id": "ejemplo",
       "label": "Ejemplo",
-      "graphic": "ejemplo",
+      "graphic": "escena",
       "steps": [
         {
-          "line": 4,
-          "explanation": "La clase define los campos que tendrá una instancia.",
+          "line": 8,
+          "explanation": "La primera llamada crea el marcador azul; __init__ ya dejó sus puntos en 0.",
           "show": [
-            "paso-1"
+            "azul",
+            "a0",
+            "a"
           ],
           "highlight": [
-            "paso-1"
-          ]
-        },
-        {
-          "line": 11,
-          "explanation": "dataclass aporta un inicializador que recibe ambos campos.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
+            "a0"
           ]
         },
         {
           "line": 9,
-          "explanation": "El método usa los créditos de esta instancia.",
+          "explanation": "La segunda llamada crea un marcador distinto. También empieza en 0.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "azul",
+            "a0",
+            "a",
+            "verde",
+            "v0",
+            "v"
           ],
           "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
+            "v0"
           ]
         },
         {
-          "line": 12,
-          "explanation": "El método devuelve dos horas por cada uno de los tres créditos.",
+          "line": 10,
+          "explanation": "La llamada pasa azul como self y 3 como cantidad. Verde no recibe la llamada.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "azul",
+            "a0",
+            "a",
+            "verde",
+            "v0",
+            "v",
+            "self",
+            "cantidad",
+            "llamada"
           ],
           "highlight": [
-            "paso-4"
+            "self",
+            "cantidad"
           ],
           "animate": [
-            "enlace-4"
+            "llamada"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "La suma escribe 3 en el atributo del marcador azul. Verde conserva 0.",
+          "show": [
+            "azul",
+            "a3",
+            "a",
+            "verde",
+            "v0",
+            "v",
+            "self",
+            "cantidad",
+            "llamada"
           ],
-          "output": "6"
+          "highlight": [
+            "a3"
+          ]
+        },
+        {
+          "line": 11,
+          "explanation": "print() lee los dos marcadores y muestra 3 0.",
+          "show": [
+            "azul",
+            "a3",
+            "a",
+            "verde",
+            "v0",
+            "v"
+          ],
+          "highlight": [
+            "a3",
+            "v0"
+          ],
+          "output": "3 0"
         }
       ]
     }

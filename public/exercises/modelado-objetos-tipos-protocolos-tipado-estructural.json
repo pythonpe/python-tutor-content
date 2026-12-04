@@ -1,0 +1,29 @@
+[
+  {
+    "id": "canal-compatible",
+    "type": "choice",
+    "title": "Un nuevo canal",
+    "prompt": "Quieres pasar un nuevo canal a Avisador sin que la clase herede de Canal. ¿Qué firma de enviar() acepta un comprobador de tipos? Antes de elegir, explica qué problema tiene cada una de las otras firmas.",
+    "options": [
+      {
+        "id": "correcta",
+        "text": "def enviar(self, texto: str) -> str:"
+      },
+      {
+        "id": "incompatible",
+        "text": "def enviar(self, texto: str, destino: str) -> str:"
+      },
+      {
+        "id": "tipo",
+        "text": "def enviar(self, texto: str) -> int:"
+      }
+    ],
+    "answerId": "correcta",
+    "hints": [
+      "Compara cada firma con la del protocolo. El avisador pasa solo el mensaje y espera recibir texto."
+    ],
+    "retry": "Descarta la firma que exige otro argumento y la que devuelve un entero.",
+    "explanation": "La firma compatible acepta el mensaje sin exigir un destino y promete devolver texto. No hace falta heredar de Canal; sí hay que escribir el cuerpo del método en el canal concreto.",
+    "code": "class Canal(Protocol):\n    def enviar(self, texto: str) -> str: ..."
+  }
+]

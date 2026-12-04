@@ -1,77 +1,24 @@
 {
   "type": "svg",
   "code": true,
-  "graphics": {
-    "ejemplo": "walkthroughs/graphics/estructuras-algoritmos-pilas-colas-prioridad.svg"
-  },
+  "graphics": {"monticulo": "walkthroughs/graphics/estructuras-algoritmos-pilas-colas-prioridad.svg"},
   "scenarios": [
     {
-      "id": "ejemplo",
-      "label": "Ejemplo",
-      "graphic": "ejemplo",
+      "id": "prioridad",
+      "label": "Extraer el mínimo",
+      "graphic": "monticulo",
       "steps": [
-        {
-          "line": 3,
-          "explanation": "El lado izquierdo tiene la primera persona en llegar.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
-        },
-        {
-          "line": 4,
-          "explanation": "Zoe se coloca detrás de las personas que ya esperan.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
-        },
-        {
-          "line": 5,
-          "explanation": "popleft retira el elemento del lado izquierdo.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
-        },
-        {
-          "line": 6,
-          "explanation": "Se conserva el orden de llegada de las dos personas restantes.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
-          "output": "Ana ['Luis', 'Zoe']"
-        }
+        {"line": 4, "explanation": "list(solicitudes) crea una copia que todavía sigue el orden de llegada: Zoe, Luz y Ana.", "show": ["lista-inicial"], "hide": ["titulo-monticulo", "recuadro-orden"]},
+        {"line": 5, "explanation": "heapify() reordena la copia. Luz tiene el menor par y pasa de la segunda posición a la raíz del montículo.", "show": ["luz", "zoe", "ana", "enlaces"], "hide": ["recuadro-orden"], "highlight": ["luz"]},
+        {"line": 6, "explanation": "La lista orden empieza vacía: todavía no hemos sacado ninguna solicitud del montículo.", "show": ["luz", "zoe", "ana", "enlaces", "vacio"], "highlight": ["luz"]},
+        {"line": 8, "explanation": "Sale Luz. El nuevo mínimo es Ana: al empatar en 3, Ana va antes que Zoe.", "show": ["ana-raiz", "zoe", "enlace-izquierdo", "vacio", "sale-luz"], "highlight": ["ana-raiz"]},
+        {"line": 9, "explanation": "El nombre Luz entra en orden. La próxima extracción partirá del nuevo mínimo.", "show": ["ana-raiz", "zoe", "enlace-izquierdo", "orden-luz"], "highlight": ["orden-luz"]},
+        {"line": 8, "explanation": "Sale Ana aunque llegó después de Zoe. Zoe queda como único elemento.", "show": ["zoe-raiz", "orden-luz", "sale-ana"], "highlight": ["zoe-raiz"]},
+        {"line": 9, "explanation": "Agregamos Ana después de Luz en la lista orden.", "show": ["zoe-raiz", "orden-luz-ana"], "highlight": ["orden-luz-ana"]},
+        {"line": 8, "explanation": "Sale Zoe y el montículo queda vacío.", "show": ["monticulo-vacio", "orden-luz-ana", "sale-zoe"]},
+        {"line": 9, "explanation": "Agregamos Zoe, el último nombre extraído.", "show": ["monticulo-vacio", "orden-final"], "highlight": ["orden-final"]},
+        {"line": 7, "explanation": "La condición del bucle ya no se cumple: el montículo está vacío.", "show": ["monticulo-vacio", "orden-final"]},
+        {"line": 10, "explanation": "Solo ahora se imprime el orden de extracción.", "show": ["monticulo-vacio", "orden-final"], "output": "Luz Ana Zoe"}
       ]
     }
   ]

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 274">
+  <title>De texto a bytes UTF-8 y de vuelta</title>
+  <desc>El texto café ocupa cuatro celdas. Las letras c, a y f ocupan un byte cada una; é se divide en C3 y A9. Al decodificar, ambos bytes vuelven a interpretarse juntos como é.</desc>
+  <g data-part="texto" data-hidden="true">
+    <text data-style="label" x="14" y="23" font-size="15">saludo · str</text>
+    <g data-style="surface" stroke-width="1.5"><rect x="14" y="31" width="42" height="32" rx="5"/><rect x="70" y="31" width="42" height="32" rx="5"/><rect x="126" y="31" width="42" height="32" rx="5"/><rect x="210" y="31" width="42" height="32" rx="5"/></g>
+    <text data-style="label" y="53" text-anchor="middle" font-size="17"><tspan x="35">c</tspan><tspan x="91">a</tspan><tspan x="147">f</tspan><tspan x="231">é</tspan></text>
+  </g>
+  <g data-part="codificar" data-hidden="true">
+    <text data-style="caption" x="270" y="83" font-size="13">encode</text>
+    <path data-style="connector" stroke-width="1.5" d="M35 65V92 M91 65V92 M147 65V92 M231 65L203 92 M231 65L259 92"/>
+    <path data-style="arrowhead" d="M31 91h8l-4 6Z M87 91h8l-4 6Z M143 91h8l-4 6Z M199 90l7 3-7 4Z M256 93l7-3v7Z"/>
+  </g>
+  <g data-part="bytes" data-hidden="true">
+    <g data-style="surface" stroke-width="1.5"><rect x="14" y="99" width="42" height="32" rx="5"/><rect x="70" y="99" width="42" height="32" rx="5"/><rect x="126" y="99" width="42" height="32" rx="5"/><rect x="182" y="99" width="42" height="32" rx="5"/><rect x="238" y="99" width="42" height="32" rx="5"/></g>
+    <text data-style="label" y="121" text-anchor="middle" font-size="16"><tspan x="35">63</tspan><tspan x="91">61</tspan><tspan x="147">66</tspan><tspan x="203">C3</tspan><tspan x="259">A9</tspan></text>
+    <text data-style="label" x="14" y="154" font-size="15">paquete · bytes (hex.)</text>
+  </g>
+  <g data-part="cuentas" data-hidden="true">
+    <text data-style="label" x="326" y="23" font-size="14" text-anchor="end">4 puntos de código</text>
+    <text data-style="label" x="326" y="154" font-size="14" text-anchor="end">5 bytes</text>
+  </g>
+  <g data-part="decodificar" data-hidden="true">
+    <text data-style="caption" x="270" y="184" font-size="13">decode</text>
+    <path data-style="connector" stroke-width="1.5" d="M35 162V197 M91 162V197 M147 162V197 M203 162L231 197 M259 162L231 197"/>
+    <path data-style="arrowhead" d="M31 196h8l-4 6Z M87 196h8l-4 6Z M143 196h8l-4 6Z M225 196h12l-6 6Z"/>
+  </g>
+  <g data-part="recuperado" data-hidden="true">
+    <g data-style="surface" stroke-width="1.5"><rect x="14" y="204" width="42" height="32" rx="5"/><rect x="70" y="204" width="42" height="32" rx="5"/><rect x="126" y="204" width="42" height="32" rx="5"/><rect x="210" y="204" width="42" height="32" rx="5"/></g>
+    <text data-style="label" y="226" text-anchor="middle" font-size="17"><tspan x="35">c</tspan><tspan x="91">a</tspan><tspan x="147">f</tspan><tspan x="231">é</tspan></text>
+    <text data-style="label" x="14" y="259" font-size="15">recuperado · str</text>
+  </g>
+</svg>

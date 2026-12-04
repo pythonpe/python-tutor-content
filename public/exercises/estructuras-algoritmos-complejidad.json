@@ -2,81 +2,54 @@
   {
     "id": "complejidad-cuadratico",
     "title": "Dos bucles sobre n elementos",
-    "prompt": "Dos bucles anidados recorren cada uno n valores y ejecutan una operación fija por par. ¿Cuántas operaciones hacen?",
+    "prompt": "Cada bucle recorre los n elementos de la lista. ¿Cuántas veces se ejecuta el incremento de pares y cómo crece ese número?",
     "type": "choice",
+    "code": "pares = 0\nfor primero in datos:\n    for segundo in datos:\n        pares += 1",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "Siempre una, de orden O(1)."
-      },
-      {
-        "id": "opcion-2",
-        "text": "n × n, de orden O(n²)."
-      },
-      {
-        "id": "opcion-3",
-        "text": "n + n, de orden O(n)."
-      }
+      {"id": "opcion-1", "text": "n veces, O(n).", "retry": "Eso cuenta las vueltas exteriores. En cada una se ejecuta el bucle interior completo."},
+      {"id": "opcion-2", "text": "n × n veces, O(n²)."},
+      {"id": "opcion-3", "text": "n + n veces, O(n).", "retry": "Sumar sirve si los dos bucles van uno después del otro. Aquí uno está dentro del otro."}
     ],
     "answerId": "opcion-2",
-    "hints": [
-      "Multiplica las vueltas externas por las internas."
-    ],
-    "retry": "Multiplica las vueltas externas por las internas.",
-    "explanation": "El bucle interior hace n operaciones por cada una de las n vueltas exteriores."
+    "hints": ["Si hay tres elementos, cuenta los incrementos durante una sola vuelta exterior. Luego cuenta cuántas vueltas exteriores hay."],
+    "retry": "Cuenta solo las ejecuciones de la última línea, no las líneas del programa.",
+    "explanation": "Por cada una de las n vueltas exteriores hay n incrementos. Con 3 elementos son 9; con 6 son 36."
   },
   {
     "id": "complejidad-sumas",
     "title": "Acumular en una pasada",
-    "prompt": "Completa sumas_parciales(numeros). Devuelve una lista donde cada posición contiene la suma desde el inicio hasta esa posición. Usa un acumulador y recorre numeros una sola vez.",
+    "prompt": "Completa sumas_parciales(numeros). Devuelve una lista con el total acumulado después de cada número: para [2, 3, -1], devuelve [2, 5, 4]. Usa un acumulador, también si recibes un iterador que no se puede reiniciar. Después de validar el resultado, sigue tu bucle con esos tres números: ¿hace solo tres sumas o vuelve a sumar algún prefijo?",
     "type": "code",
-    "starter": "def sumas_parciales(numeros):\n    return list(numeros)",
-    "check": "sumas_parciales(iter([2, 3, -1])) == [2, 5, 4] and sumas_parciales([]) == [] and sumas_parciales([0, 7]) == [0, 7]",
-    "hints": [
-      "Guarda la suma en una variable que sobreviva a cada vuelta.",
-      "Añade el total justo después de sumar el valor actual."
-    ],
-    "retry": "Guarda la suma en una variable que sobreviva a cada vuelta.",
-    "success": "Calculaste todas las sumas sin recalcular las anteriores."
+    "starter": "def sumas_parciales(numeros):\n    total = 0\n    parciales = []\n    # Recorre los números y guarda cada nuevo total.\n    return parciales",
+    "check": "sumas_parciales(iter([2, 3, -1])) == [2, 5, 4] and sumas_parciales(iter([])) == [] and sumas_parciales([0, 7]) == [0, 7] and sumas_parciales(iter([-4])) == [-4] and sumas_parciales(iter([3, -3, 0, 2, -5, 1])) == [3, 0, 0, 2, -3, -2]",
+    "hints": ["En cada vuelta, súmale al acumulador solo el número actual.", "Usa parciales.append(total) después de sumar el valor actual. Devuelve la lista al terminar el bucle."],
+    "retry": "Guarda un total por cada número, después de sumarlo; con una entrada vacía devuelve una lista vacía.",
+    "success": "Las sumas coinciden. La comprobación no mide el trabajo: con el acumulador haces tres sumas para esos tres datos; si recalculas cada prefijo desde el inicio, haces seis."
   },
   {
     "id": "complejidad-espacio",
-    "title": "Un contador fuera del bucle",
-    "prompt": "Si solo guardas un contador mientras recorres una lista, ¿cuál es el espacio auxiliar en función de la cantidad de elementos?",
+    "title": "Dos contadores, dos recorridos",
+    "prompt": "Un informe recorre dos veces la misma lista de n elementos. En el primer bucle cuenta las lecturas positivas; en el segundo, las negativas. Usa dos contadores y no guarda copias ni historial. Sin contar la lista de entrada, ¿cuáles son las cotas más ajustadas entre las opciones para el trabajo y el espacio auxiliar?",
     "type": "choice",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "O(1), constante."
-      },
-      {
-        "id": "opcion-2",
-        "text": "O(n²), cuadrático."
-      },
-      {
-        "id": "opcion-3",
-        "text": "O(n), lineal."
-      }
+      {"id": "opcion-1", "text": "Trabajo O(n) y espacio auxiliar O(1)."},
+      {"id": "opcion-2", "text": "Trabajo O(n²) y espacio auxiliar O(1).", "retry": "Los bucles van uno después del otro: sus visitas se suman, no se multiplican."},
+      {"id": "opcion-3", "text": "Trabajo O(n) y espacio auxiliar O(n).", "retry": "Cada total nuevo sustituye al anterior. No se conserva un historial de las actualizaciones."}
     ],
     "answerId": "opcion-1",
-    "hints": [
-      "Cuenta cuánto estado extra se guarda al recorrer la lista."
-    ],
-    "retry": "Cuenta cuánto estado extra se guarda al recorrer la lista.",
-    "explanation": "El número de variables adicionales se mantiene aunque la lista tenga más elementos."
+    "hints": ["Si duplicas la lista, ¿se duplica el número total de visitas? ¿Necesitas más contadores?"],
+    "retry": "Cuenta las visitas y los valores guardados por separado.",
+    "explanation": "Se hacen n + n visitas. No se crean nuevos contadores al aumentar n, y el valor de cada vuelta sustituye al anterior."
   },
   {
     "id": "complejidad-duplicado",
     "title": "Detectar una repetición en una sola pasada",
-    "prompt": "Escribe hay_duplicado(datos). Recorre el iterable una sola vez y devuelve True en cuanto aparece un valor repetido. Los datos se pueden guardar en un conjunto.",
+    "prompt": "Completa hay_duplicado(datos). Usa un conjunto para recordar los valores que ya leíste (todos se pueden guardar en un conjunto). Devuelve True al encontrar la primera repetición, sin leer los datos restantes, o False si no hay repeticiones, incluso con una entrada vacía. Después de validar, localiza dato in vistos en tu solución: ¿qué estructura consulta? Con seis valores distintos, explica por qué tu consulta no tiene que recorrer los cinco ya guardados como haría una lista. Si usaste una lista, cámbiala por un conjunto y vuelve a validar.",
     "type": "code",
-    "starter": "def hay_duplicado(datos):\n    return False",
-    "check": "hay_duplicado(iter([1, 2, 1])) is True and hay_duplicado([]) is False and hay_duplicado([4, 9]) is False and (lambda it: hay_duplicado(it) and next(it) == 5)(iter([1, 1, 5]))",
-    "hints": [
-      "Mantén un conjunto de valores vistos.",
-      "Si un valor ya está en el conjunto, puedes devolver True enseguida."
-    ],
-    "retry": "Mantén un conjunto de valores vistos.",
-    "success": "Detectaste la repetición sin volver a recorrer los datos."
+    "starter": "def hay_duplicado(datos):\n    vistos = set()\n    # Recorre los datos y comprueba si ya viste el valor actual.\n    return False",
+    "check": "hay_duplicado(iter([1, 2, 1])) is True and hay_duplicado(iter([])) is False and hay_duplicado([4]) is False and hay_duplicado(iter([4, 9])) is False and (lambda it: hay_duplicado(it) is True and list(it) == [5])(iter([1, 1, 5])) and (lambda it: hay_duplicado(it) is True and list(it) == [8, 8])(iter([4, 9, 7, 9, 8, 8])) and (lambda it: hay_duplicado(it) is True and list(it) == [5, 6])(iter([1, 2, 1, 5, 6]))",
+    "hints": ["Usa dato in vistos antes de añadir dato. Si ya está, devuelve True en ese momento.", "Si el dato no está, añádelo al conjunto. Deja return False fuera del bucle."],
+    "retry": "Comprueba tanto una repetición al principio como una lista sin repeticiones. Detén la lectura solo cuando encuentres un repetido o te quedes sin datos.",
+    "success": "Detectaste la repetición sin leer los datos posteriores en los casos probados. La comprobación no detecta qué estructura usas: la lista compara en orden con los cinco guardados; el conjunto usa el hash del valor para localizarlo sin recorrer la entrada guardada en orden."
   }
 ]

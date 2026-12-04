@@ -1,36 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Árboles, grafos y recorridos</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Empezar en el nodo inicial</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">cola: A</text>
-  </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
-  </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Descubrir vecindades de A</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">cola: B, C</text>
-  </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
-  </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Atender por niveles</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">A, B, C, D</text>
-  </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
-  </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Mostrar el orden final</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">A B C D</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 265">
+  <title>Un mapa dirigido, dos recorridos</title>
+  <desc>A conecta con B y C; C vuelve a A. B conecta con E; E y C conectan con D. Los paneles indican los nodos pendientes y el orden de extracción.</desc>
+  <g data-part="ab"><line data-style="connector" x1="86" y1="66" x2="143" y2="42"/><polygon data-style="arrowhead" points="145,41 134,40 138,49"/></g>
+  <g data-part="ac"><path data-style="connector" d="M88 81 Q122 83 150 107"/><polygon data-style="arrowhead" points="151,108 145,98 139,106"/></g>
+  <g data-part="ca"><path data-style="connector" d="M148 124 Q114 121 85 92"/><polygon data-style="arrowhead" points="84,91 88,102 95,95"/></g>
+  <g data-part="be"><line data-style="connector" x1="185" y1="35" x2="258" y2="35"/><polygon data-style="arrowhead" points="259,35 249,30 249,40"/></g>
+  <g data-part="ed"><line data-style="connector" x1="280" y1="54" x2="280" y2="100"/><polygon data-style="arrowhead" points="280,101 275,91 285,91"/></g>
+  <g data-part="cd"><line data-style="connector" x1="185" y1="121" x2="258" y2="121"/><polygon data-style="arrowhead" points="259,121 249,116 249,126"/></g>
+  <g data-part="a"><circle data-style="surface" cx="68" cy="76" r="19"/><text data-style="label" x="68" y="82" text-anchor="middle">A</text></g>
+  <g data-part="b"><circle data-style="surface" cx="166" cy="35" r="19"/><text data-style="label" x="166" y="41" text-anchor="middle">B</text></g>
+  <g data-part="c"><circle data-style="surface" cx="166" cy="121" r="19"/><text data-style="label" x="166" y="127" text-anchor="middle">C</text></g>
+  <g data-part="e"><circle data-style="surface" cx="280" cy="35" r="19"/><text data-style="label" x="280" y="41" text-anchor="middle">E</text></g>
+  <g data-part="d"><circle data-style="surface" cx="280" cy="121" r="19"/><text data-style="label" x="280" y="127" text-anchor="middle">D</text></g>
+  <rect data-style="surface" x="12" y="152" width="316" height="100" rx="8"/>
+  <text data-style="label" data-part="cola" data-hidden="true" x="26" y="178">Cola: extraer por la izquierda</text>
+  <text data-style="label" data-part="pila" data-hidden="true" x="26" y="178">Pila: extraer por la derecha</text>
+  <text data-style="caption" x="26" y="209">Pendientes</text>
+  <text data-style="caption" x="26" y="235">Orden</text>
+  <g data-part="inicio" data-hidden="true"><text data-style="label" x="142" y="209">[A]</text><text data-style="label" x="142" y="235">—</text></g>
+  <g data-part="bfs-a" data-hidden="true"><text data-style="label" x="142" y="209">[B, C]</text><text data-style="label" x="142" y="235">A</text></g>
+  <g data-part="bfs-b" data-hidden="true"><text data-style="label" x="142" y="209">[C, E]</text><text data-style="label" x="142" y="235">A · B</text></g>
+  <g data-part="bfs-c" data-hidden="true"><text data-style="label" x="142" y="209">[E, D]</text><text data-style="label" x="142" y="235">A · B · C</text></g>
+  <g data-part="bfs-e" data-hidden="true"><text data-style="label" x="142" y="209">[D]</text><text data-style="label" x="142" y="235">A · B · C · E</text></g>
+  <g data-part="bfs-d" data-hidden="true"><text data-style="label" x="142" y="209">[]</text><text data-style="label" x="142" y="235">A · B · C · E · D</text></g>
+  <g data-part="dfs-a" data-hidden="true"><text data-style="label" x="142" y="209">[C, B]</text><text data-style="label" x="142" y="235">A</text></g>
+  <g data-part="dfs-b" data-hidden="true"><text data-style="label" x="142" y="209">[C, E]</text><text data-style="label" x="142" y="235">A · B</text></g>
+  <g data-part="dfs-e" data-hidden="true"><text data-style="label" x="142" y="209">[C, D]</text><text data-style="label" x="142" y="235">A · B · E</text></g>
+  <g data-part="dfs-d" data-hidden="true"><text data-style="label" x="142" y="209">[C]</text><text data-style="label" x="142" y="235">A · B · E · D</text></g>
+  <g data-part="dfs-c" data-hidden="true"><text data-style="label" x="142" y="209">[]</text><text data-style="label" x="142" y="235">A · B · E · D · C</text></g>
 </svg>

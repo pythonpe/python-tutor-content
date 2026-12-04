@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 281">
+  <title>Métodos especiales y modelo de datos</title>
+  <desc>La llamada exterior entra en el método; el método cuenta los elementos de la lista interna y devuelve el entero a la llamada exterior.</desc>
+  <g data-part="a" data-hidden="true"><polyline data-style="connector" points="151,70 151,103"/><polygon data-style="arrowhead" points="151,103 155,94 147,94"/></g>
+  <g data-part="b" data-hidden="true"><polyline data-style="connector" points="151,163 151,196"/><polygon data-style="arrowhead" points="151,196 155,187 147,187"/></g>
+  <g data-part="c" data-hidden="true"><polyline data-style="connector" points="260,133 315,133 315,40 260,40"/><polygon data-style="arrowhead" points="260,40 269,36 269,44"/></g>
+  <g data-part="llamada" data-hidden="true">
+    <rect data-style="surface" x="42" y="10" width="218" height="60" rx="8"/>
+    <text data-style="caption" x="151" y="31" text-anchor="middle" font-size="13">Llamada exterior</text>
+    <text data-style="label" x="151" y="53" text-anchor="middle" font-size="15">len(espera)</text>
+  </g>
+  <g data-part="metodo" data-hidden="true">
+    <rect data-style="surface" x="42" y="103" width="218" height="60" rx="8"/>
+    <text data-style="caption" x="151" y="124" text-anchor="middle" font-size="13">Método de ListaEspera</text>
+    <text data-style="label" x="151" y="146" text-anchor="middle" font-size="15">__len__</text>
+  </g>
+  <g data-part="lista" data-hidden="true">
+    <rect data-style="surface" x="42" y="196" width="218" height="75" rx="8"/>
+    <text data-style="caption" x="151" y="218" text-anchor="middle" font-size="13">Lista interna: ["Ana", "Luz"]</text>
+    <text data-style="label" x="151" y="247" text-anchor="middle" font-size="15">len(self.nombres) → 2</text>
+  </g>
+  <g data-part="valor" data-hidden="true">
+    <rect data-style="surface" x="277" y="69" width="76" height="35" rx="8"/>
+    <text data-style="label" x="315" y="92" text-anchor="middle" font-size="15">2</text>
+  </g>
+</svg>

@@ -2,75 +2,159 @@
   "type": "svg",
   "code": true,
   "graphics": {
-    "ejemplo": "walkthroughs/graphics/comportamiento-python-identidad-mutabilidad.svg"
+    "referencias": "walkthroughs/graphics/comportamiento-python-identidad-mutabilidad.svg"
   },
   "scenarios": [
     {
-      "id": "ejemplo",
-      "label": "Ejemplo",
-      "graphic": "ejemplo",
+      "id": "mutar",
+      "label": "Mutar la lista",
+      "graphic": "referencias",
       "steps": [
         {
           "line": 1,
-          "explanation": "La asignación crea una lista y la vincula con original.",
+          "explanation": "La expresión [\"a\"] crea una lista. La asignación vincula original con esa lista.",
           "show": [
-            "paso-1"
+            "nombre-original",
+            "lista-original",
+            "flecha-original",
+            "valor-inicial"
           ],
           "highlight": [
-            "paso-1"
+            "nombre-original",
+            "lista-original"
+          ],
+          "animate": [
+            "flecha-original"
           ]
         },
         {
           "line": 2,
-          "explanation": "Ambos nombres señalan el mismo objeto.",
+          "explanation": "La asignación vincula otra con la misma lista. No se crea un objeto nuevo.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "nombre-original",
+            "lista-original",
+            "flecha-original",
+            "nombre-otra",
+            "flecha-otra-compartida",
+            "valor-inicial"
           ],
           "highlight": [
-            "paso-2"
+            "nombre-otra"
           ],
           "animate": [
-            "enlace-2"
+            "flecha-otra-compartida"
           ]
         },
         {
           "line": 3,
-          "explanation": "append modifica el objeto compartido.",
+          "explanation": "append agrega \"b\" a la lista compartida. El contenido cambia; las dos flechas se quedan donde estaban.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "nombre-original",
+            "lista-original",
+            "flecha-original",
+            "nombre-otra",
+            "flecha-otra-compartida",
+            "valor-mutado"
           ],
           "highlight": [
-            "paso-3"
+            "lista-original"
           ],
           "animate": [
-            "enlace-3"
+            "valor-mutado"
           ]
         },
         {
           "line": 4,
-          "explanation": "original ve el cambio y la comparación con is da True.",
+          "explanation": "Ambos nombres muestran la lista actualizada. Como apuntan al mismo objeto, is da True.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "nombre-original",
+            "lista-original",
+            "flecha-original",
+            "nombre-otra",
+            "flecha-otra-compartida",
+            "valor-mutado"
+          ],
+          "output": "['a', 'b'] ['a', 'b'] True"
+        }
+      ]
+    },
+    {
+      "id": "reasignar",
+      "label": "Reasignar el nombre",
+      "graphic": "referencias",
+      "replacement": {
+        "line": 3,
+        "code": "otra = [\"b\"]"
+      },
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "La expresión [\"a\"] crea una lista. La asignación vincula original con esa lista.",
+          "show": [
+            "nombre-original",
+            "lista-original",
+            "flecha-original",
+            "valor-inicial"
           ],
           "highlight": [
-            "paso-4"
+            "nombre-original",
+            "lista-original"
           ],
           "animate": [
-            "enlace-4"
+            "flecha-original"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "La asignación vincula otra con la misma lista. No se crea un objeto nuevo.",
+          "show": [
+            "nombre-original",
+            "lista-original",
+            "flecha-original",
+            "nombre-otra",
+            "flecha-otra-compartida",
+            "valor-inicial"
           ],
-          "output": "['a', 'b'] True"
+          "highlight": [
+            "nombre-otra"
+          ],
+          "animate": [
+            "flecha-otra-compartida"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "La expresión [\"b\"] crea otra lista. Solo la flecha de otra cambia de destino; la lista 1 conserva sus datos.",
+          "show": [
+            "nombre-original",
+            "lista-original",
+            "flecha-original",
+            "valor-inicial",
+            "nombre-otra",
+            "lista-nueva",
+            "flecha-otra-independiente"
+          ],
+          "highlight": [
+            "nombre-otra",
+            "lista-nueva"
+          ],
+          "animate": [
+            "flecha-otra-independiente"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "Los nombres apuntan a listas distintas. Se muestran ambos contenidos y después False.",
+          "show": [
+            "nombre-original",
+            "lista-original",
+            "flecha-original",
+            "valor-inicial",
+            "nombre-otra",
+            "lista-nueva",
+            "flecha-otra-independiente"
+          ],
+          "output": "['a'] ['b'] False"
         }
       ]
     }

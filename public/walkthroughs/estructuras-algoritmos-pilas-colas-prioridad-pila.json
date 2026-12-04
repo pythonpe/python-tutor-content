@@ -1,0 +1,81 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "pila": "walkthroughs/graphics/estructuras-algoritmos-pilas-colas-prioridad-pila.svg"
+  },
+  "scenarios": [
+    {
+      "id": "pila",
+      "label": "Pila (LIFO)",
+      "graphic": "pila",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Zoe llegó antes que Luz. Si sacaras ahora, saldría Luz: está al final de la pila.",
+          "show": [
+            "zoe",
+            "luz",
+            "siguiente-luz",
+            "extracciones-ninguna"
+          ],
+          "highlight": [
+            "luz"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Ana entra por la derecha. Ahora es la última y saldría antes que Luz.",
+          "show": [
+            "zoe",
+            "luz",
+            "ana",
+            "siguiente-ana",
+            "extracciones-ninguna"
+          ],
+          "highlight": [
+            "ana"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "pop() quita a Ana y guarda su nombre en primera. Luz vuelve a ser la última.",
+          "show": [
+            "zoe",
+            "luz",
+            "siguiente-luz",
+            "extracciones-ana"
+          ],
+          "highlight": [
+            "luz"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El segundo pop() quita a Luz y guarda su nombre en segunda. Solo queda Zoe.",
+          "show": [
+            "zoe",
+            "siguiente-zoe",
+            "extracciones-ana-luz"
+          ],
+          "highlight": [
+            "zoe"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "print() muestra los dos nombres que se extrajeron, sin quitar a Zoe.",
+          "show": [
+            "zoe",
+            "siguiente-zoe",
+            "extracciones-ana-luz"
+          ],
+          "highlight": [
+            "zoe"
+          ],
+          "output": "Pila: Ana Luz"
+        }
+      ]
+    }
+  ]
+}

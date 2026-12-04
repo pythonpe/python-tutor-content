@@ -1,36 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Iterables, iteradores y protocolo</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Crear un iterador</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">cursor al inicio</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 191">
+  <title>Un iterador sobre dos lecturas</title>
+  <desc>Dos nombres pueden señalar un solo iterador. Su flecha inferior apunta al próximo dato, sin quitar valores de la lista.</desc>
+  <text data-style="label" x="123" y="23" text-anchor="middle" font-size="17">cursor</text>
+  <line data-style="connector" x1="123" y1="30" x2="151" y2="49" stroke-width="2"/>
+  <polygon data-style="arrowhead" points="146,51 157,53 151,44"/>
+  <g data-part="nombre-mismo" data-hidden="true">
+    <text data-style="label" x="217" y="23" text-anchor="middle" font-size="17">mismo</text>
+    <line data-style="connector" x1="217" y1="30" x2="189" y2="49" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="194,51 183,53 189,44"/>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <rect data-style="surface" x="123" y="54" width="94" height="28" rx="6"/>
+  <text data-style="label" x="170" y="74" text-anchor="middle" font-size="17">Iterador</text>
+  <text data-style="caption" x="170" y="107" text-anchor="middle" font-size="15">Próxima lectura</text>
+  <rect data-style="surface" x="12" y="118" width="177" height="64" rx="9"/>
+  <rect data-style="surface" x="23" y="131" width="60" height="27" rx="4"/>
+  <rect data-style="surface" x="119" y="131" width="60" height="27" rx="4"/>
+  <text data-style="label" x="53" y="151" text-anchor="middle" font-size="19">4</text>
+  <text data-style="label" x="149" y="151" text-anchor="middle" font-size="19">8</text>
+  <text data-style="label" x="100" y="175" text-anchor="middle" font-size="17">Lista numeros</text>
+  <rect data-style="surface" x="221" y="131" width="107" height="27" rx="4"/>
+  <text data-style="label" x="274" y="150" text-anchor="middle" font-size="17">Sin datos</text>
+  <g data-part="inicio" data-hidden="true">
+    <polyline data-style="connector" points="145,82 53,99 53,124" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="47,121 59,121 53,130"/>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Consumir un valor</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">4</text>
+  <g data-part="segundo" data-hidden="true">
+    <polyline data-style="connector" points="145,82 99,92 99,111 149,122 149,125" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="143,123 155,123 149,130"/>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
-  </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Consumir el último valor</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">8</text>
-  </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
-  </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Detectar el final</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">fin</text>
+  <g data-part="agotado" data-hidden="true">
+    <polyline data-style="connector" points="195,82 274,99 274,124" stroke-width="2"/>
+    <polygon data-style="arrowhead" points="268,121 280,121 274,130"/>
   </g>
 </svg>

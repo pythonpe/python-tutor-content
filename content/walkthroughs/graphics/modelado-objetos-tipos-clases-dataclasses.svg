@@ -1,36 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Clases y dataclasses</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Definir el tipo de objeto</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">Curso</text>
-  </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
-  </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Crear una instancia</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">Python, 3 créditos</text>
-  </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
-  </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Consultar su propio estado</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">self.creditos = 3</text>
-  </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
-  </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Mostrar la carga calculada</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">6</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 262">
+  <title>Clases e instancias</title>
+  <desc>¿A cuál marcador queda ligado self y qué contador permanece intacto?</desc>
+  <g data-part="a" data-hidden="true"><polyline data-style="connector" points="93,70 93,101"/><polygon data-style="arrowhead" points="93,101 97.0,92.0 89.0,92.0"/></g>
+  <g data-part="v" data-hidden="true"><polyline data-style="connector" points="267,70 267,101"/><polygon data-style="arrowhead" points="267,101 271.0,92.0 263.0,92.0"/></g>
+  <g data-part="llamada" data-hidden="true"><polyline data-style="connector" points="22,222 8,222 8,40 22,40"/><polygon data-style="arrowhead" points="22,40 13.0,36.0 13.0,44.0"/></g>
+  <g data-part="azul" data-hidden="true"><rect data-style="surface" x="22" y="10" width="142" height="60" rx="8"/><text data-style="caption" x="93" y="31" text-anchor="middle" font-size="13">azul</text><text data-style="label" x="93" y="53" text-anchor="middle" font-size="15">Marcador</text></g>
+  <g data-part="verde" data-hidden="true"><rect data-style="surface" x="196" y="10" width="142" height="60" rx="8"/><text data-style="caption" x="267" y="31" text-anchor="middle" font-size="13">verde</text><text data-style="label" x="267" y="53" text-anchor="middle" font-size="15">Marcador</text></g>
+  <g data-part="a0" data-hidden="true"><rect data-style="surface" x="22" y="101" width="142" height="60" rx="8"/><text data-style="caption" x="93" y="122" text-anchor="middle" font-size="13">puntos</text><text data-style="label" x="93" y="144" text-anchor="middle" font-size="15">0</text></g>
+  <g data-part="a3" data-hidden="true"><rect data-style="surface" x="22" y="101" width="142" height="60" rx="8"/><text data-style="caption" x="93" y="122" text-anchor="middle" font-size="13">puntos</text><text data-style="label" x="93" y="144" text-anchor="middle" font-size="15">3</text></g>
+  <g data-part="v0" data-hidden="true"><rect data-style="surface" x="196" y="101" width="142" height="60" rx="8"/><text data-style="caption" x="267" y="122" text-anchor="middle" font-size="13">puntos</text><text data-style="label" x="267" y="144" text-anchor="middle" font-size="15">0</text></g>
+  <g data-part="self" data-hidden="true"><rect data-style="surface" x="22" y="192" width="142" height="60" rx="8"/><text data-style="caption" x="93" y="213" text-anchor="middle" font-size="13">self</text><text data-style="label" x="93" y="235" text-anchor="middle" font-size="15">azul</text></g>
+  <g data-part="cantidad" data-hidden="true"><rect data-style="surface" x="196" y="192" width="142" height="60" rx="8"/><text data-style="caption" x="267" y="213" text-anchor="middle" font-size="13">cantidad</text><text data-style="label" x="267" y="235" text-anchor="middle" font-size="15">3</text></g>
 </svg>

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "colecciones-codigos-sin-datos",
+    "type": "choice",
+    "title": "Consultar códigos autorizados",
+    "prompt": "Solo tienes códigos de pulseras autorizadas. Harás muchas consultas sobre el mismo lote. No necesitas conservar el orden, las repeticiones ni asociar datos a los códigos. ¿Qué colección expresa mejor esa tarea?",
+    "options": [
+      {"id": "lista", "text": "Una lista para revisar cada código hasta encontrar la coincidencia.", "retry": "Funciona, pero si un código no está, tendrás que revisar toda la lista. ¿Necesitas conservar el orden?"},
+      {"id": "conjunto", "text": "Un conjunto construido una vez para consultar pertenencia."},
+      {"id": "diccionario", "text": "Un diccionario con un valor de relleno por código.", "retry": "Las claves permitirían comprobar pertenencia, pero los valores de relleno no aportan información en este caso."}
+    ],
+    "answerId": "conjunto",
+    "hints": ["La pregunta solo tiene dos respuestas: está o no está."],
+    "retry": "Busca la colección que expresa pertenencia sin guardar una secuencia ni valores asociados.",
+    "explanation": "El conjunto guarda los códigos sin valores de relleno y permite reutilizarlo para las consultas."
+  },
+  {
+    "id": "colecciones-clave-o-valor",
+    "type": "choice",
+    "title": "Distinguir una clave de su valor",
+    "prompt": "¿Qué muestran las tres llamadas a print(), en ese orden?",
+    "code": "titulares = {\"A2\": \"Luz\", \"B7\": \"Sol\"}\nprint(\"Sol\" in titulares)\nprint(\"B7\" in titulares)\nprint(titulares[\"B7\"])",
+    "options": [
+      {"id": "busca-ambos", "text": "True, True, Sol", "retry": "Sol aparece en el diccionario, pero solo como valor. Comprueba qué parte examina in."},
+      {"id": "busca-claves", "text": "False, True, Sol"},
+      {"id": "busca-valores", "text": "True, False, Sol", "retry": "Con in, Python examina las claves. B7 es la clave que corresponde al nombre Sol."},
+      {"id": "devuelve-clave", "text": "False, True, B7", "retry": "B7 indica qué entrada consultar. Los corchetes devuelven el valor asociado a esa clave."}
+    ],
+    "answerId": "busca-claves",
+    "hints": ["Distingue lo que se comprueba con in de lo que se obtiene entre corchetes."],
+    "retry": "Separa las preguntas de pertenencia de la consulta del nombre.",
+    "explanation": "Sol no es una clave y B7 sí lo es. Al consultar B7 entre corchetes, el diccionario devuelve Sol."
+  },
+  {
+    "id": "colecciones-titulares-en-orden",
+    "type": "code",
+    "title": "Conservar los escaneos válidos",
+    "prompt": "Completa nombres_validos(escaneos, titulares). Devuelve una lista con el nombre que corresponde a cada código autorizado, en el orden de los escaneos y conservando las repeticiones. Usa el diccionario titulares para comprobar y buscar cada clave. Omite los códigos sin titular; la comprobación automática evalúa la lista devuelta.",
+    "starter": "def nombres_validos(escaneos, titulares):\n    return []",
+    "check": "nombres_validos(['B7', 'X1', 'B7', 'A2'], {'A2': 'Luz', 'B7': 'Sol'}) == ['Sol', 'Sol', 'Luz'] and nombres_validos(['X1'], {'A2': 'X1'}) == [] and nombres_validos(['K2', 'K1', 'K3'], {'K1': 'Ana', 'K2': 'Ana', 'K3': 'Zoe'}) == ['Ana', 'Ana', 'Zoe'] and nombres_validos([], {'K1': 'Ana'}) == [] and nombres_validos(['B7'], {}) == [] and nombres_validos(['B7', 'A2', 'B7'], {'A2': 'Luz', 'B7': 'Sol'}) == ['Sol', 'Luz', 'Sol']",
+    "hints": ["Recorre escaneos, no titulares: el orden lo marca el historial.", "Si el código es una clave, añade su valor a la lista de resultados."],
+    "retry": "Comprueba el orden, qué pasa con claves ausentes y si se conservan dos apariciones del mismo nombre.",
+    "success": "La lista conserva el orden y las repeticiones de los escaneos autorizados."
+  }
+]

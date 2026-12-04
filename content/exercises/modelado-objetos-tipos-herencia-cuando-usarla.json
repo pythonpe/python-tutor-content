@@ -1,0 +1,16 @@
+[
+  {
+    "id": "composicion-polimorfismo-especializar",
+    "title": "Personalizar un canal",
+    "prompt": "Completa la subclase CanalUrgente. Redefine enviar(self, texto) para anteponer \"URGENTE: \" al mensaje y usa super().enviar(...) para conservar el formato de Canal. Para \"Hoy\", el método urgente debe devolver \"Canal: URGENTE: Hoy\". Deja intacto el método de Canal; no uses print().",
+    "type": "code",
+    "starter": "class Canal:\n    def enviar(self, texto):\n        return f\"Canal: {texto}\"\n\nclass CanalUrgente(Canal):\n    pass",
+    "check": "issubclass(CanalUrgente, Canal) and Canal().enviar('Hoy') == 'Canal: Hoy' and CanalUrgente().enviar('Hoy') == 'Canal: URGENTE: Hoy' and CanalUrgente().enviar('Mañana') == 'Canal: URGENTE: Mañana' and _output == ''",
+    "hints": [
+      "Reemplaza pass por un método enviar con los mismos parámetros que el de Canal.",
+      "Prepara el mensaje marcado con f\"URGENTE: {texto}\". Pásalo a super().enviar(...) y devuelve el resultado de esa llamada."
+    ],
+    "retry": "Comprueba que enviar() recibe un solo mensaje y devuelve el formato completo, sin imprimir nada. La clase base debe seguir devolviendo el aviso sin la marca de urgencia.",
+    "success": "Los textos devueltos coinciden y no se imprime nada. El validador no distingue cómo construiste el texto: verifica que usaste super().enviar(...) en lugar de copiar el prefijo de Canal."
+  }
+]

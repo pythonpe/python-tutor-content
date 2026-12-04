@@ -1,0 +1,332 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "pares": "walkthroughs/graphics/estructuras-algoritmos-complejidad-pares.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tres-posiciones",
+      "label": "Tres posiciones",
+      "graphic": "pares",
+      "steps": [
+        {
+          "line": 2,
+          "explanation": "El contador empieza en cero. Ningún par se ha recorrido.",
+          "show": [
+            "total-0"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle exterior selecciona la posición 1. Esta fila todavía está vacía.",
+          "show": [
+            "total-0",
+            "fila-1"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El bucle interior empieza en la primera columna. Todavía no cuenta ningún par de esta fila.",
+          "show": [
+            "total-0",
+            "fila-1",
+            "columna-1"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (1, 1) y el total sube a 1.",
+          "show": [
+            "par-1",
+            "total-1",
+            "fila-1",
+            "columna-1"
+          ],
+          "highlight": [
+            "par-1",
+            "total-1"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (1, 2) y el total sube a 2.",
+          "show": [
+            "par-1",
+            "par-2",
+            "total-2",
+            "fila-1",
+            "columna-2"
+          ],
+          "highlight": [
+            "par-2",
+            "total-2"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (1, 3) y el total sube a 3. La fila está completa.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "total-3",
+            "fila-1",
+            "columna-3"
+          ],
+          "highlight": [
+            "par-3",
+            "total-3"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "Se agota el bucle interior: no hay otra columna para esta fila. El total no cambia.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "total-3",
+            "fila-1"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle exterior selecciona la posición 2. Esta fila todavía está vacía.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "total-3",
+            "fila-2"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El bucle interior empieza en la primera columna. Todavía no cuenta ningún par de esta fila.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "total-3",
+            "fila-2",
+            "columna-1"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (2, 1) y el total sube a 4.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "total-4",
+            "fila-2",
+            "columna-1"
+          ],
+          "highlight": [
+            "par-4",
+            "total-4"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (2, 2) y el total sube a 5.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "total-5",
+            "fila-2",
+            "columna-2"
+          ],
+          "highlight": [
+            "par-5",
+            "total-5"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (2, 3) y el total sube a 6. La fila está completa.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "total-6",
+            "fila-2",
+            "columna-3"
+          ],
+          "highlight": [
+            "par-6",
+            "total-6"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "Se agota el bucle interior: no hay otra columna para esta fila. El total no cambia.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "total-6",
+            "fila-2"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle exterior selecciona la posición 3. Esta fila todavía está vacía.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "total-6",
+            "fila-3"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El bucle interior empieza en la primera columna. Todavía no cuenta ningún par de esta fila.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "total-6",
+            "fila-3",
+            "columna-1"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (3, 1) y el total sube a 7.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "par-7",
+            "total-7",
+            "fila-3",
+            "columna-1"
+          ],
+          "highlight": [
+            "par-7",
+            "total-7"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (3, 2) y el total sube a 8.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "par-7",
+            "par-8",
+            "total-8",
+            "fila-3",
+            "columna-2"
+          ],
+          "highlight": [
+            "par-8",
+            "total-8"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "Se cuenta el par de posiciones (3, 3) y el total sube a 9. La fila está completa.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "par-7",
+            "par-8",
+            "par-9",
+            "total-9",
+            "fila-3",
+            "columna-3"
+          ],
+          "highlight": [
+            "par-9",
+            "total-9"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "Se agota el bucle interior: no hay otra columna para esta fila. El total no cambia.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "par-7",
+            "par-8",
+            "par-9",
+            "total-9",
+            "fila-3"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Se agota el bucle exterior: hay tres filas con tres pares cada una.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "par-7",
+            "par-8",
+            "par-9",
+            "total-9"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Python imprime 9. La cuadrícula muestra el trabajo; el programa no guarda las marcas.",
+          "show": [
+            "par-1",
+            "par-2",
+            "par-3",
+            "par-4",
+            "par-5",
+            "par-6",
+            "par-7",
+            "par-8",
+            "par-9",
+            "total-9"
+          ],
+          "highlight": [
+            "total-9"
+          ],
+          "output": "9"
+        }
+      ]
+    }
+  ]
+}

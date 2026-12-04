@@ -21,7 +21,7 @@
     "options": [
       {
         "id": "opcion-1",
-        "text": "Los cupos disponibles siempre están entre cero y la capacidad."
+        "text": "Los cupos disponibles están entre cero y la capacidad inicial, incluidos ambos extremos."
       },
       {
         "id": "opcion-2",
@@ -68,15 +68,29 @@
   {
     "id": "invariantes-estado-saldo",
     "title": "Descontar créditos seguros",
-    "prompt": "Implementa consumir(saldo, cantidad). Devuelve el saldo nuevo si cantidad es positiva y cabe en saldo. En otro caso devuelve el saldo original.",
+    "prompt": "Implementa consumir(saldo, cantidad). Ambos argumentos son enteros y el saldo inicial no es negativo. Devuelve el saldo nuevo si cantidad es positiva y no supera el saldo. En otro caso devuelve el saldo original.",
     "type": "code",
     "starter": "def consumir(saldo, cantidad):\n    return saldo - cantidad",
-    "check": "[consumir(s, c) for s, c in [(3, 2), (3, 3), (3, 4), (3, -1), (0, 1)]] == [1, 0, 3, 3, 0]",
+    "check": "[consumir(s, c) for s, c in [(3, 2), (3, 3), (3, 4), (3, -1), (3, 0), (0, 1), (5, 2)]] == [1, 0, 3, 3, 3, 0, 3]",
     "hints": [
       "Valida ambos límites antes de restar.",
       "Usa la condición 0 < cantidad <= saldo."
     ],
     "retry": "Valida ambos límites antes de restar.",
     "success": "El saldo siempre conserva un valor permitido."
+  },
+  {
+    "id": "cupos-rechazo-conserva-estado",
+    "type": "code",
+    "title": "Reservar sin perder cupos",
+    "prompt": "Completa reservar(cantidad) de Cupos. Devuelve True y descuenta solo si cantidad es de tipo int (no bool), es positiva y no supera los cupos disponibles. Si se rechaza, devuelve False y deja disponibles intacto. No cambies el inicializador.",
+    "starter": "class Cupos:\n    def __init__(self, capacidad):\n        if type(capacidad) is not int or capacidad < 0:\n            raise ValueError(\"Capacidad inválida\")\n        self.disponibles = capacidad\n\n    def reservar(self, cantidad):\n        return False",
+    "check": "(lambda c: [(c.reservar(n) is resultado, c.disponibles) for n, resultado in [(5, False), (-1, False), (0, False), (True, False), (1.5, False), ('1', False), (type('Subentero', (int,), {})(1), False), (1, True), (3, True), (1, False)]])(Cupos(4)) == [(True, 4), (True, 4), (True, 4), (True, 4), (True, 4), (True, 4), (True, 4), (True, 3), (True, 0), (True, 0)]",
+    "hints": [
+      "Si el tipo o el rango es incorrecto, haz return False antes de descontar.",
+      "Al aceptar, modifica self.disponibles y devuelve True."
+    ],
+    "success": "Aceptaste la reserva exacta y los rechazos dejaron intacta la disponibilidad.",
+    "retry": "Comprueba tanto el retorno como los cupos tras una solicitud inválida."
   }
 ]

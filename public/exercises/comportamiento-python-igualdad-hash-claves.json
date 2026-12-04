@@ -1,0 +1,32 @@
+[
+  {
+    "id": "igualdad-hash-claves-coincidentes",
+    "title": "Dos objetos, una clave",
+    "prompt": "Cambia solo los componentes con los que se construye `clave_b` para que sea igual a `clave_a` pero sea otra tupla. Deja la asignación a `notas[clave_b]` tal como está. Antes de comprobar, explica por qué se modifica un valor en vez de quedar dos entradas.",
+    "type": "code",
+    "starter": "clave_a = tuple([\"aula\", 3])\nclave_b = tuple([\"aula\", 4])  # Cambia los componentes aquí\nnotas = {clave_a: \"revisada\"}\nnotas[clave_b] = \"lista\"",
+    "check": "isinstance(clave_a, tuple) and isinstance(clave_b, tuple) and clave_a == ('aula', 3) and clave_a == clave_b and clave_a is not clave_b and notas == {clave_a: 'lista'}",
+    "hints": [
+      "Con `4`, las dos tuplas no son iguales y el diccionario termina con dos entradas.",
+      "Conserva la llamada a `tuple()` y haz que reciba los mismos componentes que la primera."
+    ],
+    "retry": "Comprueba que las tuplas tengan los mismos componentes y que sigan siendo dos objetos. El diccionario debe quedar con una sola entrada, cuyo valor sea `\"lista\"`.",
+    "success": "Las tuplas son iguales, pero son dos objetos, y queda una entrada con el valor nuevo. La comprobación mira ese estado final, no qué línea editaste."
+  },
+  {
+    "id": "igualdad-hash-componentes",
+    "title": "Una tupla que no sirve de clave",
+    "prompt": "¿Qué ocurre al usar como clave una tupla que contiene una lista?",
+    "type": "choice",
+    "options": [
+      {"id": "error", "text": "Python produce `TypeError` porque la lista no es hasheable."},
+      {"id": "clave-valida", "text": "La tupla siempre es hasheable porque es inmutable."},
+      {"id": "identidad", "text": "Solo se puede usar si la tupla es idéntica a otra clave."}
+    ],
+    "answerId": "error",
+    "hints": ["La tupla conserva una referencia a la lista, que sí puede cambiar."],
+    "retry": "La tupla puede ser inmutable y aun así contener un componente no hasheable.",
+    "explanation": "Para calcular el hash de una tupla, Python necesita que sus componentes también sean hasheables.",
+    "code": "registro = {}\nregistro[(\"aula\", [3])] = \"invalida\""
+  }
+]
