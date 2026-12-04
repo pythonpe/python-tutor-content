@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 212">
+  <title>Construir un conjunto</title>
+  <desc>Dos etiquetas distintas pueden producir el mismo elemento y el conjunto lo guarda una sola vez.</desc>
+  <g data-part="entrada">
+    <rect data-style="surface" x="15" y="6" width="330" height="50" rx="7"/>
+    <text data-style="caption" x="180" y="24" font-size="13" text-anchor="middle">Entrada</text>
+    <text data-style="label" x="180" y="44" font-size="15" text-anchor="middle">["Luna", "luna", "Sol"]</text>
+  </g>
+  <g data-part="flecha" data-hidden="true">
+    <polygon points="178,125 182,125 182,143 186,143 180,151 174,143 178,143"/>
+  </g>
+  <g data-part="actual-1" data-hidden="true">
+    <rect data-style="surface" x="15" y="72" width="330" height="50" rx="7"/>
+    <text data-style="caption" x="180" y="90" font-size="13" text-anchor="middle">Primera etiqueta</text>
+    <text data-style="label" x="180" y="110" font-size="15" text-anchor="middle">"Luna" → "luna"</text>
+  </g>
+  <g data-part="estado-1" data-hidden="true">
+    <rect data-style="surface" x="15" y="155" width="330" height="50" rx="7"/>
+    <text data-style="caption" x="180" y="173" font-size="13" text-anchor="middle">Elementos presentes</text>
+    <text data-style="label" x="180" y="193" font-size="15" text-anchor="middle">"luna"</text>
+  </g>
+  <g data-part="actual-2" data-hidden="true">
+    <rect data-style="surface" x="15" y="72" width="330" height="50" rx="7"/>
+    <text data-style="caption" x="180" y="90" font-size="13" text-anchor="middle">Valor ya presente</text>
+    <text data-style="label" x="180" y="110" font-size="15" text-anchor="middle">"luna" → "luna"</text>
+  </g>
+  <g data-part="estado-2" data-hidden="true">
+    <rect data-style="surface" x="15" y="155" width="330" height="50" rx="7"/>
+    <text data-style="caption" x="180" y="173" font-size="13" text-anchor="middle">Elementos presentes</text>
+    <text data-style="label" x="180" y="193" font-size="15" text-anchor="middle">"luna"</text>
+  </g>
+  <g data-part="actual-3" data-hidden="true">
+    <rect data-style="surface" x="15" y="72" width="330" height="50" rx="7"/>
+    <text data-style="caption" x="180" y="90" font-size="13" text-anchor="middle">Tercera etiqueta</text>
+    <text data-style="label" x="180" y="110" font-size="15" text-anchor="middle">"Sol" → "sol"</text>
+  </g>
+  <g data-part="estado-3" data-hidden="true">
+    <rect data-style="surface" x="15" y="155" width="330" height="50" rx="7"/>
+    <text data-style="caption" x="180" y="173" font-size="13" text-anchor="middle">Elementos presentes</text>
+    <text data-style="label" x="180" y="193" font-size="15" text-anchor="middle">"luna" · "sol"</text>
+  </g>
+  <g data-part="resultado" data-hidden="true">
+    <rect data-style="surface" x="15" y="155" width="330" height="50" rx="7"/>
+    <text data-style="caption" x="180" y="173" font-size="13" text-anchor="middle">Colección asignada</text>
+    <text data-style="label" x="180" y="193" font-size="15" text-anchor="middle">"luna" · "sol"</text>
+  </g>
+</svg>

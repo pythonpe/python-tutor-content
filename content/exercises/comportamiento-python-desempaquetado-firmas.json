@@ -1,0 +1,44 @@
+[
+  {
+    "id": "argumentos-desempaquetado-keywords",
+    "title": "Una llamada explícita",
+    "prompt": "¿Qué llamada acepta Python con esta firma?",
+    "code": "def configurar(*, limite):\n    return limite",
+    "type": "choice",
+    "options": [
+      {"id": "opcion-1", "text": "configurar(*[3])"},
+      {"id": "opcion-2", "text": "configurar(limite=3)"},
+      {"id": "opcion-3", "text": "configurar(3)"}
+    ],
+    "answerId": "opcion-2",
+    "hints": ["Mira si la llamada indica el nombre del parámetro o solo pasa el valor por posición."],
+    "retry": "Tanto 3 como *[3] pasan un argumento posicional. Busca la llamada que nombra limite.",
+    "explanation": "El asterisco aislado obliga a usar el nombre limite al llamar."
+  },
+  {
+    "id": "argumentos-desempaquetado-kwargs",
+    "title": "Opciones de una etiqueta",
+    "prompt": "Completa generar(opciones): pasa a etiqueta las opciones recibidas como argumentos por nombre y devuelve su resultado. El diccionario siempre trae texto y puede traer prefijo. Si falta prefijo, deja que etiqueta use su valor por defecto. Prueba a resolverlo con **opciones para no extraer cada valor por separado.",
+    "type": "code",
+    "starter": "def etiqueta(*, texto, prefijo=\"Curso\"):\n    return f\"{prefijo}: {texto}\"\n\ndef generar(opciones):\n    return \"\"",
+    "check": "generar({'texto': 'Python'}) == 'Curso: Python' and generar({'prefijo': 'Tema', 'texto': 'Bucles'}) == 'Tema: Bucles' and generar({'texto': 'Listas', 'prefijo': ''}) == ': Listas' and (lambda probar: probar({'texto': 'Tuplas'}) == {'texto': 'Tuplas'} and probar({'texto': 'Tuplas', 'prefijo': ''}) == {'texto': 'Tuplas', 'prefijo': ''})(type(generar)(generar.__code__, {**generar.__globals__, 'etiqueta': lambda **recibidos: recibidos}))",
+    "hints": ["Las claves ya coinciden con los nombres de los parámetros. No necesitas extraer sus valores uno por uno.", "Devuelve el resultado de etiqueta(**opciones)."],
+    "retry": "Devuelve lo que devuelve etiqueta. Pásale solo las opciones que llegaron: no añadas prefijo si falta ni lo cambies si es una cadena vacía.",
+    "success": "Tu función devuelve el resultado de etiqueta y le pasa las opciones sin añadir ni cambiar valores. Para practicar el desempaquetado, comprueba que usaste etiqueta(**opciones)."
+  },
+  {
+    "id": "argumentos-desempaquetado-posicional",
+    "title": "Repartir una secuencia",
+    "prompt": "Si datos = [2, 5] y f tiene dos parámetros posicionales, ¿qué llamada reparte los valores?",
+    "type": "choice",
+    "options": [
+      {"id": "opcion-1", "text": "f(*datos)"},
+      {"id": "opcion-2", "text": "f(**datos)"},
+      {"id": "opcion-3", "text": "f(datos)"}
+    ],
+    "answerId": "opcion-1",
+    "hints": ["Quieres pasar 2 y 5 como dos argumentos distintos."],
+    "retry": "Quieres pasar 2 y 5 como dos argumentos distintos.",
+    "explanation": "Un solo asterisco reparte la secuencia en argumentos posicionales."
+  }
+]

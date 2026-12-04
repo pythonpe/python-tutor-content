@@ -6,71 +6,130 @@
   },
   "scenarios": [
     {
-      "id": "ejemplo",
-      "label": "Ejemplo",
+      "id": "normal",
+      "label": "Sin error",
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 5,
-          "explanation": "Al entrar, el gestor registra que se abrió la sesión.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
+          "line": 14,
+          "explanation": "Python llama a abrir y obtiene el gestor. El flujo aún no existe: se crea cuando el gestor ejecuta el generador al entrar en el bloque.",
+          "show": ["sin-flujo", "sin-asignar", "preparacion"],
+          "highlight": ["preparacion"]
         },
         {
-          "line": 7,
-          "explanation": "El gestor se pausa para que se ejecute el cuerpo de with.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
+          "line": 6,
+          "explanation": "Al entrar en with, abrir crea un flujo de texto en memoria. Todavía no se ha leído ninguna línea.",
+          "show": ["abierto", "sin-asignar", "creacion"],
+          "highlight": ["abierto"]
         },
         {
-          "line": 13,
-          "explanation": "El cuerpo hace el trabajo para el que abrió la sesión.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
+          "line": 8,
+          "explanation": "El gestor se pausa en yield. El nombre archivo apunta al mismo flujo y comienza el bloque with.",
+          "show": ["abierto", "sin-asignar", "referencia"],
+          "highlight": ["referencia"]
         },
+        {
+          "line": 15,
+          "explanation": "readline obtiene la primera línea. Se quita su fin de línea y se guarda la cadena en primera. Hoja queda sin leer; todavía no se imprime nada.",
+          "show": ["abierto", "guardado", "lectura", "en-bloque"],
+          "highlight": ["guardado"]
+        },
+        {
+          "line": 16,
+          "explanation": "La condición da False, así que no se ejecuta raise. El bloque termina y el control vuelve al gestor.",
+          "show": ["abierto", "guardado", "fin-bloque"],
+          "highlight": ["fin-bloque"]
+        },
+        {
+          "line": 10,
+          "explanation": "finally cierra el flujo. Ya no se puede leer de él, pero primera conserva la cadena que se guardó antes del cierre.",
+          "show": ["cerrado", "guardado", "limpieza-normal"],
+          "highlight": ["cerrado", "limpieza-normal"]
+        },
+        {
+          "line": 20,
+          "explanation": "Fuera de with, archivo sigue nombrando el flujo cerrado. print muestra True al consultar archivo.closed.",
+          "show": ["cerrado", "guardado", "fuera"],
+          "highlight": ["cerrado"],
+          "output": "True"
+        },
+        {
+          "line": 21,
+          "explanation": "print muestra la cadena guardada en primera. No vuelve a leer el flujo.",
+          "show": ["cerrado", "guardado", "fuera"],
+          "highlight": ["guardado"],
+          "output": "True\nárbol"
+        }
+      ]
+    },
+    {
+      "id": "ejemplo",
+      "label": "Con error",
+      "graphic": "ejemplo",
+      "replacement": { "line": 12, "code": "provocar_error = True" },
+      "steps": [
         {
           "line": 14,
-          "explanation": "Al salir, finally registra el cierre antes del print.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
-          "output": "abrir → usar → cerrar"
+          "explanation": "Python llama a abrir y obtiene el gestor. El flujo aún no existe: se crea cuando el gestor ejecuta el generador al entrar en el bloque.",
+          "show": ["sin-flujo", "sin-asignar", "preparacion"],
+          "highlight": ["preparacion"]
+        },
+        {
+          "line": 6,
+          "explanation": "Al entrar en with, abrir crea un flujo de texto en memoria. Todavía no se ha leído ninguna línea.",
+          "show": ["abierto", "sin-asignar", "creacion"],
+          "highlight": ["abierto"]
+        },
+        {
+          "line": 8,
+          "explanation": "El gestor se pausa en yield. El nombre archivo apunta al mismo flujo y comienza el bloque with.",
+          "show": ["abierto", "sin-asignar", "referencia"],
+          "highlight": ["referencia"]
+        },
+        {
+          "line": 15,
+          "explanation": "readline obtiene la primera línea. Se quita su fin de línea y se guarda la cadena en primera. Hoja queda sin leer; todavía no se imprime nada.",
+          "show": ["abierto", "guardado", "lectura", "en-bloque"],
+          "highlight": ["guardado"]
+        },
+        {
+          "line": 16,
+          "explanation": "Esta vez la condición da True. El bloque pasa a la línea que lanza el error.",
+          "show": ["abierto", "guardado", "en-bloque"],
+          "highlight": ["en-bloque"]
+        },
+        {
+          "line": 17,
+          "explanation": "raise interrumpe el bloque con ValueError. La lectura ya ocurrió; el flujo sigue abierto justo antes de que el control vuelva al gestor.",
+          "show": ["abierto", "guardado", "fallo"],
+          "highlight": ["fallo"]
+        },
+        {
+          "line": 10,
+          "explanation": "El gestor ejecuta finally y cierra el flujo antes de que el error llegue al except externo. primera sigue guardando la cadena.",
+          "show": ["cerrado", "guardado", "limpieza-error"],
+          "highlight": ["cerrado", "limpieza-error"]
+        },
+        {
+          "line": 19,
+          "explanation": "El except externo recibe el ValueError cuando el flujo ya está cerrado. Solo ahora se imprime el aviso.",
+          "show": ["cerrado", "guardado", "captura"],
+          "highlight": ["captura"],
+          "output": "Error recibido"
+        },
+        {
+          "line": 20,
+          "explanation": "Fuera de with, archivo sigue nombrando el flujo cerrado. print muestra True al consultar archivo.closed.",
+          "show": ["cerrado", "guardado", "fuera"],
+          "highlight": ["cerrado"],
+          "output": "Error recibido\nTrue"
+        },
+        {
+          "line": 21,
+          "explanation": "print muestra la cadena guardada en primera. No vuelve a leer el flujo.",
+          "show": ["cerrado", "guardado", "fuera"],
+          "highlight": ["guardado"],
+          "output": "Error recibido\nTrue\nárbol"
         }
       ]
     }

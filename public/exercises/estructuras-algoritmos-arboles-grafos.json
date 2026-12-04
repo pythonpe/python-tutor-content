@@ -2,81 +2,85 @@
   {
     "id": "arboles-grafos-distancia",
     "title": "Distancia en un mapa",
-    "prompt": "Implementa distancia(grafo, inicio, fin) con BFS. grafo asocia cada nodo con su lista de vecinos. Devuelve la menor cantidad de conexiones, o None si no hay camino.",
+    "prompt": "Adapta el ejemplo de BFS para implementar distancia(grafo, inicio, fin) con una cola. El diccionario contiene el inicio y cada nodo que aparece como vecino; fin puede no figurar. Devuelve el menor número de saltos como entero, 0 si inicio y fin son el mismo nodo, o None si no hay camino.",
     "type": "code",
     "starter": "from collections import deque\n\ndef distancia(grafo, inicio, fin):\n    return None",
-    "check": "distancia({'A':['B','C'],'B':['E'],'E':['D'],'C':['A','D'],'D':[]}, 'A', 'D') == 2 and distancia({'A':['B'],'B':['A']}, 'A', 'Z') is None and distancia({'A':[]}, 'A', 'A') == 0",
+    "check": "all(type(actual) is type(esperado) and actual == esperado for actual, esperado in ((distancia({'A':['B','C'],'B':['E'],'E':['D'],'C':['A','D'],'D':[]}, 'A', 'D'), 2), (distancia({'A':['C','B'],'B':['E'],'E':['D'],'C':['A','D'],'D':[]}, 'A', 'D'), 2), (distancia({'M':['N'],'N':['P'],'P':['Q'],'Q':[]}, 'M', 'Q'), 3), (distancia({'A':['B'],'B':['A']}, 'A', 'B'), 1), (distancia({'A':['B'],'B':['A']}, 'A', 'Z'), None), (distancia({'A':[],'Z':['A']}, 'A', 'Z'), None), (distancia({'A':[]}, 'A', 'A'), 0)))",
     "hints": [
-      "Guarda cada nodo junto con su distancia en la cola.",
-      "Marca los vecinos al agregarlos. El primer encuentro con el destino da la menor distancia."
+      "Empieza con el par (inicio, 0) en la cola y con inicio en el conjunto vistos.",
+      "Al extraer un par, compara el nodo con fin antes de mirar sus vecinos. Marca cada vecino nuevo al encolarlo con un salto adicional. Si la cola se agota, devuelve None."
     ],
-    "retry": "Guarda cada nodo junto con su distancia en la cola.",
-    "success": "Encontraste la distancia más corta y evitaste ciclos."
+    "retry": "Con popleft() extraes primero el par más antiguo. Devuelve los saltos de ese par solo si su nodo es fin, incluso si son 0. Devuelve None si se agota la cola.",
+    "success": "Las distancias y los casos sin camino son correctos. La comprobación evalúa lo que devuelve la función; revisa que tu recorrido use la cola de BFS."
   },
   {
     "id": "arboles-grafos-ciclo",
     "title": "Una conexión que vuelve",
-    "prompt": "En un grafo con A → B y B → A, ¿qué evita seguir esas conexiones para siempre?",
+    "prompt": "En BFS sobre A → B y B → A, empiezas en A. Extraes A y encolas B. Cuando sacas B y examinas la flecha B → A, ¿qué pasa con A?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "Usar una pila sin guardar nodos visitados."
+        "text": "Vuelve a entrar en la cola porque ya salió de ella.",
+        "retry": "Salir de la cola no borra el nodo del conjunto vistos."
       },
       {
         "id": "opcion-2",
-        "text": "Un conjunto de nodos descubiertos."
+        "text": "No vuelve a la cola porque A ya está en el conjunto vistos."
       },
       {
         "id": "opcion-3",
-        "text": "Ordenar siempre los vecinos antes de recorrerlos."
+        "text": "No vuelve a la cola porque B ya está en el conjunto vistos.",
+        "retry": "El nodo que estás examinando como vecino es A, no B."
       }
     ],
     "answerId": "opcion-2",
     "hints": [
-      "Recuerda qué información debe persistir entre vueltas."
+      "Distingue lo que queda en la cola de lo que ya está marcado en vistos."
     ],
-    "retry": "Recuerda qué información debe persistir entre vueltas.",
-    "explanation": "Tras descubrir A y B, el conjunto permite saltar las dos visitas repetidas."
+    "retry": "Al evaluar B → A, mira si el destino de esa flecha está en vistos.",
+    "explanation": "A se marca al entrar en la cola al inicio. La marca sigue ahí cuando sale A. Al explorar B, A ya está en vistos y no se encola otra vez."
   },
   {
     "id": "arboles-grafos-elegir",
     "title": "El menor número de saltos",
-    "prompt": "Todas las conexiones cuestan lo mismo. ¿Qué recorrido busca por cantidad creciente de saltos?",
+    "prompt": "En el mapa de la lección, puedes ir de A a D por A → B → E → D o por A → C → D. Si cada flecha cuenta como un salto, ¿qué estrategia y resultado dan la distancia mínima?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "Orden alfabético de los nodos."
+        "text": "BFS con cola: 4 saltos, porque se extraen cuatro nodos antes de llegar a D.",
+        "retry": "Los nodos extraídos no forman necesariamente un camino. Cuenta las flechas del camino hasta D."
       },
       {
         "id": "opcion-2",
-        "text": "BFS con una cola."
+        "text": "BFS con cola: 2 saltos, por A → C → D."
       },
       {
         "id": "opcion-3",
-        "text": "DFS con una pila."
+        "text": "DFS con pila: 3 saltos, por A → B → E → D, el primer camino que encuentra.",
+        "retry": "El primer camino que encuentra DFS no tiene por qué ser el más corto."
       }
     ],
     "answerId": "opcion-2",
     "hints": [
       "Busca la estrategia que termina un nivel antes de empezar el siguiente."
     ],
-    "retry": "Busca la estrategia que termina un nivel antes de empezar el siguiente.",
-    "explanation": "BFS visita primero los vecinos cercanos y luego los niveles sucesivos."
+    "retry": "Elige el recorrido que explora por distancia creciente y cuenta solo las flechas del camino.",
+    "explanation": "BFS explora por distancia creciente. A → C → D tiene dos flechas. El otro camino y la cantidad de nodos extraídos no dan la distancia mínima."
   },
   {
     "id": "arboles-grafos-profundidad",
     "title": "Contar nodos alcanzables",
-    "prompt": "Implementa alcanzables(grafo, inicio) para contar cuántos nodos distintos puedes visitar desde inicio, incluido inicio. Usa DFS con una pila y evita los ciclos.",
+    "prompt": "Adapta el recorrido DFS con pila para implementar alcanzables(grafo, inicio). Devuelve cuántos nodos distintos puedes visitar desde inicio, incluido inicio. El diccionario contiene el nodo inicial y todos los vecinos. No cuentes los nodos a los que no hayas llegado ni cuentes dos veces un nodo por volver a encontrarlo.",
     "type": "code",
     "starter": "def alcanzables(grafo, inicio):\n    return len(grafo)",
-    "check": "alcanzables({'A':['B','C'],'B':['A'],'C':[],'Z':[]}, 'A') == 3 and alcanzables({'A':[],'Z':['A']}, 'A') == 1 and alcanzables({'A':['B'],'B':['C'],'C':['A']}, 'B') == 3",
+    "check": "all(type(actual) is int and actual == esperado for actual, esperado in ((alcanzables({'A':['B','C'],'B':['A'],'C':[],'Z':[]}, 'A'), 3), (alcanzables({'A':[],'Z':['A']}, 'A'), 1), (alcanzables({'A':['B'],'B':['C'],'C':['A']}, 'B'), 3), (alcanzables({'A':['A']}, 'A'), 1), (alcanzables({'A':['B','C'],'B':['C'],'C':['D'],'D':[],'Z':[]}, 'A'), 4), (alcanzables({'A':['B'],'B':['C'],'C':['D'],'D':[]}, 'A'), 4)))",
     "hints": [
-      "Usa pop() para visitar el último nodo pendiente.",
-      "Agrega cada vecino nuevo a vistos antes de apilarlo."
+      "Empieza con inicio en la pila y usa pop() para extraer el último nodo pendiente.",
+      "Si el nodo extraído ya está en vistos, sáltalo. Si no, márcalo y apila sus vecinos aún no vistos. Al final devuelve el tamaño de vistos."
     ],
-    "retry": "Usa pop() para visitar el último nodo pendiente.",
-    "success": "El conteo incluye solo nodos conectados desde el inicio."
+    "retry": "El tamaño del diccionario cuenta todo el mapa. Devuelve el tamaño de vistos al terminar el recorrido desde inicio.",
+    "success": "El conteo incluye solo nodos alcanzables desde el inicio. La comprobación valida el total, no si usaste una pila."
   }
 ]

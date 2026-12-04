@@ -7,12 +7,12 @@
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
+      "label": "Reserva contigua y rechazo",
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 4,
-          "explanation": "La reserva ocupa la sala desde las 9 hasta justo antes de las 11.",
+          "line": 13,
+          "explanation": "La agenda empieza con un bloque, desde las 9 hasta antes de las 11.",
           "show": [
             "paso-1"
           ],
@@ -21,8 +21,8 @@
           ]
         },
         {
-          "line": 5,
-          "explanation": "El segundo bloque arranca antes de que termine el primero. Se cruzan.",
+          "line": 8,
+          "explanation": "El bloque nuevo empieza donde termina el anterior. No hay conflicto y la agenda aún no cambia.",
           "show": [
             "paso-1",
             "paso-2",
@@ -33,12 +33,11 @@
           ],
           "animate": [
             "enlace-2"
-          ],
-          "output": "True"
+          ]
         },
         {
-          "line": 6,
-          "explanation": "A las 11 termina el primero y empieza el otro. Se pueden usar ambos.",
+          "line": 10,
+          "explanation": "Guardar añade el bloque contiguo a la misma agenda. En este paso se observa la escritura, no la salida.",
           "show": [
             "paso-1",
             "paso-2",
@@ -51,8 +50,48 @@
           ],
           "animate": [
             "enlace-3"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "La segunda petición se solapa. El motor devuelve False sin llegar a guardar; la agenda queda igual.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4"
           ],
-          "output": "True\nFalse"
+          "highlight": [
+            "paso-4"
+          ],
+          "animate": [
+            "enlace-4"
+          ]
+        },
+        {
+          "line": 16,
+          "explanation": "Solo ahora print() muestra los resultados de las dos llamadas y la agenda final.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "paso-5",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4",
+            "enlace-5"
+          ],
+          "highlight": [
+            "paso-5"
+          ],
+          "animate": [
+            "enlace-5"
+          ],
+          "output": "True False [(9, 11), (11, 12)]"
         }
       ]
     }

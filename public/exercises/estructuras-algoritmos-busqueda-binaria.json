@@ -1,0 +1,48 @@
+[
+  {
+    "id": "busqueda-recursion-binaria",
+    "type": "code",
+    "title": "Encontrar un número en una lista ordenada",
+    "prompt": "Completa buscar(numeros, objetivo) con búsqueda binaria. La lista está ordenada de menor a mayor y sus valores son únicos. Sigue el ejemplo con dos límites incluidos: consulta el valor del índice medio en cada vuelta y devuelve ese índice en cuanto el valor coincida con el objetivo. Si se agota el intervalo, devuelve -1.",
+    "starter": "def buscar(numeros, objetivo):\n    return -1",
+    "check": "callable(buscar) and all(type(r) is int and r == esperado for datos, objetivo, esperado in [([1, 4, 9, 16], 9, 2), ([1, 4, 9, 16], 1, 0), ([1, 4, 9, 16], 16, 3), ([1, 4], 3, -1), ([], 2, -1), ([7], 7, 0), ([7], 6, -1), ([7], 8, -1)] for r in [buscar(datos, objetivo)]) and all((lambda lecturas: buscar(type('ListaObservada', (list,), {'__getitem__': lambda self, indice: (lecturas.append(indice), list.__getitem__(self, indice))[1]})(range(0, 254, 2)), objetivo) == esperado and 1 <= len(lecturas) <= maximo and lecturas[0] == 63)([]) for objetivo, esperado, maximo in [(126, 63, 2), (0, 0, 14), (252, 126, 14), (101, -1, 14)])",
+    "hints": [
+      "Empieza con izquierda en 0 y derecha en len(numeros) - 1. Si ambos índices son iguales, aún queda un candidato.",
+      "Si el medio no coincide, exclúyelo con medio + 1 o medio - 1. Devuelve -1 solo si el intervalo queda vacío."
+    ],
+    "retry": "Prueba ambos extremos, una lista de un elemento y la lista vacía. Si los índices son correctos, comprueba que lees el medio del intervalo en vez de recorrer toda la lista.",
+    "success": "Tu función devolvió los índices esperados, incluido 0, y devolvió -1 cuando faltaba el objetivo. En las pruebas con una lista larga empezó en el medio y resolvió cada caso con pocas lecturas."
+  },
+  {
+    "id": "busqueda-recursion-requisito",
+    "type": "choice",
+    "title": "Una condición para descartar mitades",
+    "prompt": "¿Qué condición de la lista permite descartar un lado después de comparar el valor del medio con el objetivo?",
+    "options": [
+      { "id": "opcion-1", "text": "Que la lista esté ordenada según el mismo criterio que se usa al comparar." },
+      { "id": "opcion-2", "text": "Que el objetivo quede entre el primer y el último valor, aunque el resto esté desordenado.", "retry": "Prueba con [4, 15, 12, 16] y busca 12. Si el medio vale 15, ¿sería seguro descartar lo que queda a la derecha?" },
+      { "id": "opcion-3", "text": "Que no haya valores repetidos, aunque la lista esté desordenada.", "retry": "Que los valores sean distintos no dice en qué lado del medio están los más pequeños." }
+    ],
+    "answerId": "opcion-1",
+    "hints": ["Si el valor del medio es menor que el objetivo, ¿qué sabes de los valores que están a su izquierda?"],
+    "retry": "Piensa qué permite afirmar la comparación sobre todos los valores de un lado.",
+    "explanation": "En orden ascendente, si el valor del medio es menor que el objetivo, todos los valores a su izquierda también son menores. Puedes descartarlos junto con el medio."
+  },
+  {
+    "id": "busqueda-binaria-siguiente-intervalo",
+    "type": "choice",
+    "title": "Elegir el siguiente intervalo",
+    "prompt": "Buscas 6. El intervalo actual va del índice 0 al 4, ambos incluidos. El índice medio es 2 y su valor es 10. ¿Qué índices quedan por revisar tras esta comparación?",
+    "code": "numeros = [3, 6, 10, 14, 18]",
+    "options": [
+      { "id": "derecha", "text": "Del 3 al 4.", "retry": "El 6 es menor que el 10. En una lista ascendente, a la derecha del 10 no encontrarás un valor menor." },
+      { "id": "incluye-medio", "text": "Del 0 al 2.", "retry": "El valor del índice 2 ya se comparó y no coincide. No hace falta volver a visitarlo." },
+      { "id": "izquierda", "text": "Del 0 al 1." },
+      { "id": "indices-cruzados", "text": "Ninguno: 6 no coincide con 10.", "retry": "Una comparación sin coincidencia solo descarta parte del intervalo. Mira qué lado aún puede contener el 6." }
+    ],
+    "answerId": "izquierda",
+    "hints": ["El objetivo es menor que el valor del medio. Conserva el lado de los valores menores y excluye el medio."],
+    "retry": "Distingue el índice del medio del valor que se leyó en ese índice.",
+    "explanation": "El objetivo es menor que 10, así que descartas el índice 2 y los de su derecha. El nuevo límite derecho es medio - 1, es decir, 1."
+  }
+]

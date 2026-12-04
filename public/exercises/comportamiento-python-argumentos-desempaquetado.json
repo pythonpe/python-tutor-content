@@ -1,82 +1,28 @@
 [
   {
-    "id": "argumentos-desempaquetado-keywords",
-    "title": "Una llamada explícita",
-    "prompt": "Con def configurar(*, limite):, ¿qué llamada acepta Python?",
-    "type": "choice",
-    "options": [
-      {
-        "id": "opcion-1",
-        "text": "configurar(*[3])"
-      },
-      {
-        "id": "opcion-2",
-        "text": "configurar(limite=3)"
-      },
-      {
-        "id": "opcion-3",
-        "text": "configurar(3)"
-      }
-    ],
-    "answerId": "opcion-2",
-    "hints": [
-      "Fíjate en qué argumentos aparecen después de *."
-    ],
-    "retry": "Fíjate en qué argumentos aparecen después de *.",
-    "explanation": "El asterisco aislado obliga a usar el nombre limite al llamar."
-  },
-  {
-    "id": "argumentos-desempaquetado-kwargs",
-    "title": "Opciones de una etiqueta",
-    "prompt": "Completa generar(opciones). Llama a etiqueta pasando las claves del diccionario como argumentos por nombre. Opciones puede traer texto y opcionalmente prefijo.",
-    "type": "code",
-    "starter": "def etiqueta(*, texto, prefijo=\"Curso\"):\n    return f\"{prefijo}: {texto}\"\n\ndef generar(opciones):\n    return \"\"",
-    "check": "generar({'texto': 'Python'}) == 'Curso: Python' and generar({'prefijo': 'Tema', 'texto': 'Bucles'}) == 'Tema: Bucles'",
-    "hints": [
-      "Las claves ya coinciden con los nombres de los parámetros.",
-      "Usa etiqueta(**opciones) para pasarlas."
-    ],
-    "retry": "Las claves ya coinciden con los nombres de los parámetros.",
-    "success": "La llamada admite el prefijo por defecto y uno personalizado."
-  },
-  {
     "id": "argumentos-desempaquetado-default",
     "title": "Anotaciones independientes",
-    "prompt": "Implementa anotar(texto, notas=None). Si se omite notas, devuelve una lista nueva con texto. Si se proporciona una lista, agrega texto a esa misma lista y devuélvela.",
+    "prompt": "Implementa anotar(texto, notas=None). Si se omite notas o se pasa None, devuelve una lista nueva que solo contenga texto. Si se pasa una lista, incluso vacía, agrega texto al final de esa misma lista y devuélvela sin borrar lo que ya contenía.",
     "type": "code",
     "starter": "def anotar(texto, notas=[]):\n    notas.append(texto)\n    return notas",
-    "check": "anotar('uno') == ['uno'] and anotar('dos') == ['dos'] and (lambda n: anotar('tres', n) is n and n == ['tres'])([])",
-    "hints": [
-      "La lista por defecto se evalúa antes de la primera llamada.",
-      "Distingue la lista omitida con notas is None."
-    ],
-    "retry": "La lista por defecto se evalúa antes de la primera llamada.",
-    "success": "Las llamadas independientes ya no comparten anotaciones."
+    "check": "(lambda a, b: a == ['uno'] and b == ['dos'] and a is not b and (lambda c, d: c == ['tres'] and d == ['cuatro'] and len({id(a), id(b), id(c), id(d)}) == 4 and a == ['uno'] and b == ['dos'])(anotar('tres', None), anotar('cuatro', None)))(anotar('uno'), anotar('dos')) and (lambda n: anotar('cinco', n) is n and n == ['previa', 'cinco'])(['previa']) and (lambda n: anotar('seis', n) is n and n == ['seis'])([])",
+    "hints": ["Usa None como valor por defecto en la firma y comprueba notas is None dentro de la función.", "Crea la lista dentro de ese if. Deja append y return fuera del if para que se ejecuten también cuando recibes una lista."],
+    "retry": "Comprueba que cada llamada sin lista cree una distinta y que, si recibes una lista, agregues el texto sin reemplazarla ni borrar sus elementos.",
+    "success": "Los casos comprobados devuelven listas independientes sin lista explícita y conservan la identidad y el contenido previo de las listas entregadas. La comprobación observa ese comportamiento, no cómo está escrita la firma."
   },
   {
-    "id": "argumentos-desempaquetado-posicional",
-    "title": "Repartir una secuencia",
-    "prompt": "Si datos = [2, 5] y f tiene dos parámetros posicionales, ¿qué llamada reparte los valores?",
+    "id": "argumentos-desempaquetado-momento-default",
+    "title": "Cuándo se crea el valor por defecto",
+    "prompt": "¿Cuándo se crea la lista usada como valor por defecto de una función?",
     "type": "choice",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "f(*datos)"
-      },
-      {
-        "id": "opcion-2",
-        "text": "f(**datos)"
-      },
-      {
-        "id": "opcion-3",
-        "text": "f(datos)"
-      }
+      {"id": "definicion", "text": "Una vez, cuando Python ejecuta la definición de la función."},
+      {"id": "cada-llamada", "text": "Cada vez que se llama a la función."},
+      {"id": "primer-uso", "text": "Solo cuando la función modifica por primera vez la lista."}
     ],
-    "answerId": "opcion-1",
-    "hints": [
-      "Quieres pasar 2 y 5 como dos argumentos distintos."
-    ],
-    "retry": "Quieres pasar 2 y 5 como dos argumentos distintos.",
-    "explanation": "Un solo asterisco reparte la secuencia en argumentos posicionales."
+    "answerId": "definicion",
+    "hints": ["Compara dos llamadas que omiten el mismo parámetro."],
+    "retry": "Un objeto mutable usado como valor por defecto queda compartido entre las llamadas que lo omiten.",
+    "explanation": "Python evalúa los valores por defecto cuando ejecuta `def`; por eso una lista predeterminada se comparte entre llamadas."
   }
 ]

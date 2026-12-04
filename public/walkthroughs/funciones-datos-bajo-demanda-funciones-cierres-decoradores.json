@@ -11,66 +11,247 @@
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 6,
-          "explanation": "La llamada exterior recibe qué prefijo debe recordar.",
+          "line": 12,
+          "explanation": "La primera llamada a con_prefijo() recibe \"Clase\". La asignación a clase espera el valor devuelto.",
           "show": [
-            "paso-1"
+            "entra-clase"
           ],
           "highlight": [
-            "paso-1"
+            "entra-clase"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "def etiquetar(texto) crea la función interna con acceso a prefijo. Todavía no recibe texto ni ejecuta su cuerpo.",
+          "show": [
+            "crea-clase"
+          ],
+          "highlight": [
+            "crea-clase"
           ]
         },
         {
           "line": 4,
-          "explanation": "Se devuelve la función para usarla después. Recuerda el prefijo.",
+          "explanation": "return etiquetar devuelve la función interna sin ejecutar su cuerpo. Todavía no se ha asignado a clase.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
+            "retorna-clase"
           ],
           "highlight": [
-            "paso-2"
+            "retorna-clase"
+          ]
+        },
+        {
+          "line": 12,
+          "explanation": "La llamada a con_prefijo() termina. clase recibe la función, que aún tiene acceso a su prefijo \"Clase\".",
+          "show": [
+            "asigna-clase",
+            "clase"
           ],
-          "animate": [
-            "enlace-2"
+          "highlight": [
+            "asigna-clase",
+            "clase"
+          ],
+          "hide": [
+            "clase-pendiente"
+          ]
+        },
+        {
+          "line": 13,
+          "explanation": "La segunda llamada recibe \"Taller\" en su propio prefijo. La función guardada en clase no cambia.",
+          "show": [
+            "entra-taller",
+            "clase"
+          ],
+          "highlight": [
+            "entra-taller"
+          ],
+          "hide": [
+            "clase-pendiente"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "El mismo def crea otra función, esta vez con acceso al prefijo de la segunda llamada. No reemplaza la función guardada en clase.",
+          "show": [
+            "crea-taller",
+            "clase"
+          ],
+          "highlight": [
+            "crea-taller"
+          ],
+          "hide": [
+            "clase-pendiente"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "El mismo return etiquetar devuelve una función nueva. Su cuerpo aún no se ejecuta.",
+          "show": [
+            "retorna-taller",
+            "clase"
+          ],
+          "highlight": [
+            "retorna-taller"
+          ],
+          "hide": [
+            "clase-pendiente"
+          ]
+        },
+        {
+          "line": 13,
+          "explanation": "Se completa la asignación a taller. Las dos llamadas a con_prefijo() ya terminaron; cada cierre conserva su propio prefijo.",
+          "show": [
+            "asigna-taller",
+            "clase",
+            "taller"
+          ],
+          "highlight": [
+            "asigna-taller",
+            "taller"
+          ],
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "Python pasa la función clase y el texto \"Hoy\" a mostrar(). Pasar la función como argumento no la llama.",
+          "show": [
+            "pasa-clase",
+            "clase",
+            "taller"
+          ],
+          "highlight": [
+            "pasa-clase",
+            "clase"
+          ],
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
           ]
         },
         {
           "line": 3,
-          "explanation": "La función interna combina el argumento nuevo con el prefijo guardado.",
+          "explanation": "formatear(texto) entra al primer cierre. En su return, Python lee el prefijo \"Clase\" y lo combina con el argumento \"Hoy\". Devuelve el texto; aún no se imprime.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
+            "llama-clase",
+            "clase",
+            "taller"
           ],
           "highlight": [
-            "paso-3"
+            "llama-clase",
+            "clase"
           ],
-          "animate": [
-            "enlace-3"
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
           ]
         },
         {
-          "line": 7,
-          "explanation": "aviso usa el prefijo aunque la llamada exterior haya terminado.",
+          "line": 8,
+          "explanation": "Al volver del primer cierre, se completa la asignación a aviso. La salida aún está vacía.",
           "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
+            "recibe-clase",
+            "clase",
+            "taller"
           ],
           "highlight": [
-            "paso-4"
+            "recibe-clase",
+            "clase"
           ],
-          "animate": [
-            "enlace-4"
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "print(aviso) muestra Clase: Hoy. La salida aparece ahora, no al devolver la función ni al devolver el texto.",
+          "show": [
+            "imprime-clase",
+            "clase",
+            "taller"
+          ],
+          "highlight": [
+            "imprime-clase"
+          ],
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
           ],
           "output": "Clase: Hoy"
+        },
+        {
+          "line": 15,
+          "explanation": "Python pasa taller y el mismo texto \"Hoy\". Ahora formatear se refiere al segundo cierre.",
+          "show": [
+            "pasa-taller",
+            "clase",
+            "taller"
+          ],
+          "highlight": [
+            "pasa-taller",
+            "taller"
+          ],
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
+          ],
+          "output": "Clase: Hoy"
+        },
+        {
+          "line": 3,
+          "explanation": "formatear(texto) entra al segundo cierre. Su return lee el prefijo \"Taller\" y devuelve el nuevo texto. En pantalla sigue solo el primer aviso.",
+          "show": [
+            "llama-taller",
+            "clase",
+            "taller"
+          ],
+          "highlight": [
+            "llama-taller",
+            "taller"
+          ],
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
+          ],
+          "output": "Clase: Hoy"
+        },
+        {
+          "line": 8,
+          "explanation": "La segunda llamada a mostrar() asigna el texto devuelto a su aviso. La salida no cambia todavía.",
+          "show": [
+            "recibe-taller",
+            "clase",
+            "taller"
+          ],
+          "highlight": [
+            "recibe-taller",
+            "taller"
+          ],
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
+          ],
+          "output": "Clase: Hoy"
+        },
+        {
+          "line": 9,
+          "explanation": "print(aviso) añade Taller: Hoy. Ambas funciones usaron su propio prefijo con el mismo texto.",
+          "show": [
+            "imprime-taller",
+            "clase",
+            "taller"
+          ],
+          "highlight": [
+            "imprime-taller"
+          ],
+          "hide": [
+            "clase-pendiente",
+            "taller-pendiente"
+          ],
+          "output": "Clase: Hoy\nTaller: Hoy"
         }
       ]
     }

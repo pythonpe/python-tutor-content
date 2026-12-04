@@ -1,0 +1,86 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/comportamiento-python-comprensiones-orden-diccionarios.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Construir un diccionario",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Se asignan los tres pares a pares. Todavía no se construye el diccionario.",
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Se incorpora la clave \"Ana\" con el valor 2.",
+          "show": [
+            "actual-1",
+            "estado-1",
+            "flecha"
+          ],
+          "highlight": [
+            "estado-1"
+          ],
+          "animate": [
+            "flecha"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Se incorpora \"Luz\" con su valor 1 sin cambiar \"Ana\".",
+          "show": [
+            "actual-2",
+            "estado-2",
+            "flecha"
+          ],
+          "highlight": [
+            "estado-2"
+          ],
+          "animate": [
+            "flecha"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "\"Ana\" ya existe. El valor 3 reemplaza a 2; no aparece una segunda clave \"Ana\".",
+          "show": [
+            "actual-3",
+            "estado-3",
+            "flecha"
+          ],
+          "highlight": [
+            "estado-3"
+          ],
+          "animate": [
+            "flecha"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "La comprensión termina y se asigna el diccionario a puntos_por_nombre.",
+          "show": [
+            "resultado"
+          ],
+          "highlight": [
+            "resultado"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "print() muestra el diccionario resultante.",
+          "show": [
+            "resultado"
+          ],
+          "output": "{'Ana': 3, 'Luz': 1}"
+        }
+      ]
+    }
+  ]
+}

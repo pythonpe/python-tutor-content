@@ -1,77 +1,31 @@
 {
   "type": "svg",
-  "code": true,
-  "graphics": {
-    "ejemplo": "walkthroughs/graphics/estructuras-algoritmos-arboles-grafos.svg"
-  },
+  "graphics": {"mapa": "walkthroughs/graphics/estructuras-algoritmos-arboles-grafos.svg"},
   "scenarios": [
     {
-      "id": "ejemplo",
-      "label": "Ejemplo",
-      "graphic": "ejemplo",
+      "id": "anchura",
+      "label": "BFS · cola",
+      "graphic": "mapa",
       "steps": [
-        {
-          "line": 4,
-          "explanation": "Se marca A como descubierto antes de empezar.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
-        },
-        {
-          "line": 13,
-          "explanation": "Los vecinos más cercanos quedan al inicio de la cola.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
-        },
-        {
-          "line": 8,
-          "explanation": "Al procesar B se agrega D detrás de C, que ya esperaba.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
-        },
-        {
-          "line": 14,
-          "explanation": "BFS visita los vecinos directos de A antes de su nieto D.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
-          "output": "A B C D"
-        }
+        {"explanation": "A entra en la cola y se marca como descubierto. Aún no se ha explorado ninguna sala.", "show": ["cola", "inicio"], "highlight": ["a"]},
+        {"explanation": "Sale A. Entran B y C en ese orden; el próximo en salir es B, a la izquierda.", "show": ["cola", "bfs-a"], "highlight": ["a"]},
+        {"explanation": "Sale B y E entra por la derecha. C lleva más tiempo esperando y sale antes que E.", "show": ["cola", "bfs-b"], "highlight": ["b"]},
+        {"explanation": "Sale C. El ciclo no vuelve a encolar A, que ya está marcado. D entra detrás de E.", "show": ["cola", "bfs-c"], "highlight": ["c"], "animate": ["ca"]},
+        {"explanation": "Sale E. D ya está en la cola gracias a C; no se agrega otra vez.", "show": ["cola", "bfs-e"], "highlight": ["e"], "animate": ["ed"]},
+        {"explanation": "Sale D, sin vecinos. La cola queda vacía; el orden fue A, B, C, E, D.", "show": ["cola", "bfs-d"], "highlight": ["d"]}
+      ]
+    },
+    {
+      "id": "profundidad",
+      "label": "DFS · pila",
+      "graphic": "mapa",
+      "steps": [
+        {"explanation": "A entra en la pila, todavía sin marcar: en DFS marcamos los nodos al extraerlos por primera vez.", "show": ["pila", "inicio"], "highlight": ["a"]},
+        {"explanation": "Sale A y lo marcamos. Apilamos C y después B para que B quede arriba, a la derecha.", "show": ["pila", "dfs-a"], "highlight": ["a"]},
+        {"explanation": "Sale B y E queda encima de C. Esta vez sale E primero: el último en entrar sale antes.", "show": ["pila", "dfs-b"], "highlight": ["b"]},
+        {"explanation": "Sale E y apilamos D. C sigue esperando mientras avanzamos por la rama de B.", "show": ["pila", "dfs-e"], "highlight": ["e"]},
+        {"explanation": "Sale D, que no tiene vecinos. Solo queda C pendiente.", "show": ["pila", "dfs-d"], "highlight": ["d"]},
+        {"explanation": "Sale C. Sus destinos, A y D, ya estaban marcados. La pila queda vacía; el orden fue A, B, E, D, C.", "show": ["pila", "dfs-c"], "highlight": ["c"], "animate": ["ca", "cd"]}
       ]
     }
   ]

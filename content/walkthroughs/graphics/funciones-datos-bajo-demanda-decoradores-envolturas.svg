@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 294">
+  <title>Del decorador a la llamada de saludar</title>
+  <rect data-style="surface" x="8" y="9" width="304" height="68" rx="7"/>
+  <text data-style="caption" x="21" y="26">Código exterior</text>
+  <g data-hidden="true" data-part="exterior-definir">
+    <text data-style="label" x="21" y="48">Definición de saludar</text>
+    <text data-style="label" x="21" y="67">Nombre aún sin asignar</text>
+  </g>
+  <g data-hidden="true" data-part="exterior-decorar">
+    <text data-style="label" x="21" y="48">@enmarcar aplica el decorador</text>
+    <text data-style="label" x="21" y="67">Nombre aún sin asignar</text>
+  </g>
+  <g data-hidden="true" data-part="exterior-ligar">
+    <text data-style="label" x="21" y="48">saludar → envoltura</text>
+    <text data-style="label" x="21" y="67">Aún no hay llamada</text>
+  </g>
+  <g data-hidden="true" data-part="exterior-llamada">
+    <text data-style="label" x="21" y="48">saludar → envoltura</text>
+    <text data-style="label" x="21" y="67">frase: pendiente</text>
+  </g>
+  <g data-hidden="true" data-part="exterior-frase">
+    <text data-style="label" x="21" y="48">saludar → envoltura</text>
+    <text data-style="label" x="21" y="67">frase = "&lt;Buenas, Ana&gt;"</text>
+  </g>
+  <rect data-style="surface" x="8" y="113" width="304" height="68" rx="7"/>
+  <text data-style="caption" x="21" y="130">Envoltura</text>
+  <g data-hidden="true" data-part="envoltura-sin-envoltura">
+    <text data-style="label" x="21" y="152">Aún no creada</text>
+  </g>
+  <g data-hidden="true" data-part="envoltura-preparar">
+    <text data-style="label" x="21" y="152">enmarcar la prepara</text>
+    <text data-style="label" x="21" y="171">Su cuerpo no se ejecuta</text>
+  </g>
+  <g data-hidden="true" data-part="envoltura-devuelve">
+    <text data-style="label" x="21" y="152">enmarcar devuelve esta función</text>
+  </g>
+  <g data-hidden="true" data-part="envoltura-preparada">
+    <text data-style="label" x="21" y="152">Lista para recibir la llamada</text>
+  </g>
+  <g data-hidden="true" data-part="envoltura-recoge">
+    <text data-style="label" x="21" y="152">args = ("Ana",)</text>
+    <text data-style="label" x="21" y="171">kwargs = {"saludo": "Buenas"}</text>
+  </g>
+  <g data-hidden="true" data-part="envoltura-texto">
+    <text data-style="label" x="21" y="152">texto = "Buenas, Ana"</text>
+  </g>
+  <g data-hidden="true" data-part="envoltura-marco">
+    <text data-style="label" x="21" y="152">Devuelve "&lt;Buenas, Ana&gt;"</text>
+  </g>
+  <g data-hidden="true" data-part="envoltura-terminada">
+    <text data-style="label" x="21" y="152">La llamada terminó</text>
+  </g>
+  <g data-hidden="true" data-part="envoltura-metadato">
+    <text data-style="label" x="21" y="152">__name__ = "saludar"</text>
+  </g>
+  <rect data-style="surface" x="8" y="217" width="304" height="68" rx="7"/>
+  <text data-style="caption" x="21" y="234">Función original</text>
+  <g data-hidden="true" data-part="original-creada">
+    <text data-style="label" x="21" y="256">Acaba de crearse</text>
+    <text data-style="label" x="21" y="275">Su cuerpo no se ejecuta</text>
+  </g>
+  <g data-hidden="true" data-part="original-guardada">
+    <text data-style="label" x="21" y="256">Se accede a ella con funcion</text>
+    <text data-style="label" x="21" y="275">Su cuerpo no se está ejecutando</text>
+  </g>
+  <g data-hidden="true" data-part="original-recibe">
+    <text data-style="label" x="21" y="256">nombre = "Ana"</text>
+    <text data-style="label" x="21" y="275">saludo = "Buenas"</text>
+  </g>
+  <g data-hidden="true" data-part="original-saludo">
+    <text data-style="label" x="21" y="256">Devolvió "Buenas, Ana"</text>
+  </g>
+  <g data-hidden="true" data-part="flecha-entrega">
+    <path d="M308 236 H316 V49 H307" data-style="connector"/>
+    <polygon points="307,45 300,49 307,53" data-style="arrowhead"/>
+    <text data-style="caption" x="21" y="100">original → enmarcar</text>
+  </g>
+  <g data-hidden="true" data-part="flecha-liga">
+    <line x1="283" y1="109" x2="283" y2="85" data-style="connector"/>
+    <polygon points="278,85 288,85 283,80" data-style="arrowhead"/>
+    <text data-style="caption" x="21" y="99">enmarcar devuelve la envoltura</text>
+  </g>
+  <g data-hidden="true" data-part="flecha-entra">
+    <line x1="283" y1="80" x2="283" y2="104" data-style="connector"/>
+    <polygon points="278,104 288,104 283,109" data-style="arrowhead"/>
+    <text data-style="caption" x="21" y="99">llamada</text>
+  </g>
+  <g data-hidden="true" data-part="flecha-reenvia">
+    <line x1="283" y1="184" x2="283" y2="208" data-style="connector"/>
+    <polygon points="278,208 288,208 283,213" data-style="arrowhead"/>
+    <text data-style="caption" x="21" y="203">reenvío de argumentos</text>
+  </g>
+  <g data-hidden="true" data-part="flecha-vuelve">
+    <line x1="283" y1="213" x2="283" y2="189" data-style="connector"/>
+    <polygon points="278,189 288,189 283,184" data-style="arrowhead"/>
+    <text data-style="caption" x="21" y="203">saludo sin marco</text>
+  </g>
+  <g data-hidden="true" data-part="flecha-devuelve">
+    <line x1="283" y1="109" x2="283" y2="85" data-style="connector"/>
+    <polygon points="278,85 288,85 283,80" data-style="arrowhead"/>
+    <text data-style="caption" x="21" y="99">saludo con marco</text>
+  </g>
+</svg>

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "errores-dominio-api-rechazo",
+    "title": "Rechazo o error de contrato",
+    "prompt": "Con la agenda [(9, 11)], se pide de 10 a 12. ¿Qué hace el motor reservar() antes de que intervenga la respuesta de la API?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Devolver False y dejar la agenda igual."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Lanzar una excepción para cualquier horario ocupado.",
+        "retry": "La duración es positiva. El horario ocupado se comunica con False, no con una excepción."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Guardar la reserva y después devolver False.",
+        "retry": "Un horario ocupado no se debe guardar, ni siquiera si después se devuelve False."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "El conflicto es una respuesta normal del dominio; no debe escribir."
+    ],
+    "retry": "Busca qué devuelve reservar() antes de llegar a append() cuando hay solapamiento.",
+    "explanation": "El intervalo es válido, pero se cruza con (9, 11). El motor devuelve False antes de escribir; la frontera lo traduce a ocupado."
+  },
+  {
+    "id": "errores-dominio-api-casos",
+    "title": "Conservar el estado",
+    "prompt": "Completa reservar(inicio, fin, reservas) para horas enteras. Lanza ValueError (o una excepción que herede de ella) si fin <= inicio. Si hay conflicto con alguna reserva, devuelve False. Conserva la lista en ambos rechazos. Si no hay conflicto, agrega la tupla (inicio, fin) a reservas y devuelve True. Puedes usar se_cruzan(); dos reservas contiguas pueden coexistir.",
+    "type": "code",
+    "starter": "def se_cruzan(a, b):\n    return a[0] < b[1] and b[0] < a[1]\n\ndef reservar(inicio, fin, reservas):\n    return False",
+    "check": "(exec(\"def _pt_prueba_reserva():\\n    agenda = [(9, 11)]\\n    if reservar(10, 12, agenda) is not False or agenda != [(9, 11)]:\\n        return False\\n    for inicio, fin in [(12, 12), (12, 10)]:\\n        try:\\n            reservar(inicio, fin, agenda)\\n        except ValueError:\\n            if agenda != [(9, 11)]:\\n                return False\\n        else:\\n            return False\\n    if reservar(11, 12, agenda) is not True or agenda != [(9, 11), (11, 12)]:\\n        return False\\n    if reservar(11, 12, agenda) is not False or agenda != [(9, 11), (11, 12)]:\\n        return False\\n    if reservar(8, 9, agenda) is not True or agenda != [(9, 11), (11, 12), (8, 9)]:\\n        return False\\n    vacia = []\\n    try:\\n        reservar(7, 7, vacia)\\n    except ValueError:\\n        if vacia:\\n            return False\\n    else:\\n        return False\\n    return reservar(6, 7, vacia) is True and vacia == [(6, 7)]\\n\", globals()), _pt_prueba_reserva())[1]",
+    "hints": [
+      "Valida fin <= inicio antes de comprobar solapamientos o escribir en la lista.",
+      "Con la tupla nuevo = (inicio, fin), usa any(se_cruzan(nuevo, existente) for existente in reservas).",
+      "Si no se produjo ningún rechazo, añade nuevo con append() antes de devolver True."
+    ],
+    "retry": "Prueba un intervalo de duración cero, uno que se cruza y otro que empieza justo al terminar una reserva. Comprueba el resultado y el contenido de reservas en cada caso.",
+    "success": "Los resultados y la agenda coinciden en los casos probados. La comprobación no exige una implementación concreta de la detección de solapamiento."
+  },
+  {
+    "id": "errores-dominio-api-contrato",
+    "title": "Una llamada inválida",
+    "prompt": "El motor recibe los enteros 12 y 12 con una agenda vacía. ¿Qué debe ocurrir antes de que la API traduzca el resultado?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Lanzar IntervaloInvalido, una clase de ValueError, sin cambiar la agenda."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Guardar el intervalo: en una agenda vacía no puede haber solapamiento.",
+        "retry": "El motor comprueba la duración antes de buscar otras reservas, aunque la agenda esté vacía."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Devolver False porque inicio y fin coinciden.",
+        "retry": "False significa que el intervalo es válido pero se cruza con una reserva. Las dos horas iguales incumplen el contrato."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Una duración no positiva incumple el contrato; el estado no debe cambiar."
+    ],
+    "retry": "Una duración no positiva incumple el contrato; el estado no debe cambiar.",
+    "explanation": "Con inicio == fin la duración es cero. El motor lanza IntervaloInvalido antes de consultar o modificar la agenda."
+  },
+  {
+    "id": "errores-dominio-api-frontera",
+    "type": "choice",
+    "title": "La respuesta que sale de la API",
+    "prompt": "Cada petición empieza con la agenda [(9, 11)]. ¿Qué devuelve solicitar_reserva() para (\"\", \"12\"), (\"12\", \"12\") y (\"11\", \"12\"), en ese orden?",
+    "options": [
+      {
+        "id": "mensaje",
+        "text": "entrada_invalida; el mensaje interno de IntervaloInvalido; reservado.",
+        "retry": "La segunda entrada llega al motor, pero la frontera devuelve un código fijo, no el mensaje de la excepción."
+      },
+      {
+        "id": "codigo",
+        "text": "entrada_invalida; intervalo_invalido; reservado."
+      },
+      {
+        "id": "ocupado",
+        "text": "entrada_invalida; intervalo_invalido; ocupado.",
+        "retry": "De 11 a 12 no se cruza con el turno de 9 a 11. El motor guarda y la API devuelve reservado."
+      },
+      {
+        "id": "intercambio",
+        "text": "intervalo_invalido; entrada_invalida; reservado.",
+        "retry": "El texto vacío falla en int() y nunca llega al motor. Las dos horas iguales sí se convierten."
+      }
+    ],
+    "answerId": "codigo",
+    "hints": [
+      "Sigue las dos conversiones antes de decidir si se llama al motor."
+    ],
+    "retry": "Separa el motivo interno de lo que forma parte de la respuesta pública.",
+    "explanation": "El texto vacío se rechaza antes de llamar al motor. Las dos horas iguales producen intervalo_invalido sin exponer el diagnóstico. El turno contiguo se guarda y recibe reservado."
+  }
+]

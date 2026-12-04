@@ -2,81 +2,43 @@
   {
     "id": "funciones-cierres-decoradores-referencia",
     "title": "Pasar o llamar",
-    "prompt": "Si repetir espera una función como primer argumento, ¿cómo le pasas saludar sin ejecutarla antes?",
+    "prompt": "¿Qué llamada pasa a mostrar la función que guardaste en clase y el texto «Hoy», sin llamar a clase antes de entrar en mostrar?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "repetir(saludar)"
+        "text": "mostrar(clase, \"Hoy\")"
       },
       {
         "id": "opcion-2",
-        "text": "repetir(saludar())"
+        "text": "mostrar(clase(\"Hoy\"), \"Hoy\")",
+        "retry": "Python evalúa los argumentos antes de entrar en mostrar. Aquí llama a clase y pasa el texto que devuelve."
       },
       {
         "id": "opcion-3",
-        "text": "repetir(\"saludar\")"
+        "text": "mostrar(\"clase\", \"Hoy\")",
+        "retry": "El primer argumento entre comillas es un texto, no la función guardada en clase."
       }
     ],
     "answerId": "opcion-1",
     "hints": [
-      "Fíjate en qué expresión llama a saludar inmediatamente."
+      "Busca un primer argumento sin comillas y sin paréntesis propios."
     ],
-    "retry": "Fíjate en qué expresión llama a saludar inmediatamente.",
-    "explanation": "El nombre sin paréntesis hace referencia a la función."
+    "retry": "Distingue el nombre de la función, una llamada y un texto entre comillas.",
+    "explanation": "El primer argumento es la función. La llamada a esa función ocurre dentro de mostrar, cuando se evalúa formatear(texto)."
   },
   {
     "id": "funciones-cierres-decoradores-cierre",
     "title": "Fabricar un multiplicador",
-    "prompt": "Implementa multiplicador(factor). Devuelve una función que recibe un número y lo multiplica por ese factor.",
+    "prompt": "Completa la función interna multiplicar para que use el factor de la llamada a multiplicador. Devuelve multiplicar sin llamarla. Si creas un multiplicador con 2 y otro con 5, al llamar a cada uno con 4 deben devolver 8 y 20, respectivamente, aunque hayas creado ambos antes de usarlos.",
     "type": "code",
-    "starter": "def multiplicador(factor):\n    return lambda numero: numero",
+    "starter": "def multiplicador(factor):\n    def multiplicar(numero):\n        return numero\n    return multiplicar",
     "check": "multiplicador(3)(4) == 12 and multiplicador(5)(-2) == -10 and (lambda a,b: a(4) == 8 and b(4) == 20)(multiplicador(2), multiplicador(5))",
     "hints": [
-      "La función interna recibe numero.",
-      "Dentro del cierre, usa el factor de la llamada exterior."
+      "numero es el argumento de la función interna. factor viene de la llamada exterior, como prefijo en la lección.",
+      "Cambia lo que devuelve multiplicar: devuelve el producto de numero y factor. Deja la última línea sin paréntesis."
     ],
-    "retry": "La función interna recibe numero.",
-    "success": "Cada función conserva el factor con el que fue creada."
-  },
-  {
-    "id": "funciones-cierres-decoradores-decorar",
-    "title": "Rodear una respuesta",
-    "prompt": "Implementa entre_corchetes(funcion). Devuelve una función que acepta los mismos argumentos de entrada y devuelve el texto de funcion rodeado de corchetes.",
-    "type": "code",
-    "starter": "def entre_corchetes(funcion):\n    return funcion",
-    "check": "entre_corchetes(lambda x: x.upper())('sol') == '[SOL]' and entre_corchetes(lambda *, a: a)(a='luz') == '[luz]' and entre_corchetes(lambda: '')() == '[]'",
-    "hints": [
-      "El decorador debe devolver una función nueva.",
-      "Recoge *args y **kwargs para reenviarlos y luego envuelve el resultado."
-    ],
-    "retry": "El decorador debe devolver una función nueva.",
-    "success": "El decorador funciona con distintas firmas de entrada."
-  },
-  {
-    "id": "funciones-cierres-decoradores-sintaxis",
-    "title": "Aplicar un decorador",
-    "prompt": "Con @medir encima de def calcular(), ¿qué recibe medir al definir calcular?",
-    "type": "choice",
-    "options": [
-      {
-        "id": "opcion-1",
-        "text": "La primera salida futura de calcular."
-      },
-      {
-        "id": "opcion-2",
-        "text": "La función calcular."
-      },
-      {
-        "id": "opcion-3",
-        "text": "Una copia de los argumentos de la primera llamada."
-      }
-    ],
-    "answerId": "opcion-2",
-    "hints": [
-      "El decorador actúa cuando se define la función."
-    ],
-    "retry": "El decorador actúa cuando se define la función.",
-    "explanation": "El decorador recibe la función y su resultado reemplaza el nombre calcular."
+    "retry": "Revisa que la función externa devuelva una función y que cada función devuelta use su propio factor, no el último que se pasó a multiplicador.",
+    "success": "Los multiplicadores dieron los resultados esperados, incluso cuando ambos existían antes de usarlos. La comprobación mira los resultados; comprueba en tu código que la función interna usa el factor de la llamada exterior."
   }
 ]

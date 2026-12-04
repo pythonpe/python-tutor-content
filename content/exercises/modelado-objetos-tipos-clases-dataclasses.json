@@ -1,82 +1,43 @@
 [
   {
-    "id": "clases-dataclasses-datos",
-    "title": "Duración de una sesión",
-    "prompt": "Declara una dataclass Sesion con titulo y minutos. Agrega el método horas() que devuelve la duración en horas.",
-    "type": "code",
-    "starter": "from dataclasses import dataclass\n\n@dataclass\nclass Sesion:\n    titulo: str\n    minutos: int\n\n    def horas(self):\n        return 0",
-    "check": "__import__('dataclasses').is_dataclass(Sesion) and Sesion('Tutoría', 90).horas() == 1.5 and Sesion('Pausa', 15).horas() == 0.25",
-    "hints": [
-      "Usa self.minutos para leer ese campo.",
-      "Divide los minutos entre 60."
-    ],
-    "retry": "Usa self.minutos para leer ese campo.",
-    "success": "Cada sesión calcula su duración desde su propio estado."
-  },
-  {
     "id": "clases-dataclasses-self",
     "title": "Leer el estado correcto",
-    "prompt": "¿A qué se refiere self cuando llamas curso.carga()?",
+    "prompt": "Con la clase Marcador de la lección, ¿a qué objeto se refiere self en cada llamada a sumar, en el orden en que ocurren?",
     "type": "choice",
+    "code": "local = Marcador()\nvisitante = Marcador()\nvisitante.sumar(2)\nlocal.sumar(2)",
     "options": [
       {
         "id": "opcion-1",
-        "text": "A la clase Curso entera."
+        "text": "Las dos veces, a la clase Marcador."
       },
       {
         "id": "opcion-2",
-        "text": "A la instancia curso."
+        "text": "Primero a la instancia visitante y luego a la instancia local."
       },
       {
         "id": "opcion-3",
-        "text": "Al valor devuelto por carga()."
+        "text": "Primero a la instancia local y luego a la instancia visitante."
       }
     ],
     "answerId": "opcion-2",
     "hints": [
-      "Mira el nombre que está antes del punto en curso.carga()."
+      "Mira qué nombre aparece antes del punto en cada llamada a sumar."
     ],
-    "retry": "Mira el nombre que está antes del punto en curso.carga().",
-    "explanation": "Al llamar un método mediante una instancia, Python pasa esa instancia como primer argumento."
+    "retry": "Sigue el orden de las llamadas a sumar, no el orden en que se crean las instancias.",
+    "explanation": "En la primera llamada, self recibe la instancia visitante. En la última, recibe la instancia local: Python pasa la instancia correspondiente cada vez que llamas al método."
   },
   {
     "id": "clases-dataclasses-instancias",
     "title": "Marcadores independientes",
-    "prompt": "Completa la clase Marcador. Cada instancia empieza con puntos en 0. sumar(cantidad) agrega cantidad a esa instancia.",
+    "prompt": "Reemplaza cada pass. En __init__, inicializa el atributo puntos de la instancia en 0. En sumar, agrega cantidad al puntaje que esa misma instancia ya tenía. La comprobación crea dos marcadores y les suma puntos por separado.",
     "type": "code",
-    "starter": "class Marcador:\n    puntos = 0\n\n    def sumar(self, cantidad):\n        pass",
-    "check": "(lambda a, b: (a.sumar(2), a.sumar(3), b.sumar(1), (a.puntos, b.puntos))[-1])(Marcador(), Marcador()) == (5, 1) and Marcador().puntos == 0",
+    "starter": "class Marcador:\n    def __init__(self):\n        pass\n\n    def sumar(self, cantidad):\n        pass",
+    "check": "(lambda a, b: ((vars(a).get('puntos'), vars(b).get('puntos')), a.sumar(2), (a.puntos, b.puntos), a.sumar(3), (a.puntos, b.puntos), b.sumar(4), (a.puntos, b.puntos), b.sumar(2), (a.puntos, b.puntos))[::2])(Marcador(), Marcador()) == ((0, 0), (2, 0), (5, 0), (5, 4), (5, 6))",
     "hints": [
-      "Inicializa self.puntos en __init__.",
-      "Suma la cantidad al campo de la instancia que recibió la llamada."
+      "En __init__, asigna 0 a self.puntos.",
+      "En sumar, lee y actualiza self.puntos; no reemplaces el puntaje por cantidad."
     ],
-    "retry": "Inicializa self.puntos en __init__.",
-    "success": "Cada marcador acumula su propio puntaje."
-  },
-  {
-    "id": "clases-dataclasses-metodo",
-    "title": "Datos con comportamiento",
-    "prompt": "¿Puedes definir un método propio en una dataclass?",
-    "type": "choice",
-    "options": [
-      {
-        "id": "opcion-1",
-        "text": "No, solo puedes declarar campos."
-      },
-      {
-        "id": "opcion-2",
-        "text": "Sí, igual que en una clase normal."
-      },
-      {
-        "id": "opcion-3",
-        "text": "Solo si todos los campos son números."
-      }
-    ],
-    "answerId": "opcion-2",
-    "hints": [
-      "Piensa qué agrega el decorador a una clase."
-    ],
-    "retry": "Piensa qué agrega el decorador a una clase.",
-    "explanation": "El decorador agrega métodos habituales y puedes escribir otros métodos en la clase."
+    "retry": "Comprueba que ambos marcadores empiecen en 0 y que sumar cambie solo el puntaje del marcador que recibió la llamada, sin perder los puntos anteriores.",
+    "success": "Los puntajes comprobados muestran que cada marcador acumula sus propios puntos."
   }
 ]

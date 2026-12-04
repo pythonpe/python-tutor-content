@@ -1,36 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 262">
   <title>Invariantes y transiciones de estado</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Leer los cupos iniciales</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">cupos = 2</text>
-  </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
-  </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Aceptar la primera reserva</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">2 − 2 = 0</text>
-  </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
-  </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Rechazar la segunda reserva</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">cupos = 0</text>
-  </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
-  </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Comprobar la regla</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">0</text>
-  </g>
+  <desc>¿Dónde se detiene la reserva rechazada y qué valor queda en disponibles?</desc>
+  <g data-part="prueba" data-hidden="true"><polyline data-style="connector" points="164,131 196,131"/><polygon data-style="arrowhead" points="196,131 187.0,127.0 187.0,135.0"/></g>
+  <g data-part="retorno" data-hidden="true"><polyline data-style="connector" points="267,161 267,192"/><polygon data-style="arrowhead" points="267,192 271.0,183.0 263.0,183.0"/></g>
+  <g data-part="ini" data-hidden="true"><rect data-style="surface" x="64" y="10" width="232" height="60" rx="8"/><text data-style="caption" x="180" y="31" text-anchor="middle" font-size="13">disponibles</text><text data-style="label" x="180" y="53" text-anchor="middle" font-size="15">2</text></g>
+  <g data-part="fin" data-hidden="true"><rect data-style="surface" x="64" y="10" width="232" height="60" rx="8"/><text data-style="caption" x="180" y="31" text-anchor="middle" font-size="13">disponibles</text><text data-style="label" x="180" y="53" text-anchor="middle" font-size="15">0</text></g>
+  <g data-part="dos" data-hidden="true"><rect data-style="surface" x="22" y="101" width="142" height="60" rx="8"/><text data-style="caption" x="93" y="122" text-anchor="middle" font-size="13">cantidad</text><text data-style="label" x="93" y="144" text-anchor="middle" font-size="15">2</text></g>
+  <g data-part="uno" data-hidden="true"><rect data-style="surface" x="22" y="101" width="142" height="60" rx="8"/><text data-style="caption" x="93" y="122" text-anchor="middle" font-size="13">cantidad</text><text data-style="label" x="93" y="144" text-anchor="middle" font-size="15">1</text></g>
+  <g data-part="pasa" data-hidden="true"><rect data-style="surface" x="196" y="101" width="142" height="60" rx="8"/><text data-style="caption" x="267" y="122" text-anchor="middle" font-size="13">¿Cabía la solicitud?</text><text data-style="label" x="267" y="144" text-anchor="middle" font-size="15">Sí</text></g>
+  <g data-part="falla" data-hidden="true"><rect data-style="surface" x="196" y="101" width="142" height="60" rx="8"/><text data-style="caption" x="267" y="122" text-anchor="middle" font-size="13">¿Cabía la solicitud?</text><text data-style="label" x="267" y="144" text-anchor="middle" font-size="15">No</text></g>
+  <g data-part="acepta" data-hidden="true"><rect data-style="surface" x="196" y="192" width="142" height="60" rx="8"/><text data-style="caption" x="267" y="213" text-anchor="middle" font-size="13">Retorno</text><text data-style="label" x="267" y="235" text-anchor="middle" font-size="15">True</text></g>
+  <g data-part="rechaza" data-hidden="true"><rect data-style="surface" x="196" y="192" width="142" height="60" rx="8"/><text data-style="caption" x="267" y="213" text-anchor="middle" font-size="13">Retorno</text><text data-style="label" x="267" y="235" text-anchor="middle" font-size="15">False</text></g>
 </svg>

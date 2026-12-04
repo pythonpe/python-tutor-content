@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 126">
+  <title>Qué lecturas ha examinado el generador</title>
+  <text data-style="label" x="6" y="17">Lecturas de origen, en orden</text>
+  <g data-part="cero-pendiente" data-hidden="true">
+    <rect data-style="surface" x="6" y="26" width="90" height="52" rx="6"/>
+    <text data-style="label" x="51" y="46" text-anchor="middle">0</text>
+    <text data-style="label" x="51" y="66" text-anchor="middle">Sin leer</text>
+  </g>
+  <g data-part="cero-descartado" data-hidden="true">
+    <rect data-style="surface" x="6" y="26" width="90" height="52" rx="6"/>
+    <text data-style="label" x="51" y="46" text-anchor="middle">0</text>
+    <text data-style="label" x="51" y="66" text-anchor="middle">Descartada</text>
+  </g>
+  <g data-part="dos-pendiente" data-hidden="true">
+    <rect data-style="surface" x="105" y="26" width="90" height="52" rx="6"/>
+    <text data-style="label" x="150" y="46" text-anchor="middle">2</text>
+    <text data-style="label" x="150" y="66" text-anchor="middle">Sin leer</text>
+  </g>
+  <g data-part="dos-entregado" data-hidden="true">
+    <rect data-style="surface" x="105" y="26" width="90" height="52" rx="6"/>
+    <text data-style="label" x="150" y="46" text-anchor="middle">2</text>
+    <text data-style="label" x="150" y="66" text-anchor="middle">Entregó 20</text>
+  </g>
+  <g data-part="cuatro-pendiente" data-hidden="true">
+    <rect data-style="surface" x="204" y="26" width="90" height="52" rx="6"/>
+    <text data-style="label" x="249" y="46" text-anchor="middle">4</text>
+    <text data-style="label" x="249" y="66" text-anchor="middle">Sin leer</text>
+  </g>
+  <g data-part="cuatro-entregado" data-hidden="true">
+    <rect data-style="surface" x="204" y="26" width="90" height="52" rx="6"/>
+    <text data-style="label" x="249" y="46" text-anchor="middle">4</text>
+    <text data-style="label" x="249" y="66" text-anchor="middle">Entregó 40</text>
+  </g>
+  <g data-part="sin-peticion" data-hidden="true">
+    <rect data-style="surface" x="6" y="88" width="288" height="32" rx="6"/>
+    <text data-style="label" x="16" y="109">Flujo creado, aún sin peticiones</text>
+  </g>
+  <g data-part="limite" data-hidden="true">
+    <rect data-style="surface" x="6" y="88" width="288" height="32" rx="6"/>
+    <text data-style="label" x="16" y="109">Muestra creada, aún sin consumir</text>
+  </g>
+  <g data-part="busqueda" data-hidden="true">
+    <rect data-style="surface" x="6" y="88" width="288" height="32" rx="6"/>
+    <text data-style="label" x="16" y="109">Buscando 1 resultado</text>
+  </g>
+  <g data-part="muestra-lista" data-hidden="true">
+    <rect data-style="surface" x="6" y="88" width="288" height="32" rx="6"/>
+    <text data-style="label" x="16" y="109">Muestra completa: [20]</text>
+  </g>
+  <g data-part="agotado" data-hidden="true">
+    <rect data-style="surface" x="6" y="88" width="288" height="32" rx="6"/>
+    <text data-style="label" x="16" y="109">Flujo agotado</text>
+  </g>
+</svg>

@@ -1,36 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Pilas, colas y colas de prioridad</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Preparar la cola</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">Ana, Luis</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 224">
+  <title>Extracciones de un montículo mínimo</title>
+  <desc>La lista se transforma en un montículo cuyo menor par ocupa el recuadro superior. Debajo se acumulan los nombres extraídos.</desc>
+  <text data-part="titulo-monticulo" data-style="label" x="170" y="22" font-size="17" text-anchor="middle">Montículo: mínimo arriba</text>
+  <g data-part="lista-inicial" data-hidden="true">
+    <text data-style="label" x="170" y="22" font-size="17" text-anchor="middle">Copia en orden de llegada</text>
+    <rect data-style="surface" x="15" y="43" width="94" height="34" rx="7"/>
+    <text data-style="label" x="62" y="65" text-anchor="middle">3 · Zoe</text>
+    <rect data-style="surface" x="123" y="43" width="94" height="34" rx="7"/>
+    <text data-style="label" x="170" y="65" text-anchor="middle">1 · Luz</text>
+    <rect data-style="surface" x="231" y="43" width="94" height="34" rx="7"/>
+    <text data-style="label" x="278" y="65" text-anchor="middle">3 · Ana</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="enlaces" data-hidden="true">
+    <line data-style="connector" x1="170" y1="77" x2="86" y2="97"/>
+    <line data-style="connector" x1="170" y1="77" x2="254" y2="97"/>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Agregar al final</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">Ana, Luis, Zoe</text>
+  <g data-part="enlace-izquierdo" data-hidden="true">
+    <line data-style="connector" x1="170" y1="77" x2="86" y2="97"/>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="luz" data-hidden="true">
+    <rect data-style="surface" x="116" y="43" width="108" height="34" rx="7"/>
+    <text data-style="label" x="170" y="65" text-anchor="middle">1 · Luz</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Atender a la primera</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">sale Ana</text>
+  <g data-part="ana-raiz" data-hidden="true">
+    <rect data-style="surface" x="116" y="43" width="108" height="34" rx="7"/>
+    <text data-style="label" x="170" y="65" text-anchor="middle">3 · Ana</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="zoe-raiz" data-hidden="true">
+    <rect data-style="surface" x="116" y="43" width="108" height="34" rx="7"/>
+    <text data-style="label" x="170" y="65" text-anchor="middle">3 · Zoe</text>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Revisar lo que queda</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">Luis, Zoe</text>
+  <g data-part="zoe" data-hidden="true">
+    <rect data-style="surface" x="32" y="97" width="108" height="34" rx="7"/>
+    <text data-style="label" x="86" y="119" text-anchor="middle">3 · Zoe</text>
   </g>
+  <g data-part="ana" data-hidden="true">
+    <rect data-style="surface" x="200" y="97" width="108" height="34" rx="7"/>
+    <text data-style="label" x="254" y="119" text-anchor="middle">3 · Ana</text>
+  </g>
+  <text data-part="monticulo-vacio" data-hidden="true" data-style="caption" x="170" y="65" text-anchor="middle">vacío</text>
+  <text data-part="sale-luz" data-hidden="true" data-style="label" x="170" y="155" text-anchor="middle">heappop() → (1, Luz)</text>
+  <text data-part="sale-ana" data-hidden="true" data-style="label" x="170" y="155" text-anchor="middle">heappop() → (3, Ana)</text>
+  <text data-part="sale-zoe" data-hidden="true" data-style="label" x="170" y="155" text-anchor="middle">heappop() → (3, Zoe)</text>
+  <g data-part="recuadro-orden">
+    <rect data-style="surface" x="18" y="173" width="304" height="38" rx="7"/>
+    <text data-style="label" x="34" y="197">orden:</text>
+  </g>
+  <text data-part="vacio" data-hidden="true" data-style="label" x="105" y="197">[]</text>
+  <text data-part="orden-luz" data-hidden="true" data-style="label" x="105" y="197">Luz</text>
+  <text data-part="orden-luz-ana" data-hidden="true" data-style="label" x="105" y="197">Luz · Ana</text>
+  <text data-part="orden-final" data-hidden="true" data-style="label" x="105" y="197">Luz · Ana · Zoe</text>
 </svg>

@@ -5,40 +5,29 @@
     "prompt": "¿Qué muestra el código?",
     "type": "choice",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "3"
-      },
-      {
-        "id": "opcion-2",
-        "text": "2"
-      },
-      {
-        "id": "opcion-3",
-        "text": "4"
-      }
+      { "id": "opcion-1", "text": "3" },
+      { "id": "opcion-2", "text": "2" },
+      { "id": "opcion-3", "text": "4" }
     ],
     "answerId": "opcion-1",
-    "hints": [
-      "Cuenta cuántas veces se llama a next sobre el mismo cursor."
-    ],
-    "retry": "Cuenta cuántas veces se llama a next sobre el mismo cursor.",
-    "explanation": "La primera llamada a next consume 2. La segunda devuelve 3.",
-    "code": "cursor = iter([2, 3, 4])\nnext(cursor)\nprint(next(cursor))"
+    "hints": ["iter(cursor) devuelve el mismo iterador, con la posición que ya tenía."],
+    "retry": "Sigue la posición del iterador tras la primera llamada a next().",
+    "explanation": "La primera llamada consume 2. Como ambos nombres se refieren al mismo iterador, la segunda devuelve 3.",
+    "code": "cursor = iter([2, 3, 4])\nnext(cursor)\nmismo = iter(cursor)\nprint(next(mismo))"
   },
   {
     "id": "protocolo-iteracion-primeros",
     "title": "Tomar hasta dos valores",
-    "prompt": "Completa tomar_dos(datos). Lee como máximo dos valores de cualquier iterable y devuelve una lista con ellos, sin recorrer el resto.",
+    "prompt": "Completa tomar_dos(datos). Lee como máximo dos valores de cualquier iterable y devuélvelos en una lista, sin consumir los que siguen. Si llega None como dato, consérvalo.",
     "type": "code",
     "starter": "def tomar_dos(datos):\n    return list(datos)",
-    "check": "(lambda it: tomar_dos(it) == [1, 2] and next(it) == 3)(iter([1, 2, 3])) and tomar_dos([]) == [] and tomar_dos([None]) == [None]",
+    "check": "(lambda it: tomar_dos(it) == [1, 2] and next(it, None) == 3)(iter([1, 2, 3])) and (lambda it: tomar_dos(it) == [8, None] and next(it, None) == 5)(iter((8, None, 5))) and (lambda it: tomar_dos(it) == [None, 8] and next(it, None) == 5)(iter((None, 8, 5))) and tomar_dos('abc') == ['a', 'b'] and tomar_dos([]) == [] and tomar_dos([None]) == [None]",
     "hints": [
-      "Crea un iterador y llama a next() como máximo dos veces.",
-      "Captura StopIteration para terminar antes si llegan menos elementos."
+      "Crea un iterador una sola vez. Usa range(2) para intentar leer como máximo dos valores.",
+      "Si next() lanza StopIteration, sal del bucle sin añadir otro valor."
     ],
-    "retry": "Crea un iterador y llama a next() como máximo dos veces.",
-    "success": "La función consume solo los valores solicitados."
+    "retry": "Prueba con un iterable vacío, con None como dato y con tres valores. En el último caso, el tercero debe quedar disponible si pasas un iterador.",
+    "success": "La función devuelve los valores esperados y deja el tercero disponible en los iteradores de prueba."
   },
   {
     "id": "protocolo-iteracion-fin",
@@ -46,38 +35,27 @@
     "prompt": "Sin un valor por defecto, ¿qué hace next() sobre un iterador agotado?",
     "type": "choice",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "Vuelve al primer elemento."
-      },
-      {
-        "id": "opcion-2",
-        "text": "Devuelve None."
-      },
-      {
-        "id": "opcion-3",
-        "text": "Lanza StopIteration."
-      }
+      { "id": "opcion-1", "text": "Vuelve al primer elemento." },
+      { "id": "opcion-2", "text": "Devuelve None." },
+      { "id": "opcion-3", "text": "Lanza StopIteration." }
     ],
     "answerId": "opcion-3",
-    "hints": [
-      "Distingue un valor de datos, como None, de la señal de final."
-    ],
+    "hints": ["Distingue un valor de datos, como None, de la señal de final."],
     "retry": "Distingue un valor de datos, como None, de la señal de final.",
     "explanation": "StopIteration señala que no hay otro elemento."
   },
   {
     "id": "protocolo-iteracion-pares",
     "title": "Primero y siguiente",
-    "prompt": "Escribe primero_o(datos, defecto) para devolver el primer elemento de un iterable o defecto si está vacío.",
+    "prompt": "Completa primero_o(datos, defecto). Devuelve el primer elemento del iterable, o el valor de defecto si está vacío. Si datos ya es un iterador, los valores siguientes deben quedar disponibles.",
     "type": "code",
     "starter": "def primero_o(datos, defecto):\n    return defecto",
-    "check": "primero_o(iter([4, 8]), -1) == 4 and primero_o([], 'fin') == 'fin' and primero_o([None], 9) is None",
+    "check": "(lambda it: primero_o(it, -1) == 4 and next(it, None) == 8)(iter([4, 8])) and primero_o(('a', 'b'), 'fin') == 'a' and primero_o([], 'fin') == 'fin' and primero_o(iter(()), -1) == -1 and primero_o([None], 9) is None",
     "hints": [
-      "Convierte datos a iterador con iter().",
-      "next(cursor, defecto) maneja el final desde la primera llamada."
+      "Obtén un iterador con iter(datos).",
+      "next(cursor, defecto) devuelve el valor por defecto si el iterador ya está agotado."
     ],
-    "retry": "Convierte datos a iterador con iter().",
-    "success": "La función respeta el valor None cuando sí llega como dato."
+    "retry": "Distingue un iterable vacío de uno cuyo primer dato es None. Si recibes un iterador, no consumas el segundo valor.",
+    "success": "La función maneja el caso vacío y deja disponible el segundo valor del iterador de prueba."
   }
 ]

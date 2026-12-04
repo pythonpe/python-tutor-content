@@ -7,70 +7,82 @@
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
+      "label": "Siete días",
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 8,
-          "explanation": "La llamada inyecta una función que suministra un registro.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
+          "line": 14,
+          "explanation": "evaluar recibe la función cargar_siete en el parámetro cargar. Todavía no hay un registro ni se ha mostrado nada.",
+          "show": ["fuente", "fuente-siete"],
+          "highlight": ["fuente"]
         },
         {
           "line": 5,
-          "explanation": "evaluar usa la fuente recibida, que aquí devuelve un diccionario.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
+          "explanation": "evaluar llama a cargar() una sola vez. El diccionario que devuelve la fuente queda en registro: siete días y ninguna multa.",
+          "show": ["fuente", "fuente-siete", "enlace-carga", "registro", "registro-siete"],
+          "highlight": ["registro"],
+          "animate": ["enlace-carga"]
         },
         {
           "line": 6,
-          "explanation": "La regla recibe datos de Python y no necesita saber de dónde salieron.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
+          "explanation": "evaluar lee los dos campos del registro y pasa 7 y False a puede_prestar. La regla no recibe la función que cargó los datos.",
+          "show": ["fuente", "fuente-siete", "enlace-carga", "registro", "registro-siete", "enlace-regla", "argumentos", "argumentos-siete"],
+          "highlight": ["argumentos"],
+          "animate": ["enlace-regla"]
         },
         {
-          "line": 8,
-          "explanation": "Cinco días cumplen el límite y no hay multa.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
+          "line": 2,
+          "explanation": "Siete días cumplen el máximo y no hay multa. puede_prestar devuelve True a evaluar, que devuelve el mismo valor. Aún no se imprime nada.",
+          "show": ["fuente", "fuente-siete", "enlace-carga", "registro", "registro-siete", "enlace-regla", "argumentos", "argumentos-siete", "enlace-decision", "decision", "decision-si"],
+          "highlight": ["decision"],
+          "animate": ["enlace-decision"]
+        },
+        {
+          "line": 14,
+          "explanation": "Cuando termina evaluar, print() recibe True y lo muestra.",
+          "show": ["fuente", "fuente-siete", "enlace-carga", "registro", "registro-siete", "enlace-regla", "argumentos", "argumentos-siete", "enlace-decision", "decision", "decision-si"],
           "output": "True"
+        }
+      ]
+    },
+    {
+      "id": "ocho-dias",
+      "label": "Ocho días",
+      "graphic": "ejemplo",
+      "replacement": { "line": 14, "code": "print(evaluar(cargar_ocho))" },
+      "steps": [
+        {
+          "line": 14,
+          "explanation": "Esta vez evaluar recibe cargar_ocho en el mismo parámetro cargar. Todavía no hay un registro ni se ha mostrado nada.",
+          "show": ["fuente", "fuente-ocho"],
+          "highlight": ["fuente"]
+        },
+        {
+          "line": 5,
+          "explanation": "evaluar llama a cargar() una sola vez. Cambió la fuente: ahora el registro indica ocho días y ninguna multa.",
+          "show": ["fuente", "fuente-ocho", "enlace-carga", "registro", "registro-ocho"],
+          "highlight": ["registro"],
+          "animate": ["enlace-carga"]
+        },
+        {
+          "line": 6,
+          "explanation": "evaluar extrae los mismos campos y pasa 8 y False a puede_prestar. Cambió un valor, no la función que toma la decisión.",
+          "show": ["fuente", "fuente-ocho", "enlace-carga", "registro", "registro-ocho", "enlace-regla", "argumentos", "argumentos-ocho"],
+          "highlight": ["argumentos"],
+          "animate": ["enlace-regla"]
+        },
+        {
+          "line": 2,
+          "explanation": "Ocho días superan el máximo. El and no necesita comprobar la multa. puede_prestar devuelve False a evaluar, que devuelve el mismo valor sin imprimirlo.",
+          "show": ["fuente", "fuente-ocho", "enlace-carga", "registro", "registro-ocho", "enlace-regla", "argumentos", "argumentos-ocho", "enlace-decision", "decision", "decision-no"],
+          "highlight": ["decision"],
+          "animate": ["enlace-decision"]
+        },
+        {
+          "line": 14,
+          "explanation": "Cuando termina evaluar, print() recibe False y lo muestra.",
+          "show": ["fuente", "fuente-ocho", "enlace-carga", "registro", "registro-ocho", "enlace-regla", "argumentos", "argumentos-ocho", "enlace-decision", "decision", "decision-no"],
+          "output": "False"
         }
       ]
     }

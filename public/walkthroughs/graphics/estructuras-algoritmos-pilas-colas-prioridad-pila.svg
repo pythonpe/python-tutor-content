@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 152">
+  <title>Pila · sale por la derecha</title>
+  <desc>La flecha señala qué solicitud saldría ahora. Debajo se anotan las extracciones, en el orden en que ocurrieron.</desc>
+  <text data-style="label" x="170" y="21" text-anchor="middle" font-size="18">Pila · sale por la derecha</text>
+  <g data-part="zoe" data-hidden="true">
+    <rect data-style="surface" x="15" y="70" width="94" height="32" rx="7"/>
+    <text data-style="label" x="62" y="92" text-anchor="middle" font-size="17">Zoe</text>
+  </g>
+  <g data-part="siguiente-zoe" data-hidden="true">
+    <text data-style="label" x="62" y="47" text-anchor="middle" font-size="16">Siguiente</text>
+    <path data-style="connector" d="M 62 52 V 60"/>
+    <polygon data-style="arrowhead" points="58,59 66,59 62,66"/>
+  </g>
+  <g data-part="luz" data-hidden="true">
+    <rect data-style="surface" x="123" y="70" width="94" height="32" rx="7"/>
+    <text data-style="label" x="170" y="92" text-anchor="middle" font-size="17">Luz</text>
+  </g>
+  <g data-part="siguiente-luz" data-hidden="true">
+    <text data-style="label" x="170" y="47" text-anchor="middle" font-size="16">Siguiente</text>
+    <path data-style="connector" d="M 170 52 V 60"/>
+    <polygon data-style="arrowhead" points="166,59 174,59 170,66"/>
+  </g>
+  <g data-part="ana" data-hidden="true">
+    <rect data-style="surface" x="231" y="70" width="94" height="32" rx="7"/>
+    <text data-style="label" x="278" y="92" text-anchor="middle" font-size="17">Ana</text>
+  </g>
+  <g data-part="siguiente-ana" data-hidden="true">
+    <text data-style="label" x="278" y="47" text-anchor="middle" font-size="16">Siguiente</text>
+    <path data-style="connector" d="M 278 52 V 60"/>
+    <polygon data-style="arrowhead" points="274,59 282,59 278,66"/>
+  </g>
+  <text data-style="label" x="16" y="133" text-anchor="start" font-size="17">Extracciones:</text>
+  <g data-part="extracciones-ninguna" data-hidden="true">
+    <text data-style="label" x="142" y="133" text-anchor="start" font-size="17">ninguna</text>
+  </g>
+  <g data-part="extracciones-ana" data-hidden="true">
+    <text data-style="label" x="142" y="133" text-anchor="start" font-size="17">Ana</text>
+  </g>
+  <g data-part="extracciones-ana-luz" data-hidden="true">
+    <text data-style="label" x="142" y="133" text-anchor="start" font-size="17">Ana → Luz</text>
+  </g>
+</svg>

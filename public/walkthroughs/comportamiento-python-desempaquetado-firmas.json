@@ -1,0 +1,20 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {"ejemplo": "walkthroughs/graphics/comportamiento-python-desempaquetado-firmas.svg"},
+  "scenarios": [{
+    "id": "ejemplo",
+    "label": "Una llamada con datos y opciones",
+    "graphic": "ejemplo",
+    "steps": [
+      {"line": 1, "explanation": "Python define resumen. La firma recoge los posicionales sobrantes en puntos y exige escala por nombre; el cuerpo aún no se ejecuta.", "show": ["firma"], "highlight": ["firma"]},
+      {"line": 5, "explanation": "Python asigna la lista [3, 4] a valores. Todavía no hay llamada.", "show": ["firma", "lista"], "highlight": ["lista"]},
+      {"line": 6, "explanation": "Python asigna el diccionario {\"escala\": 10} a opciones. Todavía no hay argumentos expandidos.", "show": ["firma", "lista", "diccionario"], "highlight": ["diccionario"]},
+      {"line": 7, "explanation": "En la llamada, *valores pasa 3 y 4 como argumentos posicionales separados; **opciones equivale a pasar escala=10.", "show": ["firma", "lista", "diccionario", "expansion", "enlace-expansion"], "highlight": ["expansion"], "animate": ["enlace-expansion"]},
+      {"line": 7, "explanation": "Al entrar en resumen, nombre recibe \"Leo\", *puntos recoge 3 y 4 en una tupla, y escala recibe 10 por nombre.", "show": ["lista", "diccionario", "expansion", "enlace-expansion", "parametros", "enlace-parametros"], "highlight": ["parametros"], "animate": ["enlace-parametros"]},
+      {"line": 2, "explanation": "Dentro de resumen, sum(puntos) suma los dos puntos y total queda en 7. La escala no participa en la suma.", "show": ["lista", "diccionario", "expansion", "enlace-expansion", "parametros", "enlace-parametros", "suma"], "highlight": ["suma"]},
+      {"line": 3, "explanation": "resumen devuelve el texto \"Leo: 7/10\" a quien lo llamó. Devolverlo no lo imprime.", "show": ["lista", "diccionario", "expansion", "enlace-expansion", "parametros", "enlace-parametros", "retorno"], "highlight": ["retorno"]},
+      {"line": 7, "explanation": "Fuera de resumen, print() recibe el texto devuelto y ahora sí lo muestra.", "show": ["lista", "diccionario", "expansion", "enlace-expansion", "firma", "impresion"], "highlight": ["impresion"], "output": "Leo: 7/10"}
+    ]
+  }]
+}

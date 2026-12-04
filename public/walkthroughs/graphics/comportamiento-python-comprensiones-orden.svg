@@ -1,36 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Comprensiones y ordenación con key</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Preparar los pares</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">nombre y edad</text>
-  </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
-  </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Quedarnos con dos pares</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">Ana 21, Gil 24</text>
-  </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
-  </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Ordenar por edad</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">claves: 21, 24</text>
-  </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
-  </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Ver los pares completos</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">Ana primero, Gil después</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 162">
+  <title>Una medida por vuelta</title>
+  <desc>La medida actual pasa o no el filtro; solo si pasa se añade su doble a la lista nueva.</desc>
+  <g data-part="entrada"><rect data-style="surface" x="8" y="7" width="344" height="37" rx="7"/><text data-style="label" x="180" y="31" font-size="16" text-anchor="middle">Entrada: medidas = [1, 2, 3]</text></g>
+  <g data-part="actual-1" data-hidden="true"><rect data-style="surface" x="8" y="56" width="344" height="34" rx="7"/><text data-style="label" x="180" y="78" font-size="16" text-anchor="middle">1 &gt; 1 es False: se descarta</text></g>
+  <g data-part="actual-2" data-hidden="true"><rect data-style="surface" x="8" y="56" width="344" height="34" rx="7"/><text data-style="label" x="180" y="78" font-size="16" text-anchor="middle">2 &gt; 1 es True: pasa</text></g>
+  <g data-part="actual-3" data-hidden="true"><rect data-style="surface" x="8" y="56" width="344" height="34" rx="7"/><text data-style="label" x="180" y="78" font-size="16" text-anchor="middle">3 &gt; 1 es True: pasa</text></g>
+  <g data-part="agrega-4" data-hidden="true"><line data-style="connector" x1="180" y1="92" x2="180" y2="116" stroke-width="2"/><polygon data-style="arrowhead" points="175,113 185,113 180,121"/><text data-style="caption" x="194" y="111" font-size="15">2 × 2 = 4</text></g>
+  <g data-part="agrega-6" data-hidden="true"><line data-style="connector" x1="180" y1="92" x2="180" y2="116" stroke-width="2"/><polygon data-style="arrowhead" points="175,113 185,113 180,121"/><text data-style="caption" x="194" y="111" font-size="15">3 × 2 = 6</text></g>
+  <g data-part="vacia" data-hidden="true"><rect data-style="surface" x="8" y="123" width="344" height="32" rx="7"/><text data-style="label" x="180" y="144" font-size="16" text-anchor="middle">Lista en construcción: []</text></g>
+  <g data-part="parcial" data-hidden="true"><rect data-style="surface" x="8" y="123" width="344" height="32" rx="7"/><text data-style="label" x="180" y="144" font-size="16" text-anchor="middle">Lista en construcción: [4]</text></g>
+  <g data-part="parcial-final" data-hidden="true"><rect data-style="surface" x="8" y="123" width="344" height="32" rx="7"/><text data-style="label" x="180" y="144" font-size="16" text-anchor="middle">Lista en construcción: [4, 6]</text></g>
+  <g data-part="completa" data-hidden="true"><rect data-style="surface" x="8" y="123" width="344" height="32" rx="7"/><text data-style="label" x="180" y="144" font-size="16" text-anchor="middle">Resultado: dobles = [4, 6]</text></g>
 </svg>

@@ -5,13 +5,13 @@
     "prompt": "Completa primero_mayor(notas, limite). Anota notas como list[int], limite como int y el retorno como int | None. Devuelve la primera nota estrictamente mayor que limite o None.",
     "type": "code",
     "starter": "def primero_mayor(notas, limite):\n    return None",
-    "check": "primero_mayor([10, 11, 15, 19], 11) == 15 and primero_mayor([11], 11) is None and primero_mayor([], 3) is None and primero_mayor.__annotations__ == {'notas': list[int], 'limite': int, 'return': int | None}",
+    "check": "(cero := primero_mayor([-1, 0, 4], -1)) == 0 and type(cero) is int and primero_mayor([10, 11, 15, 19], 11) == 15 and primero_mayor([19, 15], 11) == 19 and primero_mayor([11], 11) is None and primero_mayor([], 3) is None and primero_mayor.__annotations__ == {'notas': list[int], 'limite': int, 'return': int | None}",
     "hints": [
       "La firma puede documentar ambos retornos con una unión de tipos.",
-      "Recorre notas y devuelve la primera que cumpla nota > limite."
+      "Recorre las notas y devuelve la primera con nota > limite, incluso si es 0. Devuelve None solo después de terminar la búsqueda sin encontrar una."
     ],
-    "retry": "La firma puede documentar ambos retornos con una unión de tipos.",
-    "success": "El contrato y el comportamiento cubren la ausencia de resultado."
+    "retry": "Revisa la firma y prueba tanto una nota válida de valor 0 como una lista sin resultados.",
+    "success": "La firma describe ambos retornos y tu función distingue una nota de valor 0 de la ausencia de una nota."
   },
   {
     "id": "tipos-contratos-union",
@@ -42,15 +42,15 @@
   {
     "id": "tipos-contratos-validar",
     "title": "Una entrada concreta",
-    "prompt": "Completa clave_valida(clave: str). Devuelve True solo si clave es una cadena con al menos 3 caracteres después de quitar los espacios de los bordes. Entradas de otro tipo deben dar False.",
+    "prompt": "Completa clave_valida(clave). Devuelve True solo si clave es una cadena con al menos 3 caracteres después de quitar los espacios de los bordes. Si recibe otro tipo, devuelve False sin lanzar una excepción.",
     "type": "code",
-    "starter": "def clave_valida(clave: str) -> bool:\n    return len(clave) >= 3",
-    "check": "clave_valida(' Ana ') is True and clave_valida(' a ') is False and clave_valida('   ') is False and clave_valida(123) is False and clave_valida(None) is False",
+    "starter": "def clave_valida(clave) -> bool:\n    return len(clave) >= 3",
+    "check": "clave_valida(' Ana ') is True and clave_valida(' a ') is False and clave_valida('   ') is False and clave_valida('  ab ') is False and clave_valida(' a b ') is True and clave_valida(123) is False and clave_valida(None) is False and clave_valida(['A', 'n', 'a']) is False",
     "hints": [
       "Valida el tipo en tiempo de ejecución.",
       "Usa isinstance antes de llamar a strip()."
     ],
-    "retry": "Valida el tipo en tiempo de ejecución.",
+    "retry": "Comprueba qué devuelves si recibes un valor que no es texto o una cadena que queda demasiado corta tras quitar los espacios de los bordes.",
     "success": "Tu función maneja texto y entradas inesperadas."
   },
   {

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 228">
+  <title>Dos tuplas, una entrada</title>
+  <desc>Las dos tuplas tienen el mismo contenido. La primera crea una entrada en el diccionario y la segunda actualiza el valor en esa misma fila.</desc>
+  <g data-part="primera" data-hidden="true">
+    <rect data-style="surface" x="8" y="8" width="142" height="60" rx="8" stroke-width="2"/>
+    <text data-style="label" x="79" y="32" text-anchor="middle" font-size="17">primera</text>
+    <text data-style="caption" x="79" y="54" text-anchor="middle" font-size="16">("aula", 3)</text>
+  </g>
+  <g data-part="segunda" data-hidden="true">
+    <rect data-style="surface" x="170" y="8" width="142" height="60" rx="8" stroke-width="2"/>
+    <text data-style="label" x="241" y="32" text-anchor="middle" font-size="17">segunda</text>
+    <text data-style="caption" x="241" y="54" text-anchor="middle" font-size="16">("aula", 3)</text>
+  </g>
+  <g data-part="insercion" data-hidden="true">
+    <line data-style="connector" x1="79" y1="68" x2="79" y2="131" stroke-width="3"/>
+    <polygon data-style="arrowhead" points="73,129 85,129 79,140"/>
+    <text data-style="label" x="89" y="109" font-size="16">Crea</text>
+  </g>
+  <g data-part="actualizacion" data-hidden="true">
+    <polyline data-style="connector" points="241,68 241,116 112,116 112,131" stroke-width="3"/>
+    <polygon data-style="arrowhead" points="106,129 118,129 112,140"/>
+    <text data-style="label" x="231" y="105" text-anchor="end" font-size="16">Actualiza</text>
+  </g>
+  <g data-part="entrada" data-hidden="true">
+    <rect data-style="surface" x="8" y="140" width="304" height="80" rx="8" stroke-width="2"/>
+    <text data-style="label" x="160" y="162" text-anchor="middle" font-size="17">notas · 1 entrada</text>
+    <text data-style="caption" x="79" y="183" text-anchor="middle" font-size="15">Clave</text>
+    <text data-style="caption" x="241" y="183" text-anchor="middle" font-size="15">Valor</text>
+    <text data-style="label" x="79" y="207" text-anchor="middle" font-size="17">("aula", 3)</text>
+  </g>
+  <g data-part="revisada" data-hidden="true"><text data-style="label" x="241" y="207" text-anchor="middle" font-size="17">"revisada"</text></g>
+  <g data-part="lista" data-hidden="true"><text data-style="label" x="241" y="207" text-anchor="middle" font-size="17">"lista"</text></g>
+</svg>

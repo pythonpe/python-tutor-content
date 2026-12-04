@@ -1,36 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 292">
-  <title>Gestores de contexto y recursos</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
-  <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Entrar al contexto</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">abrir</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 131">
+  <title>El flujo y la cadena guardada</title>
+  <desc>El flujo puede quedar cerrado mientras la cadena guardada sigue disponible. El control vuelve al gestor antes de que un error llegue al código externo.</desc>
+  <g data-part="sin-flujo" data-hidden="true">
+    <rect data-style="surface" x="6" y="6" width="136" height="53" rx="7"/>
+    <text data-style="caption" x="74" y="26" text-anchor="middle" font-size="12">Flujo en memoria</text>
+    <text data-style="label" x="74" y="46" text-anchor="middle" font-size="16">Sin crear</text>
   </g>
-  <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+  <g data-part="abierto" data-hidden="true">
+    <rect data-style="surface" x="6" y="6" width="136" height="53" rx="7"/>
+    <text data-style="caption" x="74" y="26" text-anchor="middle" font-size="12">Flujo en memoria</text>
+    <text data-style="label" x="74" y="46" text-anchor="middle" font-size="16">Abierto</text>
   </g>
-  <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Ceder el control al bloque</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">yield</text>
+  <g data-part="cerrado" data-hidden="true">
+    <rect data-style="surface" x="6" y="6" width="136" height="53" rx="7"/>
+    <text data-style="caption" x="74" y="26" text-anchor="middle" font-size="12">Flujo en memoria</text>
+    <text data-style="label" x="74" y="46" text-anchor="middle" font-size="16">Cerrado</text>
   </g>
-  <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+  <g data-part="sin-asignar" data-hidden="true">
+    <rect data-style="surface" x="178" y="6" width="136" height="53" rx="7"/>
+    <text data-style="caption" x="246" y="26" text-anchor="middle" font-size="12">Cadena · primera</text>
+    <text data-style="label" x="246" y="46" text-anchor="middle" font-size="14">Sin asignar</text>
   </g>
-  <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Usar el recurso</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">abrir → usar</text>
+  <g data-part="guardado" data-hidden="true">
+    <rect data-style="surface" x="178" y="6" width="136" height="53" rx="7"/>
+    <text data-style="caption" x="246" y="26" text-anchor="middle" font-size="12">Cadena · primera</text>
+    <text data-style="label" x="246" y="46" text-anchor="middle" font-size="16">"árbol"</text>
   </g>
-  <g data-part="enlace-4" data-hidden="true">
-    <line data-style="connector" x1="170" y1="199" x2="170" y2="213" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,211 175,211 170,218"/>
+  <g data-part="lectura" data-hidden="true">
+    <polygon points="148,31 165,31 165,27 173,33 165,39 165,35 148,35"/>
   </g>
-  <g data-part="paso-4" data-hidden="true">
-    <rect data-style="surface" x="12" y="218" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="239" text-anchor="middle" font-size="16">Ver el orden completo</text>
-    <text data-style="caption" x="170" y="260" text-anchor="middle" font-size="16">abrir → usar → cerrar</text>
-  </g>
+  <rect data-style="surface" x="6" y="72" width="308" height="53" rx="7"/>
+  <text data-style="caption" x="160" y="91" text-anchor="middle" font-size="12">Control del programa</text>
+  <g data-part="preparacion" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">La llamada devuelve el gestor</text></g>
+  <g data-part="creacion" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">El gestor crea el flujo</text></g>
+  <g data-part="referencia" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">Dentro de with · archivo nombra el flujo</text></g>
+  <g data-part="en-bloque" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">Dentro de with</text></g>
+  <g data-part="fin-bloque" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">El bloque termina sin error</text></g>
+  <g data-part="fallo" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">ValueError interrumpe el bloque</text></g>
+  <g data-part="limpieza-normal" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">finally cierra el flujo</text></g>
+  <g data-part="limpieza-error" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">finally cierra · error pendiente</text></g>
+  <g data-part="captura" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">El except externo recibe el error</text></g>
+  <g data-part="fuera" data-hidden="true"><text data-style="label" x="160" y="112" text-anchor="middle" font-size="14">Fuera de with</text></g>
 </svg>

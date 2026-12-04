@@ -1,0 +1,435 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/diseno-pruebas-evolucion-errores-dominio-api.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Duración cero",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 35,
+          "explanation": "La agenda ya tiene una reserva de 9 a 11. La solicitud trae los textos (\"12\", \"12\").",
+          "show": [
+            "entrada-intervalo",
+            "agenda-antes"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 22,
+          "explanation": "Las dos conversiones funcionan. Ahora inicio y fin contienen enteros.",
+          "show": [
+            "convertir-intervalo",
+            "agenda-antes"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 27,
+          "explanation": "La frontera llama a reservar() con los enteros. Todavía no tiene un resultado para asignar a guardada.",
+          "show": [
+            "convertir-intervalo",
+            "agenda-antes",
+            "bajar",
+            "motor-recibe"
+          ],
+          "highlight": [
+            "motor"
+          ],
+          "animate": [
+            "bajar"
+          ]
+        },
+        {
+          "line": 11,
+          "explanation": "Inicio y fin son iguales. El motor lanza IntervaloInvalido antes de comprobar cruces o escribir. No se asigna guardada.",
+          "show": [
+            "convertir-intervalo",
+            "agenda-antes",
+            "bajar",
+            "motor-intervalo"
+          ],
+          "highlight": [
+            "motor"
+          ]
+        },
+        {
+          "line": 29,
+          "explanation": "El segundo except traduce IntervaloInvalido a intervalo_invalido, sin copiar el diagnóstico del motor.",
+          "show": [
+            "convertir-intervalo",
+            "agenda-antes",
+            "bajar",
+            "motor-intervalo",
+            "traducir",
+            "publica-intervalo"
+          ],
+          "highlight": [
+            "respuesta"
+          ],
+          "animate": [
+            "traducir"
+          ]
+        },
+        {
+          "line": 37,
+          "explanation": "El primer print() muestra el código público: intervalo_invalido.",
+          "show": [
+            "convertir-intervalo",
+            "agenda-antes",
+            "bajar",
+            "motor-intervalo",
+            "traducir",
+            "publica-intervalo"
+          ],
+          "highlight": [
+            "respuesta"
+          ],
+          "output": "intervalo_invalido"
+        },
+        {
+          "line": 38,
+          "explanation": "El segundo print() muestra la agenda. Conserva solo el turno original.",
+          "show": [
+            "convertir-intervalo",
+            "agenda-antes",
+            "bajar",
+            "motor-intervalo",
+            "traducir",
+            "publica-intervalo"
+          ],
+          "highlight": [
+            "agenda"
+          ],
+          "output": "intervalo_invalido\n[(9, 11)]"
+        }
+      ]
+    },
+    {
+      "id": "texto-vacio",
+      "label": "Texto vacío",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 35,
+          "explanation": "La agenda ya tiene una reserva de 9 a 11. La solicitud trae los textos (\"\", \"12\").",
+          "show": [
+            "entrada-vacia",
+            "agenda-antes"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 21,
+          "explanation": "int(\"\") lanza ValueError. No se asigna inicio ni se intenta convertir fin.",
+          "show": [
+            "convertir-falla",
+            "motor-omite",
+            "agenda-antes"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 24,
+          "explanation": "El primer except devuelve entrada_invalida. La petición no llegó a reservar() y la agenda sigue igual.",
+          "show": [
+            "convertir-falla",
+            "motor-omite",
+            "agenda-antes",
+            "saltar",
+            "publica-vacia"
+          ],
+          "highlight": [
+            "respuesta"
+          ],
+          "animate": [
+            "saltar"
+          ]
+        },
+        {
+          "line": 37,
+          "explanation": "El primer print() muestra el código público: entrada_invalida.",
+          "show": [
+            "convertir-falla",
+            "motor-omite",
+            "agenda-antes",
+            "saltar",
+            "publica-vacia"
+          ],
+          "highlight": [
+            "respuesta"
+          ],
+          "output": "entrada_invalida"
+        },
+        {
+          "line": 38,
+          "explanation": "El segundo print() muestra la agenda. Conserva solo el turno original.",
+          "show": [
+            "convertir-falla",
+            "motor-omite",
+            "agenda-antes",
+            "saltar",
+            "publica-vacia"
+          ],
+          "highlight": [
+            "agenda"
+          ],
+          "output": "entrada_invalida\n[(9, 11)]"
+        }
+      ],
+      "replacement": {
+        "line": 35,
+        "code": "solicitud = (\"\", \"12\")"
+      }
+    },
+    {
+      "id": "horario-ocupado",
+      "label": "Horario ocupado",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 35,
+          "explanation": "La agenda ya tiene una reserva de 9 a 11. La solicitud trae los textos (\"10\", \"12\").",
+          "show": [
+            "entrada-conflicto",
+            "agenda-antes"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 22,
+          "explanation": "Las dos conversiones funcionan. Ahora inicio y fin contienen enteros.",
+          "show": [
+            "convertir-conflicto",
+            "agenda-antes"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 27,
+          "explanation": "La frontera llama a reservar() con los enteros. Todavía no tiene un resultado para asignar a guardada.",
+          "show": [
+            "convertir-conflicto",
+            "agenda-antes",
+            "bajar",
+            "motor-recibe"
+          ],
+          "highlight": [
+            "motor"
+          ],
+          "animate": [
+            "bajar"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "El intervalo 10–12 se cruza con 9–11. El motor devuelve False antes de llegar a append().",
+          "show": [
+            "convertir-conflicto",
+            "agenda-antes",
+            "bajar",
+            "motor-conflicto"
+          ],
+          "highlight": [
+            "motor"
+          ]
+        },
+        {
+          "line": 31,
+          "explanation": "La frontera traduce False al código ocupado. Todavía no se imprime nada.",
+          "show": [
+            "convertir-conflicto",
+            "agenda-antes",
+            "bajar",
+            "motor-conflicto",
+            "traducir",
+            "publica-conflicto"
+          ],
+          "highlight": [
+            "respuesta"
+          ],
+          "animate": [
+            "traducir"
+          ]
+        },
+        {
+          "line": 37,
+          "explanation": "El primer print() muestra el código público: ocupado.",
+          "show": [
+            "convertir-conflicto",
+            "agenda-antes",
+            "bajar",
+            "motor-conflicto",
+            "traducir",
+            "publica-conflicto"
+          ],
+          "highlight": [
+            "respuesta"
+          ],
+          "output": "ocupado"
+        },
+        {
+          "line": 38,
+          "explanation": "El segundo print() muestra la agenda. Conserva solo el turno original.",
+          "show": [
+            "convertir-conflicto",
+            "agenda-antes",
+            "bajar",
+            "motor-conflicto",
+            "traducir",
+            "publica-conflicto"
+          ],
+          "highlight": [
+            "agenda"
+          ],
+          "output": "ocupado\n[(9, 11)]"
+        }
+      ],
+      "replacement": {
+        "line": 35,
+        "code": "solicitud = (\"10\", \"12\")"
+      }
+    },
+    {
+      "id": "turno-contiguo",
+      "label": "Turno contiguo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 35,
+          "explanation": "La agenda ya tiene una reserva de 9 a 11. La solicitud trae los textos (\"11\", \"12\").",
+          "show": [
+            "entrada-exito",
+            "agenda-antes"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 22,
+          "explanation": "Las dos conversiones funcionan. Ahora inicio y fin contienen enteros.",
+          "show": [
+            "convertir-exito",
+            "agenda-antes"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 27,
+          "explanation": "La frontera llama a reservar() con los enteros. Todavía no tiene un resultado para asignar a guardada.",
+          "show": [
+            "convertir-exito",
+            "agenda-antes",
+            "bajar",
+            "motor-recibe"
+          ],
+          "highlight": [
+            "motor"
+          ],
+          "animate": [
+            "bajar"
+          ]
+        },
+        {
+          "line": 15,
+          "explanation": "El intervalo 11–12 empieza justo al terminar 9–11: no se cruzan. append() añade el turno a la misma agenda.",
+          "show": [
+            "convertir-exito",
+            "agenda-nueva",
+            "bajar",
+            "motor-guarda"
+          ],
+          "highlight": [
+            "agenda"
+          ]
+        },
+        {
+          "line": 16,
+          "explanation": "Después de escribir, el motor devuelve True; la frontera puede asignarlo a guardada.",
+          "show": [
+            "convertir-exito",
+            "agenda-nueva",
+            "bajar",
+            "motor-exito"
+          ],
+          "highlight": [
+            "motor"
+          ]
+        },
+        {
+          "line": 31,
+          "explanation": "La frontera traduce True al código reservado. Todavía no se imprime nada.",
+          "show": [
+            "convertir-exito",
+            "agenda-nueva",
+            "bajar",
+            "motor-exito",
+            "traducir",
+            "publica-exito"
+          ],
+          "highlight": [
+            "respuesta"
+          ],
+          "animate": [
+            "traducir"
+          ]
+        },
+        {
+          "line": 37,
+          "explanation": "El primer print() muestra el código público: reservado.",
+          "show": [
+            "convertir-exito",
+            "agenda-nueva",
+            "bajar",
+            "motor-exito",
+            "traducir",
+            "publica-exito"
+          ],
+          "highlight": [
+            "respuesta"
+          ],
+          "output": "reservado"
+        },
+        {
+          "line": 38,
+          "explanation": "El segundo print() muestra la agenda. Solo en este caso se añadió una reserva.",
+          "show": [
+            "convertir-exito",
+            "agenda-nueva",
+            "bajar",
+            "motor-exito",
+            "traducir",
+            "publica-exito"
+          ],
+          "highlight": [
+            "agenda"
+          ],
+          "output": "reservado\n[(9, 11), (11, 12)]"
+        }
+      ],
+      "replacement": {
+        "line": 35,
+        "code": "solicitud = (\"11\", \"12\")"
+      }
+    }
+  ]
+}

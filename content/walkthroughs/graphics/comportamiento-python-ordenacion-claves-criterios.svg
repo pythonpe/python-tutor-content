@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 354">
+  <title>Qué compara Python al ordenar tareas</title>
+  <desc>Las claves se alinean con el orden de entrada. Las filas de resultado muestran listas nuevas. El nombre solo decide cuando empatan las prioridades.</desc>
+  <g data-part="entrada" data-hidden="true">
+    <rect data-style="surface" x="7" y="5" width="346" height="48" rx="7" stroke-width="2"/>
+    <text data-style="label" x="180" y="23" text-anchor="middle" font-size="14">Entrada: tareas</text>
+    <text data-style="label" x="65" y="41" text-anchor="middle" font-size="14">Sol (2)</text>
+    <text data-style="label" x="180" y="41" text-anchor="middle" font-size="14">Nube (1)</text>
+    <text data-style="label" x="295" y="41" text-anchor="middle" font-size="14">Luna (2)</text>
+  </g>
+  <g data-part="claves-prioridad" data-hidden="true">
+    <rect data-style="surface" x="7" y="61" width="346" height="48" rx="7" stroke-width="2"/>
+    <text data-style="label" x="180" y="79" text-anchor="middle" font-size="14">Clave de cada tarea: prioridad</text>
+    <text data-style="label" x="65" y="97" text-anchor="middle" font-size="14">2</text>
+    <text data-style="label" x="180" y="97" text-anchor="middle" font-size="14">1</text>
+    <text data-style="label" x="295" y="97" text-anchor="middle" font-size="14">2</text>
+  </g>
+  <g data-part="lista-prioridad" data-hidden="true">
+    <rect data-style="surface" x="7" y="117" width="346" height="48" rx="7" stroke-width="2"/>
+    <text data-style="label" x="180" y="135" text-anchor="middle" font-size="14">Lista nueva: solo prioridad</text>
+    <text data-style="label" x="65" y="153" text-anchor="middle" font-size="14">Nube (1)</text>
+    <text data-style="label" x="180" y="153" text-anchor="middle" font-size="14">Sol (2)</text>
+    <text data-style="label" x="295" y="153" text-anchor="middle" font-size="14">Luna (2)</text>
+  </g>
+  <g data-part="claves-tupla" data-hidden="true">
+    <rect data-style="surface" x="7" y="173" width="346" height="48" rx="7" stroke-width="2"/>
+    <text data-style="label" x="180" y="191" text-anchor="middle" font-size="14">Clave de cada tarea: (prioridad, nombre)</text>
+    <text data-style="label" x="65" y="209" text-anchor="middle" font-size="14">(2, &quot;Sol&quot;)</text>
+    <text data-style="label" x="180" y="209" text-anchor="middle" font-size="14">(1, &quot;Nube&quot;)</text>
+    <text data-style="label" x="295" y="209" text-anchor="middle" font-size="14">(2, &quot;Luna&quot;)</text>
+  </g>
+  <g data-part="comparacion" data-hidden="true">
+    <rect data-style="surface" x="7" y="229" width="346" height="66" rx="7" stroke-width="2"/>
+    <text data-style="label" x="180" y="247" text-anchor="middle" font-size="14">¿Cuándo importa el nombre?</text>
+    <text data-style="label" x="180" y="267" text-anchor="middle" font-size="14">Nube / Luna: 1 &lt; 2 → decide la prioridad</text>
+    <text data-style="label" x="180" y="284" text-anchor="middle" font-size="14">Sol / Luna: 2 = 2 → &quot;Luna&quot; &lt; &quot;Sol&quot;</text>
+  </g>
+  <g data-part="lista-tupla" data-hidden="true">
+    <rect data-style="surface" x="7" y="303" width="346" height="48" rx="7" stroke-width="2"/>
+    <text data-style="label" x="180" y="321" text-anchor="middle" font-size="14">Lista nueva: prioridad y nombre</text>
+    <text data-style="label" x="65" y="339" text-anchor="middle" font-size="14">Nube (1)</text>
+    <text data-style="label" x="180" y="339" text-anchor="middle" font-size="14">Luna (2)</text>
+    <text data-style="label" x="295" y="339" text-anchor="middle" font-size="14">Sol (2)</text>
+  </g>
+</svg>

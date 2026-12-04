@@ -2,53 +2,53 @@
   {
     "id": "regresion-refactorizacion-extraer",
     "title": "Una sola normalización",
-    "prompt": "Escribe limpiar_nombre(texto) para quitar espacios de los bordes y usar minúsculas. Luego escribe mismos_nombres(a, b) usando limpiar_nombre en ambos valores.",
+    "prompt": "Antes de editar, ejecuta el código inicial con una prueba: añade assert mismos_nombres(' ', '') is True al final. Luego mueve la limpieza a limpiar_nombre(texto) y llama a esa función para a y para b desde mismos_nombres(a, b). Vuelve a ejecutar la misma prueba sin cambiar lo que espera.",
     "type": "code",
-    "starter": "def limpiar_nombre(texto):\n    return texto\n\ndef mismos_nombres(a, b):\n    return a == b",
-    "check": "limpiar_nombre(' ÁNA ') == 'ána' and mismos_nombres(' Ana ', 'ANA') is True and mismos_nombres('Ana', 'Luis') is False and mismos_nombres(' ', '') is True",
+    "starter": "def limpiar_nombre(texto):\n    return texto\n\ndef mismos_nombres(a, b):\n    return a.strip().lower() == b.strip().lower()",
+    "check": "limpiar_nombre(' ÁNA ') == 'ána' and mismos_nombres(' Ana ', 'ANA') is True and mismos_nombres('Ana', 'Luis') is False and mismos_nombres(' ', '') is True and (lambda comparar: comparar('a', 'b') is True and comparar('a', 'c') is False)(type(mismos_nombres)(mismos_nombres.__code__, dict(mismos_nombres.__globals__, limpiar_nombre={'a': 0, 'b': 0, 'c': 1}.__getitem__)))",
     "hints": [
       "Encapsula una sola forma de normalizar el texto.",
-      "Compara el resultado de llamar al helper con a y con b."
+      "Compara el resultado del helper aplicado a a y a b."
     ],
     "retry": "Encapsula una sola forma de normalizar el texto.",
-    "success": "El caso con espacios y mayúsculas queda cubierto por una regla reutilizable."
+    "success": "Los resultados comprobados se mantienen y la comparación usa la regla auxiliar. Conserva tu prueba del caso vacío para futuros cambios."
   },
   {
     "id": "regresion-refactorizacion-orden",
     "title": "Antes de corregir",
-    "prompt": "Encontraste un error que aparece solo al recibir una lista vacía. ¿Cuál es el primer paso de una corrección con prueba de regresión?",
+    "prompt": "Encontraste un error que aparece con una lista vacía. ¿Qué haces primero?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "Escribir una prueba pequeña con esa lista y confirmar que falla."
+        "text": "Escribes una prueba con esa lista y confirmas que falla por el error que encontraste."
       },
       {
         "id": "opcion-2",
-        "text": "Cambiar todos los bucles y luego revisar qué pasa."
+        "text": "Agregas una condición para la lista vacía y solo después escribes la prueba."
       },
       {
         "id": "opcion-3",
-        "text": "Eliminar el soporte para listas vacías."
+        "text": "Pruebas con una lista de un elemento, para evitar el error mientras diagnosticas."
       }
     ],
     "answerId": "opcion-1",
     "hints": [
-      "Primero necesitas reproducir el problema con una entrada controlada."
+      "Usa la entrada que reproduce el problema y revisa por qué falla la prueba."
     ],
-    "retry": "Primero necesitas reproducir el problema con una entrada controlada.",
-    "explanation": "Una prueba que falla demuestra que estás cubriendo el caso real."
+    "retry": "Usa la entrada que reproduce el problema y revisa por qué falla la prueba.",
+    "explanation": "Primero reproduce el problema con una entrada controlada."
   },
   {
     "id": "regresion-refactorizacion-regresion",
     "title": "El límite perdido",
-    "prompt": "Corrige cumple_minimo(nota, minimo) para que acepte una nota igual al mínimo. Conserva el resto de la regla.",
+    "prompt": "Antes de editar la función, ejecuta print(cumple_minimo(11, 11)) y confirma que muestra False aunque debería mostrar True. Corrige cumple_minimo(nota, minimo) para aceptar una nota igual al mínimo. Repite la llamada y conserva el resultado para notas por encima y por debajo.",
     "type": "code",
     "starter": "def cumple_minimo(nota, minimo):\n    return nota > minimo",
-    "check": "cumple_minimo(11, 11) is True and cumple_minimo(14, 11) is True and cumple_minimo(10, 11) is False and cumple_minimo(3, 3) is True",
+    "check": "all(cumple_minimo(nota, minimo) is esperado for minimo in range(21) for nota, esperado in ((minimo - 1, False), (minimo, True), (minimo + 1, True))) and cumple_minimo(14, 11) is True",
     "hints": [
       "Comprueba nota igual a minimo antes de cambiar el código.",
-      "El operador >= conserva las notas por encima e incluye el límite."
+      ">= incluye el límite y conserva las notas mayores."
     ],
     "retry": "Comprueba nota igual a minimo antes de cambiar el código.",
     "success": "El caso que fallaba ahora pasa."
@@ -56,7 +56,7 @@
   {
     "id": "regresion-refactorizacion-mantener",
     "title": "Lo que protege una refactorización",
-    "prompt": "Al extraer un helper, ¿qué deberían comprobar tus pruebas existentes?",
+    "prompt": "Al extraer limpiar_nombre, ¿qué deberían comprobar las pruebas existentes de mismos_nombres?",
     "type": "choice",
     "options": [
       {
@@ -65,18 +65,18 @@
       },
       {
         "id": "opcion-2",
-        "text": "Que todos los nombres internos sigan idénticos."
+        "text": "Que los nombres vacíos dejen de coincidir, porque la limpieza ahora está separada."
       },
       {
         "id": "opcion-3",
-        "text": "Que cada línea antigua se conserve."
+        "text": "Que cada comparación ejecute exactamente las mismas instrucciones internas que antes."
       }
     ],
     "answerId": "opcion-1",
     "hints": [
-      "Distingue lo que promete el programa de cómo lo consigue."
+      "Las pruebas de comportamiento protegen el resultado observable."
     ],
-    "retry": "Distingue lo que promete el programa de cómo lo consigue.",
-    "explanation": "Las pruebas de comportamiento permiten mejorar la implementación con el mismo resultado observable."
+    "retry": "Las pruebas de comportamiento protegen el resultado observable.",
+    "explanation": "Distingue lo que promete el programa de cómo lo consigue."
   }
 ]

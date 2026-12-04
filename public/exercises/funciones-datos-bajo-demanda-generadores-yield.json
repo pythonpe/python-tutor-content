@@ -2,55 +2,55 @@
   {
     "id": "generadores-yield-filtrar",
     "title": "Montos válidos a demanda",
-    "prompt": "Implementa montos_positivos(datos) como generador. Entrega, en orden, cada monto estrictamente mayor que cero.",
+    "prompt": "Convierte montos_positivos(datos) en una función generadora. Usa yield para entregar, en orden, cada monto mayor que cero. No recorras el resto de la entrada antes de entregar el siguiente monto válido.",
     "type": "code",
     "starter": "def montos_positivos(datos):\n    return [n for n in datos if n > 0]",
-    "check": "__import__('inspect').isgeneratorfunction(montos_positivos) and list(montos_positivos([-2, 0, 3, 1])) == [3, 1] and list(montos_positivos([])) == [] and (lambda it: next(montos_positivos(it)) == 4 and next(it) == 9)(iter([0, 4, 9]))",
+    "check": "__import__('inspect').isgeneratorfunction(montos_positivos) and list(montos_positivos([-2, 0, 3, 1])) == [3, 1] and list(montos_positivos([])) == [] and (lambda vistos: (lambda g: vistos == [] and next(g, None) == 4 and vistos == [0, 4] and next(g, None) == 9 and vistos == [0, 4, 9] and next(g, None) == 6 and vistos == [0, 4, 9, -1, 6] and next(g, None) is None)(montos_positivos(map(lambda n: (vistos.append(n), n)[1], [0, 4, 9, -1, 6]))))([])",
     "hints": [
-      "Recorre datos con for y filtra con if.",
-      "Usa yield monto en lugar de agregar valores a una lista."
+      "Recorre datos con for. Si un monto no es mayor que cero, sigue buscando en la misma petición.",
+      "Pon yield monto dentro del if. No necesitas construir ni devolver una lista."
     ],
-    "retry": "Recorre datos con for y filtra con if.",
+    "retry": "Omite el cero. Comprueba que cada petición deja sin leer los montos que vienen después del positivo que entrega.",
     "success": "Tu solución entrega solo los montos válidos a medida que se piden."
   },
   {
     "id": "generadores-yield-pausa",
     "title": "Una función que continúa",
-    "prompt": "¿Qué ocurre justo después de ejecutar yield valor?",
+    "prompt": "En el ejemplo de pares, el primer next(cursor) acaba de devolver 2. ¿Qué ha pasado con el generador y con el 4?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "Se reinicia el cuerpo desde la primera línea."
+        "text": "El cuerpo vuelve al inicio y la próxima petición empieza otra vez por el 1."
       },
       {
         "id": "opcion-2",
-        "text": "El generador entrega valor y queda pausado."
+        "text": "El cuerpo queda suspendido en yield; aún no ha examinado el 4."
       },
       {
         "id": "opcion-3",
-        "text": "El generador construye una lista con el resto."
+        "text": "El cuerpo ya examinó el 4 y lo guardó para la próxima petición."
       }
     ],
     "answerId": "opcion-2",
     "hints": [
-      "Piensa qué hará el próximo next() después del primero."
+      "Separa lo que el bucle ya hizo de lo que hará al reanudar."
     ],
-    "retry": "Piensa qué hará el próximo next() después del primero.",
-    "explanation": "La próxima petición continúa desde donde el generador quedó pausado."
+    "retry": "Separa lo que el bucle ya hizo de lo que hará al reanudar.",
+    "explanation": "yield entregó 2 y suspendió el cuerpo. La siguiente petición reanuda el bucle y entonces examina el 4."
   },
   {
     "id": "generadores-yield-lotes",
-    "title": "Agrupar pares sin perder el último",
-    "prompt": "Implementa bloques(datos) como generador de listas de hasta dos elementos. Si queda un elemento suelto, entrégalo al final.",
+    "title": "Grupos de dos sin perder el último dato",
+    "prompt": "Implementa bloques(datos) como función generadora. Entrega con yield una lista en cuanto reúna dos elementos, en el orden de entrada. Si al final queda uno suelto, entrégalo en su propia lista. No entregues listas vacías ni leas más datos antes de entregar un grupo completo.",
     "type": "code",
     "starter": "def bloques(datos):\n    yield list(datos)",
-    "check": "list(bloques(iter([1, 2, 3]))) == [[1, 2], [3]] and list(bloques([])) == [] and (lambda it: next(bloques(it)) == [5, 6] and next(it) == 7)(iter([5, 6, 7]))",
+    "check": "__import__('inspect').isgeneratorfunction(bloques) and list(bloques(iter([1, 2, 3]))) == [[1, 2], [3]] and list(bloques([1, 2, 3, 4])) == [[1, 2], [3, 4]] and list(bloques([0])) == [[0]] and list(bloques([])) == [] and (lambda vistos: (lambda g: vistos == [] and next(g, None) == [5, 6] and vistos == [5, 6] and next(g, None) == [7, 8] and vistos == [5, 6, 7, 8] and next(g, None) == [9] and vistos == [5, 6, 7, 8, 9] and next(g, None) is None)(bloques(map(lambda n: (vistos.append(n), n)[1], [5, 6, 7, 8, 9]))))([])",
     "hints": [
-      "Acumula dos elementos y entrega ese grupo.",
-      "Crea otra lista después de yield y entrega lo que quede después del bucle."
+      "Añade cada dato a una lista. Si len(grupo) == 2, entrega ese grupo con yield.",
+      "Después de yield, asigna una lista nueva al grupo. Fuera del bucle, comprueba si quedó algún dato antes de entregar el último grupo."
     ],
-    "retry": "Acumula dos elementos y entrega ese grupo.",
+    "retry": "Prueba con tres datos: la primera petición debe leer solo dos. Tras la segunda, la primera lista debe seguir intacta. Si no sobra ningún dato, no entregues una lista vacía.",
     "success": "El generador consume un bloque a la vez y conserva el bloque parcial."
   },
   {

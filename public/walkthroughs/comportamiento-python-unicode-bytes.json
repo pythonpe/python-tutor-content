@@ -1,0 +1,17 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {"ejemplo": "walkthroughs/graphics/comportamiento-python-unicode-bytes.svg"},
+  "scenarios": [{
+    "id": "ejemplo",
+    "label": "Codificar y decodificar",
+    "graphic": "ejemplo",
+    "steps": [
+      {"line": 1, "explanation": "saludo contiene el texto café, de tipo str. Aquí cada letra ocupa una celda de texto.", "show": ["texto"], "highlight": ["texto"]},
+      {"line": 2, "explanation": "encode convierte cada letra a sus bytes UTF-8. Las tres primeras usan un byte cada una; é usa dos: C3 y A9. Los cinco bytes quedan en paquete.", "show": ["texto", "codificar", "bytes"], "highlight": ["bytes"], "animate": ["codificar"]},
+      {"line": 3, "explanation": "len(saludo) cuenta cuatro elementos de texto; len(paquete) cuenta cinco bytes. print muestra 4 y 5.", "show": ["texto", "codificar", "bytes", "cuentas"], "highlight": ["cuentas"], "output": "4 5"},
+      {"line": 4, "explanation": "decode lee los bytes de paquete como UTF-8. C3 y A9 se interpretan juntos como é. El texto café queda en recuperado, sin imprimirse todavía.", "show": ["texto", "codificar", "bytes", "cuentas", "decodificar", "recuperado"], "highlight": ["recuperado"], "animate": ["decodificar"], "output": "4 5"},
+      {"line": 5, "explanation": "print muestra el texto ya recuperado. No lo convierte: la conversión ocurrió con decode en la línea anterior.", "show": ["texto", "codificar", "bytes", "cuentas", "decodificar", "recuperado"], "highlight": ["recuperado"], "output": "4 5\ncafé"}
+    ]
+  }]
+}

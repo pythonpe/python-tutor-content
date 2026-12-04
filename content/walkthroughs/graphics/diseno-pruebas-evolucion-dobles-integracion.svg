@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 244">
+<title>Del servicio a la lista real</title>
+<desc>El servicio recibe una fecha fija. Solo una fecha futura hace que guardar escriba un registro en la lista.</desc>
+<g data-part="reloj" data-hidden="true"><rect data-style="surface" x="14" y="8" width="332" height="55" rx="8" stroke-width="2"/><text data-style="label" x="180" y="31" text-anchor="middle" font-size="16">Doble de reloj</text><text data-style="caption" x="180" y="52" text-anchor="middle" font-size="16">hoy() → 10 de abril</text></g>
+<g data-part="servicio"><rect data-style="surface" x="14" y="76" width="332" height="55" rx="8" stroke-width="2"/><text data-style="label" x="180" y="100" text-anchor="middle" font-size="16">Servicio: agregar_recordatorio()</text></g>
+<g data-part="rechazo" data-hidden="true"><text data-style="caption" x="180" y="121" text-anchor="middle" font-size="16">10 de abril → False; no llama a guardar</text></g>
+<g data-part="aceptado" data-hidden="true"><text data-style="caption" x="180" y="121" text-anchor="middle" font-size="16">12 de abril → True</text></g>
+<g data-part="escritura" data-hidden="true"><path d="M178 132H182V168H188L180 179L172 168H178Z"/><text data-style="caption" x="267" y="157" text-anchor="middle" font-size="16">llama a guardar()</text></g>
+<g data-part="lista" data-hidden="true"><rect data-style="surface" x="14" y="180" width="332" height="55" rx="8" stroke-width="2"/><text data-style="label" x="180" y="203" text-anchor="middle" font-size="16">Lista real: almacen</text></g>
+<g data-part="vacia" data-hidden="true"><text data-style="caption" x="180" y="225" text-anchor="middle" font-size="16">[]</text></g>
+<g data-part="registro" data-hidden="true"><text data-style="caption" x="180" y="225" text-anchor="middle" font-size="16">Un registro: estudiar · 12 de abril</text></g>
+</svg>

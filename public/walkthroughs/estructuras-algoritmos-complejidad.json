@@ -1,77 +1,19 @@
 {
   "type": "svg",
   "code": true,
-  "graphics": {
-    "ejemplo": "walkthroughs/graphics/estructuras-algoritmos-complejidad.svg"
-  },
+  "graphics": {"ejemplo": "walkthroughs/graphics/estructuras-algoritmos-complejidad.svg"},
   "scenarios": [
     {
       "id": "ejemplo",
       "label": "Ejemplo",
       "graphic": "ejemplo",
       "steps": [
-        {
-          "line": 2,
-          "explanation": "La estructura solo crece cuando encuentra un valor nuevo.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
-        },
-        {
-          "line": 4,
-          "explanation": "El bucle visita cada elemento y consulta el conjunto.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ]
-        },
-        {
-          "line": 4,
-          "explanation": "El recorrido hace otra vuelta, pero el conjunto conserva dos elementos.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ]
-        },
-        {
-          "line": 5,
-          "explanation": "El trabajo crece con la entrada. El conjunto crece con los valores distintos.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
-          "output": "2"
-        }
+        {"line": 2, "explanation": "Se crea el conjunto vacío. Todavía no hubo visitas ni se guardó ningún valor.", "show": ["vacio", "visitas-0", "guardados-0"]},
+        {"line": 4, "explanation": "Primera visita: el primer 2 no estaba en el conjunto y se añade. Ahora se guarda un valor.", "show": ["cursor-1", "valor-2", "visitas-1", "guardados-1"], "highlight": ["entrada-1", "valor-2"]},
+        {"line": 4, "explanation": "Segunda visita: se añade el 7. El conjunto conserva el 2 y pasa a guardar dos valores.", "show": ["cursor-2", "valor-2", "valor-7", "visitas-2", "guardados-2"], "highlight": ["entrada-2", "valor-7"]},
+        {"line": 4, "explanation": "Tercera visita: se intenta añadir el último 2. Ya está en el conjunto; hay una visita más, pero se siguen guardando dos valores.", "show": ["cursor-3", "valor-2", "valor-7", "visitas-3", "guardados-2"], "highlight": ["entrada-3"]},
+        {"line": 3, "explanation": "El bucle comprueba si queda otro dato. La lista se agotó: no hay una cuarta visita ni cambia el conjunto.", "show": ["valor-2", "valor-7", "visitas-3", "guardados-2"]},
+        {"line": 5, "explanation": "Se imprime la cantidad que devuelve len(vistos): 2 valores distintos.", "show": ["valor-2", "valor-7", "visitas-3", "guardados-2"], "highlight": ["guardados-2"], "output": "2"}
       ]
     }
   ]

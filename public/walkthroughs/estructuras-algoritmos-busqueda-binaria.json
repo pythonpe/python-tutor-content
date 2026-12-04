@@ -1,0 +1,60 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {"intervalo": "walkthroughs/graphics/estructuras-algoritmos-busqueda-binaria.svg"},
+  "scenarios": [
+    {
+      "id": "ausente",
+      "label": "El 12 no está",
+      "graphic": "intervalo",
+      "steps": [
+        {"line": 2, "explanation": "Izquierda empieza en 0 y derecha en 3. Ambos límites se incluyen.", "show": ["objetivo-12", "intervalo-inicial"]},
+        {"line": 3, "explanation": "0 es menor o igual que 3. El intervalo aún tiene candidatos.", "show": ["objetivo-12", "intervalo-inicial"]},
+        {"line": 4, "explanation": "La división entera elige el índice 1, el primero de los dos índices centrales.", "show": ["objetivo-12", "intervalo-inicial", "medio-1"], "highlight": ["medio-1"]},
+        {"line": 5, "explanation": "Python lee el valor del índice 1: es 8.", "show": ["objetivo-12", "intervalo-inicial", "medio-1"], "highlight": ["medio-1"]},
+        {"line": 6, "explanation": "El 8 no coincide con el objetivo. La función aún no devuelve nada.", "show": ["objetivo-12", "intervalo-inicial", "medio-1"]},
+        {"line": 8, "explanation": "El 8 es menor que el objetivo. Ni el índice 1 ni los anteriores pueden contenerlo.", "show": ["objetivo-12", "intervalo-inicial", "medio-1"]},
+        {"line": 9, "explanation": "Izquierda pasa a medio + 1, que es 2. Se descartan los índices 0 y 1; quedan 2 y 3.", "show": ["objetivo-12", "intervalo-derecho", "descartado-0", "descartado-1", "quita-cero-uno"], "animate": ["quita-cero-uno", "descartado-0", "descartado-1"]},
+        {"line": 3, "explanation": "2 es menor o igual que 3. El bucle vuelve a entrar con el intervalo reducido.", "show": ["objetivo-12", "intervalo-derecho", "descartado-0", "descartado-1"]},
+        {"line": 4, "explanation": "Con los límites 2 y 3, la división entera da medio = 2.", "show": ["objetivo-12", "intervalo-derecho", "descartado-0", "descartado-1", "medio-2"], "highlight": ["medio-2"]},
+        {"line": 5, "explanation": "En el índice 2, Python lee el valor 15.", "show": ["objetivo-12", "intervalo-derecho", "descartado-0", "descartado-1", "medio-2"], "highlight": ["medio-2"]},
+        {"line": 6, "explanation": "El 15 tampoco coincide con el objetivo.", "show": ["objetivo-12", "intervalo-derecho", "descartado-0", "descartado-1", "medio-2"]},
+        {"line": 8, "explanation": "15 < 12 da False. Como la igualdad también dio False, el 15 es mayor y se toma la rama else.", "show": ["objetivo-12", "intervalo-derecho", "descartado-0", "descartado-1", "medio-2"]},
+        {"line": 11, "explanation": "Derecha pasa a medio - 1, que es 1. Se descartan los índices 2 y 3. El intervalo queda vacío.", "show": ["objetivo-12", "intervalo-vacio", "descartado-0", "descartado-1", "descartado-2", "descartado-3", "quita-dos-tres"], "animate": ["quita-dos-tres", "descartado-2", "descartado-3"]},
+        {"line": 3, "explanation": "2 <= 1 da False. El bucle termina sin intentar leer otro valor.", "show": ["objetivo-12", "intervalo-vacio", "descartado-0", "descartado-1", "descartado-2", "descartado-3", "sin-candidatos"]},
+        {"line": 12, "explanation": "La función devuelve -1. Todavía no se ha impreso nada.", "show": ["objetivo-12", "intervalo-vacio", "descartado-0", "descartado-1", "descartado-2", "descartado-3", "sin-candidatos"]},
+        {"line": 15, "explanation": "print() muestra el valor devuelto: -1.", "show": ["objetivo-12", "intervalo-vacio", "descartado-0", "descartado-1", "descartado-2", "descartado-3", "sin-candidatos"], "output": "-1"}
+      ]
+    },
+    {
+      "id": "borde-derecho",
+      "label": "El 16 está al final",
+      "graphic": "intervalo",
+      "replacement": {
+        "line": 15,
+        "code": "print(buscar(codigos, 16))"
+      },
+      "steps": [
+        {"line": 2, "explanation": "Izquierda empieza en 0 y derecha en 3. Ambos límites se incluyen.", "show": ["objetivo-16", "intervalo-inicial"]},
+        {"line": 3, "explanation": "0 es menor o igual que 3. El intervalo aún tiene candidatos.", "show": ["objetivo-16", "intervalo-inicial"]},
+        {"line": 4, "explanation": "La división entera elige el índice 1, el primero de los dos índices centrales.", "show": ["objetivo-16", "intervalo-inicial", "medio-1"], "highlight": ["medio-1"]},
+        {"line": 5, "explanation": "Python lee el valor del índice 1: es 8.", "show": ["objetivo-16", "intervalo-inicial", "medio-1"], "highlight": ["medio-1"]},
+        {"line": 6, "explanation": "El 8 no coincide con el objetivo. La función aún no devuelve nada.", "show": ["objetivo-16", "intervalo-inicial", "medio-1"]},
+        {"line": 8, "explanation": "El 8 es menor que el objetivo. Ni el índice 1 ni los anteriores pueden contenerlo.", "show": ["objetivo-16", "intervalo-inicial", "medio-1"]},
+        {"line": 9, "explanation": "Izquierda pasa a medio + 1, que es 2. Se descartan los índices 0 y 1; quedan 2 y 3.", "show": ["objetivo-16", "intervalo-derecho", "descartado-0", "descartado-1", "quita-cero-uno"], "animate": ["quita-cero-uno", "descartado-0", "descartado-1"]},
+        {"line": 3, "explanation": "2 es menor o igual que 3. El bucle vuelve a entrar con el intervalo reducido.", "show": ["objetivo-16", "intervalo-derecho", "descartado-0", "descartado-1"]},
+        {"line": 4, "explanation": "Con los límites 2 y 3, la división entera da medio = 2.", "show": ["objetivo-16", "intervalo-derecho", "descartado-0", "descartado-1", "medio-2"], "highlight": ["medio-2"]},
+        {"line": 5, "explanation": "En el índice 2, Python lee el valor 15.", "show": ["objetivo-16", "intervalo-derecho", "descartado-0", "descartado-1", "medio-2"], "highlight": ["medio-2"]},
+        {"line": 6, "explanation": "El 15 tampoco coincide con el objetivo.", "show": ["objetivo-16", "intervalo-derecho", "descartado-0", "descartado-1", "medio-2"]},
+        {"line": 8, "explanation": "15 < 16 da True. El índice 2 ya no puede contener el objetivo.", "show": ["objetivo-16", "intervalo-derecho", "descartado-0", "descartado-1", "medio-2"]},
+        {"line": 9, "explanation": "Izquierda sube a 3. Se descarta el índice 2 y queda solo el 3.", "show": ["objetivo-16", "intervalo-unico", "descartado-0", "descartado-1", "descartado-2", "quita-dos"], "animate": ["quita-dos", "descartado-2"]},
+        {"line": 3, "explanation": "3 <= 3 da True. Que los límites sean iguales significa que aún queda un candidato.", "show": ["objetivo-16", "intervalo-unico", "descartado-0", "descartado-1", "descartado-2", "un-candidato"]},
+        {"line": 4, "explanation": "El índice medio es 3: no hay otra posición en el intervalo.", "show": ["objetivo-16", "intervalo-unico", "descartado-0", "descartado-1", "descartado-2", "medio-3", "un-candidato"], "highlight": ["medio-3"]},
+        {"line": 5, "explanation": "En el índice 3, Python lee el valor 16.", "show": ["objetivo-16", "intervalo-unico", "descartado-0", "descartado-1", "descartado-2", "medio-3", "un-candidato"], "highlight": ["medio-3"]},
+        {"line": 6, "explanation": "16 == 16 da True. La función entra al if y no evalúa valor < objetivo.", "show": ["objetivo-16", "intervalo-unico", "descartado-0", "descartado-1", "descartado-2", "medio-3", "coincidencia"], "highlight": ["coincidencia"]},
+        {"line": 7, "explanation": "La función devuelve el índice 3 y termina. Todavía no se imprime nada.", "show": ["objetivo-16", "intervalo-unico", "descartado-0", "descartado-1", "descartado-2", "medio-3", "coincidencia"], "highlight": ["coincidencia"]},
+        {"line": 15, "explanation": "print() muestra el índice devuelto: 3.", "show": ["objetivo-16", "intervalo-unico", "descartado-0", "descartado-1", "descartado-2", "coincidencia"], "highlight": ["coincidencia"], "output": "3"}
+      ]
+    }
+  ]
+}

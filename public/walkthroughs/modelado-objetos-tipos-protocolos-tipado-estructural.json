@@ -1,0 +1,79 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "escena": "walkthroughs/graphics/modelado-objetos-tipos-protocolos-tipado-estructural.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "escena",
+      "steps": [
+        {
+          "line": 4,
+          "explanation": "Canal declara la firma que pide el avisador: enviar() acepta texto y devuelve texto. Aquí no se llama a ningún método.",
+          "show": ["contrato"],
+          "highlight": ["contrato"]
+        },
+        {
+          "line": 7,
+          "explanation": "CanalPantalla ofrece una firma compatible sin heredar de Canal.",
+          "show": ["contrato", "pantalla"],
+          "highlight": ["pantalla"]
+        },
+        {
+          "line": 11,
+          "explanation": "CanalRegistro también ofrece una firma compatible. Las dos firmas pueden compararse sin ejecutar los métodos.",
+          "show": ["contrato", "pantalla", "registro"],
+          "highlight": ["registro"]
+        },
+        {
+          "line": 21,
+          "explanation": "CanalRegistro() crea un objeto de esa clase. La variable canal guarda ese objeto; Canal es el protocolo, no el objeto que se acaba de crear.",
+          "show": ["contrato", "pantalla", "registro", "instancia"],
+          "highlight": ["instancia"]
+        },
+        {
+          "line": 22,
+          "explanation": "Quien escribe Avisador(canal) elige qué objeto pasar. Aquí le pasa la instancia de CanalRegistro.",
+          "show": ["contrato", "pantalla", "registro", "instancia"],
+          "highlight": ["instancia"]
+        },
+        {
+          "line": 16,
+          "explanation": "Dentro de __init__, self.canal queda apuntando a ese mismo objeto. La anotación no lo comprueba ni lo convierte.",
+          "show": ["contrato", "pantalla", "registro", "instancia", "avisador", "usa"],
+          "highlight": ["avisador"],
+          "animate": ["usa"]
+        },
+        {
+          "line": 19,
+          "explanation": "Al llamar a avisar(), self.canal.enviar(texto) entrega el mensaje al canal de registro, no al de pantalla ni al protocolo.",
+          "show": ["contrato", "pantalla", "registro", "instancia", "avisador", "usa"],
+          "highlight": ["instancia"]
+        },
+        {
+          "line": 12,
+          "explanation": "enviar() devuelve el texto con prefijo al método que lo llamó. Todavía no hay salida.",
+          "show": ["contrato", "pantalla", "registro", "instancia", "avisador", "usa", "valor"],
+          "highlight": ["valor"]
+        },
+        {
+          "line": 19,
+          "explanation": "Ahora el return de avisar() entrega ese mismo texto a print(). El valor ya está disponible, pero aún no se ha mostrado.",
+          "show": ["contrato", "pantalla", "registro", "instancia", "avisador", "usa", "valor", "devuelve"],
+          "highlight": ["valor"],
+          "animate": ["devuelve"]
+        },
+        {
+          "line": 23,
+          "explanation": "print() recibe el valor que devuelve avisar() y lo muestra en la salida.",
+          "show": ["contrato", "pantalla", "registro", "instancia", "avisador", "usa", "valor", "devuelve"],
+          "highlight": ["valor"],
+          "output": "Registro: Hay cupos"
+        }
+      ]
+    }
+  ]
+}

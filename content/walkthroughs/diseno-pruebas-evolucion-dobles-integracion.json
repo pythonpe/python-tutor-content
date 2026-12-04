@@ -1,0 +1,110 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/diseno-pruebas-evolucion-dobles-integracion.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Reloj controlado y almacenamiento real",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 9,
+          "explanation": "El doble fija hoy en el 10 de abril sin consultar el reloj real.",
+          "show": [
+            "reloj"
+          ],
+          "highlight": [
+            "reloj"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "La lista real empieza vacía. El servicio aún no ha pedido guardar nada.",
+          "show": [
+            "reloj",
+            "lista",
+            "vacia"
+          ],
+          "highlight": [
+            "vacia"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "La fecha coincide con hoy: el servicio devuelve False sin llamar a guardar.",
+          "show": [
+            "reloj",
+            "lista",
+            "vacia",
+            "rechazo"
+          ],
+          "highlight": [
+            "rechazo"
+          ]
+        },
+        {
+          "line": 15,
+          "explanation": "La primera comprobación exige False y una lista todavía vacía.",
+          "show": [
+            "reloj",
+            "lista",
+            "vacia",
+            "rechazo"
+          ],
+          "highlight": [
+            "vacia"
+          ]
+        },
+        {
+          "line": 16,
+          "explanation": "La fecha es posterior a hoy. La llamada cruza la frontera: guardar añade el registro a esa misma lista.",
+          "show": [
+            "reloj",
+            "lista",
+            "aceptado",
+            "escritura",
+            "registro"
+          ],
+          "highlight": [
+            "escritura"
+          ],
+          "animate": [
+            "escritura"
+          ]
+        },
+        {
+          "line": 17,
+          "explanation": "La segunda comprobación exige True y un solo registro, con los campos en el orden esperado.",
+          "show": [
+            "reloj",
+            "lista",
+            "aceptado",
+            "escritura",
+            "registro"
+          ],
+          "highlight": [
+            "registro"
+          ]
+        },
+        {
+          "line": 18,
+          "explanation": "Ahora print muestra ambos resultados y el contenido de la lista.",
+          "show": [
+            "reloj",
+            "lista",
+            "aceptado",
+            "escritura",
+            "registro"
+          ],
+          "highlight": [
+            "lista"
+          ],
+          "output": "False True [('estudiar', datetime.date(2026, 4, 12))]"
+        }
+      ]
+    }
+  ]
+}

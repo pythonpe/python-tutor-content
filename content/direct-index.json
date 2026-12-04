@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": "direct-92b2a899aeb1665c",
+  "revision": "direct-e921fcbf05e8e8de",
   "learningPaths": [
     {
       "id": "python-basico",
@@ -244,20 +244,52 @@
           "exercisesFile": "exercises/comportamiento-python-copias-anidadas.json"
         },
         {
+          "id": "igualdad-hash-claves",
+          "title": "Igualdad, hash y claves",
+          "summary": "Elige claves hasheables y distingue igualdad de identidad.",
+          "file": "topics/comportamiento-python-igualdad-hash-claves.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/comportamiento-python-igualdad-hash-claves.json"
+        },
+        {
           "id": "argumentos-desempaquetado",
-          "title": "Argumentos por defecto y desempaquetado",
-          "summary": "Diseña llamadas claras y evita compartir valores mutables por accidente.",
+          "title": "Valores por defecto y estado compartido",
+          "summary": "Predice cuándo se crea un valor por defecto y evita compartir listas por accidente.",
           "file": "topics/comportamiento-python-argumentos-desempaquetado.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/comportamiento-python-argumentos-desempaquetado.json"
         },
         {
+          "id": "desempaquetado-firmas",
+          "title": "Desempaquetado y diseño de firmas",
+          "summary": "Diseña llamadas legibles con argumentos posicionales y por nombre.",
+          "file": "topics/comportamiento-python-desempaquetado-firmas.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/comportamiento-python-desempaquetado-firmas.json"
+        },
+        {
           "id": "comprensiones-orden",
-          "title": "Comprensiones y ordenación con key",
-          "summary": "Transforma colecciones y define el criterio que gobierna el orden.",
+          "title": "Comprensiones legibles",
+          "summary": "Separa el filtro y la transformación, y reconoce cuándo conviene un bucle.",
           "file": "topics/comportamiento-python-comprensiones-orden.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/comportamiento-python-comprensiones-orden.json"
+        },
+        {
+          "id": "ordenacion-claves-criterios",
+          "title": "Ordenación con key y criterios compuestos",
+          "summary": "Ordena con claves y resuelve empates sin perder de vista la lista original.",
+          "file": "topics/comportamiento-python-ordenacion-claves-criterios.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/comportamiento-python-ordenacion-claves-criterios.json"
+        },
+        {
+          "id": "unicode-bytes",
+          "title": "Unicode y bytes",
+          "summary": "Convierte texto a UTF-8 y reconoce errores al decodificar bytes inválidos.",
+          "file": "topics/comportamiento-python-unicode-bytes.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/comportamiento-python-unicode-bytes.json"
         }
       ]
     },
@@ -269,35 +301,67 @@
       "topics": [
         {
           "id": "clases-dataclasses",
-          "title": "Clases y dataclasses",
-          "summary": "Guarda datos y acciones relacionadas en un mismo objeto.",
+          "title": "Clases e instancias",
+          "summary": "Predice qué instancia cambia al llamar a un método.",
           "file": "topics/modelado-objetos-tipos-clases-dataclasses.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/modelado-objetos-tipos-clases-dataclasses.json"
         },
         {
+          "id": "dataclasses-objetos-valor",
+          "icon": "icons/topic.svg",
+          "file": "topics/modelado-objetos-tipos-dataclasses-objetos-valor.md",
+          "exercisesFile": "exercises/modelado-objetos-tipos-dataclasses-objetos-valor.json",
+          "title": "Dataclasses y objetos de valor",
+          "summary": "Compara objetos por sus campos y distingue reasignar de mutar."
+        },
+        {
           "id": "composicion-polimorfismo",
-          "title": "Composición, herencia y polimorfismo",
-          "summary": "Combina objetos y reemplaza implementaciones sin cambiar quién las usa.",
+          "title": "Composición y polimorfismo",
+          "summary": "Sustituye un colaborador sin cambiar el código que lo usa.",
           "file": "topics/modelado-objetos-tipos-composicion-polimorfismo.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/modelado-objetos-tipos-composicion-polimorfismo.json"
         },
         {
+          "id": "herencia-cuando-usarla",
+          "icon": "icons/topic.svg",
+          "file": "topics/modelado-objetos-tipos-herencia-cuando-usarla.md",
+          "exercisesFile": "exercises/modelado-objetos-tipos-herencia-cuando-usarla.json",
+          "title": "Herencia y cuándo usarla",
+          "summary": "Especializa una operación sin romper lo que espera quien la llama."
+        },
+        {
           "id": "invariantes-estado",
           "title": "Invariantes y transiciones de estado",
-          "summary": "Protege las reglas que deben mantenerse después de cada operación.",
+          "summary": "Comprueba que una reserva rechazada no cambia los cupos disponibles.",
           "file": "topics/modelado-objetos-tipos-invariantes-estado.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/modelado-objetos-tipos-invariantes-estado.json"
         },
         {
+          "id": "metodos-especiales",
+          "icon": "icons/topic.svg",
+          "file": "topics/modelado-objetos-tipos-metodos-especiales.md",
+          "exercisesFile": "exercises/modelado-objetos-tipos-metodos-especiales.json",
+          "title": "Métodos especiales y modelo de datos",
+          "summary": "Explica de dónde obtiene Python el resultado de len() para un objeto propio."
+        },
+        {
           "id": "tipos-contratos",
-          "title": "Anotaciones de tipos y contratos",
-          "summary": "Comunica qué espera una función y qué puede devolver.",
+          "title": "Anotaciones y validación en los límites",
+          "summary": "Distingue un resultado ausente de una entrada inválida.",
           "file": "topics/modelado-objetos-tipos-tipos-contratos.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/modelado-objetos-tipos-tipos-contratos.json"
+        },
+        {
+          "id": "protocolos-tipado-estructural",
+          "icon": "icons/topic.svg",
+          "file": "topics/modelado-objetos-tipos-protocolos-tipado-estructural.md",
+          "exercisesFile": "exercises/modelado-objetos-tipos-protocolos-tipado-estructural.json",
+          "title": "Protocolos y tipado estructural",
+          "summary": "Escribe el contrato mínimo de un colaborador intercambiable."
         }
       ]
     },
@@ -309,11 +373,19 @@
       "topics": [
         {
           "id": "funciones-cierres-decoradores",
-          "title": "Funciones, cierres y decoradores",
-          "summary": "Pasa funciones como datos y agrega comportamiento alrededor de una llamada.",
+          "title": "Funciones como valores y cierres",
+          "summary": "Pasa una función y distingue qué valor captura cada cierre.",
           "file": "topics/funciones-datos-bajo-demanda-funciones-cierres-decoradores.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/funciones-datos-bajo-demanda-funciones-cierres-decoradores.json"
+        },
+        {
+          "id": "decoradores-envolturas",
+          "title": "Decoradores y envolturas de funciones",
+          "summary": "Envuelve una llamada y reenvía sus argumentos sin perder el nombre original.",
+          "file": "topics/funciones-datos-bajo-demanda-decoradores-envolturas.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-datos-bajo-demanda-decoradores-envolturas.json"
         },
         {
           "id": "protocolo-iteracion",
@@ -332,9 +404,17 @@
           "exercisesFile": "exercises/funciones-datos-bajo-demanda-generadores-yield.json"
         },
         {
+          "id": "flujos-perezosos",
+          "title": "Componer y consumir flujos perezosos",
+          "summary": "Limita el consumo y retoma el mismo iterador desde donde quedó.",
+          "file": "topics/funciones-datos-bajo-demanda-flujos-perezosos.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/funciones-datos-bajo-demanda-flujos-perezosos.json"
+        },
+        {
           "id": "gestores-contexto",
           "title": "Gestores de contexto y recursos",
-          "summary": "Define una entrada y una limpieza fiable al salir de un bloque.",
+          "summary": "Lee solo lo necesario y cierra el recurso aun cuando falle el bloque.",
           "file": "topics/funciones-datos-bajo-demanda-gestores-contexto.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/funciones-datos-bajo-demanda-gestores-contexto.json"
@@ -356,6 +436,14 @@
           "exercisesFile": "exercises/estructuras-algoritmos-complejidad.json"
         },
         {
+          "id": "elegir-colecciones",
+          "file": "topics/estructuras-algoritmos-elegir-colecciones.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/estructuras-algoritmos-elegir-colecciones.json",
+          "title": "Elegir entre listas, conjuntos y diccionarios",
+          "summary": "Elige una colección según la consulta que repites."
+        },
+        {
           "id": "pilas-colas-prioridad",
           "title": "Pilas, colas y colas de prioridad",
           "summary": "Elige qué dato debe salir primero.",
@@ -364,20 +452,36 @@
           "exercisesFile": "exercises/estructuras-algoritmos-pilas-colas-prioridad.json"
         },
         {
+          "id": "busqueda-binaria",
+          "file": "topics/estructuras-algoritmos-busqueda-binaria.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/estructuras-algoritmos-busqueda-binaria.json",
+          "title": "Búsqueda binaria en secuencias ordenadas",
+          "summary": "Descarta mitades de un intervalo hasta encontrar un valor o agotar los candidatos."
+        },
+        {
           "id": "busqueda-recursion",
-          "title": "Búsqueda binaria, recursión y memoización",
-          "summary": "Reduce el trabajo y evita resolver varias veces el mismo subproblema.",
+          "title": "Recursión y memoización",
+          "summary": "Combina casos base y subproblemas sin repetir trabajo.",
           "file": "topics/estructuras-algoritmos-busqueda-recursion.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/estructuras-algoritmos-busqueda-recursion.json"
         },
         {
           "id": "arboles-grafos",
-          "title": "Árboles, grafos y recorridos",
-          "summary": "Elige un orden de visita para explorar conexiones sin repetir nodos.",
+          "title": "Grafos y recorridos en anchura y profundidad",
+          "summary": "Contrasta cola y pila al recorrer un grafo con ciclos.",
           "file": "topics/estructuras-algoritmos-arboles-grafos.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/estructuras-algoritmos-arboles-grafos.json"
+        },
+        {
+          "id": "medir-antes-optimizar",
+          "file": "topics/estructuras-algoritmos-medir-antes-optimizar.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/estructuras-algoritmos-medir-antes-optimizar.json",
+          "title": "Medir antes de optimizar",
+          "summary": "Contrasta el crecimiento esperado con mediciones repetidas."
         }
       ]
     },
@@ -396,12 +500,28 @@
           "exercisesFile": "exercises/diseno-pruebas-evolucion-reglas-dependencias.json"
         },
         {
+          "id": "errores-dominio-api",
+          "title": "Errores de dominio y límites de la API",
+          "summary": "Distingue un rechazo esperado de una entrada que incumple el contrato.",
+          "file": "topics/diseno-pruebas-evolucion-errores-dominio-api.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/diseno-pruebas-evolucion-errores-dominio-api.json"
+        },
+        {
           "id": "unittest-dobles",
-          "title": "Pruebas unitarias y dobles de prueba",
-          "summary": "Convierte un resultado esperado en una prueba repetible.",
+          "title": "Escribir y ejecutar pruebas unitarias",
+          "summary": "Ejecuta casos normales, límites y errores con unittest.TestCase.",
           "file": "topics/diseno-pruebas-evolucion-unittest-dobles.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/diseno-pruebas-evolucion-unittest-dobles.json"
+        },
+        {
+          "id": "dobles-integracion",
+          "title": "Dobles de prueba y pruebas de integración",
+          "summary": "Controla dependencias variables y comprueba colaboradores reales juntos.",
+          "file": "topics/diseno-pruebas-evolucion-dobles-integracion.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/diseno-pruebas-evolucion-dobles-integracion.json"
         },
         {
           "id": "regresion-refactorizacion",
@@ -414,7 +534,7 @@
         {
           "id": "proyecto-reservas",
           "title": "Proyecto de integración: motor de reservas",
-          "summary": "Construye una regla de ocupación que funcione con cualquier almacenamiento compatible.",
+          "summary": "Integra solapamiento, duración, dependencias y almacenamiento observable.",
           "file": "topics/diseno-pruebas-evolucion-proyecto-reservas.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/diseno-pruebas-evolucion-proyecto-reservas.json"

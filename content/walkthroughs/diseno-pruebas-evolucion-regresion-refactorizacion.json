@@ -7,12 +7,12 @@
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
+      "label": "Fallar, corregir, comprobar",
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 2,
-          "explanation": "Solo los montos positivos deben ser válidos.",
+          "line": 5,
+          "explanation": "La función defectuosa excluye el valor igual al mínimo.",
           "show": [
             "paso-1"
           ],
@@ -21,8 +21,8 @@
           ]
         },
         {
-          "line": 4,
-          "explanation": "El caso positivo conserva el comportamiento esperado.",
+          "line": 21,
+          "explanation": "La nota es igual al mínimo, pero 11 > 11 da False. Falla la prueba del límite y print() muestra False.",
           "show": [
             "paso-1",
             "paso-2",
@@ -34,11 +34,11 @@
           "animate": [
             "enlace-2"
           ],
-          "output": "True"
+          "output": "False"
         },
         {
-          "line": 5,
-          "explanation": "Esta prueba detectaría que alguien cambió > por >=.",
+          "line": 24,
+          "explanation": "La corrección cambia la comparación para incluir el límite.",
           "show": [
             "paso-1",
             "paso-2",
@@ -52,11 +52,11 @@
           "animate": [
             "enlace-3"
           ],
-          "output": "True\nFalse"
+          "output": "False"
         },
         {
-          "line": 6,
-          "explanation": "El código también rechaza montos por debajo de cero.",
+          "line": 26,
+          "explanation": "Con la comparación corregida, pasan tanto el caso del límite como el inferior. El segundo print() agrega True.",
           "show": [
             "paso-1",
             "paso-2",
@@ -72,7 +72,7 @@
           "animate": [
             "enlace-4"
           ],
-          "output": "True\nFalse\nFalse"
+          "output": "False\nTrue"
         }
       ]
     }

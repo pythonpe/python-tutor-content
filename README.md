@@ -19,6 +19,8 @@ El orden operativo coordinado es: preparar primero un consumidor compatible; val
 
 Abre este repositorio en Codex y usa `$generate-python-content`, por ejemplo: «Crea un curso inicial sobre comprensión de listas con tres temas y evaluación opcional». La skill del proyecto está en `.agents/skills/generate-python-content/SKILL.md`.
 
+Para redactar o revisar solo el texto de un tema, usa [`author-python-topic`](.agents/skills/author-python-topic/SKILL.md). En Codex puedes invocarla con `$author-python-topic`; con otro asistente, indícale que lea el archivo. El [caso de calibración de Valores, variables y asignación](.agents/skills/author-python-topic/references/valores-variables.md) permite comparar borradores con la misma rúbrica sin editar la lección.
+
 ## Material inicial
 
 Dos rutas comparten Python Fundamentos. Python Práctica replica sus ejercicios sin evaluación para probar aislamiento con IDs locales coincidentes. Estos materiales proceden de las fixtures del proyecto `soloidx/python-tutor` (implementación #38); son contenido de demostración, pendiente de revisión pedagógica para publicación educativa definitiva.

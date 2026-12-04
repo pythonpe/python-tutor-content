@@ -1,0 +1,81 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "escena": "walkthroughs/graphics/modelado-objetos-tipos-dataclasses-objetos-valor.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "escena",
+      "steps": [
+        {
+          "line": 8,
+          "explanation": "El inicializador generado guarda 'B' en fila y 7 en asiento. El nombre compra apunta a la primera instancia.",
+          "show": [
+            "compra",
+            "c",
+            "a"
+          ],
+          "highlight": [
+            "c"
+          ],
+          "animate": [
+            "a"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "La segunda llamada crea otra instancia de Butaca. Ahora cada nombre apunta a una instancia distinta, con los mismos valores en sus campos.",
+          "show": [
+            "compra",
+            "c",
+            "a",
+            "mapa",
+            "m",
+            "b"
+          ],
+          "highlight": [
+            "m"
+          ],
+          "animate": [
+            "b"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "print(compra) muestra la representación generada: el nombre de la clase y los valores de los campos de la primera instancia.",
+          "show": [
+            "compra",
+            "c",
+            "a",
+            "mapa",
+            "m",
+            "b"
+          ],
+          "output": "Butaca(fila='B', asiento=7)"
+        },
+        {
+          "line": 11,
+          "explanation": "Las flechas llegan a cajas distintas: is da False. En las dos cajas coinciden fila y asiento: == da True. print() muestra ambos resultados en ese orden.",
+          "show": [
+            "compra",
+            "c",
+            "a",
+            "mapa",
+            "m",
+            "b",
+            "identidad",
+            "igualdad"
+          ],
+          "highlight": [
+            "identidad",
+            "igualdad"
+          ],
+          "output": "Butaca(fila='B', asiento=7)\nFalse True"
+        }
+      ]
+    }
+  ]
+}

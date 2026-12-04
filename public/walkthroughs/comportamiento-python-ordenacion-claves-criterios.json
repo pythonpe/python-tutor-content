@@ -1,0 +1,123 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/comportamiento-python-ordenacion-claves-criterios.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Prioridad y desempate",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "La lista tareas guarda, en este orden, los pares (\"Sol\", 2), (\"Nube\", 1) y (\"Luna\", 2).",
+          "show": [
+            "entrada"
+          ],
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "La función de la primera llamada devuelve 2 para Sol, 1 para Nube y 2 para Luna. Esas son las claves, no los elementos de la lista nueva.",
+          "show": [
+            "entrada",
+            "claves-prioridad"
+          ],
+          "highlight": [
+            "claves-prioridad"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Nube va primero por su prioridad 1. Sol y Luna tienen la misma clave, así que conservan el orden de entrada. Se asigna la lista nueva a por_prioridad; todavía no se imprime.",
+          "show": [
+            "entrada",
+            "claves-prioridad",
+            "lista-prioridad"
+          ],
+          "highlight": [
+            "lista-prioridad"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "La segunda llamada vuelve a usar tareas. Calcula (2, \"Sol\"), (1, \"Nube\") y (2, \"Luna\"): cada clave ya contiene tanto la prioridad como el nombre.",
+          "show": [
+            "entrada",
+            "claves-prioridad",
+            "lista-prioridad",
+            "claves-tupla"
+          ],
+          "highlight": [
+            "claves-tupla"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Al comparar las claves de Nube y Luna, 1 es menor que 2: el nombre no decide. Las claves de Sol y Luna empiezan por 2: ahora sí decide el nombre, y Luna va antes de Sol.",
+          "show": [
+            "entrada",
+            "claves-prioridad",
+            "lista-prioridad",
+            "claves-tupla",
+            "comparacion"
+          ],
+          "highlight": [
+            "comparacion"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "Se asigna otra lista nueva a por_prioridad_y_nombre: Nube, Luna y Sol. La lista tareas conserva el orden Sol, Nube y Luna.",
+          "show": [
+            "entrada",
+            "claves-prioridad",
+            "lista-prioridad",
+            "claves-tupla",
+            "comparacion",
+            "lista-tupla"
+          ],
+          "highlight": [
+            "lista-tupla"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "print(por_prioridad) muestra la primera lista: Sol sigue antes de Luna.",
+          "show": [
+            "entrada",
+            "claves-prioridad",
+            "lista-prioridad",
+            "claves-tupla",
+            "comparacion",
+            "lista-tupla"
+          ],
+          "highlight": [
+            "lista-prioridad"
+          ],
+          "output": "[('Nube', 1), ('Sol', 2), ('Luna', 2)]"
+        },
+        {
+          "line": 5,
+          "explanation": "print(por_prioridad_y_nombre) añade la segunda lista a la salida: Luna aparece antes de Sol.",
+          "show": [
+            "entrada",
+            "claves-prioridad",
+            "lista-prioridad",
+            "claves-tupla",
+            "comparacion",
+            "lista-tupla"
+          ],
+          "highlight": [
+            "lista-tupla"
+          ],
+          "output": "[('Nube', 1), ('Sol', 2), ('Luna', 2)]\n[('Nube', 1), ('Luna', 2), ('Sol', 2)]"
+        }
+      ]
+    }
+  ]
+}

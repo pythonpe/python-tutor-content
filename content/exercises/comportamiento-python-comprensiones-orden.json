@@ -2,82 +2,122 @@
   {
     "id": "comprensiones-orden-resultado",
     "title": "Primero filtrar",
-    "prompt": "¿Qué muestra esta comprensión?",
+    "prompt": "¿Qué hace Python al construir la lista que se muestra?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "[4, 16]"
+        "text": "Descarta el 1, añade el cuadrado del 2 y recién entonces comprueba el 3."
       },
       {
         "id": "opcion-2",
-        "text": "[1, 4, 9, 16]"
+        "text": "Calcula el cuadrado del 1, lo descarta y repite ese orden con cada número."
       },
       {
         "id": "opcion-3",
-        "text": "[2, 4]"
+        "text": "Comprueba los cuatro números antes de calcular y añadir el primer cuadrado."
       }
     ],
     "answerId": "opcion-1",
     "hints": [
-      "Lee primero la condición que sigue al if."
+      "El resto n % 2 es cero cuando n es par."
     ],
-    "retry": "Lee primero la condición que sigue al if.",
-    "explanation": "Se eligen 2 y 4, y luego se eleva cada uno al cuadrado.",
+    "retry": "Sigue un número a la vez. ¿Qué debe ocurrir para que Python calcule su cuadrado?",
+    "explanation": "Cada número se comprueba antes de multiplicarlo. Python descarta 1 y 3 sin multiplicarlos; al llegar a 2 y a 4, añade su cuadrado en esa misma vuelta. La salida es [4, 16].",
     "code": "print([n * n for n in [1, 2, 3, 4] if n % 2 == 0])"
   },
   {
     "id": "comprensiones-orden-filtrar-transformar",
     "title": "Nombres listos para mostrar",
-    "prompt": "Escribe limpiar(nombres). Devuelve una lista de nombres sin espacios en los bordes y en minúsculas. Omite los que queden vacíos.",
+    "prompt": "Escribe limpiar(nombres). Devuelve una lista de nombres sin espacios en los bordes y en minúsculas. Omite los que queden vacíos y conserva el orden y los duplicados de los demás.",
     "type": "code",
     "starter": "def limpiar(nombres):\n    return nombres",
-    "check": "limpiar(['  ANA ', '  ', 'LuZ']) == ['ana', 'luz'] and limpiar([]) == [] and limpiar([' X ', 'X']) == ['x', 'x']",
+    "check": "limpiar(['  ANA ', '  ', 'LuZ']) == ['ana', 'luz'] and limpiar([]) == [] and limpiar(['', '  ']) == [] and limpiar([' Z ', 'A', 'z']) == ['z', 'a', 'z']",
     "hints": [
-      "Decide si un nombre está vacío después de strip().",
-      "Usa strip().lower() como valor de cada elemento incluido."
+      "Quita los espacios de los bordes con strip() antes de decidir si el nombre está vacío.",
+      "Cuando el nombre limpio no sea igual a una cadena vacía, añade su versión en minúsculas a la lista que vas a devolver."
     ],
-    "retry": "Decide si un nombre está vacío después de strip().",
-    "success": "Tu transformación conserva orden y duplicados válidos."
+    "retry": "Prueba con un nombre que solo tenga espacios y con nombres repetidos. Conserva el orden de los que pasen el filtro.",
+    "success": "La comprobación revisa la lista que devuelves. Puedes construirla con un bucle o con una comprensión."
   },
   {
-    "id": "comprensiones-orden-orden-registros",
-    "title": "Ordenar entregas",
-    "prompt": "Completa ordenar(entregas). Recibe pares (nombre, minutos) y devuelve una lista ordenada por minutos ascendentes y, en empates, por nombre ascendente.",
-    "type": "code",
-    "starter": "def ordenar(entregas):\n    return sorted(entregas)",
-    "check": "ordenar([('Zoe', 2), ('Luis', 3), ('Ana', 2)]) == [('Ana', 2), ('Zoe', 2), ('Luis', 3)] and ordenar([]) == [] and ordenar([('Ana', 9), ('Zoe', 1)]) == [('Zoe', 1), ('Ana', 9)]",
-    "hints": [
-      "La clave puede ser una tupla.",
-      "Devuelve (minutos, nombre) como criterio de comparación."
-    ],
-    "retry": "La clave puede ser una tupla.",
-    "success": "Las entregas se ordenan por tiempo y resuelven los empates."
-  },
-  {
-    "id": "comprensiones-orden-clave",
-    "title": "Valor comparado",
-    "prompt": "¿Qué devuelve sorted([\"aa\", \"b\"], key=len)?",
+    "id": "comprensiones-orden-dict-clave-repetida",
+    "title": "Una clave, un valor",
+    "prompt": "¿Qué resultado conserva el diccionario?",
     "type": "choice",
     "options": [
       {
         "id": "opcion-1",
-        "text": "[\"aa\", \"b\"]"
+        "text": "Eva queda con 2; Leo queda con 7."
       },
       {
         "id": "opcion-2",
-        "text": "[1, 2]"
+        "text": "Eva queda con 5; Leo queda con 7."
       },
       {
         "id": "opcion-3",
-        "text": "[\"b\", \"aa\"]"
+        "text": "Eva queda con 7 porque se suman sus dos valores."
       }
     ],
-    "answerId": "opcion-3",
+    "answerId": "opcion-1",
     "hints": [
-      "key calcula cómo ordenar los elementos que ya están en la lista."
+      "Sigue el valor asociado a Eva cuando la clave aparece por segunda vez."
     ],
-    "retry": "key calcula cómo ordenar los elementos que ya están en la lista.",
-    "explanation": "La longitud guía el orden. La lista final conserva las cadenas completas."
+    "retry": "Sigue el valor asociado a Eva cuando la clave aparece por segunda vez.",
+    "explanation": "El segundo par de Eva reemplaza 5 por 2. No crea otra clave ni suma los valores.",
+    "code": "pares = [(\"Eva\", 5), (\"Leo\", 7), (\"Eva\", 2)]\nprint({nombre: puntos for nombre, puntos in pares})"
+  },
+  {
+    "id": "comprensiones-orden-dict-pares-positivos",
+    "title": "Puntajes positivos por nombre",
+    "prompt": "Completa puntajes_positivos(pares) con una comprensión de diccionario. Cada par tiene un nombre y un puntaje entero. Omite los puntajes que no sean positivos. Si un nombre aparece en varios pares válidos, conserva su último puntaje válido. El Tutor comprueba la colección devuelta, no cómo la construiste.",
+    "type": "code",
+    "starter": "def puntajes_positivos(pares):\n    return {}",
+    "check": "puntajes_positivos([('Eva', 2), ('Leo', 0), ('Eva', 4), ('Eva', -1)]) == {'Eva': 4} and puntajes_positivos([]) == {} and puntajes_positivos([('Sol', -2)]) == {} and puntajes_positivos([('Leo', 1), ('Sol', 3)]) == {'Leo': 1, 'Sol': 3}",
+    "hints": [
+      "Lee cada par con for nombre, puntos in pares; incorpora nombre: puntos solo si puntos > 0."
+    ],
+    "retry": "Lee cada par con for nombre, puntos in pares; incorpora nombre: puntos solo si puntos > 0.",
+    "success": "La comprobación compara la colección devuelta. Revisa también que tu solución use la comprensión pedida."
+  },
+  {
+    "id": "comprensiones-orden-set-duplicados",
+    "title": "Una etiqueta por valor",
+    "prompt": "¿Cuántos elementos tiene el conjunto que se construye?",
+    "type": "choice",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "Dos, porque se repiten dos valores después de convertir a minúsculas."
+      },
+      {
+        "id": "opcion-2",
+        "text": "Cuatro, porque las cuatro cadenas entran al for."
+      },
+      {
+        "id": "opcion-3",
+        "text": "Uno, porque la última etiqueta reemplaza las demás."
+      }
+    ],
+    "answerId": "opcion-1",
+    "hints": [
+      "Compara los resultados de lower(), no las cadenas de entrada."
+    ],
+    "retry": "Compara los resultados de lower(), no las cadenas de entrada.",
+    "explanation": "ROJO y rojo producen rojo; Azul y AZUL producen azul. El conjunto contiene dos elementos.",
+    "code": "etiquetas = [\"ROJO\", \"rojo\", \"Azul\", \"AZUL\"]\nprint(len({etiqueta.lower() for etiqueta in etiquetas}))"
+  },
+  {
+    "id": "comprensiones-orden-set-etiquetas-limpias",
+    "title": "Etiquetas limpias y únicas",
+    "prompt": "Completa etiquetas_unicas(etiquetas) con una comprensión de conjunto. Quita los espacios de los bordes, convierte a minúsculas y omite las etiquetas que queden vacías. El Tutor comprueba la colección devuelta, no cómo la construiste.",
+    "type": "code",
+    "starter": "def etiquetas_unicas(etiquetas):\n    return set()",
+    "check": "etiquetas_unicas([' Luna ', 'luna', ' ', 'Sol']) == {'luna', 'sol'} and etiquetas_unicas([]) == set() and etiquetas_unicas([' ', '']) == set() and etiquetas_unicas([' MAR ', 'Cielo']) == {'mar', 'cielo'}",
+    "hints": [
+      "Usa strip() antes de comprobar si la etiqueta está vacía y lower() para producir la forma en minúsculas."
+    ],
+    "retry": "Usa strip() antes de comprobar si la etiqueta está vacía y lower() para producir la forma en minúsculas.",
+    "success": "La comprobación compara la colección devuelta. Revisa también que tu solución use la comprensión pedida."
   }
 ]

@@ -2,81 +2,61 @@
   {
     "id": "pilas-colas-prioridad-pila",
     "title": "Revisar paréntesis",
-    "prompt": "Escribe equilibrados(texto). texto contiene solo paréntesis. Devuelve si están bien emparejados. Usa una pila para recordar las aperturas.",
+    "prompt": "Completa equilibrados(texto). El texto contiene solo paréntesis. Devuelve True si cada apertura tiene su cierre en el orden correcto y False si no. Usa una pila para guardar las aperturas pendientes.",
     "type": "code",
     "starter": "def equilibrados(texto):\n    return texto.count('(') == texto.count(')')",
-    "check": "equilibrados('(()())') is True and equilibrados('') is True and equilibrados(')(') is False and equilibrados('(()') is False",
+    "check": "equilibrados('(()())') is True and equilibrados('()()') is True and equilibrados('') is True and equilibrados(')(') is False and equilibrados('())(') is False and equilibrados('(()') is False",
     "hints": [
-      "Guarda cada apertura con append().",
-      "Si el cierre encuentra la pila vacía, devuelve False. Al final debe quedar vacía."
+      "Recorre el texto de izquierda a derecha. Guarda cada apertura con append().",
+      "Ante un cierre, devuelve False si la pila está vacía; si no, retira una apertura con pop().",
+      "Al terminar el recorrido, not pila da True solo si ya no queda ninguna apertura pendiente."
     ],
-    "retry": "Guarda cada apertura con append().",
-    "success": "Validaste tanto el orden como la cantidad de paréntesis."
+    "retry": "Prueba con ')(' y con '(()': son dos fallos distintos. En uno falta una apertura al llegar al cierre; en el otro sobra una apertura al final.",
+    "success": "El resultado distingue un cierre sin pareja de una apertura pendiente. La comprobación no inspecciona si usaste una pila."
   },
   {
     "id": "pilas-colas-prioridad-lifo",
     "title": "Deshacer cambios",
-    "prompt": "¿Qué estructura encaja con deshacer siempre el último cambio guardado?",
+    "prompt": "El editor debe deshacer siempre el último cambio que siga pendiente. Guardas un cambio de título, guardas uno de color, deshaces una vez, guardas uno de tamaño y vuelves a deshacer. ¿Qué estructura usarías y qué cambio quedaría pendiente?",
     "type": "choice",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "Pila"
-      },
-      {
-        "id": "opcion-2",
-        "text": "Cola por orden de llegada"
-      },
-      {
-        "id": "opcion-3",
-        "text": "Conjunto"
-      }
+      {"id": "opcion-1", "text": "Pila; queda el cambio de título."},
+      {"id": "opcion-2", "text": "Cola por orden de llegada; queda el cambio de tamaño.", "retry": "Ese sería el resultado con FIFO, pero queremos deshacer el más reciente, no el más antiguo."},
+      {"id": "opcion-3", "text": "Conjunto; queda el cambio de título.", "retry": "Un conjunto puede decir si un cambio está guardado, pero no cuál se guardó al final."}
     ],
     "answerId": "opcion-1",
-    "hints": [
-      "Compara el orden de entrada con el orden de salida."
-    ],
-    "retry": "Compara el orden de entrada con el orden de salida.",
-    "explanation": "El último cambio fue el último en entrar y debe salir primero."
+    "hints": ["Sigue el orden de los cambios pendientes, sin contar el que ya deshiciste."],
+    "retry": "Fíjate en qué cambio está al final justo antes de cada extracción.",
+    "explanation": "La pila quita primero el cambio de color y, tras guardar el de tamaño, quita el de tamaño. El de título queda pendiente."
   },
   {
     "id": "pilas-colas-prioridad-fifo",
     "title": "Una cola de espera",
-    "prompt": "Si en una deque entran A y luego B con append(), ¿qué devuelve popleft()?",
+    "prompt": "¿Qué imprime el código y qué letra queda en la cola?",
     "type": "choice",
+    "code": "from collections import deque\n\ncola = deque(['A', 'B'])\nprimera = cola.popleft()\ncola.append('C')\nsegunda = cola.popleft()\nprint(primera, segunda)",
     "options": [
-      {
-        "id": "opcion-1",
-        "text": "A y B a la vez"
-      },
-      {
-        "id": "opcion-2",
-        "text": "A"
-      },
-      {
-        "id": "opcion-3",
-        "text": "B"
-      }
+      {"id": "opcion-1", "text": "Imprime A C y queda B.", "retry": "C se añade detrás de B; llegar después no la pone al frente."},
+      {"id": "opcion-2", "text": "Imprime A B y queda C."},
+      {"id": "opcion-3", "text": "Imprime B C y queda A.", "retry": "Eso sucedería con pop(), que extrae de la derecha. popleft() extrae de la izquierda."}
     ],
     "answerId": "opcion-2",
-    "hints": [
-      "Visualiza en qué extremo entran y en cuál salen."
-    ],
-    "retry": "Visualiza en qué extremo entran y en cuál salen.",
-    "explanation": "popleft extrae el elemento más antiguo de esa cola."
+    "hints": ["Anota qué queda en la cola después del primer popleft() y dónde entra C."],
+    "retry": "Sigue el extremo izquierdo antes de cada extracción.",
+    "explanation": "La primera extracción quita A. C entra a la derecha de B, así que la segunda extracción quita B y deja C en la cola."
   },
   {
     "id": "pilas-colas-prioridad-prioridad",
     "title": "Atender por urgencia",
-    "prompt": "Completa atender(tareas). Recibe pares (prioridad, nombre) y devuelve los nombres de menor a mayor prioridad numérica. En empates, usa el nombre. Usa heapq para extraer el siguiente.",
+    "prompt": "Completa atender(tareas). Recibe un iterable de pares (prioridad, nombre). Devuelve una lista de nombres del número de prioridad más bajo al más alto. Si hay empate, compara los nombres. Construye el montículo en una lista nueva para no modificar las listas de entrada y usa heapq.heappop() para sacar cada par.",
     "type": "code",
     "starter": "import heapq\n\ndef atender(tareas):\n    return [nombre for _, nombre in tareas]",
-    "check": "atender([(3, 'Zoe'), (1, 'Luz'), (3, 'Ana')]) == ['Luz', 'Ana', 'Zoe'] and atender(iter([(1, 'B'), (1, 'A')])) == ['A', 'B'] and atender([]) == []",
+    "check": "(lambda tareas: atender(tareas) == ['Luz', 'Ana', 'Zoe'] and tareas == [(3, 'Zoe'), (1, 'Luz'), (3, 'Ana')])([(3, 'Zoe'), (1, 'Luz'), (3, 'Ana')]) and atender(iter([(2, 'Sol'), (0, 'Mia'), (0, 'Leo'), (0, 'Leo')])) == ['Leo', 'Leo', 'Mia', 'Sol'] and atender([(5, 'Eli')]) == ['Eli'] and atender([]) == []",
     "hints": [
-      "Copia las tareas a una lista y usa heapify().",
-      "heappop() devuelve el par mínimo. Extrae el nombre de cada par."
+      "list(tareas) crea la lista nueva incluso si recibes un iterador. Prepara la copia con heapq.heapify().",
+      "Mientras quede algo en el montículo, heapq.heappop() devuelve el par mínimo. Agrega solo su nombre a la lista de resultados."
     ],
-    "retry": "Copia las tareas a una lista y usa heapify().",
-    "success": "Las tareas salen por prioridad y resuelven empates por nombre."
+    "retry": "Con un empate, el nombre decide antes que el orden de llegada. Comprueba también que conservas las tareas repetidas y no cambias la lista que recibiste.",
+    "success": "La lista sale en el orden pedido sin cambiar la entrada. La comprobación no distingue si usaste heapq.heappop() u otra técnica."
   }
 ]

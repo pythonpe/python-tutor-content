@@ -1,0 +1,16 @@
+[
+  {
+    "id": "lista-espera-longitud",
+    "type": "code",
+    "title": "Contar con len()",
+    "prompt": "Completa __len__() para que len(espera) indique cuántos nombres hay. Debe funcionar también con la lista vacía.",
+    "starter": "class ListaEspera:\n    def __init__(self, nombres):\n        self.nombres = list(nombres)\n\n    def __len__(self):\n        return 0",
+    "check": "[len(ListaEspera(nombres)) for nombres in ([], ['Ana'], ['Ana', 'Luz', 'Sol'])] == [0, 1, 3]",
+    "hints": [
+      "El método se ejecuta cuando llamas a len() sobre una ListaEspera.",
+      "Devuelve la longitud de self.nombres, no la de self."
+    ],
+    "success": "len() devuelve la longitud de la lista de cada instancia.",
+    "retry": "Prueba con una lista vacía y otra de tres nombres."
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/funciones-datos-bajo-demanda-flujos-perezosos.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 4,
+          "explanation": "La expresión crea el generador. Todavía no examina ninguna lectura.",
+          "show": ["cero-pendiente", "dos-pendiente", "cuatro-pendiente", "sin-peticion"]
+        },
+        {
+          "line": 5,
+          "explanation": "islice(flujo, 1) limita la muestra a un resultado. Crear la muestra no lo pide todavía.",
+          "show": ["cero-pendiente", "dos-pendiente", "cuatro-pendiente", "limite"],
+          "highlight": ["limite"]
+        },
+        {
+          "line": 6,
+          "explanation": "list(muestra) pide un resultado. El generador examina 0 y lo descarta: 0 > 0 es falso. Todavía no hay ningún resultado.",
+          "show": ["cero-descartado", "dos-pendiente", "cuatro-pendiente", "busqueda"],
+          "highlight": ["cero-descartado"]
+        },
+        {
+          "line": 6,
+          "explanation": "El generador examina 2 y entrega 20. islice señala el fin de la muestra sin pedir otro valor. resultado guarda [20] y 4 sigue sin leerse.",
+          "show": ["cero-descartado", "dos-entregado", "cuatro-pendiente", "muestra-lista"],
+          "highlight": ["dos-entregado", "muestra-lista"]
+        },
+        {
+          "line": 7,
+          "explanation": "print(resultado) muestra [20]. No vuelve a pedir valores al generador.",
+          "show": ["cero-descartado", "dos-entregado", "cuatro-pendiente", "muestra-lista"],
+          "output": "[20]"
+        },
+        {
+          "line": 8,
+          "explanation": "list(flujo) retoma el generador con 4, que da 40. Sigue hasta agotar el flujo y print() muestra [40].",
+          "show": ["cero-descartado", "dos-entregado", "cuatro-entregado", "agotado"],
+          "highlight": ["cuatro-entregado", "agotado"],
+          "output": "[20]\n[40]"
+        },
+        {
+          "line": 9,
+          "explanation": "La segunda llamada a list(flujo) usa el mismo generador, ya agotado. No vuelve al inicio y print() muestra [].",
+          "show": ["cero-descartado", "dos-entregado", "cuatro-entregado", "agotado"],
+          "output": "[20]\n[40]\n[]"
+        }
+      ]
+    }
+  ]
+}

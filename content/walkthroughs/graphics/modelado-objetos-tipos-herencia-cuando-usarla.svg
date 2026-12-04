@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 262">
+  <title>Herencia y cuándo usarla</title>
+  <desc>¿Dónde se añade cada prefijo y por dónde vuelve el aviso completo a la llamada?</desc>
+  <g data-part="vuelta-base" data-hidden="true"><polyline data-style="connector" points="296,222 326,222 326,141 296,141"/><polygon data-style="arrowhead" points="296,141 305,137 305,145"/><text data-style="caption" x="322" y="185" text-anchor="end" font-size="12">return</text></g>
+  <g data-part="vuelta-llamada" data-hidden="true"><polyline data-style="connector" points="296,121 326,121 326,40 296,40"/><polygon data-style="arrowhead" points="296,40 305,36 305,44"/><text data-style="caption" x="322" y="85" text-anchor="end" font-size="12">return</text></g>
+  <g data-part="a" data-hidden="true"><polyline data-style="connector" points="180,70 180,101"/><polygon data-style="arrowhead" points="180,101 184.0,92.0 176.0,92.0"/></g>
+  <g data-part="b" data-hidden="true"><polyline data-style="connector" points="180,161 180,192"/><polygon data-style="arrowhead" points="180,192 184.0,183.0 176.0,183.0"/></g>
+  <g data-part="entrada" data-hidden="true"><rect data-style="surface" x="64" y="10" width="232" height="60" rx="8"/><text data-style="caption" x="180" y="31" text-anchor="middle" font-size="13">Llamada</text><text data-style="label" x="180" y="53" text-anchor="middle" font-size="15">Hay cupos</text></g>
+  <g data-part="hija" data-hidden="true"><rect data-style="surface" x="64" y="101" width="232" height="60" rx="8"/><text data-style="caption" x="180" y="122" text-anchor="middle" font-size="13">CanalUrgente</text><text data-style="label" x="180" y="144" text-anchor="middle" font-size="15">URGENTE: Hay cupos</text></g>
+  <g data-part="base" data-hidden="true"><rect data-style="surface" x="64" y="192" width="232" height="60" rx="8"/><text data-style="caption" x="180" y="213" text-anchor="middle" font-size="13">CanalPantalla</text><text data-style="label" x="180" y="235" text-anchor="middle" font-size="15">Pantalla: URGENTE: Hay cupos</text></g>
+</svg>

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "funciones-cierres-decoradores-decorar",
+    "title": "Rodear una respuesta",
+    "prompt": "Completa entre_corchetes(funcion). Devuelve una envoltura sin llamar todavía a funcion. Al llamar a la envoltura, reenvía todos sus argumentos posicionales y nombrados a funcion una sola vez; devuelve el texto obtenido entre corchetes. No hace falta usar wraps.",
+    "type": "code",
+    "starter": "def entre_corchetes(funcion):\n    return funcion",
+    "check": "all(\n    (lambda registro: (lambda envuelta:\n        not registro\n        and all(envuelta(*args, **kwargs) == f'[{texto}]' for args, kwargs, texto in llamadas)\n        and registro == [(args, kwargs) for args, kwargs, _ in llamadas]\n    )(entre_corchetes(lambda *args, **kwargs: (registro.append((args, kwargs)), original(*args, **kwargs))[1])))([])\n    for original, llamadas in (\n        (lambda x, /: x.upper(), [(('sol',), {}, 'SOL')]),\n        (lambda *, a: a, [((), {'a': 'luz'}, 'luz')]),\n        (lambda: '', [((), {}, ''), ((), {}, '')]),\n        (lambda texto, color, *, estilo, signo: f'{texto} {color}:{estilo}{signo}', [\n            (('mar', 'azul'), {'estilo': 'suave', 'signo': '.'}, 'mar azul:suave.'),\n            (('sol', 'rojo'), {'estilo': 'fuerte', 'signo': '!'}, 'sol rojo:fuerte!')\n        ])\n    )\n)",
+    "hints": [
+      "Define una envoltura dentro de entre_corchetes y devuelve esa función, sin paréntesis.",
+      "En la definición de la envoltura recoge *args y **kwargs; con funcion(*args, **kwargs) reenvía ambos grupos.",
+      "Dentro de la envoltura, guarda el valor devuelto por funcion y usa return para devolverlo entre corchetes."
+    ],
+    "retry": "Comprueba que solo llamas a funcion dentro de la envoltura, una vez y con todos los argumentos. Devuelve el texto con corchetes en vez de imprimirlo.",
+    "success": "La envoltura devuelve el texto con corchetes y llama a la original una vez por llamada, incluso al mezclar argumentos posicionales y nombrados."
+  },
+  {
+    "id": "funciones-cierres-decoradores-sintaxis",
+    "title": "Aplicar un decorador",
+    "prompt": "¿Qué recibe medir cuando Python ejecuta esta definición, antes de que alguien llame a calcular?",
+    "type": "choice",
+    "code": "@medir\ndef calcular():\n    return 2 + 3",
+    "options": [
+      {
+        "id": "opcion-1",
+        "text": "El número 5 que devolvería la primera llamada."
+      },
+      {
+        "id": "opcion-2",
+        "text": "La función original calcular, sin ejecutarla."
+      },
+      {
+        "id": "opcion-3",
+        "text": "La función envoltura que devuelve medir."
+      }
+    ],
+    "answerId": "opcion-2",
+    "hints": [
+      "Fíjate en qué función está a la derecha en el equivalente: calcular = medir(calcular)."
+    ],
+    "retry": "Separa lo que entra en medir de lo que devuelve medir. El cuerpo de calcular todavía no se ha ejecutado.",
+    "explanation": "Medir recibe la función original calcular. El resultado de medir, no la original, queda asociado al nombre calcular."
+  }
+]

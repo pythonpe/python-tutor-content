@@ -1,27 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 222">
-  <title>Proyecto de integración: motor de reservas</title>
-  <desc>Estados del ejemplo en el mismo orden en que aparecen en el recorrido.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 350">
+  <title>Recorrido: proyecto-reservas</title>
+  <desc>Estados sucesivos del ejemplo; los conectores aparecen cuando avanza el recorrido.</desc>
   <g data-part="paso-1" data-hidden="true">
-    <rect data-style="surface" x="12" y="8" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="29" text-anchor="middle" font-size="16">Leer el bloque guardado</text>
-    <text data-style="caption" x="170" y="50" text-anchor="middle" font-size="16">[9, 11)</text>
+    <rect data-style="surface" x="12" y="8" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="30" text-anchor="middle" font-size="15">Agenda inicial</text>
+    <text data-style="caption" x="180" y="51" text-anchor="middle" font-size="14">[(9, 11)]</text>
   </g>
   <g data-part="enlace-2" data-hidden="true">
-    <line data-style="connector" x1="170" y1="59" x2="170" y2="73" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,71 175,71 170,78"/>
+    <polygon points="179,62 181,62 181,72 185,72 180,79 175,72 179,72"/>
   </g>
   <g data-part="paso-2" data-hidden="true">
-    <rect data-style="surface" x="12" y="78" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="99" text-anchor="middle" font-size="16">Evaluar un cruce</text>
-    <text data-style="caption" x="170" y="120" text-anchor="middle" font-size="16">[9, 11) y [10, 12)</text>
+    <rect data-style="surface" x="12" y="78" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="100" text-anchor="middle" font-size="15">Comprobar [11, 12)</text>
+    <text data-style="caption" x="180" y="121" text-anchor="middle" font-size="14">[(9, 11)] · sin solapamiento</text>
   </g>
   <g data-part="enlace-3" data-hidden="true">
-    <line data-style="connector" x1="170" y1="129" x2="170" y2="143" stroke-width="2"/>
-    <polygon data-style="arrowhead" points="165,141 175,141 170,148"/>
+    <polygon points="179,132 181,132 181,142 185,142 180,149 175,142 179,142"/>
   </g>
   <g data-part="paso-3" data-hidden="true">
-    <rect data-style="surface" x="12" y="148" width="316" height="51" rx="9" stroke-width="2"/>
-    <text data-style="label" x="170" y="169" text-anchor="middle" font-size="16">Evaluar un bloque vecino</text>
-    <text data-style="caption" x="170" y="190" text-anchor="middle" font-size="16">[9, 11) y [11, 12)</text>
+    <rect data-style="surface" x="12" y="148" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="170" text-anchor="middle" font-size="15">Guardar (11, 12)</text>
+    <text data-style="caption" x="180" y="191" text-anchor="middle" font-size="14">[(9, 11), (11, 12)]</text>
+  </g>
+  <g data-part="enlace-4" data-hidden="true">
+    <polygon points="179,202 181,202 181,212 185,212 180,219 175,212 179,212"/>
+  </g>
+  <g data-part="paso-4" data-hidden="true">
+    <rect data-style="surface" x="12" y="218" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="240" text-anchor="middle" font-size="15">Rechazar [10, 12)</text>
+    <text data-style="caption" x="180" y="261" text-anchor="middle" font-size="14">[(9, 11), (11, 12)]</text>
+  </g>
+  <g data-part="enlace-5" data-hidden="true">
+    <polygon points="179,272 181,272 181,282 185,282 180,289 175,282 179,282"/>
+  </g>
+  <g data-part="paso-5" data-hidden="true">
+    <rect data-style="surface" x="12" y="288" width="336" height="54" rx="8" stroke-width="2"/>
+    <text data-style="label" x="180" y="310" text-anchor="middle" font-size="15">Mostrar el resultado</text>
+    <text data-style="caption" x="180" y="331" text-anchor="middle" font-size="14">True False [(9, 11), (11, 12)]</text>
   </g>
 </svg>

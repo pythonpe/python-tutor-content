@@ -1,0 +1,198 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/funciones-datos-bajo-demanda-decoradores-envolturas.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 11,
+          "explanation": "Python crea la función original a partir de def saludar. El cuerpo aún no se ejecuta y el nombre exterior saludar no está ligado todavía.",
+          "show": [
+            "exterior-definir",
+            "envoltura-sin-envoltura",
+            "original-creada"
+          ],
+          "highlight": [
+            "original-creada"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "Python pasa la original a enmarcar. El parámetro funcion se refiere a ella; enmarcar prepara la envoltura sin ejecutar su cuerpo.",
+          "show": [
+            "exterior-decorar",
+            "envoltura-preparar",
+            "original-guardada",
+            "flecha-entrega"
+          ],
+          "highlight": [
+            "envoltura-preparar"
+          ],
+          "animate": [
+            "flecha-entrega"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "enmarcar devuelve la envoltura como función, sin llamarla. Aún falta asociarla al nombre exterior saludar.",
+          "show": [
+            "exterior-decorar",
+            "envoltura-devuelve",
+            "original-guardada",
+            "flecha-liga"
+          ],
+          "highlight": [
+            "envoltura-devuelve"
+          ],
+          "animate": [
+            "flecha-liga"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "Python asocia el resultado de enmarcar al nombre saludar. Todavía no ha llamado a la envoltura ni a la original.",
+          "show": [
+            "exterior-ligar",
+            "envoltura-preparada",
+            "original-guardada"
+          ],
+          "highlight": [
+            "exterior-ligar"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "La llamada usa el nombre saludar, que ahora lleva a la envoltura. Aún no hay un valor para frase.",
+          "show": [
+            "exterior-llamada",
+            "envoltura-preparada",
+            "original-guardada",
+            "flecha-entra"
+          ],
+          "highlight": [
+            "exterior-llamada"
+          ],
+          "animate": [
+            "flecha-entra"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "La firma indica cómo se reciben los argumentos al entrar en la envoltura: args contiene una tupla con Ana y kwargs un diccionario que asocia saludo con Buenas. No se vuelve a ejecutar def.",
+          "show": [
+            "exterior-llamada",
+            "envoltura-recoge",
+            "original-guardada"
+          ],
+          "highlight": [
+            "envoltura-recoge"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "La envoltura llama a funcion. Desempaqueta los argumentos: la original recibe Ana en nombre y Buenas en saludo.",
+          "show": [
+            "exterior-llamada",
+            "envoltura-recoge",
+            "original-recibe",
+            "flecha-reenvia"
+          ],
+          "highlight": [
+            "original-recibe"
+          ],
+          "animate": [
+            "flecha-reenvia"
+          ]
+        },
+        {
+          "line": 12,
+          "explanation": "La original devuelve «Buenas, Ana» a la envoltura. El saludo aún no tiene marco.",
+          "show": [
+            "exterior-llamada",
+            "envoltura-recoge",
+            "original-saludo",
+            "flecha-vuelve"
+          ],
+          "highlight": [
+            "original-saludo"
+          ],
+          "animate": [
+            "flecha-vuelve"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "De vuelta en la envoltura, termina la asignación: texto recibe «Buenas, Ana».",
+          "show": [
+            "exterior-llamada",
+            "envoltura-texto",
+            "original-guardada"
+          ],
+          "highlight": [
+            "envoltura-texto"
+          ]
+        },
+        {
+          "line": 7,
+          "explanation": "La envoltura añade el marco y devuelve «<Buenas, Ana>». El valor vuelve a la línea que hizo la llamada.",
+          "show": [
+            "exterior-llamada",
+            "envoltura-marco",
+            "original-guardada",
+            "flecha-devuelve"
+          ],
+          "highlight": [
+            "envoltura-marco"
+          ],
+          "animate": [
+            "flecha-devuelve"
+          ]
+        },
+        {
+          "line": 14,
+          "explanation": "Al completarse la llamada a saludar, el valor devuelto se guarda en frase. Todavía no se ha impreso nada.",
+          "show": [
+            "exterior-frase",
+            "envoltura-terminada",
+            "original-guardada"
+          ],
+          "highlight": [
+            "exterior-frase"
+          ]
+        },
+        {
+          "line": 15,
+          "explanation": "print muestra el texto con marco que está en frase.",
+          "show": [
+            "exterior-frase",
+            "envoltura-terminada",
+            "original-guardada"
+          ],
+          "highlight": [
+            "exterior-frase"
+          ],
+          "output": "<Buenas, Ana>"
+        },
+        {
+          "line": 16,
+          "explanation": "El nombre saludar sigue apuntando a la envoltura. Gracias a wraps, su atributo __name__ coincide con el de la original.",
+          "show": [
+            "exterior-frase",
+            "envoltura-metadato",
+            "original-guardada"
+          ],
+          "highlight": [
+            "envoltura-metadato"
+          ],
+          "output": "<Buenas, Ana>\nsaludar"
+        }
+      ]
+    }
+  ]
+}

@@ -12,66 +12,35 @@
       "steps": [
         {
           "line": 2,
-          "explanation": "El cursor está listo para pedir el primer elemento.",
-          "show": [
-            "paso-1"
-          ],
-          "highlight": [
-            "paso-1"
-          ]
+          "explanation": "La lista entrega un iterador nuevo. La próxima lectura es 4; aún no se ha pedido ningún valor.",
+          "show": ["inicio"],
+          "animate": ["inicio"]
         },
         {
           "line": 3,
-          "explanation": "next devuelve 4 y el cursor avanza.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "enlace-2"
-          ],
-          "highlight": [
-            "paso-2"
-          ],
-          "animate": [
-            "enlace-2"
-          ],
+          "explanation": "next() devuelve 4 y print() lo muestra. La lista conserva sus dos datos y el iterador queda listo para devolver 8.",
+          "show": ["segundo"],
+          "animate": ["segundo"],
           "output": "4"
         },
         {
           "line": 4,
-          "explanation": "La segunda llamada devuelve 8.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "enlace-2",
-            "enlace-3"
-          ],
-          "highlight": [
-            "paso-3"
-          ],
-          "animate": [
-            "enlace-3"
-          ],
-          "output": "4\n8"
+          "explanation": "iter(cursor) devuelve el mismo objeto. Ahora dos nombres se refieren a un único iterador. La próxima lectura sigue siendo 8.",
+          "show": ["segundo", "nombre-mismo"],
+          "animate": ["nombre-mismo"],
+          "output": "4"
         },
         {
           "line": 5,
-          "explanation": "Como no hay más datos, next devuelve el texto indicado.",
-          "show": [
-            "paso-1",
-            "paso-2",
-            "paso-3",
-            "paso-4",
-            "enlace-2",
-            "enlace-3",
-            "enlace-4"
-          ],
-          "highlight": [
-            "paso-4"
-          ],
-          "animate": [
-            "enlace-4"
-          ],
+          "explanation": "next(mismo) devuelve 8 y print() lo muestra. El iterador queda agotado para ambos nombres, aunque la lista conserva sus datos.",
+          "show": ["agotado", "nombre-mismo"],
+          "animate": ["agotado"],
+          "output": "4\n8"
+        },
+        {
+          "line": 6,
+          "explanation": "El iterador sigue agotado. next(cursor, \"fin\") devuelve el valor por defecto y print() muestra fin.",
+          "show": ["agotado", "nombre-mismo"],
           "output": "4\n8\nfin"
         }
       ]

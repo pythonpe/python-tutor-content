@@ -1,0 +1,82 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "ejemplo": "walkthroughs/graphics/comportamiento-python-comprensiones-orden-conjuntos.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Construir un conjunto",
+      "graphic": "ejemplo",
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "Se guarda la lista de etiquetas de entrada.",
+          "highlight": [
+            "entrada"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "lower() produce \"luna\". Como no estaba presente, se incorpora.",
+          "show": [
+            "actual-1",
+            "estado-1",
+            "flecha"
+          ],
+          "highlight": [
+            "estado-1"
+          ],
+          "animate": [
+            "flecha"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "lower() vuelve a producir \"luna\". Ya está en el conjunto; sigue habiendo un solo elemento.",
+          "show": [
+            "actual-2",
+            "estado-2"
+          ],
+          "highlight": [
+            "actual-2"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "lower() produce \"sol\". Como todavía no estaba, se incorpora.",
+          "show": [
+            "actual-3",
+            "estado-3",
+            "flecha"
+          ],
+          "highlight": [
+            "estado-3"
+          ],
+          "animate": [
+            "flecha"
+          ]
+        },
+        {
+          "line": 2,
+          "explanation": "Se asigna el conjunto terminado a unicas. La posición en el dibujo no indica orden.",
+          "show": [
+            "resultado"
+          ],
+          "highlight": [
+            "resultado"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "print() muestra que \"luna\" está presente y que hay dos elementos.",
+          "show": [
+            "resultado"
+          ],
+          "output": "True 2"
+        }
+      ]
+    }
+  ]
+}

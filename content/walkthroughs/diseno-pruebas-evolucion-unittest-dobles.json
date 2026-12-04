@@ -7,12 +7,12 @@
   "scenarios": [
     {
       "id": "ejemplo",
-      "label": "Ejemplo",
+      "label": "Runner de cuatro pruebas",
       "graphic": "ejemplo",
       "steps": [
         {
-          "line": 3,
-          "explanation": "El sistema ofrece un cupo mientras haya espacio disponible.",
+          "line": 7,
+          "explanation": "La regla solo admite reservas cuando hay menos reservas que plazas.",
           "show": [
             "paso-1"
           ],
@@ -21,8 +21,8 @@
           ]
         },
         {
-          "line": 7,
-          "explanation": "La primera aserción comprueba el último lugar disponible.",
+          "line": 14,
+          "explanation": "Con cuatro reservas para cinco plazas, la función devuelve True; la aserción del último cupo pasa.",
           "show": [
             "paso-1",
             "paso-2",
@@ -36,8 +36,8 @@
           ]
         },
         {
-          "line": 8,
-          "explanation": "La segunda aserción comprueba el momento en que se agota la capacidad.",
+          "line": 17,
+          "explanation": "Con cinco reservas para cinco plazas, la función devuelve False y la aserción pasa. Si la regla usara <=, devolvería True y esta aserción fallaría.",
           "show": [
             "paso-1",
             "paso-2",
@@ -53,8 +53,8 @@
           ]
         },
         {
-          "line": 9,
-          "explanation": "La ejecución solo llega al print si ambas aserciones son correctas.",
+          "line": 21,
+          "explanation": "El bloque espera ValueError: las reservas negativas no llegan a la comparación de capacidad.",
           "show": [
             "paso-1",
             "paso-2",
@@ -69,8 +69,29 @@
           ],
           "animate": [
             "enlace-4"
+          ]
+        },
+        {
+          "line": 31,
+          "explanation": "El ejecutor ya comprobó los cuatro casos, incluido el normal (dos reservas para cinco plazas). El resumen indica que todos pasaron.",
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4",
+            "paso-5",
+            "enlace-2",
+            "enlace-3",
+            "enlace-4",
+            "enlace-5"
           ],
-          "output": "Dos casos comprobados"
+          "highlight": [
+            "paso-5"
+          ],
+          "animate": [
+            "enlace-5"
+          ],
+          "output": "Pruebas: 4\nCorrectas: True"
         }
       ]
     }

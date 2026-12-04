@@ -1,0 +1,51 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "escena": "walkthroughs/graphics/modelado-objetos-tipos-herencia-cuando-usarla.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "escena",
+      "steps": [
+        {
+          "line": 10,
+          "explanation": "Para preparar el argumento de print(), Python llama a enviar() sobre la instancia de CanalUrgente con el texto «Hay cupos». Aún no imprime nada.",
+          "show": ["entrada"],
+          "highlight": ["entrada"]
+        },
+        {
+          "line": 7,
+          "explanation": "El método de CanalUrgente prepara «URGENTE: Hay cupos» y pasa ese texto a super().enviar().",
+          "show": ["entrada", "hija", "a"],
+          "highlight": ["hija"],
+          "animate": ["a"]
+        },
+        {
+          "line": 3,
+          "explanation": "El método de CanalPantalla recibe el texto marcado. self sigue siendo la instancia urgente. El método base añade «Pantalla: » y devuelve el aviso completo.",
+          "show": ["entrada", "hija", "a", "base", "b"],
+          "highlight": ["base"],
+          "animate": ["b"]
+        },
+        {
+          "line": 7,
+          "explanation": "El aviso completo vuelve al método de CanalUrgente. Su return lo entrega sin cambios al código que llamó a enviar().",
+          "show": ["entrada", "hija", "a", "base", "b", "vuelta-base"],
+          "highlight": ["hija"],
+          "animate": ["vuelta-base"]
+        },
+        {
+          "line": 10,
+          "explanation": "Al completarse la llamada, print() recibe el aviso devuelto y lo muestra: «Pantalla: URGENTE: Hay cupos».",
+          "show": ["entrada", "hija", "a", "base", "b", "vuelta-base", "vuelta-llamada"],
+          "highlight": ["entrada"],
+          "animate": ["vuelta-llamada"],
+          "output": "Pantalla: URGENTE: Hay cupos"
+        }
+      ]
+    }
+  ]
+}
