@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 218">
+<title>Course Schedule</title>
+<g data-part="edge-0"><line x1="161.00" y1="70.00" x2="221.00" y2="70.00" data-style="connector"/>
+<polygon data-style="arrowhead" points="221.00,70.00 213.00,66.00 213.00,74.00"/>
+</g>
+<g data-part="node-0"><circle cx="52" cy="70" r="17" data-style="surface"/><text x="52" y="75" text-anchor="middle" data-style="label">0</text></g>
+<g data-part="node-1"><circle cx="143" cy="70" r="17" data-style="surface"/><text x="143" y="75" text-anchor="middle" data-style="label">1</text></g>
+<g data-part="node-2"><circle cx="239" cy="70" r="17" data-style="surface"/><text x="239" y="75" text-anchor="middle" data-style="label">2</text></g>
+<g data-part="state-0" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Faltan: [0, 0, 1]</text>
+<text x="20" y="173" data-style="label">Cola: [0, 1]</text>
+<text x="20" y="195" data-style="label">Orden: []</text>
+</g>
+<g data-part="state-1" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Faltan: [0, 0, 1]</text>
+<text x="20" y="173" data-style="label">Cola: [1]</text>
+<text x="20" y="195" data-style="label">Orden: [0]</text>
+</g>
+<g data-part="state-2" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Faltan: [0, 0, 0]</text>
+<text x="20" y="173" data-style="label">Cola: [2]</text>
+<text x="20" y="195" data-style="label">Orden: [0, 1]</text>
+</g>
+<g data-part="state-3" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Cola: []</text>
+<text x="20" y="173" data-style="label">Orden: [0, 1, 2]</text>
+<text x="20" y="195" data-style="label">¿Se completan? Sí</text>
+</g>
+</svg>

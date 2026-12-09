@@ -1,0 +1,30 @@
+[
+  {
+    "id": "longest-consecutive-sequence-mejor-intervalo",
+    "type": "code",
+    "title": "Los extremos que ganan",
+    "prompt": "Completa `mejor_intervalo(datos)`. Devuelve `(inicio, fin)` del intervalo de enteros consecutivos más largo. Si varios empatan, devuelve el de menor inicio. Si la lista está vacía devuelve `None`; ignora duplicados.",
+    "starter": "def mejor_intervalo(datos):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Guarda un intervalo solo después de encontrar el fin de la racha.",
+      "Compara longitudes primero y compara los inicios solo para desempatar."
+    ],
+    "check": "mejor_intervalo([9,8,0,-1,8]) == (-1, 0) and mejor_intervalo([11,7,9,10,7]) == (9, 11) and mejor_intervalo([4]) == (4, 4) and mejor_intervalo([]) == None",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "El desempate no depende del orden en que visites el conjunto."
+  },
+  {
+    "id": "longest-consecutive-sequence-contar-rachas",
+    "type": "code",
+    "title": "Contar rachas completas",
+    "prompt": "Completa `contar_rachas(datos, minimo)`. Devuelve cuántas rachas maximales de enteros consecutivos alcanzan `minimo` (entero positivo). Una racha maximal no se puede extender a ningún lado: `[1,2,3,4]` con mínimo `2` cuenta como una, no como sus subrachas. Ignora duplicados.",
+    "starter": "def contar_rachas(datos, minimo):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Solo expande valores sin predecesor.",
+      "Compara la longitud con `>=` después de encontrar el último sucesor."
+    ],
+    "check": "contar_rachas([4,3,9,1,2,9,10], 2) == 2 and contar_rachas([1,2,3,4], 2) == 1 and contar_rachas([0,-1,5,5], 1) == 2 and contar_rachas([], 1) == 0 and contar_rachas([7], 2) == 0",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "El segundo valor de una racha no debe volver a contarse como otro inicio."
+  }
+]

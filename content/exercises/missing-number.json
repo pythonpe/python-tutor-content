@@ -1,0 +1,30 @@
+[
+  {
+    "id": "missing-number-turnos",
+    "type": "code",
+    "title": "Turno ausente",
+    "prompt": "Completa `turno_ausente(inicio, vistos)`. `inicio` es no negativo. Se esperaban `len(vistos) + 1` turnos consecutivos a partir de `inicio`, y `vistos` contiene todos salvo uno, sin repetir ni estar necesariamente en orden. Devuelve el turno que falta.",
+    "hints": [
+      "Incluye el último turno antes del bucle.",
+      "El turno esperado en la vuelta `i` es `inicio + i`."
+    ],
+    "check": "turno_ausente(40, [42, 40, 43]) == 41 and turno_ausente(7, []) == 7 and turno_ausente(10, [10, 11]) == 12 and turno_ausente(20, [21, 22]) == 20",
+    "starter": "def turno_ausente(inicio, vistos):\n    # Completa esta función.\n    return None",
+    "success": "Los resultados coinciden en todos los casos comprobados. La validación comprueba resultados, no la técnica.",
+    "retry": "Revisa este caso: `turno_ausente(40, [42, 40, 43])` debe devolver `41`. El turno esperado en la vuelta `i` es `inicio + i`."
+  },
+  {
+    "id": "missing-number-etiqueta",
+    "type": "code",
+    "title": "Una etiqueta nueva",
+    "prompt": "Completa `etiqueta_nueva(antes, despues)`. Las listas contienen identificadores enteros no negativos, sin repetidos. `despues` tiene todos los de `antes` y exactamente uno nuevo, en cualquier orden. Devuelve el nuevo identificador usando XOR.",
+    "hints": [
+      "Recorre las dos listas por separado.",
+      "La etiqueta nueva también puede ser cero."
+    ],
+    "check": "etiqueta_nueva([], [5]) == 5 and etiqueta_nueva([12, 9], [9, 30, 12]) == 30 and etiqueta_nueva([9], [0, 9]) == 0",
+    "starter": "def etiqueta_nueva(antes, despues):\n    # Completa esta función.\n    return None",
+    "success": "Los resultados coinciden en todos los casos comprobados. La validación comprueba resultados, no la técnica.",
+    "retry": "Revisa este caso: `etiqueta_nueva([], [5])` debe devolver `5`. La etiqueta nueva también puede ser cero."
+  }
+]

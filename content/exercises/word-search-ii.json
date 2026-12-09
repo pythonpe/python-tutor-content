@@ -1,0 +1,30 @@
+[
+  {
+    "id": "solo-con-diagonales",
+    "type": "code",
+    "title": "Palabras que necesitan diagonales",
+    "prompt": "Completa `solo_con_diagonales(tablero, palabras)`. Devuelve una lista ordenada, sin duplicados, de las palabras que existen si se permiten pasos en ocho direcciones, pero no si solo se permiten pasos horizontales y verticales. El tablero rectangular y las palabras son no vacíos; no reutilices celdas en un camino. Puedes usar `existe()`.",
+    "starter": "def existe(tablero, palabra, direcciones):\n    filas, columnas = len(tablero), len(tablero[0])\n    usados = set()\n\n    def visitar(f, c, i):\n        if not (0 <= f < filas and 0 <= c < columnas):\n            return False\n        if (f, c) in usados or tablero[f][c] != palabra[i]:\n            return False\n        if i + 1 == len(palabra):\n            return True\n        usados.add((f, c))\n        hallada = any(visitar(f + df, c + dc, i + 1) for df, dc in direcciones)\n        usados.remove((f, c))\n        return hallada\n\n    return any(visitar(f, c, 0) for f in range(filas) for c in range(columnas))\n\ndef solo_con_diagonales(tablero, palabras):\n    return None",
+    "hints": [
+      "Construye cuatro direcciones rectas y añade las cuatro diagonales.",
+      "Incluye una palabra solo si la búsqueda amplia acierta y la recta falla."
+    ],
+    "check": "solo_con_diagonales([['a','b'],['c','d']], ['ad','ab','ad','ada','a','bc']) == ['ad','bc'] and solo_con_diagonales([['m','a','r']], ['mar','am','ma']) == [] and solo_con_diagonales([['a','a'],['b','b']], ['ab']) == []",
+    "success": "Separaste las palabras que necesitan diagonales de las que también tienen un camino recto.",
+    "retry": "Un camino diagonal no basta si la misma palabra también se puede formar sin diagonales."
+  },
+  {
+    "id": "palabras-en-ambos-tableros",
+    "type": "code",
+    "title": "Palabras compartidas por dos tableros",
+    "prompt": "Completa `palabras_comunes(primero, segundo, palabras)`. Devuelve una lista ordenada y sin duplicados de las palabras que pueden formarse en ambos tableros. Cada tablero rectangular es no vacío y puede tener un tamaño distinto. Solo se admiten pasos horizontales o verticales sin repetir celdas; las palabras son no vacías. Puedes usar `existe()`.",
+    "starter": "def existe(tablero, palabra, direcciones):\n    filas, columnas = len(tablero), len(tablero[0])\n    usados = set()\n\n    def visitar(f, c, i):\n        if not (0 <= f < filas and 0 <= c < columnas):\n            return False\n        if (f, c) in usados or tablero[f][c] != palabra[i]:\n            return False\n        if i + 1 == len(palabra):\n            return True\n        usados.add((f, c))\n        hallada = any(visitar(f + df, c + dc, i + 1) for df, dc in direcciones)\n        usados.remove((f, c))\n        return hallada\n\n    return any(visitar(f, c, 0) for f in range(filas) for c in range(columnas))\n\ndef palabras_comunes(primero, segundo, palabras):\n    return None",
+    "hints": [
+      "Usa las cuatro direcciones rectas.",
+      "Exige una ruta válida en los dos tableros; sus coordenadas no tienen que coincidir."
+    ],
+    "check": "palabras_comunes([['a','b','c']], [['b','a'],['c','x']], ['ab','bc','abc','ab','aca','x']) == ['ab','abc','bc'] and palabras_comunes([['a']], [['a','a']], ['a','aa']) == ['a'] and palabras_comunes([['a']], [['b']], ['a','b']) == []",
+    "success": "Exigiste una búsqueda válida en ambos tableros y eliminaste duplicados.",
+    "retry": "Si una palabra aparece solo en uno de los tableros, no pertenece a la intersección."
+  }
+]

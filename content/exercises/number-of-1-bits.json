@@ -1,0 +1,30 @@
+[
+  {
+    "id": "number-of-1-bits-luces-compartidas",
+    "type": "code",
+    "title": "Luces compartidas",
+    "prompt": "Completa `compartidas(a, b)`. Recibe dos enteros no negativos que codifican dos paneles alineados por la derecha. Devuelve cuántas posiciones tienen un 1 en los dos paneles. Si no hay coincidencias, devuelve cero. Usa la función `contar_unos()` ya incluida.",
+    "hints": [
+      "El AND conserva los unos que aparecen en los dos operandos.",
+      "Pasa al contador una sola máscara, no dos conteos separados."
+    ],
+    "check": "compartidas(13, 11) == 2 and compartidas(0, 31) == 0 and compartidas(8, 3) == 0 and compartidas(7, 7) == 3",
+    "success": "Los conteos coinciden. El validador comprueba resultados; revisa también que hayas reutilizado el contador.",
+    "retry": "Revisa que estés contando la intersección de las posiciones, no la unión.",
+    "starter": "def contar_unos(n):\n    total = 0\n    while n:\n        n = n & (n - 1)\n        total += 1\n    return total\n\ndef compartidas(a, b):\n    # Completa esta función.\n    return 0"
+  },
+  {
+    "id": "number-of-1-bits-ventana-derecha",
+    "type": "code",
+    "title": "Ventana de la derecha",
+    "prompt": "Completa `contar_ventana(panel, ancho)`. Ambos argumentos son enteros no negativos. Devuelve cuántos unos hay solo en las `ancho` posiciones de la derecha de `panel`; el resto no cuenta. Una ventana de ancho cero devuelve cero. Si la ventana se extiende más allá de los bits de `panel`, las posiciones sobrantes valen cero. Usa la función `contar_unos()` ya incluida.",
+    "hints": [
+      "Desplazar el 1 `ancho` posiciones a la izquierda y restar uno construye la máscara.",
+      "Aplica la máscara antes de llamar a `contar_unos()`."
+    ],
+    "check": "contar_ventana(22, 3) == 2 and contar_ventana(22, 2) == 1 and contar_ventana(22, 0) == 0 and contar_ventana(22, 8) == 3",
+    "success": "Los conteos coinciden, incluso con la ventana vacía. La comprobación valida resultados, no la técnica.",
+    "retry": "Comprueba la máscara con `ancho = 3`: debe ser `0b111` antes de aplicarla al panel.",
+    "starter": "def contar_unos(n):\n    total = 0\n    while n:\n        n = n & (n - 1)\n        total += 1\n    return total\n\ndef contar_ventana(panel, ancho):\n    # Completa esta función.\n    return 0"
+  }
+]

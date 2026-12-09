@@ -1,0 +1,211 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/maximum-product-subarray.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Del menor al mayor",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5"
+          ],
+          "highlight": [
+            "casilla-0-4",
+            "casilla-0-5"
+          ],
+          "explanation": "Con el primer elemento solo existe el tramo [2]; ambos extremos y el máximo global valen 2."
+        },
+        {
+          "line": 5,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3"
+          ],
+          "highlight": [
+            "casilla-1-1",
+            "casilla-1-2",
+            "casilla-1-3"
+          ],
+          "explanation": "En −3, empezar da −3 y extender el tramo anterior da −6. Los dos productos extendidos coinciden."
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5"
+          ],
+          "highlight": [
+            "casilla-1-4",
+            "casilla-1-5"
+          ],
+          "explanation": "Los extremos locales son −3 y −6; el máximo global seguirá siendo 2 tras compararlo."
+        },
+        {
+          "line": 5,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5",
+            "valor-2-0",
+            "valor-2-1",
+            "valor-2-2",
+            "valor-2-3"
+          ],
+          "highlight": [
+            "casilla-1-5",
+            "casilla-2-3"
+          ],
+          "explanation": "Multiplicar el menor anterior, −6, por −4 produce el mayor candidato: 24."
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5",
+            "valor-2-0",
+            "valor-2-1",
+            "valor-2-2",
+            "valor-2-3",
+            "valor-2-4",
+            "valor-2-5"
+          ],
+          "highlight": [
+            "casilla-2-4",
+            "casilla-2-5"
+          ],
+          "explanation": "Los nuevos extremos son 24 y −4. Elegir el mayor no borra el menor."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5",
+            "valor-2-0",
+            "valor-2-1",
+            "valor-2-2",
+            "valor-2-3",
+            "valor-2-4",
+            "valor-2-5"
+          ],
+          "highlight": [
+            "casilla-2-4"
+          ],
+          "explanation": "El máximo global se actualiza de 2 a 24."
+        },
+        {
+          "line": 8,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5",
+            "valor-2-0",
+            "valor-2-1",
+            "valor-2-2",
+            "valor-2-3",
+            "valor-2-4",
+            "valor-2-5"
+          ],
+          "highlight": [
+            "casilla-2-4"
+          ],
+          "explanation": "La función devuelve el máximo global, todavía sin imprimir."
+        },
+        {
+          "line": 10,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5",
+            "valor-2-0",
+            "valor-2-1",
+            "valor-2-2",
+            "valor-2-3",
+            "valor-2-4",
+            "valor-2-5"
+          ],
+          "highlight": [
+            "casilla-2-4"
+          ],
+          "explanation": "La llamada a print() muestra el máximo global.",
+          "output": "24"
+        }
+      ]
+    }
+  ]
+}

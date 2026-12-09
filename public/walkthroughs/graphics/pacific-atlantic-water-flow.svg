@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 218">
+<title>Pacific Atlantic Water Flow</title>
+<g data-part="edge-0"><line x1="116.00" y1="40.00" x2="178.00" y2="40.00" data-style="connector"/>
+</g>
+<g data-part="edge-1"><line x1="98.00" y1="58.00" x2="98.00" y2="82.00" data-style="connector"/>
+</g>
+<g data-part="edge-2"><line x1="196.00" y1="58.00" x2="196.00" y2="82.00" data-style="connector"/>
+</g>
+<g data-part="edge-3"><line x1="116.00" y1="100.00" x2="178.00" y2="100.00" data-style="connector"/>
+</g>
+<g data-part="node-0"><circle cx="98" cy="40" r="17" data-style="surface"/><text x="98" y="45" text-anchor="middle" data-style="label">A:1</text></g>
+<g data-part="node-1"><circle cx="196" cy="40" r="17" data-style="surface"/><text x="196" y="45" text-anchor="middle" data-style="label">B:2</text></g>
+<g data-part="node-2"><circle cx="98" cy="100" r="17" data-style="surface"/><text x="98" y="105" text-anchor="middle" data-style="label">C:2</text></g>
+<g data-part="node-3"><circle cx="196" cy="100" r="17" data-style="surface"/><text x="196" y="105" text-anchor="middle" data-style="label">D:1</text></g>
+<g data-part="state-0" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pacífico: {A, B, C}</text>
+<text x="20" y="173" data-style="label">Pendientes: [A, B, C]</text>
+</g>
+<g data-part="state-1" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pacífico: {A, B, C}</text>
+<text x="20" y="173" data-style="label">D (1) queda fuera</text>
+</g>
+<g data-part="state-2" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Atlántico: {B, C, D}</text>
+<text x="20" y="173" data-style="label">Pendientes: [C, D, B]</text>
+</g>
+<g data-part="state-3" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Atlántico: {B, C, D}</text>
+<text x="20" y="173" data-style="label">Intersección: {B, C}</text>
+</g>
+</svg>

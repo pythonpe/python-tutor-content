@@ -1,0 +1,28 @@
+[
+  {
+    "id": "tamano-de-la-rama-izquierda",
+    "type": "code",
+    "title": "Tamaño de la rama izquierda",
+    "prompt": "Implementa `tamano_izquierdo(pre, inorden)`. Devuelve el número de nodos a la izquierda de la raíz, sin construir nodos. Los recorridos son válidos y los valores son únicos. Para el vacío devuelve cero.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef tamano_izquierdo(pre, inorden):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "La posición de la raíz en inorden es el número de entradas anteriores."
+    ],
+    "check": "tamano_izquierdo([8,4,1,6,10],[1,4,6,8,10]) == 3 and tamano_izquierdo([],[]) == 0 and tamano_izquierdo([4,6],[4,6]) == 0 and tamano_izquierdo([4,2],[2,4]) == 1",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "La posición de la raíz en inorden es el número de entradas anteriores."
+  },
+  {
+    "id": "reconstruir-desde-el-final",
+    "type": "code",
+    "title": "Reconstruir desde el final",
+    "prompt": "Implementa `desde_post(post, inorden)`. Construye y devuelve el árbol desde postorden (izquierda, derecha, raíz) e inorden válidos con valores únicos. Devuelve `None` para dos listas vacías; no modifiques las listas.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef desde_post(post, inorden):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Lee postorden desde el final. Debes construir derecha antes que izquierda."
+    ],
+    "check": "(lambda a: a.valor == 8 and a.izq.valor == 4 and a.izq.der.valor == 6 and a.izq.izq is None and a.der.valor == 10 and a.der.izq is None and a.der.der is None)(desde_post(p := [6,4,10,8], q := [4,6,8,10])) and p == [6,4,10,8] and q == [4,6,8,10] and desde_post([],[]) is None",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Lee postorden desde el final. Debes construir derecha antes que izquierda."
+  }
+]

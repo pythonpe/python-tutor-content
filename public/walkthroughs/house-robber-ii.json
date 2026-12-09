@@ -1,0 +1,134 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/house-robber-ii.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Dos filas para un círculo",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 11,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4"
+          ],
+          "highlight": [
+            "casilla-0-4"
+          ],
+          "explanation": "La primera llamada recorre los índices 0, 1 y 2. La última casa queda fuera."
+        },
+        {
+          "line": 11,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5"
+          ],
+          "highlight": [
+            "casilla-0-1",
+            "casilla-0-3",
+            "casilla-0-5"
+          ],
+          "explanation": "La auxiliar devuelve 8: en esa fila se pueden sumar 5 y 3."
+        },
+        {
+          "line": 12,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4"
+          ],
+          "highlight": [
+            "casilla-1-1"
+          ],
+          "explanation": "La segunda llamada recorre los índices 1, 2 y 3. La primera casa queda fuera."
+        },
+        {
+          "line": 12,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5"
+          ],
+          "highlight": [
+            "casilla-1-2",
+            "casilla-1-4",
+            "casilla-1-5"
+          ],
+          "explanation": "Ahora la auxiliar devuelve 7: en esta fila se pueden sumar 1 y 6."
+        },
+        {
+          "line": 13,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5"
+          ],
+          "highlight": [
+            "casilla-0-5",
+            "casilla-1-5"
+          ],
+          "explanation": "Entre 8 y 7, la función devuelve 8; ahí no se imprime nada."
+        },
+        {
+          "line": 15,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-0-4",
+            "valor-0-5",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-1-4",
+            "valor-1-5"
+          ],
+          "highlight": [
+            "casilla-0-5"
+          ],
+          "explanation": "La llamada a print() muestra 8.",
+          "output": "8"
+        }
+      ]
+    }
+  ]
+}

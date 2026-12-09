@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mejor-suma-con-un-extremo-en-la-raiz",
+    "type": "code",
+    "title": "Mejor suma con un extremo en la raíz",
+    "prompt": "Implementa `mejor_desde_raiz(nodo)`. Devuelve la mayor suma de un camino que empieza en la raíz y puede parar en cualquier nodo. Para vacío devuelve cero; para no vacío incluye la raíz aunque sea negativa.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef mejor_desde_raiz(nodo):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "La ganancia que devolverías al padre ya representa exactamente este tipo de camino."
+    ],
+    "check": "mejor_desde_raiz(Nodo(-10,Nodo(5,Nodo(4),Nodo(7)),Nodo(-6))) == 2 and mejor_desde_raiz(Nodo(-4,Nodo(-6))) == -4 and mejor_desde_raiz(None) == 0",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "La ganancia que devolverías al padre ya representa exactamente este tipo de camino."
+  },
+  {
+    "id": "sumar-solo-caminos-que-llegan-a-hoja",
+    "type": "code",
+    "title": "Sumar solo caminos que llegan a hoja",
+    "prompt": "Implementa `mejor_hasta_hoja(nodo)`. Devuelve la mayor suma de raíz a hoja. No puedes detenerte antes de una hoja ni elegir un hijo ausente. Para árbol vacío devuelve cero.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef mejor_hasta_hoja(nodo):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Para un nodo con dos hijos, elige el mejor resultado incluso si ambos son negativos. Con un solo hijo no hay elección."
+    ],
+    "check": "mejor_hasta_hoja(Nodo(5,None,Nodo(-8))) == -3 and mejor_hasta_hoja(Nodo(5,Nodo(-8),Nodo(-2))) == 3 and mejor_hasta_hoja(Nodo(-4)) == -4 and mejor_hasta_hoja(None) == 0",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Para un nodo con dos hijos, elige el mejor resultado incluso si ambos son negativos. Con un solo hijo no hay elección."
+  }
+]

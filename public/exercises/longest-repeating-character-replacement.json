@@ -1,0 +1,30 @@
+[
+  {
+    "id": "uniformar-tramo",
+    "type": "code",
+    "title": "Uniformar un bloque con una letra fijada",
+    "prompt": "Implementa `mayor_bloque_uniforme(texto, cambios, meta)` para devolver la longitud máxima de un tramo contiguo de `texto` que se pueda convertir íntegramente al carácter `meta` con a lo sumo `cambios` reemplazos. `meta` es un solo carácter. Devuelve 0 si `cambios` es negativo o si no hay tramo no vacío válido.",
+    "starter": "def mayor_bloque_uniforme(texto, cambios, meta):\n    inicio = 0\n    costo = 0\n    # Cuenta solo los caracteres distintos de meta.\n    return 0",
+    "hints": [
+      "Si la letra está fijada, no necesitas la frecuencia máxima: cuenta los caracteres que difieren de `meta`.",
+      "Actualiza ese único conteo tanto al agregar por la derecha como al retirar por la izquierda."
+    ],
+    "check": "mayor_bloque_uniforme('AABAB', 1, 'B') == 3 and mayor_bloque_uniforme('BBB', 1, 'A') == 1 and mayor_bloque_uniforme('ABAA', 0, 'A') == 2 and mayor_bloque_uniforme('AAA', 0, 'Z') == 0 and mayor_bloque_uniforme('', 2, 'B') == 0 and mayor_bloque_uniforme('AB', -1, 'A') == 0",
+    "success": "Calculaste el costo con respecto a la letra pedida y no a la más frecuente.",
+    "retry": "Si cambia una letra distinta de la meta al mover un límite, actualiza el costo en la dirección correspondiente."
+  },
+  {
+    "id": "costo-uniformar",
+    "type": "code",
+    "title": "Costo de uniformar un segmento",
+    "prompt": "Implementa `cambios_para_uniformar(texto)` para devolver el menor número de posiciones que habría que modificar para que toda la cadena tenga el mismo carácter. Para una cadena vacía, devuelve 0.",
+    "starter": "def cambios_para_uniformar(texto):\n    # Conserva el recuento mayor de un solo carácter.\n    return 0",
+    "hints": [
+      "El carácter que se conserva debe ser uno de los que más se repite.",
+      "Resta la frecuencia mayor de la longitud total."
+    ],
+    "check": "cambios_para_uniformar('AABAB') == 2 and cambios_para_uniformar('zzzzz') == 0 and cambios_para_uniformar('abca') == 2 and cambios_para_uniformar('') == 0",
+    "success": "El costo es el total de posiciones menos las que ya coinciden con el símbolo elegido.",
+    "retry": "Cuenta las apariciones de cada carácter y resta el mayor recuento de la longitud."
+  }
+]

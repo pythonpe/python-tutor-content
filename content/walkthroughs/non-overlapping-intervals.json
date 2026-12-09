@@ -1,0 +1,71 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tiempo": "walkthroughs/graphics/non-overlapping-intervals.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tiempo",
+      "label": "Línea de tiempo",
+      "graphic": "tiempo",
+      "steps": [
+        {
+          "line": 3,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Todavía no hay un final elegido."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Se elige el primer final: 3.",
+          "highlight": [
+            "entrada-0"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Empezar en 3 es compatible con terminar en 3.",
+          "highlight": [
+            "entrada-1"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Al terminar en 5, cabe el siguiente turno desde 5.",
+          "highlight": [
+            "entrada-2"
+          ]
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "El turno (0, 7) no cabe: su inicio es menor que 6.",
+          "highlight": [
+            "entrada-3"
+          ]
+        },
+        {
+          "line": 11,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Se imprime 1: cuatro turnos menos tres conservados.",
+          "output": "1"
+        }
+      ]
+    }
+  ]
+}

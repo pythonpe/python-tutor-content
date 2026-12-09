@@ -1,0 +1,133 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tabla": "walkthroughs/graphics/coin-change.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tabla",
+      "label": "Seis unidades",
+      "graphic": "tabla",
+      "steps": [
+        {
+          "line": 3,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-0",
+            "valor-3-0",
+            "valor-4-0",
+            "valor-5-0",
+            "valor-6-0"
+          ],
+          "highlight": [
+            "casilla-0"
+          ],
+          "explanation": "Caso base: pagar cero cuesta cero monedas."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-0",
+            "valor-5-0",
+            "valor-6-0"
+          ],
+          "highlight": [
+            "casilla-0",
+            "casilla-3"
+          ],
+          "explanation": "La moneda de valor 3 extiende el pago de 0: pagar 3 baja de tres monedas a una."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-1",
+            "valor-5-0",
+            "valor-6-0"
+          ],
+          "highlight": [
+            "casilla-0",
+            "casilla-4"
+          ],
+          "explanation": "La moneda de valor 4 extiende el pago de 0: pagar 4 baja a una moneda."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-1",
+            "valor-5-1",
+            "valor-6-1"
+          ],
+          "highlight": [
+            "casilla-5",
+            "casilla-6"
+          ],
+          "explanation": "Con la moneda de valor 1, pagar 6 usa dos monedas del importe 5 más una."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-1",
+            "valor-5-1",
+            "valor-6-2"
+          ],
+          "highlight": [
+            "casilla-3",
+            "casilla-6"
+          ],
+          "explanation": "Con la moneda de valor 3, el origen 3 cuesta una moneda. El nuevo candidato para pagar 6 usa solo dos."
+        },
+        {
+          "line": 8,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-1",
+            "valor-5-1",
+            "valor-6-2"
+          ],
+          "highlight": [
+            "casilla-6"
+          ],
+          "explanation": "La moneda de valor 4 no mejora el mínimo: a partir del importe 2 se usarían tres monedas. La función devuelve 2."
+        },
+        {
+          "line": 10,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-1",
+            "valor-5-1",
+            "valor-6-2"
+          ],
+          "highlight": [
+            "casilla-6"
+          ],
+          "explanation": "Ahora print() muestra el mínimo devuelto.",
+          "output": "2"
+        }
+      ]
+    }
+  ]
+}

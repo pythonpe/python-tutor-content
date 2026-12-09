@@ -1,0 +1,30 @@
+[
+  {
+    "id": "tramo-duplicados-unicos",
+    "type": "code",
+    "title": "Recupera el primer tramo sin repetidos",
+    "prompt": "Implementa `mayor_tramo_unico(simbolos)` para devolver el tramo (no su longitud) más largo sin caracteres repetidos en la cadena `simbolos`. En empate, devuelve el de menor índice inicial; si la cadena está vacía, devuelve `''`.",
+    "starter": "def mayor_tramo_unico(simbolos):\n    ultima = {}\n    inicio = 0\n    # Guarda los límites del mejor tramo.\n    return ''",
+    "hints": [
+      "Calcula el inicio válido con la última posición, sin moverlo hacia atrás.",
+      "Guarda nuevos límites solo cuando superes la longitud anterior; después corta la cadena."
+    ],
+    "check": "mayor_tramo_unico('abbac') == 'bac' and mayor_tramo_unico('abba') == 'ab' and mayor_tramo_unico('zzzz') == 'z' and mayor_tramo_unico('') == ''",
+    "success": "Devolviste el tramo y conservaste el primero en caso de empate.",
+    "retry": "Guarda el inicio junto con la longitud y actualiza ambos solo si el nuevo tramo es más largo."
+  },
+  {
+    "id": "tramo-variado",
+    "type": "code",
+    "title": "Tramo con variedad suficiente",
+    "prompt": "Implementa `mayor_variedad(datos, limite)` para devolver la longitud del tramo contiguo más largo que contiene como máximo `limite` valores distintos. Devuelve 0 si el límite no es positivo o la secuencia está vacía.",
+    "starter": "def mayor_variedad(datos, limite):\n    frecuencias = {}\n    inicio = 0\n    mejor = 0\n    # Ajusta el inicio mientras haya demasiados valores distintos.\n    return mejor",
+    "hints": [
+      "Al ampliar el extremo derecho, incrementa la frecuencia del nuevo valor.",
+      "Mientras haya más valores distintos que el límite, quita los elementos del extremo izquierdo y elimina frecuencias que llegan a cero."
+    ],
+    "check": "mayor_variedad([1, 2, 1, 3, 2, 2], 2) == 3 and mayor_variedad(['a', 'b', 'c'], 1) == 1 and mayor_variedad([1, 1, 1], 3) == 3 and mayor_variedad([1], 0) == 0",
+    "success": "La frecuencia mantiene una ventana con la variedad permitida.",
+    "retry": "Comprueba la condición después de contar el nuevo extremo y reduce desde la izquierda hasta recuperarla."
+  }
+]

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 118">
+<title>Índices candidatos en el arreglo girado</title>
+<text x="23" y="47" font-size="13" data-style="label">0</text>
+<text x="19" y="76" font-size="16" data-style="label">40</text>
+<g data-part="candidato-0" data-hidden="true"><text x="22" y="98" font-size="13" data-style="label">●</text></g>
+<g data-part="medio-0" data-hidden="true"><text x="23" y="62" font-size="14" data-style="label">↓</text></g>
+<text x="63" y="47" font-size="13" data-style="label">1</text>
+<text x="59" y="76" font-size="16" data-style="label">50</text>
+<g data-part="candidato-1" data-hidden="true"><text x="62" y="98" font-size="13" data-style="label">●</text></g>
+<g data-part="medio-1" data-hidden="true"><text x="63" y="62" font-size="14" data-style="label">↓</text></g>
+<text x="103" y="47" font-size="13" data-style="label">2</text>
+<text x="99" y="76" font-size="16" data-style="label">60</text>
+<g data-part="candidato-2" data-hidden="true"><text x="102" y="98" font-size="13" data-style="label">●</text></g>
+<g data-part="medio-2" data-hidden="true"><text x="103" y="62" font-size="14" data-style="label">↓</text></g>
+<text x="143" y="47" font-size="13" data-style="label">3</text>
+<text x="139" y="76" font-size="16" data-style="label">70</text>
+<g data-part="candidato-3" data-hidden="true"><text x="142" y="98" font-size="13" data-style="label">●</text></g>
+<g data-part="medio-3" data-hidden="true"><text x="143" y="62" font-size="14" data-style="label">↓</text></g>
+<text x="183" y="47" font-size="13" data-style="label">4</text>
+<text x="179" y="76" font-size="16" data-style="label">10</text>
+<g data-part="candidato-4" data-hidden="true"><text x="182" y="98" font-size="13" data-style="label">●</text></g>
+<g data-part="medio-4" data-hidden="true"><text x="183" y="62" font-size="14" data-style="label">↓</text></g>
+<text x="223" y="47" font-size="13" data-style="label">5</text>
+<text x="219" y="76" font-size="16" data-style="label">20</text>
+<g data-part="candidato-5" data-hidden="true"><text x="222" y="98" font-size="13" data-style="label">●</text></g>
+<g data-part="medio-5" data-hidden="true"><text x="223" y="62" font-size="14" data-style="label">↓</text></g>
+<text x="263" y="47" font-size="13" data-style="label">6</text>
+<text x="259" y="76" font-size="16" data-style="label">30</text>
+<g data-part="candidato-6" data-hidden="true"><text x="262" y="98" font-size="13" data-style="label">●</text></g>
+<g data-part="medio-6" data-hidden="true"><text x="263" y="62" font-size="14" data-style="label">↓</text></g>
+<g data-part="estado-0" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">Objetivo: 30</text></g>
+<g data-part="estado-1" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">40 ≤ 70</text></g>
+<g data-part="estado-2" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">30 queda fuera de [40, 70)</text></g>
+<g data-part="estado-3" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">Conserva índices 4 a 6</text></g>
+<g data-part="estado-4" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">10 ≤ 20</text></g>
+<g data-part="estado-5" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">30 queda fuera de [10, 20)</text></g>
+<g data-part="estado-6" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">Queda el índice 6</text></g>
+<g data-part="estado-7" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">30 está en el índice 6</text></g>
+<g data-part="estado-8" data-hidden="true"><text x="15" y="23" font-size="16" data-style="label">30 está en el índice 6</text></g>
+<text x="16" y="114" font-size="12" data-style="label">● candidato    ↓ medio</text>
+</svg>

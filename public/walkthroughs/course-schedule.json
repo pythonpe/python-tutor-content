@@ -1,0 +1,74 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/course-schedule.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-0"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0",
+            "node-1"
+          ],
+          "explanation": "Los cursos 0 y 1 pueden empezar. A 2 le falta 1."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-1"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0"
+          ],
+          "explanation": "Termina 0. No desbloquea cursos."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-2"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-1",
+            "node-2"
+          ],
+          "explanation": "Termina 1. El contador del 2 llega a cero y entra a la cola."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-3"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-2"
+          ],
+          "explanation": "Termina 2. Hay tres cursos en el orden, así que se pueden completar todos.",
+          "output": "[0, 1, 2] True"
+        }
+      ]
+    }
+  ]
+}

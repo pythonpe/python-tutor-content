@@ -1,0 +1,92 @@
+{
+  "type": "svg",
+  "graphics": {
+    "tramo": "walkthroughs/graphics/longest-repeating-character-replacement.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "tramo",
+      "steps": [
+        {
+          "show": [
+            "estado-1",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "La primera letra ya es uniforme."
+        },
+        {
+          "show": [
+            "estado-2",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "Dos `A` amplían la ventana sin consumir el presupuesto."
+        },
+        {
+          "show": [
+            "estado-3",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "Cambiar la `B` basta: tres letras menos dos `A` da uno."
+        },
+        {
+          "show": [
+            "estado-4",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "Con tres `A`, la ventana de longitud 4 aún cabe en el presupuesto."
+        },
+        {
+          "show": [
+            "estado-5",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "Cinco letras menos tres `A` da dos: aún no se compara esta longitud."
+        },
+        {
+          "show": [
+            "estado-6",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "Quedan dos `A` y dos `B`. El costo sigue en dos; hay que reducir otra vez."
+        },
+        {
+          "show": [
+            "estado-7",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "En `BAB` se cambia una letra. El tramo vuelve a ser válido, pero no mejora 4."
+        }
+      ]
+    }
+  ]
+}

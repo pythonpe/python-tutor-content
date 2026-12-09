@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 245">
+<g data-part="celda-0"><rect data-style="surface" x="69" y="43" width="56" height="46" rx="6"/></g>
+<g data-part="celda-0-valor-1" data-hidden="true"><text data-style="label" x="97" y="72" text-anchor="middle" font-size="20">1</text></g>
+<g data-part="celda-0-valor-0" data-hidden="true"><text data-style="label" x="97" y="72" text-anchor="middle" font-size="20">0</text></g>
+<g data-part="celda-1"><rect data-style="surface" x="127" y="43" width="56" height="46" rx="6"/></g>
+<g data-part="celda-1-valor-2" data-hidden="true"><text data-style="label" x="155" y="72" text-anchor="middle" font-size="20">2</text></g>
+<g data-part="celda-1-valor-0" data-hidden="true"><text data-style="label" x="155" y="72" text-anchor="middle" font-size="20">0</text></g>
+<g data-part="celda-2"><rect data-style="surface" x="185" y="43" width="56" height="46" rx="6"/></g>
+<g data-part="celda-2-valor-0" data-hidden="true"><text data-style="label" x="213" y="72" text-anchor="middle" font-size="20">0</text></g>
+<g data-part="celda-3"><rect data-style="surface" x="69" y="91" width="56" height="46" rx="6"/></g>
+<g data-part="celda-3-valor-4" data-hidden="true"><text data-style="label" x="97" y="120" text-anchor="middle" font-size="20">4</text></g>
+<g data-part="celda-3-valor-0" data-hidden="true"><text data-style="label" x="97" y="120" text-anchor="middle" font-size="20">0</text></g>
+<g data-part="celda-4"><rect data-style="surface" x="127" y="91" width="56" height="46" rx="6"/></g>
+<g data-part="celda-4-valor-0" data-hidden="true"><text data-style="label" x="155" y="120" text-anchor="middle" font-size="20">0</text></g>
+<g data-part="celda-5"><rect data-style="surface" x="185" y="91" width="56" height="46" rx="6"/></g>
+<g data-part="celda-5-valor-6" data-hidden="true"><text data-style="label" x="213" y="120" text-anchor="middle" font-size="20">6</text></g>
+<g data-part="celda-5-valor-0" data-hidden="true"><text data-style="label" x="213" y="120" text-anchor="middle" font-size="20">0</text></g>
+<g data-part="celda-6"><rect data-style="surface" x="69" y="139" width="56" height="46" rx="6"/></g>
+<g data-part="celda-6-valor-7" data-hidden="true"><text data-style="label" x="97" y="168" text-anchor="middle" font-size="20">7</text></g>
+<g data-part="celda-7"><rect data-style="surface" x="127" y="139" width="56" height="46" rx="6"/></g>
+<g data-part="celda-7-valor-8" data-hidden="true"><text data-style="label" x="155" y="168" text-anchor="middle" font-size="20">8</text></g>
+<g data-part="celda-7-valor-0" data-hidden="true"><text data-style="label" x="155" y="168" text-anchor="middle" font-size="20">0</text></g>
+<g data-part="celda-8"><rect data-style="surface" x="185" y="139" width="56" height="46" rx="6"/></g>
+<g data-part="celda-8-valor-9" data-hidden="true"><text data-style="label" x="213" y="168" text-anchor="middle" font-size="20">9</text></g>
+<g data-part="celda-8-valor-0" data-hidden="true"><text data-style="label" x="213" y="168" text-anchor="middle" font-size="20">0</text></g>
+<g data-part="fase-0" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Guarda ambos bordes</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Primera fila: sí · columna: no</text></g>
+<g data-part="fase-1" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Marca desde el interior</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">(1, 0) y (0, 1) son marcas</text></g>
+<g data-part="fase-2" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Aplica las marcas</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Interior listo · el 7 sigue</text></g>
+<g data-part="fase-3" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Completa el borde superior</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">La primera columna no se barre</text></g>
+<g data-part="fase-4" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Panel final</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Se conserva la lectura 7</text></g>
+</svg>

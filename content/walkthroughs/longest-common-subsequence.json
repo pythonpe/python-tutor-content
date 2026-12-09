@@ -1,0 +1,112 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tabla": "walkthroughs/graphics/longest-common-subsequence.svg"
+  },
+  "scenarios": [
+    {
+      "id": "dos-prefijos",
+      "label": "Comparar ab con ac",
+      "graphic": "tabla",
+      "steps": [
+        {
+          "line": 2,
+          "explanation": "La fila y la columna de ε (prefijo vacío) ya valen 0. Los guiones marcan óptimos pendientes: el código inicializa esas celdas con un cero provisional.",
+          "show": [
+            "pendiente-1-1",
+            "pendiente-1-2",
+            "pendiente-2-1",
+            "pendiente-2-2"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "En (1, 1), «a» coincide con «a»: suma 1 al cero de la diagonal.",
+          "show": [
+            "valor-1-1",
+            "pendiente-1-2",
+            "pendiente-2-1",
+            "pendiente-2-2",
+            "aporte-0-0-a-1-1"
+          ],
+          "highlight": [
+            "celda-1-1"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "En (1, 2), «a» y «c» no coinciden: gana el 1 de la izquierda frente al 0 de arriba.",
+          "show": [
+            "valor-1-1",
+            "valor-1-2",
+            "pendiente-2-1",
+            "pendiente-2-2",
+            "aporte-0-2-a-1-2",
+            "aporte-1-1-a-1-2"
+          ],
+          "highlight": [
+            "celda-1-2"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "En (2, 1), «b» y «a» no coinciden: gana el 1 de arriba frente al 0 de la izquierda.",
+          "show": [
+            "valor-1-1",
+            "valor-1-2",
+            "valor-2-1",
+            "pendiente-2-2",
+            "aporte-1-1-a-2-1",
+            "aporte-2-0-a-2-1"
+          ],
+          "highlight": [
+            "celda-2-1"
+          ]
+        },
+        {
+          "line": 8,
+          "explanation": "En (2, 2), «b» y «c» no coinciden: arriba e izquierda empatan en 1.",
+          "show": [
+            "valor-1-1",
+            "valor-1-2",
+            "valor-2-1",
+            "valor-2-2",
+            "aporte-1-2-a-2-2",
+            "aporte-2-1-a-2-2"
+          ],
+          "highlight": [
+            "celda-2-2"
+          ]
+        },
+        {
+          "line": 9,
+          "explanation": "La función devuelve 1: es la longitud para los dos registros completos.",
+          "show": [
+            "valor-1-1",
+            "valor-1-2",
+            "valor-2-1",
+            "valor-2-2"
+          ],
+          "highlight": [
+            "celda-2-2"
+          ]
+        },
+        {
+          "line": 11,
+          "explanation": "Ahora print() muestra 1.",
+          "show": [
+            "valor-1-1",
+            "valor-1-2",
+            "valor-2-1",
+            "valor-2-2"
+          ],
+          "highlight": [
+            "celda-2-2"
+          ],
+          "output": "1"
+        }
+      ]
+    }
+  ]
+}

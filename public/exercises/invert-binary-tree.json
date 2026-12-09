@@ -1,0 +1,28 @@
+[
+  {
+    "id": "espejo-independiente",
+    "type": "code",
+    "title": "Espejo independiente",
+    "prompt": "Implementa `copia_espejo(nodo)`. Devuelve un árbol invertido con nodos nuevos, sin cambiar ni compartir nodos con el original. Para `None`, devuelve `None`.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef copia_espejo(nodo):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "En vez de asignar enlaces al nodo recibido, pásale al constructor las copias de los hijos, en orden inverso."
+    ],
+    "check": "(lambda a,b: b is not a and b.valor == 8 and b.izq is None and b.der is not a.izq and b.der.valor == 3 and a.izq.valor == 3 and a.der is None)(a := Nodo(8,Nodo(3)), copia_espejo(a)) and copia_espejo(None) is None",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "En vez de asignar enlaces al nodo recibido, pásale al constructor las copias de los hijos, en orden inverso."
+  },
+  {
+    "id": "invertir-solo-arriba",
+    "type": "code",
+    "title": "Invertir solo arriba",
+    "prompt": "Implementa `espejo_hasta(nodo, niveles)`. Intercambia los enlaces solo en los primeros `niveles` niveles y devuelve la misma raíz. La raíz está en el nivel uno; `niveles` es un entero no negativo. Con cero no cambies nada. Para `None`, devuelve `None`.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef espejo_hasta(nodo, niveles):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Añade un caso base para `niveles == 0`. Al bajar, resta uno."
+    ],
+    "check": "espejo_hasta(a := Nodo(8,Nodo(3,Nodo(1))),1) is a and a.izq is None and a.der.izq.valor == 1 and espejo_hasta(a,0) is a and a.der.izq.valor == 1 and espejo_hasta(a,2) is a and a.izq.der.valor == 1 and espejo_hasta(None,4) is None",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Añade un caso base para `niveles == 0`. Al bajar, resta uno."
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "escalera": "walkthroughs/graphics/climbing-stairs.svg"
+  },
+  "scenarios": [
+    {
+      "id": "cuatro",
+      "label": "Cuatro peldaños",
+      "graphic": "escalera",
+      "steps": [
+        {
+          "line": 4,
+          "show": [
+            "valor-0",
+            "valor-1"
+          ],
+          "highlight": [
+            "casilla-0",
+            "casilla-1"
+          ],
+          "explanation": "El suelo tiene una ruta vacía; al peldaño 1 se llega con un salto de uno."
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2"
+          ],
+          "highlight": [
+            "casilla-1",
+            "casilla-2"
+          ],
+          "explanation": "Para llegar al 2, suma las rutas que llegan al 0 y al 1: 1 + 1 = 2. Conserva los conteos del 1 y del 2."
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3"
+          ],
+          "highlight": [
+            "casilla-2",
+            "casilla-3"
+          ],
+          "explanation": "Para el 3, suma las rutas que llegan al 1 y al 2: 1 + 2 = 3. Ahora conservas 2 y 3."
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4"
+          ],
+          "highlight": [
+            "casilla-3",
+            "casilla-4"
+          ],
+          "explanation": "Para el 4, suma las rutas que llegan al 2 y al 3: 2 + 3 = 5. El último conteo es 5."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4"
+          ],
+          "highlight": [
+            "casilla-4"
+          ],
+          "explanation": "La función devuelve 5: es el conteo del peldaño 4, no la suma de los dos conteos guardados."
+        },
+        {
+          "line": 9,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4"
+          ],
+          "highlight": [
+            "casilla-4"
+          ],
+          "explanation": "La llamada terminó. Ahora print() muestra el valor devuelto.",
+          "output": "5"
+        }
+      ]
+    }
+  ]
+}

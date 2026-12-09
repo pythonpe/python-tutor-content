@@ -1,0 +1,66 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/word-search.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo paso a paso",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 25,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Prueba el inicio (0, 0), que contiene la primera letra."
+        },
+        {
+          "line": 15,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Marca A antes de mirar a la derecha hacia la primera B."
+        },
+        {
+          "line": 15,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "La primera B coincide. Falta otra B, pero abajo hay C, a la izquierda está A y los otros vecinos quedan fuera."
+        },
+        {
+          "line": 20,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Quita la marca de (0, 1). Desde A queda por probar la B de abajo."
+        },
+        {
+          "line": 15,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "La B de abajo tampoco tiene una B ortogonal. Se permite la otra B solo si hay un paso válido."
+        },
+        {
+          "line": 20,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Libera (1, 0). Los otros vecinos de A quedan fuera; se libera también A."
+        },
+        {
+          "line": 29,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "Los otros inicios no tienen A. Se imprime False para esta palabra.",
+          "output": "False"
+        }
+      ]
+    }
+  ]
+}

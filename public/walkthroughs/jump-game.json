@@ -1,0 +1,66 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/jump-game.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Al principio la única posición de la que sabemos que es alcanzable es el inicio."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "El salto máximo es 2. También puedes elegir un salto de 1: el intervalo no tiene huecos."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "El salto desde 1 no añade destinos. El índice 2 sigue dentro de la frontera."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Puedes alcanzar un índice nuevo: el 3."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Desde el 3 alcanzas el índice 4."
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "La frontera ya alcanza la meta; la función devuelve True sin procesar el índice 4."
+        },
+        {
+          "line": 12,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "La llamada ya devolvió el resultado; print() muestra True.",
+          "output": "True"
+        }
+      ]
+    }
+  ]
+}

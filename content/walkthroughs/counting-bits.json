@@ -1,0 +1,73 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "panel": "walkthroughs/graphics/counting-bits.svg"
+  },
+  "scenarios": [
+    {
+      "id": "panel",
+      "label": "Ejemplo resuelto",
+      "graphic": "panel",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "La lista se reserva con ceros; los guiones señalan casillas aún no calculadas."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "El prefijo de 1 es 0 y el bit retirado es 1."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "El prefijo de 2 es 1. Como el bit retirado es 0, copia el conteo."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Reutiliza la misma casilla anterior y súmale el 1 retirado."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Reutiliza el conteo de 2 y escribe la última casilla."
+        },
+        {
+          "line": 3,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "El rango ya no entrega otro índice."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "La función devuelve la tabla sin imprimirla."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "Solo ahora aparece la salida.",
+          "output": "[0, 1, 1, 2, 1]"
+        }
+      ]
+    }
+  ]
+}

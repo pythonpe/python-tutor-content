@@ -1,0 +1,73 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/reorder-list.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 4,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Todavía no se ha modificado ningún enlace."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "`lento` avanza a `2`; `rapido` llega a `3`."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Al llegar `rapido` a `5`, el próximo chequeo corta la búsqueda."
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "`segunda` conserva acceso a la cadena `4 → 5` antes del corte."
+        },
+        {
+          "line": 16,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Tras invertir `4 → 5`, la cabeza de la segunda mitad es `5` y `4` queda al final."
+        },
+        {
+          "line": 20,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "El enlace de `1` apunta a `5`. Ahora el de `5` apunta al siguiente izquierdo guardado, `2`."
+        },
+        {
+          "line": 20,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "Enlaza `2` con `4`, y `4` con `3`. No queda un nodo derecho por insertar."
+        },
+        {
+          "line": 30,
+          "show": [
+            "estado-8"
+          ],
+          "explanation": "La salida muestra los enlaces nuevos, no una lista de valores reescritos.",
+          "output": "1 5 2 4 3"
+        }
+      ]
+    }
+  ]
+}

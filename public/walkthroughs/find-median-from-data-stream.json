@@ -1,0 +1,63 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/find-median-from-data-stream.svg"
+  },
+  "scenarios": [
+    {
+      "id": "llegadas",
+      "label": "Cuatro lecturas",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Todavía no hay lecturas; no se consulta la mediana."
+        },
+        {
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "La mitad inferior vacía recibe `8`. Como tiene un elemento más, la mediana es `8`.",
+          "output": "8"
+        },
+        {
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "`2` va abajo porque no supera `8`. Ahora hay dos valores abajo y ninguno arriba.",
+          "output": "8"
+        },
+        {
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "`8` era el máximo inferior. Al moverlo, las raíces originales quedan en `2` y `8`; se imprime su promedio.",
+          "output": "8\n5.0"
+        },
+        {
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "`1` va abajo; el tamaño ya está permitido. Se imprime la raíz inferior `2`.",
+          "output": "8\n5.0\n2"
+        },
+        {
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "`0` va abajo y la diferencia de tamaño vuelve a ser dos. La salida aún no cambia.",
+          "output": "8\n5.0\n2"
+        },
+        {
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "`2` cruza la frontera. Las raíces quedan en `1` y `2`; se imprime `1.5`.",
+          "output": "8\n5.0\n2\n1.5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tabla": "walkthroughs/graphics/word-break.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tabla",
+      "label": "Dividir abc",
+      "graphic": "tabla",
+      "steps": [
+        {
+          "line": 4,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-0",
+            "valor-3-0"
+          ],
+          "highlight": [
+            "casilla-0"
+          ],
+          "explanation": "El prefijo vacío es posible sin usar palabras. Las demás casillas empiezan en falso."
+        },
+        {
+          "line": 8,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-0",
+            "valor-3-0"
+          ],
+          "highlight": [
+            "casilla-0",
+            "casilla-1"
+          ],
+          "explanation": "El corte tras el prefijo vacío deja a como última palabra. Marca el prefijo a."
+        },
+        {
+          "line": 8,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-0"
+          ],
+          "highlight": [
+            "casilla-0",
+            "casilla-2"
+          ],
+          "explanation": "Desde el prefijo vacío queda ab, una palabra completa. Marca el prefijo ab."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-0"
+          ],
+          "highlight": [
+            "casilla-1",
+            "casilla-3"
+          ],
+          "explanation": "Para cubrir abc, el primer corte permitido deja a | bc. El origen a es posible, pero bc no está en el diccionario."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-0"
+          ],
+          "highlight": [
+            "casilla-2",
+            "casilla-3"
+          ],
+          "explanation": "El siguiente corte deja ab | c. El origen ab es posible y c sí está en el diccionario; falta asignar el resultado."
+        },
+        {
+          "line": 8,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1"
+          ],
+          "highlight": [
+            "casilla-2",
+            "casilla-3"
+          ],
+          "explanation": "Marca abc como posible; ya no necesitas buscar más cortes para este prefijo."
+        },
+        {
+          "line": 10,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1"
+          ],
+          "highlight": [
+            "casilla-3"
+          ],
+          "explanation": "La función devuelve True para toda la cadena, no por haber cubierto solo una parte."
+        },
+        {
+          "line": 12,
+          "show": [
+            "valor-0-0",
+            "valor-1-1",
+            "valor-2-1",
+            "valor-3-1"
+          ],
+          "highlight": [
+            "casilla-3"
+          ],
+          "explanation": "Ahora print() muestra el valor devuelto.",
+          "output": "True"
+        }
+      ]
+    }
+  ]
+}

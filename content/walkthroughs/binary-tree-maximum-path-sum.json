@@ -1,0 +1,67 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/binary-tree-maximum-path-sum.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ],
+          "explanation": "Cada hoja solo puede ofrecerse a sí misma."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "explanation": "El camino que cruza `5` actualiza `mejor` a `16`."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "explanation": "Para subir desde `5` solo se puede usar el lado de `7`. La contribución de `-6` se limita a cero."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "explanation": "El camino que pasa por la raíz no supera el `16` guardado."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "explanation": "El programa muestra el resultado con `print()`.",
+          "output": "16"
+        }
+      ]
+    }
+  ]
+}

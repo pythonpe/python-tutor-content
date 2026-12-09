@@ -1,0 +1,54 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/lowest-common-ancestor-of-a-binary-search-tree.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ],
+          "explanation": "Ambos objetivos quedan a la izquierda."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "explanation": "El nodo `4` separa los caminos hacia los objetivos."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "explanation": "No hace falta visitar `2` ni `6`, pues sabemos que existen."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "explanation": "El programa muestra el resultado con `print()`.",
+          "output": "4"
+        }
+      ]
+    }
+  ]
+}

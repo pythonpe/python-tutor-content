@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 218">
+<title>Number of Connected Components in an Undirected Graph</title>
+<g data-part="edge-0"><line x1="51.00" y1="51.00" x2="87.00" y2="51.00" data-style="connector"/>
+</g>
+<g data-part="edge-1"><line x1="123.00" y1="51.00" x2="159.00" y2="51.00" data-style="connector"/>
+</g>
+<g data-part="node-0"><circle cx="33" cy="51" r="17" data-style="surface"/><text x="33" y="56" text-anchor="middle" data-style="label">0</text></g>
+<g data-part="node-1"><circle cx="105" cy="51" r="17" data-style="surface"/><text x="105" y="56" text-anchor="middle" data-style="label">1</text></g>
+<g data-part="node-2"><circle cx="177" cy="51" r="17" data-style="surface"/><text x="177" y="56" text-anchor="middle" data-style="label">2</text></g>
+<g data-part="node-3"><circle cx="236" cy="98" r="17" data-style="surface"/><text x="236" y="103" text-anchor="middle" data-style="label">3</text></g>
+<g data-part="node-4"><circle cx="286" cy="98" r="17" data-style="surface"/><text x="286" y="103" text-anchor="middle" data-style="label">4</text></g>
+<g data-part="state-0" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: [0]</text>
+<text x="20" y="173" data-style="label">Grupos cerrados: []</text>
+</g>
+<g data-part="state-1" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: [2]</text>
+<text x="20" y="173" data-style="label">Grupo actual: [0, 1]</text>
+</g>
+<g data-part="state-2" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: []</text>
+<text x="20" y="173" data-style="label">Cerrados: [[0, 1, 2]]</text>
+</g>
+<g data-part="state-3" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Cerrados: [[0, 1, 2], [3], [4]]</text>
+<text x="20" y="173" data-style="label">Total: 3</text>
+</g>
+</svg>

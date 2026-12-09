@@ -1,0 +1,24 @@
+[
+  {
+    "id": "merge-two-sorted-lists-arrays",
+    "type": "code",
+    "title": "Intercalar dos secuencias ordenadas",
+    "prompt": "Completa `intercalar(a, b)`. Ambas listas de enteros están ordenadas de menor a mayor. Devuelve una nueva lista ordenada con todos sus valores, incluidas las repeticiones.",
+    "starter": "def intercalar(a, b):\n    i = j = 0\n    resultado = []\n    # Toma el menor valor disponible y luego agrega el resto.\n    return resultado",
+    "hints": ["Compara a[i] y b[j] mientras ambas secuencias tengan elementos.", "Al terminar ese bucle, extiende resultado con los elementos que queden en cualquiera de las dos listas."],
+    "check": "intercalar([1, 4, 7], [2, 3, 8]) == [1, 2, 3, 4, 7, 8] and intercalar([], [2, 2]) == [2, 2] and intercalar([1], [1]) == [1, 1]",
+    "success": "El resultado conserva el orden y cada aparición. Prueba también con una entrada vacía a la izquierda.",
+    "retry": "No avances ambos índices a la vez: avanza solo el de la secuencia cuyo valor acabas de tomar."
+  },
+  {
+    "id": "merge-two-sorted-lists-nodes",
+    "type": "code",
+    "title": "Conectar el siguiente nodo menor",
+    "prompt": "Completa `mezclar_valores(a, b)`. Cada entrada es una lista enlazada de valores representada como pares `(valor, siguiente)` que ya están ordenados. Devuelve una lista de Python con los valores de ambas cadenas en orden; las entradas pueden ser `None`.",
+    "starter": "def mezclar_valores(a, b):\n    resultado = []\n    if a is not None and b is not None:\n        # Agrega el menor valor y avanza esa cadena.\n        return resultado\n    # Agrega los valores restantes.\n    return resultado",
+    "hints": ["El nodo conserva el valor en la posición 0 y la referencia siguiente en la posición 1.", "Al agotarse una cadena, recorre la otra hasta None."],
+    "check": "mezclar_valores((1, (5, None)), (2, (3, None))) == [1, 2, 3, 5] and mezclar_valores(None, (4, None)) == [4] and mezclar_valores(None, None) == []",
+    "success": "Elegiste en orden y consumiste ambas cadenas por completo.",
+    "retry": "Cuando eliges un nodo, agrega su valor y mueve solo su referencia al siguiente nodo."
+  }
+]

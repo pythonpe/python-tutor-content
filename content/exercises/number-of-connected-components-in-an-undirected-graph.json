@@ -1,0 +1,30 @@
+[
+  {
+    "id": "inventario-de-tamanos",
+    "type": "code",
+    "title": "Tamaños de las redes",
+    "prompt": "Completa `inventario_de_tamanos(n, aristas)`. Devuelve los tamaños de todos los componentes de menor a mayor, incluyendo equipos aislados. IDs de `0` a `n-1`; pares no dirigidos. Si `n` es cero devuelve `[]`. Usa `componentes()`.",
+    "starter": "def vecinos_de(n, aristas):\n    vecinos = [[] for _ in range(n)]\n    for a, b in aristas:\n        vecinos[a].append(b)\n        vecinos[b].append(a)\n    return vecinos\n\n\ndef explorar(inicio, vecinos, visto):\n    visto[inicio] = True\n    pila = [inicio]\n    grupo = []\n    while pila:\n        actual = pila.pop()\n        grupo.append(actual)\n        for vecino in vecinos[actual]:\n            if not visto[vecino]:\n                visto[vecino] = True\n                pila.append(vecino)\n    return grupo\n\n\ndef componentes(n, aristas):\n    vecinos = vecinos_de(n, aristas)\n    visto = [False] * n\n    grupos = []\n    for inicio in range(n):\n        if not visto[inicio]:\n            grupos.append(explorar(inicio, vecinos, visto))\n    return grupos\n\ndef inventario_de_tamanos(n, aristas):\n    return None\n",
+    "hints": [
+      "Mide cada grupo con `len()`.",
+      "Ordena los tamaños, no los vértices."
+    ],
+    "check": "inventario_de_tamanos(5, [(0, 1), (1, 2)]) == [1, 1, 3] and inventario_de_tamanos(3, []) == [1, 1, 1] and inventario_de_tamanos(0, []) == []",
+    "success": "La función pasó los casos de «Tamaños de las redes».",
+    "retry": "Cada vértice aislado aporta un tamaño de uno."
+  },
+  {
+    "id": "comparten-red",
+    "type": "code",
+    "title": "Dos equipos en la misma red",
+    "prompt": "Completa `comparten_red(n, aristas, a, b)`. Devuelve `True` si ambos IDs están en el mismo componente y `False` si no. Los IDs son válidos dentro de `0` a `n-1` y pueden coincidir; las aristas son no dirigidas. Usa `componentes()`.",
+    "starter": "def vecinos_de(n, aristas):\n    vecinos = [[] for _ in range(n)]\n    for a, b in aristas:\n        vecinos[a].append(b)\n        vecinos[b].append(a)\n    return vecinos\n\n\ndef explorar(inicio, vecinos, visto):\n    visto[inicio] = True\n    pila = [inicio]\n    grupo = []\n    while pila:\n        actual = pila.pop()\n        grupo.append(actual)\n        for vecino in vecinos[actual]:\n            if not visto[vecino]:\n                visto[vecino] = True\n                pila.append(vecino)\n    return grupo\n\n\ndef componentes(n, aristas):\n    vecinos = vecinos_de(n, aristas)\n    visto = [False] * n\n    grupos = []\n    for inicio in range(n):\n        if not visto[inicio]:\n            grupos.append(explorar(inicio, vecinos, visto))\n    return grupos\n\ndef comparten_red(n, aristas, a, b):\n    return None\n",
+    "hints": [
+      "No necesitas una arista directa entre `a` y `b`.",
+      "Comprueba que ambos aparezcan en el mismo grupo."
+    ],
+    "check": "comparten_red(5, [(0, 1), (1, 2)], 0, 2) == True and comparten_red(5, [(0, 1), (1, 2)], 0, 3) == False and comparten_red(5, [], 4, 4) == True",
+    "success": "La función pasó los casos de «Dos equipos en la misma red».",
+    "retry": "Un camino sirve aunque tenga varios enlaces; un vértice está conectado consigo mismo."
+  }
+]

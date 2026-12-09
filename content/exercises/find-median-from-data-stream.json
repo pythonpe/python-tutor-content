@@ -1,0 +1,30 @@
+[
+  {
+    "id": "centros-izquierdos",
+    "type": "code",
+    "title": "Centros izquierdos",
+    "prompt": "Implementa `centros_izquierdos(lecturas)`. Para cada prefijo no vacío de la lista de enteros, devuelve en orden su valor central si el tamaño es impar, o el menor de los dos centrales si es par. Devuelve una lista (vacía si no hay lecturas). Reutiliza `MedianFinder` sin ordenar cada prefijo.",
+    "starter": "from heapq import heappush, heappop\n\nclass MedianFinder:\n    def __init__(self):\n        self.inferior = []\n        self.superior = []\n\n    def addNum(self, num):\n        if not self.inferior or num <= -self.inferior[0]:\n            heappush(self.inferior, -num)\n        else:\n            heappush(self.superior, num)\n\n        if len(self.inferior) > len(self.superior) + 1:\n            heappush(self.superior, -heappop(self.inferior))\n        elif len(self.superior) > len(self.inferior):\n            heappush(self.inferior, -heappop(self.superior))\n\n    def findMedian(self):\n        mayor_inferior = -self.inferior[0]\n        if len(self.inferior) > len(self.superior):\n            return mayor_inferior\n        return (mayor_inferior + self.superior[0]) / 2\n\n\ndef centros_izquierdos(lecturas):\n    # Completa la función.\n    return []\n",
+    "hints": [
+      "Incorpora una lectura con `addNum()` antes de registrar el resultado.",
+      "Lee `-flujo.inferior[0]`; para un tamaño par no necesitas calcular el promedio."
+    ],
+    "check": "centros_izquierdos([8,2,1,0]) == [8, 2, 2, 1] and centros_izquierdos([-1,-4,-4,2]) == [-1, -4, -4, -4] and centros_izquierdos([]) == []",
+    "success": "Pasaste los casos de comprobación. Se comprueban los resultados, no la técnica usada.",
+    "retry": "Si promediaste la pareja central, cambia esa consulta por el máximo de la mitad inferior."
+  },
+  {
+    "id": "alertas-de-mediana",
+    "type": "code",
+    "title": "Alertas por encima del umbral",
+    "prompt": "Implementa `alertas_mediana(lecturas, umbral)`. Devuelve en una lista, por orden de llegada, los índices (desde cero) donde la mediana de todas las lecturas hasta esa posición inclusive es estrictamente mayor que el umbral. Las lecturas son enteras y el umbral es numérico; si no hay lecturas, devuelve una lista vacía. Usa `MedianFinder` para mantener el flujo.",
+    "starter": "from heapq import heappush, heappop\n\nclass MedianFinder:\n    def __init__(self):\n        self.inferior = []\n        self.superior = []\n\n    def addNum(self, num):\n        if not self.inferior or num <= -self.inferior[0]:\n            heappush(self.inferior, -num)\n        else:\n            heappush(self.superior, num)\n\n        if len(self.inferior) > len(self.superior) + 1:\n            heappush(self.superior, -heappop(self.inferior))\n        elif len(self.superior) > len(self.inferior):\n            heappush(self.inferior, -heappop(self.superior))\n\n    def findMedian(self):\n        mayor_inferior = -self.inferior[0]\n        if len(self.inferior) > len(self.superior):\n            return mayor_inferior\n        return (mayor_inferior + self.superior[0]) / 2\n\n\ndef alertas_mediana(lecturas, umbral):\n    # Completa la función.\n    return []\n",
+    "hints": [
+      "Usa `enumerate(lecturas)` para obtener índice y lectura juntos.",
+      "Compara `findMedian()` con el umbral después de llamar a `addNum()`; no uses `>=`."
+    ],
+    "check": "alertas_mediana([8,2,1,0],2) == [0, 1] and alertas_mediana([0,4,4,0],2) == [2] and alertas_mediana([-5,-2,-1],-3) == [2] and alertas_mediana([],0) == []",
+    "success": "Pasaste los casos de comprobación. Se comprueban los resultados, no la técnica usada.",
+    "retry": "Comprueba el índice inicial, el momento de la consulta y que una mediana igual al umbral no genera alerta."
+  }
+]

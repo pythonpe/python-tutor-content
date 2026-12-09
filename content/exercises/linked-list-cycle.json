@@ -1,0 +1,24 @@
+[
+  {
+    "id": "linked-list-cycle-identity",
+    "type": "code",
+    "title": "Detectar una referencia repetida",
+    "prompt": "Completa `hay_referencia_repetida(inicio, enlaces)`. `enlaces` es un diccionario que asigna a cada etiqueta su siguiente etiqueta o `None`. Devuelve `True` si al seguir los enlaces desde `inicio` vuelves a una etiqueta visitada; devuelve `False` si llegas a `None`.",
+    "starter": "def hay_referencia_repetida(inicio, enlaces):\n    vistos = set()\n    actual = inicio\n    if actual is not None:\n        # Detecta y registra cada etiqueta antes de avanzar.\n        return False\n    return False",
+    "hints": ["Antes de añadir la etiqueta actual a vistos, comprueba si ya estaba allí.", "Avanza usando enlaces[actual]; el ciclo termina con None o al detectar una repetición."],
+    "check": "hay_referencia_repetida('a', {'a': 'b', 'b': 'c', 'c': 'b'}) is True and hay_referencia_repetida('a', {'a': 'b', 'b': None}) is False and hay_referencia_repetida('a', {'a': 'a'}) is True",
+    "success": "Detectaste la repetición y también el recorrido que termina en None.",
+    "retry": "Registra lo ya visitado y consulta ese conjunto antes de seguir el próximo enlace."
+  },
+  {
+    "id": "linked-list-cycle-two-runners",
+    "type": "code",
+    "title": "Avanzar dos corredores",
+    "prompt": "Completa `se_encuentran(cantidad, inicio, enlaces)`. Simula `cantidad` rondas: el corredor lento avanza un enlace y el rápido avanza dos. Devuelve `True` si se encuentran en una etiqueta distinta de `None`; devuelve `False` si el rápido llega al final antes del encuentro.",
+    "starter": "def se_encuentran(cantidad, inicio, enlaces):\n    lento = rapido = inicio\n    for _ in range(cantidad):\n        # Avanza con cuidado cuando rapido ya está al final.\n        pass\n    return False",
+    "hints": ["Antes de avanzar dos veces, comprueba si el enlace actual del corredor rápido es None.", "Compara las etiquetas tras avanzar; un encuentro en None no cuenta."],
+    "check": "se_encuentran(4, 'a', {'a': 'b', 'b': 'c', 'c': 'd', 'd': 'b'}) is True and se_encuentran(3, 'a', {'a': 'b', 'b': 'c', 'c': None}) is False and se_encuentran(0, 'a', {'a': None}) is False",
+    "success": "Los corredores se detienen en el momento correcto y no confunden el final con un ciclo.",
+    "retry": "Antes de usar un segundo enlace, asegúrate de que el rápido no haya llegado a None."
+  }
+]

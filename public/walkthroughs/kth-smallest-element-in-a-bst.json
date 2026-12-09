@@ -1,0 +1,67 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/kth-smallest-element-in-a-bst.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ],
+          "explanation": "Baja todo lo posible a la izquierda."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "explanation": "No hay rama derecha de `2`."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "explanation": "Ahora continúa por la derecha de `4`."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "explanation": "Desapila `6` después de explorar su izquierda vacía. No visitas `8` ni `10`."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "explanation": "El programa muestra el resultado con `print()`.",
+          "output": "6"
+        }
+      ]
+    }
+  ]
+}

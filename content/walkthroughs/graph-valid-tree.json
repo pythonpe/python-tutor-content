@@ -1,0 +1,86 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/graph-valid-tree.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "state-0"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0"
+          ],
+          "explanation": "El conteo permite seguir. Aún falta comprobar la conexión."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "state-1"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0",
+            "node-1",
+            "node-2"
+          ],
+          "explanation": "Saca 0 y añade 1 y 2 en el orden de sus vecinos."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "state-2"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-2"
+          ],
+          "explanation": "Saca 2. Sus vecinos ya están marcados; no se añade nada."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "state-3"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-3"
+          ],
+          "explanation": "Saca 1 sin descubrir más vértices. La pila se vacía y 3 queda aislado.",
+          "output": "False"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+  <title>Tabla de intervalos de abba</title>
+  <text data-style="label" x="160" y="23" text-anchor="middle" font-size="17">¿Es palíndromo el intervalo?</text>
+  <g data-style="caption" text-anchor="middle" font-size="15">
+    <text x="75" y="54">j=0 · a</text><text x="139" y="54">1 · b</text><text x="203" y="54">2 · b</text><text x="267" y="54">3 · a</text>
+    <text x="27" y="85">i=0</text><text x="27" y="125">1</text><text x="27" y="165">2</text><text x="27" y="205">3</text>
+  </g>
+  <g data-part="largo-1">
+    <rect data-style="surface" x="48" y="65" width="54" height="30" rx="5"/><rect data-style="surface" x="112" y="105" width="54" height="30" rx="5"/><rect data-style="surface" x="176" y="145" width="54" height="30" rx="5"/><rect data-style="surface" x="240" y="185" width="54" height="30" rx="5"/>
+  </g>
+  <g data-part="largo-2">
+    <rect data-style="surface" x="112" y="65" width="54" height="30" rx="5"/><rect data-style="surface" x="176" y="105" width="54" height="30" rx="5"/><rect data-style="surface" x="240" y="145" width="54" height="30" rx="5"/>
+  </g>
+  <g data-part="interior"><rect data-style="surface" x="176" y="105" width="54" height="30" rx="5"/></g>
+  <g data-part="largo-3"><rect data-style="surface" x="176" y="65" width="54" height="30" rx="5"/><rect data-style="surface" x="240" y="105" width="54" height="30" rx="5"/></g>
+  <g data-part="exterior"><rect data-style="surface" x="240" y="65" width="54" height="30" rx="5"/></g>
+  <g data-part="valores-1" data-hidden="true" text-anchor="middle" font-size="16">
+    <text data-style="label" x="75" y="86">Sí</text><text data-style="label" x="139" y="126">Sí</text><text data-style="label" x="203" y="166">Sí</text><text data-style="label" x="267" y="206">Sí</text>
+  </g>
+  <g data-part="valores-2" data-hidden="true" text-anchor="middle" font-size="16">
+    <text data-style="label" x="139" y="86">No</text><text data-style="label" x="203" y="126">Sí</text><text data-style="label" x="267" y="166">No</text>
+  </g>
+  <g data-part="valores-3" data-hidden="true" text-anchor="middle" font-size="16"><text data-style="label" x="203" y="86">No</text><text data-style="label" x="267" y="126">No</text></g>
+  <g data-part="valores-4" data-hidden="true"><text data-style="label" x="267" y="86" text-anchor="middle" font-size="16">Sí</text></g>
+  <g data-part="dependencia" data-hidden="true"><path data-style="connector" stroke-width="2" d="M 231,120 L 237,120 L 237,101 L 250,101 L 250,98"/><polygon data-style="arrowhead" points="246,100 254,100 250,95"/></g>
+  <text data-style="caption" x="24" y="241" font-size="15">Casillas en blanco: aún sin comprobar</text>
+  <rect data-style="surface" x="24" y="253" width="272" height="34" rx="6"/>
+  <text data-style="label" x="39" y="275" font-size="16">Mejor intervalo:</text>
+  <g data-part="mejor-nada" data-hidden="true"><text data-style="label" x="168" y="275" font-size="17">—</text></g>
+  <g data-part="mejor-a" data-hidden="true"><text data-style="label" x="168" y="275" font-size="17">a · [0, 0]</text></g>
+  <g data-part="mejor-bb" data-hidden="true"><text data-style="label" x="168" y="275" font-size="17">bb · [1, 2]</text></g>
+  <g data-part="mejor-abba" data-hidden="true"><text data-style="label" x="168" y="275" font-size="17">abba · [0, 3]</text></g>
+</svg>

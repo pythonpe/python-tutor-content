@@ -1,0 +1,24 @@
+[
+  {
+    "id": "remove-nth-node-from-end-of-list-index",
+    "type": "code",
+    "title": "Traducir una posición desde el final",
+    "prompt": "Completa `indice_desde_final(cantidad, n)`. Para una secuencia de `cantidad` elementos, devuelve el índice del elemento que está en la posición `n` contando desde el final (n empieza en 1). Si `n` no está entre 1 y `cantidad`, devuelve `None`.",
+    "starter": "def indice_desde_final(cantidad, n):\n    # Convierte la posición desde el final en un índice desde cero.\n    return None",
+    "hints": ["El último elemento está en el índice cantidad - 1.", "Resta n desde la longitud, cuidando que n no sea cero ni mayor que cantidad."],
+    "check": "indice_desde_final(5, 1) == 4 and indice_desde_final(5, 3) == 2 and indice_desde_final(1, 1) == 0 and indice_desde_final(0, 1) is None and indice_desde_final(3, 4) is None",
+    "success": "La posición desde el final se convirtió a un índice válido desde cero.",
+    "retry": "Comprueba primero que n esté dentro del rango; luego usa cantidad - n."
+  },
+  {
+    "id": "remove-nth-node-from-end-of-list-keep",
+    "type": "code",
+    "title": "Quitar una posición de una lista",
+    "prompt": "Completa `quitar_posicion(valores, indice)`. Devuelve una nueva lista sin el elemento en ese índice válido, sin modificar valores. Si la lista está vacía, devuelve una lista vacía.",
+    "starter": "def quitar_posicion(valores, indice):\n    resultado = []\n    for i, valor in enumerate(valores):\n        # Conserva todos los elementos salvo el índice pedido.\n        pass\n    return resultado",
+    "hints": ["Agrega el valor solo cuando su índice no sea el que se quita.", "No cambies la longitud de la lista que estás recorriendo."],
+    "check": "quitar_posicion([10, 20, 30, 40], 2) == [10, 20, 40] and quitar_posicion([5], 0) == [] and quitar_posicion([], 0) == []",
+    "success": "Quitaste solo la posición indicada y conservaste el orden restante.",
+    "retry": "Compara cada índice con el índice pedido antes de agregar su valor."
+  }
+]

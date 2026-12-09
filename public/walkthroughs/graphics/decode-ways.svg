@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 162">
+  <title>Conteos de prefijos para 106</title>
+  <text data-style="label" x="160" y="23" text-anchor="middle" font-size="17">Formas por prefijo</text>
+  <g text-anchor="middle" font-size="15"><text data-style="caption" x="42" y="57">vacío</text><text data-style="caption" x="119" y="57">1</text><text data-style="caption" x="196" y="57">10</text><text data-style="caption" x="273" y="57">106</text></g>
+  <g data-part="prefijo-0"><rect data-style="surface" x="10" y="66" width="64" height="39" rx="6"/></g>
+  <g data-part="prefijo-1"><rect data-style="surface" x="87" y="66" width="64" height="39" rx="6"/></g>
+  <g data-part="prefijo-2"><rect data-style="surface" x="164" y="66" width="64" height="39" rx="6"/></g>
+  <g data-part="prefijo-3"><rect data-style="surface" x="241" y="66" width="64" height="39" rx="6"/></g>
+  <g data-part="valor-0" data-hidden="true"><text data-style="label" x="42" y="93" text-anchor="middle" font-size="21">1</text></g>
+  <g data-part="valor-1" data-hidden="true"><text data-style="label" x="119" y="93" text-anchor="middle" font-size="21">1</text></g>
+  <g data-part="valor-2-cero" data-hidden="true"><text data-style="label" x="196" y="93" text-anchor="middle" font-size="21">0</text></g>
+  <g data-part="valor-2" data-hidden="true"><text data-style="label" x="196" y="93" text-anchor="middle" font-size="21">1</text></g>
+  <g data-part="valor-3" data-hidden="true"><text data-style="label" x="273" y="93" text-anchor="middle" font-size="21">1</text></g>
+  <g data-part="aporta-1" data-hidden="true"><path data-style="connector" d="M 42,108 V 124 H 119 V 113" stroke-width="2"/><polygon data-style="arrowhead" points="115,115 123,115 119,107"/><text data-style="label" x="80" y="150" text-anchor="middle" font-size="16">añade 1</text></g>
+  <g data-part="rechaza-0" data-hidden="true"><text data-style="label" x="196" y="140" text-anchor="middle" font-size="16">0 no es un código</text></g>
+  <g data-part="aporta-10" data-hidden="true"><path data-style="connector" d="M 42,108 V 124 H 196 V 113" stroke-width="2"/><polygon data-style="arrowhead" points="192,115 200,115 196,107"/><text data-style="label" x="119" y="150" text-anchor="middle" font-size="16">añade 10</text></g>
+  <g data-part="aporta-6" data-hidden="true"><path data-style="connector" d="M 196,108 V 124 H 273 V 113" stroke-width="2"/><polygon data-style="arrowhead" points="269,115 277,115 273,107"/><text data-style="label" x="234" y="150" text-anchor="middle" font-size="16">añade 6</text></g>
+  <g data-part="rechaza-06" data-hidden="true"><text data-style="label" x="196" y="140" text-anchor="middle" font-size="16">06 no es un código</text></g>
+</svg>

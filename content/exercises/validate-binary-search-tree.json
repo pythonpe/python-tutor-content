@@ -1,0 +1,28 @@
+[
+  {
+    "id": "duplicados-solo-a-la-derecha",
+    "type": "code",
+    "title": "Duplicados solo a la derecha",
+    "prompt": "Implementa `bst_duplicados_derecha(nodo)`. Valida un BST que admite valores iguales solamente en el subárbol derecho del nodo con ese valor. El vacío es válido. Aplica las restricciones de todos los ancestros.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef bst_duplicados_derecha(nodo):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Usa un intervalo cerrado por abajo y abierto por arriba."
+    ],
+    "check": "bst_duplicados_derecha(Nodo(8,None,Nodo(10,Nodo(8)))) is True and bst_duplicados_derecha(Nodo(8,Nodo(8))) is False and bst_duplicados_derecha(Nodo(8,None,Nodo(10,Nodo(7)))) is False and bst_duplicados_derecha(None) is True",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Usa un intervalo cerrado por abajo y abierto por arriba."
+  },
+  {
+    "id": "diagnostico-de-la-primera-infraccion",
+    "type": "code",
+    "title": "Diagnóstico de la primera infracción",
+    "prompt": "Implementa `primer_fuera(nodo)`. Devuelve el valor del primer nodo que viola el intervalo estricto de sus ancestros, en preorden (raíz, izquierda, derecha). Devuelve `None` si no hay infracción. Los valores son enteros.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef primer_fuera(nodo):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Si el resultado de la izquierda no es `None`, devuélvelo tal cual, incluso si es cero."
+    ],
+    "check": "primer_fuera(Nodo(8,Nodo(4,None,Nodo(10)),Nodo(6))) == 10 and primer_fuera(Nodo(-1,Nodo(-2,None,Nodo(0)),Nodo(-3))) == 0 and primer_fuera(Nodo(8,Nodo(4),Nodo(12))) is None and primer_fuera(None) is None",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Si el resultado de la izquierda no es `None`, devuélvelo tal cual, incluso si es cero."
+  }
+]

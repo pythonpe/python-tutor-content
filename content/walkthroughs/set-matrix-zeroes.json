@@ -1,0 +1,119 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tablero": "walkthroughs/graphics/set-matrix-zeroes.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tres-por-tres",
+      "label": "Tablero de tres por tres",
+      "graphic": "tablero",
+      "steps": [
+        {
+          "line": 5,
+          "show": [
+            "fase-0",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-0",
+            "celda-3-valor-4",
+            "celda-4-valor-0",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "Ya se guardó que la primera fila tenía un cero y la primera columna no.",
+          "highlight": [
+            "celda-0",
+            "celda-1",
+            "celda-2",
+            "celda-3",
+            "celda-6"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "fase-1",
+            "celda-0-valor-1",
+            "celda-1-valor-0",
+            "celda-2-valor-0",
+            "celda-3-valor-0",
+            "celda-4-valor-0",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "El cero central marca su fila en el borde izquierdo y su columna en el borde superior; el interior permanece intacto.",
+          "highlight": [
+            "celda-1",
+            "celda-3"
+          ]
+        },
+        {
+          "line": 12,
+          "show": [
+            "fase-2",
+            "celda-0-valor-1",
+            "celda-1-valor-0",
+            "celda-2-valor-0",
+            "celda-3-valor-0",
+            "celda-4-valor-0",
+            "celda-5-valor-0",
+            "celda-6-valor-7",
+            "celda-7-valor-0",
+            "celda-8-valor-0"
+          ],
+          "explanation": "En este resumen del segundo barrido, se aplica la marca de fila al 6 y las marcas de columna al 8 y al 9.",
+          "highlight": [
+            "celda-4",
+            "celda-5",
+            "celda-7",
+            "celda-8"
+          ]
+        },
+        {
+          "line": 15,
+          "show": [
+            "fase-3",
+            "celda-0-valor-0",
+            "celda-1-valor-0",
+            "celda-2-valor-0",
+            "celda-3-valor-0",
+            "celda-4-valor-0",
+            "celda-5-valor-0",
+            "celda-6-valor-7",
+            "celda-7-valor-0",
+            "celda-8-valor-0"
+          ],
+          "explanation": "Se completa la primera fila por su cero original. El indicador de primera columna sigue siendo falso.",
+          "highlight": [
+            "celda-0",
+            "celda-1",
+            "celda-2"
+          ]
+        },
+        {
+          "line": 22,
+          "show": [
+            "fase-4",
+            "celda-0-valor-0",
+            "celda-1-valor-0",
+            "celda-2-valor-0",
+            "celda-3-valor-0",
+            "celda-4-valor-0",
+            "celda-5-valor-0",
+            "celda-6-valor-7",
+            "celda-7-valor-0",
+            "celda-8-valor-0"
+          ],
+          "explanation": "La función terminó. Ahora se imprime el panel actualizado.",
+          "output": "[[0, 0, 0], [0, 0, 0], [7, 0, 0]]"
+        }
+      ]
+    }
+  ]
+}

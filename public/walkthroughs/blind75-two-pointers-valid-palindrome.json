@@ -1,0 +1,40 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-two-pointers-valid-palindrome.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Tras convertir A a minúscula, los extremos coinciden. Pasa a los índices 1 y 3."
+        },
+        {
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Salta la coma; el extremo derecho aún está pendiente."
+        },
+        {
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "El 1 sí cuenta, así que espera mientras se salta el espacio."
+        },
+        {
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "No quedan pares por comparar. La función devuelve True y print() lo muestra.",
+          "output": "True"
+        }
+      ]
+    }
+  ]
+}

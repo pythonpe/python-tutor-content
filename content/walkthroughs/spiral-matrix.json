@@ -1,0 +1,161 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tablero": "walkthroughs/graphics/spiral-matrix.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tres-por-tres",
+      "label": "Tablero de tres por tres",
+      "graphic": "tablero",
+      "steps": [
+        {
+          "line": 5,
+          "show": [
+            "fase-0",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-3",
+            "celda-3-valor-4",
+            "celda-4-valor-5",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "La lista está vacía y todos los índices son válidos.",
+          "highlight": [
+            "celda-0",
+            "celda-1",
+            "celda-2",
+            "celda-3",
+            "celda-4",
+            "celda-5",
+            "celda-6",
+            "celda-7",
+            "celda-8"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "fase-1",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-3",
+            "celda-3-valor-4",
+            "celda-4-valor-5",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "Sube el índice del primer renglón pendiente a 1; la esquina con el 3 ya no se visita al bajar.",
+          "highlight": [
+            "celda-3",
+            "celda-4",
+            "celda-5",
+            "celda-6",
+            "celda-7",
+            "celda-8"
+          ]
+        },
+        {
+          "line": 11,
+          "show": [
+            "fase-2",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-3",
+            "celda-3-valor-4",
+            "celda-4-valor-5",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "El límite derecho retrocede a la columna 1.",
+          "highlight": [
+            "celda-3",
+            "celda-4",
+            "celda-6",
+            "celda-7"
+          ]
+        },
+        {
+          "line": 15,
+          "show": [
+            "fase-3",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-3",
+            "celda-3-valor-4",
+            "celda-4-valor-5",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "Vuelve hacia la izquierda y deja la fila 1 como última fila pendiente.",
+          "highlight": [
+            "celda-3",
+            "celda-4"
+          ]
+        },
+        {
+          "line": 19,
+          "show": [
+            "fase-4",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-3",
+            "celda-3-valor-4",
+            "celda-4-valor-5",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "Al subir, solo queda una celda en ese borde. El rectángulo se reduce a la posición (1, 1).",
+          "highlight": [
+            "celda-4"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "fase-5",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-3",
+            "celda-3-valor-4",
+            "celda-4-valor-5",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "La siguiente vuelta lee el centro. Arriba supera a abajo; no se repite ninguna celda."
+        },
+        {
+          "line": 23,
+          "show": [
+            "fase-6",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-3",
+            "celda-3-valor-4",
+            "celda-4-valor-5",
+            "celda-5-valor-6",
+            "celda-6-valor-7",
+            "celda-7-valor-8",
+            "celda-8-valor-9"
+          ],
+          "explanation": "La función ya devolvió la lista. Ahora se imprime.",
+          "output": "[1, 2, 3, 6, 9, 8, 7, 4, 5]"
+        }
+      ]
+    }
+  ]
+}

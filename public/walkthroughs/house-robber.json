@@ -1,0 +1,124 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/house-robber.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Tomar u omitir",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 2,
+          "show": [],
+          "highlight": [],
+          "explanation": "Antes del bucle, ambos totales valen cero: no hay casas procesadas."
+        },
+        {
+          "line": 4,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3"
+          ],
+          "highlight": [
+            "casilla-0-0",
+            "casilla-0-1",
+            "casilla-0-2",
+            "casilla-0-3"
+          ],
+          "explanation": "La primera casa vale 4. Tomarla da 4 y omitirla da 0; guarda 4."
+        },
+        {
+          "line": 4,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3"
+          ],
+          "highlight": [
+            "casilla-1-0",
+            "casilla-1-1",
+            "casilla-1-2",
+            "casilla-1-3"
+          ],
+          "explanation": "Para la segunda casa, omitir conserva 4 y tomar da 7. No puedes sumar 4 y 7."
+        },
+        {
+          "line": 4,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-2-0",
+            "valor-2-1",
+            "valor-2-2",
+            "valor-2-3"
+          ],
+          "highlight": [
+            "casilla-0-3",
+            "casilla-2-2",
+            "casilla-2-3"
+          ],
+          "explanation": "Para tomar la tercera, recupera el mejor total de la primera casa: 4 + 4 supera a 7."
+        },
+        {
+          "line": 5,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-2-0",
+            "valor-2-1",
+            "valor-2-2",
+            "valor-2-3"
+          ],
+          "highlight": [
+            "casilla-2-3"
+          ],
+          "explanation": "El mejor total del prefijo completo es 8. La función lo devuelve sin imprimirlo."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-0-1",
+            "valor-0-2",
+            "valor-0-3",
+            "valor-1-0",
+            "valor-1-1",
+            "valor-1-2",
+            "valor-1-3",
+            "valor-2-0",
+            "valor-2-1",
+            "valor-2-2",
+            "valor-2-3"
+          ],
+          "highlight": [
+            "casilla-2-3"
+          ],
+          "explanation": "La llamada a print() muestra el total devuelto.",
+          "output": "8"
+        }
+      ]
+    }
+  ]
+}

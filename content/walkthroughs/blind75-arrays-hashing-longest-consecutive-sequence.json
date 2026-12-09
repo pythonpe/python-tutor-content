@@ -1,0 +1,190 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-arrays-hashing-longest-consecutive-sequence.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 3,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Quita duplicados y comienza con longitud cero."
+        },
+        {
+          "line": 5,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-2",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Como no hay predecesor, 1 abre una racha.",
+          "highlight": [
+            "fila-1-estado-2",
+            "fila-2-estado-2"
+          ]
+        },
+        {
+          "line": 7,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-3",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Inicialmente la racha solo incluye su inicio.",
+          "highlight": [
+            "fila-1-estado-3",
+            "fila-2-estado-3"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-4",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Existe el sucesor 2; avanza el extremo.",
+          "highlight": [
+            "fila-2-estado-4"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-5",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Existe también el 3.",
+          "highlight": [
+            "fila-2-estado-5"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "fila-1-estado-4",
+            "fila-2-estado-5",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Al no encontrar el 4 termina la expansión.",
+          "highlight": [
+            "fila-1-estado-4"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-5",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Calcula 3 − 1 + 1 y actualiza la mejor longitud.",
+          "highlight": [
+            "fila-1-estado-3",
+            "fila-3-estado-2"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-5",
+            "fila-2-estado-6",
+            "fila-3-estado-2"
+          ],
+          "explanation": "El 2 es interior: continue evita repetir la búsqueda.",
+          "highlight": [
+            "fila-1-estado-5",
+            "fila-2-estado-6"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-6",
+            "fila-2-estado-6",
+            "fila-3-estado-2"
+          ],
+          "explanation": "El 3 tampoco abre una racha.",
+          "highlight": [
+            "fila-1-estado-6"
+          ]
+        },
+        {
+          "line": 7,
+          "show": [
+            "fila-1-estado-7",
+            "fila-2-estado-7",
+            "fila-3-estado-2"
+          ],
+          "explanation": "El 20 abre su propio intervalo.",
+          "highlight": [
+            "fila-1-estado-7",
+            "fila-2-estado-7"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "fila-1-estado-8",
+            "fila-2-estado-7",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Esta racha no se puede alargar.",
+          "highlight": [
+            "fila-1-estado-8"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-9",
+            "fila-2-estado-7",
+            "fila-3-estado-2"
+          ],
+          "explanation": "La longitud 1 no supera a 3.",
+          "highlight": [
+            "fila-1-estado-9"
+          ]
+        },
+        {
+          "line": 11,
+          "show": [
+            "fila-1-estado-10",
+            "fila-2-estado-8",
+            "fila-3-estado-3"
+          ],
+          "explanation": "El mayor intervalo hallado tiene tres valores.",
+          "highlight": [
+            "fila-1-estado-10",
+            "fila-2-estado-8",
+            "fila-3-estado-3"
+          ]
+        },
+        {
+          "line": 13,
+          "show": [
+            "fila-1-estado-11",
+            "fila-2-estado-8",
+            "fila-3-estado-4"
+          ],
+          "explanation": "print() muestra el entero devuelto.",
+          "highlight": [
+            "fila-1-estado-11",
+            "fila-3-estado-4"
+          ],
+          "output": "3"
+        }
+      ]
+    }
+  ]
+}

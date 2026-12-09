@@ -1,0 +1,30 @@
+[
+  {
+    "id": "delimitadores-en-texto",
+    "type": "code",
+    "title": "Validar delimitadores entre palabras",
+    "prompt": "Implementa `texto_equilibrado(texto)`. Ignora todo carácter que no sea `(`, `)`, `[`, `]`, `{` o `}`. Devuelve `True` si los delimitadores restantes se cierran en orden y no queda ninguna apertura sin cerrar; si no, devuelve `False`. Un texto sin delimitadores es válido.",
+    "starter": "def texto_equilibrado(texto):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Antes de tocar la pila, salta los caracteres que no sean delimitadores.",
+      "Ante un cierre, compara la cima, no todas las aperturas. Al final comprueba que la pila esté vacía."
+    ],
+    "check": "texto_equilibrado('a[b(c)d]!') is True and texto_equilibrado('a[(b]c)') is False and texto_equilibrado('sin marcas') is True and texto_equilibrado('hola]') is False and texto_equilibrado('a{b') is False and texto_equilibrado('x{y}z') is True",
+    "success": "El texto ajeno a los delimitadores no cambió el resultado y se respetó el orden de cierre.",
+    "retry": "Prueba un texto sin delimitadores, otro con una apertura pendiente y `a[(b]c)`: contar pares no detecta el cruce."
+  },
+  {
+    "id": "indice-del-primer-fallo",
+    "type": "code",
+    "title": "Señalar el primer fallo",
+    "prompt": "Implementa `primer_fallo(texto)` para cadenas formadas solo por `()[]{}`. Si un cierre llega con la pila vacía o no corresponde a la cima, devuelve su índice desde cero. Si el recorrido termina con aperturas pendientes, devuelve `len(texto)`. Si todo está equilibrado (incluida la cadena vacía), devuelve `-1`.",
+    "starter": "def primer_fallo(texto):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Usa `enumerate(texto)` para saber dónde estás sin llevar un contador aparte.",
+      "Devuelve el índice en cuanto falle un cierre; distingue las dos salidas al terminar el bucle."
+    ],
+    "check": "type(primer_fallo(']')) is int and primer_fallo('([)]') == 2 and primer_fallo(']') == 0 and primer_fallo('{}{[') == 4 and primer_fallo('{()[]}') == -1 and primer_fallo('') == -1 and primer_fallo('[]}{') == 2",
+    "success": "Encontraste el primer cierre inválido o el fin de la cadena cuando faltaban cierres.",
+    "retry": "Distingue tres resultados: posición del cierre inválido, longitud si quedan aperturas y `-1` si todo encaja."
+  }
+]

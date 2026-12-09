@@ -1,0 +1,14 @@
+{
+  "type": "svg", "code": true,
+  "graphics": {"tabla": "walkthroughs/graphics/longest-palindromic-substring.svg"},
+  "scenarios": [{"id": "abba", "label": "Intervalos de abba", "graphic": "tabla", "steps": [
+    {"line": 4, "show": ["mejor-nada"], "highlight": [], "explanation": "La tabla existe, pero todavía no comprobamos ningún intervalo ni elegimos un mejor resultado."},
+    {"line": 8, "show": ["valores-1", "mejor-a"], "highlight": ["largo-1"], "explanation": "Al terminar las vueltas de longitud 1, toda la diagonal dice Sí. El primer carácter quedó como el mejor; los demás solo empataron."},
+    {"line": 10, "show": ["valores-1", "valores-2", "mejor-bb"], "highlight": ["interior"], "explanation": "Al recorrer los pares, ab y ba no coinciden en sus extremos. Solo bb es palíndromo y reemplaza al mejor de longitud 1."},
+    {"line": 8, "show": ["valores-1", "valores-2", "valores-3", "mejor-bb"], "highlight": ["largo-3"], "explanation": "Los dos intervalos de longitud 3 tienen extremos distintos. Ninguno cambia el mejor."},
+    {"line": 8, "show": ["valores-1", "valores-2", "valores-3", "valores-4", "dependencia", "mejor-bb"], "highlight": ["interior", "exterior"], "explanation": "En [0, 3] los extremos son a y a. El interior [1, 2] ya dice Sí: ese valor permite marcar abba antes de actualizar el mejor."},
+    {"line": 10, "show": ["valores-1", "valores-2", "valores-3", "valores-4", "mejor-abba"], "highlight": ["exterior"], "explanation": "La longitud 4 supera a la 2; guarda inicio 0 y longitud 4."},
+    {"line": 11, "show": ["valores-1", "valores-2", "valores-3", "valores-4", "mejor-abba"], "highlight": ["exterior"], "explanation": "Los intervalos se agotaron. La función devuelve el corte s[0:4]; devolver no imprime."},
+    {"line": 13, "show": ["valores-1", "valores-2", "valores-3", "valores-4", "mejor-abba"], "highlight": ["exterior"], "explanation": "Ahora print() muestra el texto devuelto.", "output": "abba"}
+  ]}]
+}

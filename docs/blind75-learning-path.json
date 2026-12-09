@@ -1,0 +1,530 @@
+{
+  "learningPath": {
+    "id": "blind75-python",
+    "title": "Blind 75 con Python",
+    "description": "Practica los 75 problemas en Python, con un curso por patrón y un tema por problema.",
+    "courseIds": [
+      "blind75-arrays-hashing",
+      "blind75-two-pointers",
+      "blind75-sliding-window",
+      "blind75-stack",
+      "blind75-binary-search",
+      "blind75-linked-list",
+      "blind75-trees",
+      "blind75-tries",
+      "blind75-heap-priority-queue",
+      "blind75-backtracking",
+      "blind75-graphs",
+      "blind75-advanced-graphs",
+      "blind75-1d-dynamic-programming",
+      "blind75-2d-dynamic-programming",
+      "blind75-greedy",
+      "blind75-intervals",
+      "blind75-math-geometry",
+      "blind75-bit-manipulation"
+    ]
+  },
+  "courses": [
+    {
+      "id": "blind75-arrays-hashing",
+      "title": "Arrays & Hashing",
+      "description": "Usa conjuntos y diccionarios para detectar repetidos, contar y agrupar; combina esos recursos con recorridos de arreglos.",
+      "topics": [
+        {
+          "id": "contains-duplicate",
+          "title": "Contains Duplicate",
+          "problemUrl": "https://leetcode.com/problems/contains-duplicate/"
+        },
+        {
+          "id": "valid-anagram",
+          "title": "Valid Anagram",
+          "problemUrl": "https://leetcode.com/problems/valid-anagram/"
+        },
+        {
+          "id": "two-sum",
+          "title": "Two Sum",
+          "problemUrl": "https://leetcode.com/problems/two-sum/"
+        },
+        {
+          "id": "group-anagrams",
+          "title": "Group Anagrams",
+          "problemUrl": "https://leetcode.com/problems/group-anagrams/"
+        },
+        {
+          "id": "top-k-frequent-elements",
+          "title": "Top K Frequent Elements",
+          "problemUrl": "https://leetcode.com/problems/top-k-frequent-elements/"
+        },
+        {
+          "id": "product-of-array-except-self",
+          "title": "Product of Array Except Self",
+          "problemUrl": "https://leetcode.com/problems/product-of-array-except-self/"
+        },
+        {
+          "id": "encode-and-decode-strings",
+          "title": "Encode and Decode Strings",
+          "problemUrl": "https://leetcode.com/problems/encode-and-decode-strings/"
+        },
+        {
+          "id": "longest-consecutive-sequence",
+          "title": "Longest Consecutive Sequence",
+          "problemUrl": "https://leetcode.com/problems/longest-consecutive-sequence/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-two-pointers",
+      "title": "Two Pointers",
+      "description": "Reduce el espacio de búsqueda moviendo dos índices según una regla que conserva los candidatos válidos.",
+      "topics": [
+        {
+          "id": "valid-palindrome",
+          "title": "Valid Palindrome",
+          "problemUrl": "https://leetcode.com/problems/valid-palindrome/"
+        },
+        {
+          "id": "3sum",
+          "title": "3Sum",
+          "problemUrl": "https://leetcode.com/problems/3sum/"
+        },
+        {
+          "id": "container-with-most-water",
+          "title": "Container With Most Water",
+          "problemUrl": "https://leetcode.com/problems/container-with-most-water/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-sliding-window",
+      "title": "Sliding Window",
+      "description": "Mantén el estado de un tramo contiguo y decide cuándo ampliar o reducir sus límites.",
+      "topics": [
+        {
+          "id": "best-time-to-buy-and-sell-stock",
+          "title": "Best Time to Buy and Sell Stock",
+          "problemUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+        },
+        {
+          "id": "longest-substring-without-repeating-characters",
+          "title": "Longest Substring Without Repeating Characters",
+          "problemUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+        },
+        {
+          "id": "longest-repeating-character-replacement",
+          "title": "Longest Repeating Character Replacement",
+          "problemUrl": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+        },
+        {
+          "id": "minimum-window-substring",
+          "title": "Minimum Window Substring",
+          "problemUrl": "https://leetcode.com/problems/minimum-window-substring/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-stack",
+      "title": "Stack",
+      "description": "Usa una pila para recordar aperturas pendientes y comprobar en qué orden deben cerrarse.",
+      "topics": [
+        {
+          "id": "valid-parentheses",
+          "title": "Valid Parentheses",
+          "problemUrl": "https://leetcode.com/problems/valid-parentheses/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-binary-search",
+      "title": "Binary Search",
+      "description": "Descarta una parte de un arreglo ordenado y rotado justificando qué mitad sigue siendo candidata.",
+      "topics": [
+        {
+          "id": "find-minimum-in-rotated-sorted-array",
+          "title": "Find Minimum in Rotated Sorted Array",
+          "problemUrl": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+        },
+        {
+          "id": "search-in-rotated-sorted-array",
+          "title": "Search in Rotated Sorted Array",
+          "problemUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-linked-list",
+      "title": "Linked List",
+      "description": "Cambia enlaces entre nodos sin perder los que aún necesitas y recorre listas con punteros a distintas velocidades.",
+      "topics": [
+        {
+          "id": "reverse-linked-list",
+          "title": "Reverse Linked List",
+          "problemUrl": "https://leetcode.com/problems/reverse-linked-list/"
+        },
+        {
+          "id": "merge-two-sorted-lists",
+          "title": "Merge Two Sorted Lists",
+          "problemUrl": "https://leetcode.com/problems/merge-two-sorted-lists/"
+        },
+        {
+          "id": "reorder-list",
+          "title": "Reorder List",
+          "problemUrl": "https://leetcode.com/problems/reorder-list/"
+        },
+        {
+          "id": "remove-nth-node-from-end-of-list",
+          "title": "Remove Nth Node From End of List",
+          "problemUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+        },
+        {
+          "id": "linked-list-cycle",
+          "title": "Linked List Cycle",
+          "problemUrl": "https://leetcode.com/problems/linked-list-cycle/"
+        },
+        {
+          "id": "merge-k-sorted-lists",
+          "title": "Merge K Sorted Lists",
+          "problemUrl": "https://leetcode.com/problems/merge-k-sorted-lists/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-trees",
+      "title": "Trees",
+      "description": "Elige recorridos en profundidad o por niveles y decide qué información debe comunicar cada subárbol.",
+      "topics": [
+        {
+          "id": "invert-binary-tree",
+          "title": "Invert Binary Tree",
+          "problemUrl": "https://leetcode.com/problems/invert-binary-tree/"
+        },
+        {
+          "id": "maximum-depth-of-binary-tree",
+          "title": "Maximum Depth of Binary Tree",
+          "problemUrl": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+        },
+        {
+          "id": "same-tree",
+          "title": "Same Tree",
+          "problemUrl": "https://leetcode.com/problems/same-tree/"
+        },
+        {
+          "id": "subtree-of-another-tree",
+          "title": "Subtree of Another Tree",
+          "problemUrl": "https://leetcode.com/problems/subtree-of-another-tree/"
+        },
+        {
+          "id": "lowest-common-ancestor-of-a-binary-search-tree",
+          "title": "Lowest Common Ancestor of a Binary Search Tree",
+          "problemUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+        },
+        {
+          "id": "binary-tree-level-order-traversal",
+          "title": "Binary Tree Level Order Traversal",
+          "problemUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+        },
+        {
+          "id": "validate-binary-search-tree",
+          "title": "Validate Binary Search Tree",
+          "problemUrl": "https://leetcode.com/problems/validate-binary-search-tree/"
+        },
+        {
+          "id": "kth-smallest-element-in-a-bst",
+          "title": "Kth Smallest Element in a BST",
+          "problemUrl": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"
+        },
+        {
+          "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
+          "title": "Construct Binary Tree From Preorder and Inorder Traversal",
+          "problemUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"
+        },
+        {
+          "id": "binary-tree-maximum-path-sum",
+          "title": "Binary Tree Maximum Path Sum",
+          "problemUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
+        },
+        {
+          "id": "serialize-and-deserialize-binary-tree",
+          "title": "Serialize and Deserialize Binary Tree",
+          "problemUrl": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-tries",
+      "title": "Tries",
+      "description": "Comparte prefijos en un árbol para insertar palabras y acotar búsquedas con prefijos o comodines.",
+      "topics": [
+        {
+          "id": "implement-trie-prefix-tree",
+          "title": "Implement Trie (Prefix Tree)",
+          "problemUrl": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+        },
+        {
+          "id": "design-add-and-search-words-data-structure",
+          "title": "Design Add and Search Words Data Structure",
+          "problemUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/"
+        },
+        {
+          "id": "word-search-ii",
+          "title": "Word Search II",
+          "problemUrl": "https://leetcode.com/problems/word-search-ii/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-heap-priority-queue",
+      "title": "Heap / Priority Queue",
+      "description": "Mantén dos montículos equilibrados para consultar la mediana mientras llegan nuevos datos.",
+      "topics": [
+        {
+          "id": "find-median-from-data-stream",
+          "title": "Find Median From Data Stream",
+          "problemUrl": "https://leetcode.com/problems/find-median-from-data-stream/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-backtracking",
+      "title": "Backtracking",
+      "description": "Explora decisiones parciales, descarta las inviables y deshaz cada elección antes de probar la siguiente.",
+      "topics": [
+        {
+          "id": "combination-sum",
+          "title": "Combination Sum",
+          "problemUrl": "https://leetcode.com/problems/combination-sum/"
+        },
+        {
+          "id": "word-search",
+          "title": "Word Search",
+          "problemUrl": "https://leetcode.com/problems/word-search/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-graphs",
+      "title": "Graphs",
+      "description": "Representa conexiones, controla los vértices visitados y analiza componentes, ciclos y orden de dependencias.",
+      "topics": [
+        {
+          "id": "number-of-islands",
+          "title": "Number of Islands",
+          "problemUrl": "https://leetcode.com/problems/number-of-islands/"
+        },
+        {
+          "id": "clone-graph",
+          "title": "Clone Graph",
+          "problemUrl": "https://leetcode.com/problems/clone-graph/"
+        },
+        {
+          "id": "pacific-atlantic-water-flow",
+          "title": "Pacific Atlantic Water Flow",
+          "problemUrl": "https://leetcode.com/problems/pacific-atlantic-water-flow/"
+        },
+        {
+          "id": "course-schedule",
+          "title": "Course Schedule",
+          "problemUrl": "https://leetcode.com/problems/course-schedule/"
+        },
+        {
+          "id": "graph-valid-tree",
+          "title": "Graph Valid Tree",
+          "problemUrl": "https://leetcode.com/problems/graph-valid-tree/"
+        },
+        {
+          "id": "number-of-connected-components-in-an-undirected-graph",
+          "title": "Number of Connected Components in an Undirected Graph",
+          "problemUrl": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-advanced-graphs",
+      "title": "Advanced Graphs",
+      "description": "Deduce restricciones de precedencia y usa un orden topológico para construir un alfabeto compatible.",
+      "topics": [
+        {
+          "id": "alien-dictionary",
+          "title": "Alien Dictionary",
+          "problemUrl": "https://leetcode.com/problems/alien-dictionary/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-1d-dynamic-programming",
+      "title": "1-D Dynamic Programming",
+      "description": "Define un estado por posición o prefijo y reutiliza resultados para evitar resolver el mismo subproblema varias veces.",
+      "topics": [
+        {
+          "id": "climbing-stairs",
+          "title": "Climbing Stairs",
+          "problemUrl": "https://leetcode.com/problems/climbing-stairs/"
+        },
+        {
+          "id": "house-robber",
+          "title": "House Robber",
+          "problemUrl": "https://leetcode.com/problems/house-robber/"
+        },
+        {
+          "id": "house-robber-ii",
+          "title": "House Robber II",
+          "problemUrl": "https://leetcode.com/problems/house-robber-ii/"
+        },
+        {
+          "id": "longest-palindromic-substring",
+          "title": "Longest Palindromic Substring",
+          "problemUrl": "https://leetcode.com/problems/longest-palindromic-substring/"
+        },
+        {
+          "id": "palindromic-substrings",
+          "title": "Palindromic Substrings",
+          "problemUrl": "https://leetcode.com/problems/palindromic-substrings/"
+        },
+        {
+          "id": "decode-ways",
+          "title": "Decode Ways",
+          "problemUrl": "https://leetcode.com/problems/decode-ways/"
+        },
+        {
+          "id": "coin-change",
+          "title": "Coin Change",
+          "problemUrl": "https://leetcode.com/problems/coin-change/"
+        },
+        {
+          "id": "maximum-product-subarray",
+          "title": "Maximum Product Subarray",
+          "problemUrl": "https://leetcode.com/problems/maximum-product-subarray/"
+        },
+        {
+          "id": "word-break",
+          "title": "Word Break",
+          "problemUrl": "https://leetcode.com/problems/word-break/"
+        },
+        {
+          "id": "longest-increasing-subsequence",
+          "title": "Longest Increasing Subsequence",
+          "problemUrl": "https://leetcode.com/problems/longest-increasing-subsequence/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-2d-dynamic-programming",
+      "title": "2-D Dynamic Programming",
+      "description": "Modela subproblemas con dos índices y elige el orden en que se calculan sus dependencias.",
+      "topics": [
+        {
+          "id": "unique-paths",
+          "title": "Unique Paths",
+          "problemUrl": "https://leetcode.com/problems/unique-paths/"
+        },
+        {
+          "id": "longest-common-subsequence",
+          "title": "Longest Common Subsequence",
+          "problemUrl": "https://leetcode.com/problems/longest-common-subsequence/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-greedy",
+      "title": "Greedy",
+      "description": "Justifica cuándo una decisión local permite descartar opciones sin perder una solución óptima o alcanzable.",
+      "topics": [
+        {
+          "id": "maximum-subarray",
+          "title": "Maximum Subarray",
+          "problemUrl": "https://leetcode.com/problems/maximum-subarray/"
+        },
+        {
+          "id": "jump-game",
+          "title": "Jump Game",
+          "problemUrl": "https://leetcode.com/problems/jump-game/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-intervals",
+      "title": "Intervals",
+      "description": "Ordena intervalos y usa sus extremos para detectar solapamientos, fusionar rangos y calcular recursos simultáneos.",
+      "topics": [
+        {
+          "id": "insert-interval",
+          "title": "Insert Interval",
+          "problemUrl": "https://leetcode.com/problems/insert-interval/"
+        },
+        {
+          "id": "merge-intervals",
+          "title": "Merge Intervals",
+          "problemUrl": "https://leetcode.com/problems/merge-intervals/"
+        },
+        {
+          "id": "non-overlapping-intervals",
+          "title": "Non-overlapping Intervals",
+          "problemUrl": "https://leetcode.com/problems/non-overlapping-intervals/"
+        },
+        {
+          "id": "meeting-rooms",
+          "title": "Meeting Rooms",
+          "problemUrl": "https://leetcode.com/problems/meeting-rooms/"
+        },
+        {
+          "id": "meeting-rooms-ii",
+          "title": "Meeting Rooms II",
+          "problemUrl": "https://leetcode.com/problems/meeting-rooms-ii/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-math-geometry",
+      "title": "Math & Geometry",
+      "description": "Usa coordenadas, límites y marcas para recorrer o transformar matrices sin perder información necesaria.",
+      "topics": [
+        {
+          "id": "rotate-image",
+          "title": "Rotate Image",
+          "problemUrl": "https://leetcode.com/problems/rotate-image/"
+        },
+        {
+          "id": "spiral-matrix",
+          "title": "Spiral Matrix",
+          "problemUrl": "https://leetcode.com/problems/spiral-matrix/"
+        },
+        {
+          "id": "set-matrix-zeroes",
+          "title": "Set Matrix Zeroes",
+          "problemUrl": "https://leetcode.com/problems/set-matrix-zeroes/"
+        }
+      ]
+    },
+    {
+      "id": "blind75-bit-manipulation",
+      "title": "Bit Manipulation",
+      "description": "Usa máscaras, desplazamientos y XOR para contar, reorganizar o combinar bits; explicita el ancho cuando importe.",
+      "topics": [
+        {
+          "id": "number-of-1-bits",
+          "title": "Number of 1 Bits",
+          "problemUrl": "https://leetcode.com/problems/number-of-1-bits/"
+        },
+        {
+          "id": "counting-bits",
+          "title": "Counting Bits",
+          "problemUrl": "https://leetcode.com/problems/counting-bits/"
+        },
+        {
+          "id": "reverse-bits",
+          "title": "Reverse Bits",
+          "problemUrl": "https://leetcode.com/problems/reverse-bits/"
+        },
+        {
+          "id": "missing-number",
+          "title": "Missing Number",
+          "problemUrl": "https://leetcode.com/problems/missing-number/"
+        },
+        {
+          "id": "sum-of-two-integers",
+          "title": "Sum of Two Integers",
+          "problemUrl": "https://leetcode.com/problems/sum-of-two-integers/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "pila": "walkthroughs/graphics/valid-parentheses.svg"
+  },
+  "scenarios": [
+    {
+      "id": "anidado",
+      "label": "Pares anidados",
+      "graphic": "pila",
+      "steps": [
+        {
+          "line": 3,
+          "show": [
+            "lectura-1",
+            "vacia"
+          ],
+          "explanation": "La pila empieza vacía; todavía no hay aperturas pendientes."
+        },
+        {
+          "line": 6,
+          "show": [
+            "lectura-2",
+            "base",
+            "cima-uno"
+          ],
+          "explanation": "La primera apertura, `(`, entra en la pila y queda en la cima."
+        },
+        {
+          "line": 6,
+          "show": [
+            "lectura-3",
+            "base",
+            "interior",
+            "cima-dos"
+          ],
+          "explanation": "La apertura `[` entra encima de `(`. El siguiente cierre debe corresponder a `[`, no a `(`."
+        },
+        {
+          "line": 8,
+          "show": [
+            "lectura-4",
+            "base",
+            "interior",
+            "cima-dos"
+          ],
+          "explanation": "El diccionario indica que `]` requiere `[`. La cima coincide; aún no se ha retirado."
+        },
+        {
+          "line": 10,
+          "show": [
+            "lectura-5",
+            "base",
+            "cima-uno"
+          ],
+          "explanation": "`pop()` retira `[`. La apertura `(` vuelve a quedar en la cima."
+        },
+        {
+          "line": 8,
+          "show": [
+            "lectura-6",
+            "base",
+            "cima-uno"
+          ],
+          "explanation": "El diccionario indica que `)` requiere `(`. Coincide con la cima."
+        },
+        {
+          "line": 10,
+          "show": [
+            "lectura-7",
+            "vacia"
+          ],
+          "explanation": "`pop()` retira `(`; ya no queda ninguna apertura pendiente."
+        },
+        {
+          "line": 11,
+          "show": [
+            "lectura-8",
+            "vacia"
+          ],
+          "explanation": "El bucle termina. Como la pila está vacía, la función devuelve `True`."
+        },
+        {
+          "line": 14,
+          "show": [
+            "lectura-9",
+            "vacia"
+          ],
+          "explanation": "`print()` muestra el valor que devolvió la función.",
+          "output": "True"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/remove-nth-node-from-end-of-list.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 3,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Ambas referencias empiezan antes del primer nodo."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Con `n = 2`, `delante` pasa por `1` y llega a `2`."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Ambos avanzan un enlace, sin cambiar su distancia."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Queda un nodo entre `atras` y `delante`: `3`, segundo desde el final."
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "`3` deja de ser alcanzable desde el centinela aunque su propio enlace no cambió."
+        },
+        {
+          "line": 14,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "La cabeza devuelta aún es `1`; se imprime sin pasar por `3`.",
+          "output": "1 2 4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "contar-coincidencias-completas",
+    "type": "code",
+    "title": "Contar coincidencias completas",
+    "prompt": "Implementa `contar_subarboles(a, b)`. Cuenta cuántas raíces de `a` producen un subárbol idéntico a `b`. Devuelve cero si cualquiera es vacío. Se proporciona `iguales(a, b)`.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef iguales(a,b):\n    if a is None or b is None:\n        return a is b\n    return a.valor == b.valor and iguales(a.izq,b.izq) and iguales(a.der,b.der)\n\ndef contar_subarboles(a, b):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Suma la contribución de la raíz y las de ambas ramas; no te detengas al acertar."
+    ],
+    "check": "contar_subarboles(Nodo(4,Nodo(4),Nodo(4)),Nodo(4)) == 2 and contar_subarboles(Nodo(4,Nodo(2)),Nodo(4)) == 0 and contar_subarboles(Nodo(4),None) == 0",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Suma la contribución de la raíz y las de ambas ramas; no te detengas al acertar."
+  },
+  {
+    "id": "nivel-de-la-primera-coincidencia-mas-cercana",
+    "type": "code",
+    "title": "Nivel de la primera coincidencia más cercana",
+    "prompt": "Implementa `nivel_coincidente(a, b)`. Devuelve la menor distancia en enlaces desde la raíz de `a` hasta una coincidencia exacta con `b`, o `-1` si no existe o si `b` es vacío. Se proporciona `iguales(a, b)`.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef iguales(a,b):\n    if a is None or b is None:\n        return a is b\n    return a.valor == b.valor and iguales(a.izq,b.izq) and iguales(a.der,b.der)\n\ndef nivel_coincidente(a, b):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Haz que cada hijo informe su propia distancia; excluye los resultados `-1` antes de sumar uno al mínimo."
+    ],
+    "check": "nivel_coincidente(Nodo(4,Nodo(2,Nodo(4)),Nodo(4)),Nodo(4)) == 1 and nivel_coincidente(Nodo(4),Nodo(4)) == 0 and nivel_coincidente(Nodo(4),Nodo(2)) == -1 and nivel_coincidente(None,Nodo(4)) == -1",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Haz que cada hijo informe su propia distancia; excluye los resultados `-1` antes de sumar uno al mínimo."
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "word-search-zona-alcanzable",
+    "type": "code",
+    "title": "Recorrer casillas abiertas",
+    "prompt": "Implementa `zona_abierta(tablero, inicio)`. `tablero` es una matriz rectangular de `0` (abierta) y `1` (bloqueada), e `inicio` es una coordenada `(fila, columna)`. Devuelve un conjunto con las coordenadas abiertas alcanzables desde `inicio`, moviéndote solo en vertical u horizontal. Si el inicio no es válido o está bloqueado, devuelve un conjunto vacío.",
+    "starter": "def zona_abierta(tablero, inicio):\n    visitadas = set()\n    # Explora vecinos dentro de los límites.\n    return visitadas",
+    "hints": [
+      "Comprueba límites y bloqueo antes de visitar una coordenada.",
+      "Marca la coordenada antes de explorar sus cuatro vecinos para no repetir ciclos.",
+      "A diferencia de la búsqueda de palabras, aquí conocer todas las casillas alcanzables es el objetivo: no borres sus marcas al volver."
+    ],
+    "check": "zona_abierta([[0, 0], [1, 0]], (0, 0)) == {(0, 0), (0, 1), (1, 1)} and zona_abierta([[1]], (0, 0)) == set() and zona_abierta([], (0, 0)) == set()",
+    "success": "El conjunto alcanzable coincide. Prueba una casilla abierta aislada y explica cómo evitas revisitarla.",
+    "retry": "Valida la coordenada antes de leer la matriz y registra cada casilla visitada antes de seguir sus vecinos."
+  },
+  {
+    "id": "word-search-recorrido-valido",
+    "type": "code",
+    "title": "Validar un trayecto por coordenadas",
+    "prompt": "Implementa `trayecto_valido(tablero, ruta)`. `tablero` es una matriz rectangular de valores y `ruta` es una lista de coordenadas `(fila, columna)`. Devuelve `True` si la ruta no está vacía, todas sus coordenadas están dentro del tablero, no se repiten y cada par consecutivo son vecinos verticales u horizontales; de lo contrario devuelve `False`.",
+    "starter": "def trayecto_valido(tablero, ruta):\n    # Comprueba límites, repeticiones y pasos vecinos.\n    return False",
+    "hints": [
+      "Una coordenada está dentro si ambos índices están en sus rangos; compara su longitud con la de un conjunto para detectar repeticiones.",
+      "Dos casillas son vecinas ortogonales cuando la suma de las diferencias absolutas de sus índices es uno."
+    ],
+    "check": "trayecto_valido([[\"a\", \"b\"], [\"c\", \"d\"]], [(0, 0), (0, 1), (1, 1)]) is True and trayecto_valido([[0, 0]], [(0, 0), (0, 0)]) is False and trayecto_valido([[0, 0]], [(0, 0), (1, 0)]) is False and trayecto_valido([[0]], []) is False and trayecto_valido([[0, 0], [0, 0]], [(0, 0), (1, 1)]) is False",
+    "success": "Las rutas coinciden. Prueba un paso diagonal y explica por qué no cuenta como vecino ortogonal.",
+    "retry": "Valida los índices de cada casilla y compara cada par consecutivo: no basta con que ambas estén dentro del tablero."
+  }
+]

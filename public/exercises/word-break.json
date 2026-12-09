@@ -1,0 +1,20 @@
+[
+  {
+    "id": "word-break-contar-cortes", "type": "code", "title": "Contar divisiones distintas",
+    "prompt": "Implementa `contar_divisiones(texto, palabras)`. Cuenta las formas de cubrir toda la cadena con palabras no vacías de `palabras`, que se pueden reutilizar. Dos divisiones se distinguen por sus posiciones de corte, no por duplicados en la lista de palabras. Si no hay división, devuelve cero; para la cadena vacía devuelve uno.",
+    "starter": "def contar_divisiones(texto, palabras):\n    diccionario = set(palabras)\n    formas = [1] + [0] * len(texto)\n    # Acumula las formas de cada prefijo.\n    return formas[len(texto)]",
+    "hints": ["Para cada `fin`, prueba cortes `inicio` desde cero hasta `fin - 1`.", "Si `texto[inicio:fin]` pertenece al conjunto, suma `formas[inicio]` y sigue probando otros cortes."],
+    "check": "contar_divisiones('aaa', ['a', 'aa', 'aa']) == 3 and contar_divisiones('abab', ['ab']) == 1 and contar_divisiones('ax', ['a']) == 0 and contar_divisiones('', []) == 1 and contar_divisiones('aaaa', ['a', 'aa']) == 5",
+    "success": "Los conteos coinciden. Una palabra repetida en la lista no crea dos cortes distintos.",
+    "retry": "Comprueba que no detengas la búsqueda tras el primer corte válido y que no cuentes un prefijo que nunca se pudo cubrir."
+  },
+  {
+    "id": "word-break-minimo-palabras", "type": "code", "title": "Dividir con el menor número de palabras",
+    "prompt": "Implementa `minimo_palabras(texto, palabras)`. Devuelve el menor número de palabras no vacías del diccionario necesario para cubrir la cadena completa. Puedes reutilizar palabras. Si no hay división, devuelve `-1`; para la cadena vacía devuelve cero.",
+    "starter": "def minimo_palabras(texto, palabras):\n    diccionario = set(palabras)\n    imposible = len(texto) + 1\n    mejor = [0] + [imposible] * len(texto)\n    # Compara el coste de los cortes de cada prefijo.\n    return -1 if mejor[-1] == imposible else mejor[-1]",
+    "hints": ["Cada prefijo válido usa como máximo tantas palabras como caracteres; cada palabra aporta al menos un carácter.", "Si el segmento final es una palabra, toma el mínimo entre el coste actual y `mejor[inicio] + 1`. Si el origen es imposible, su coste más uno no mejora la casilla."],
+    "check": "minimo_palabras('aaaa', ['a', 'aa', 'aaaa']) == 1 and minimo_palabras('xxxxxx', ['xxxx', 'xxx', 'x']) == 2 and minimo_palabras('aaa', ['aa']) == -1 and minimo_palabras('', []) == 0 and minimo_palabras('panpanpan', ['pan']) == 3",
+    "success": "Los mínimos coinciden. La palabra más larga disponible al comienzo no siempre permite ahorrar más palabras en total.",
+    "retry": "Comprueba que compares todos los cortes válidos y que solo devuelvas el mínimo de la cadena completa."
+  }
+]

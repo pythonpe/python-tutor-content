@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 173">
+<g data-part="panel"><rect x="6" y="4" width="308" height="164" rx="12" data-style="surface"/></g>
+<g data-part="estado-0" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente (4 posiciones)</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">1</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">1</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<text x="28" y="141" data-style="label">—</text>
+</g>
+<g data-part="estado-1" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente: aún sin avanzar</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">1</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">1</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<text x="28" y="141" data-style="label">1</text>
+</g>
+<g data-part="estado-2" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente: queda un 1</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">1</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<text x="28" y="141" data-style="label">1</text>
+</g>
+<g data-part="estado-3" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente: último 1</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">1</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+</g>
+<g data-part="estado-4" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente: ya vale cero</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">0</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+</g>
+<g data-part="estado-5" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente: primer cero</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">0</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-6" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente: sigue en cero</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">0</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-7" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente: último cero</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">0</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-8" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Fuente agotada</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">0</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">0</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">0</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-9" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Rango agotado</text>
+<text x="28" y="63" data-style="label">4 posiciones consumidas</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-10" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Retorno</text>
+<text x="28" y="63" data-style="label">Valor decimal: 12</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-11" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Impresión</text>
+<text x="28" y="63" data-style="label">Formato binario de 4 bits</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Destino</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">1</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">1</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">0</text>
+</g>
+</svg>

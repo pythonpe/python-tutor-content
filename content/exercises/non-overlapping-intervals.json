@@ -1,0 +1,30 @@
+[
+  {
+    "id": "non-overlapping-intervals-agenda",
+    "type": "code",
+    "title": "Recupera los índices de la agenda",
+    "prompt": "Implementa `agenda(turnos)`. Recibe pares de duración positiva y devuelve los índices desde cero que conserva el algoritmo, en orden de selección. Procesa por final ascendente; si hay empate, primero el índice original menor. Se admite enganchar dos turnos justo en el extremo. Devuelve `[]` sin entradas.",
+    "starter": "def agenda(turnos):\n    # Implementa la regla del enunciado.\n    return []",
+    "hints": [
+      "Ordena índices en vez de ordenar los pares.",
+      "Anota el índice solo cuando actualices el final elegido."
+    ],
+    "check": "agenda([(0, 7), (1, 3), (3, 5), (5, 6)]) == [1, 2, 3] and agenda([(0, 3), (2, 3), (3, 4)]) == [0, 2] and agenda([]) == []",
+    "success": "Bien: la función devuelve lo esperado en los casos de validación.",
+    "retry": "Revisa el índice original, el criterio de desempate y los extremos iguales."
+  },
+  {
+    "id": "non-overlapping-intervals-pausa",
+    "type": "code",
+    "title": "Turnos con pausa obligatoria",
+    "prompt": "Implementa `con_pausa(turnos, pausa)`. Recibe pares de duración positiva y una `pausa` entera no negativa. Devuelve el máximo número de turnos que puedes conservar si cada comienzo queda a `pausa` unidades o más del final del turno anterior. Sin turnos devuelve cero.",
+    "starter": "def con_pausa(turnos, pausa):\n    # Implementa la regla del enunciado.\n    return 0",
+    "hints": [
+      "Con pausa cero recuperas la compatibilidad de la lección.",
+      "Conserva el orden por final y cambia solo el límite de aceptación."
+    ],
+    "check": "con_pausa([(4, 6), (1, 3), (3, 4)], 1) == 2 and con_pausa([(1, 3), (3, 4)], 0) == 2 and con_pausa([(1, 3), (4, 5)], 2) == 1 and con_pausa([], 2) == 0",
+    "success": "Bien: la función devuelve lo esperado en los casos de validación.",
+    "retry": "Acepta la igualdad con `fin_elegido + pausa` y no apliques una pausa antes del primer turno."
+  }
+]

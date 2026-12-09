@@ -1,0 +1,30 @@
+[
+  {
+    "id": "product-of-array-except-self-productos-previos",
+    "type": "code",
+    "title": "Lo que queda a la izquierda",
+    "prompt": "Completa `productos_previos(datos)`. Devuelve una lista que en cada posición contenga el producto de los enteros anteriores, sin incluir el actual. El primer producto es `1`.",
+    "starter": "def productos_previos(datos):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Empieza el acumulador en `1`.",
+      "Agrega el acumulador a la salida antes de multiplicarlo por el dato actual."
+    ],
+    "check": "productos_previos([2,0,3]) == [1, 2, 0] and productos_previos([-2,3,4]) == [1, -2, -6] and productos_previos([0]) == [1] and productos_previos([]) == []",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "Con `[2, 0, 3]` el primer cero de la salida debe estar después del cero de la entrada."
+  },
+  {
+    "id": "product-of-array-except-self-productos-por-fila",
+    "type": "code",
+    "title": "Una fila a la vez",
+    "prompt": "Completa `productos_por_fila(filas)`. Devuelve una tabla nueva; para cada fila de enteros, cada celda contiene el producto de las otras celdas de esa fila. No uses división ni cambies la entrada. Conserva filas vacías y usa `1` para una fila de una sola celda.",
+    "starter": "def productos_por_fila(filas):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Calcula los productos de un lado por separado para cada fila.",
+      "Completa con la pasada inversa y agrega la fila resultante a la tabla nueva."
+    ],
+    "check": "productos_por_fila([[2,3],[],[5]]) == [[3, 2], [], [1]] and productos_por_fila([[0,2,4],[0,0]]) == [[8, 0, 0], [0, 0]] and productos_por_fila([[-2,3],[2,2]]) == [[3, -2], [2, 2]] and productos_por_fila([]) == []",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "Reinicia el producto en `1` por cada fila y por cada sentido."
+  }
+]

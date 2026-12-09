@@ -1,0 +1,122 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "enlaces": "walkthroughs/graphics/reverse-linked-list.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tres-nodos",
+      "label": "Invertir tres nodos",
+      "graphic": "enlaces",
+      "steps": [
+        {
+          "line": 3,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Al entrar en la función, `actual` guarda el primer nodo y `anterior` es `None`. El guion indica que `siguiente` aún no se ha asignado."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Guarda el enlace original de `10` en `siguiente` antes de sobrescribirlo."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "El enlace de `10` apunta ahora al tramo invertido. `siguiente` todavía conserva el acceso al resto."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "`anterior` pasa a encabezar el tramo invertido. Por un instante, `actual` apunta al mismo nodo."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "`actual` toma la referencia guardada en `siguiente`. Si es `None`, no quedan nodos pendientes."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Guarda el enlace original de `20` en `siguiente` antes de sobrescribirlo."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "El enlace de `20` apunta ahora al tramo invertido. `siguiente` todavía conserva el acceso al resto."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-8"
+          ],
+          "explanation": "`anterior` pasa a encabezar el tramo invertido. Por un instante, `actual` apunta al mismo nodo."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-9"
+          ],
+          "explanation": "`actual` toma la referencia guardada en `siguiente`. Si es `None`, no quedan nodos pendientes."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-10"
+          ],
+          "explanation": "Guarda el enlace original de `30` en `siguiente` antes de sobrescribirlo."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-11"
+          ],
+          "explanation": "El enlace de `30` apunta ahora al tramo invertido. `siguiente` todavía conserva el acceso al resto."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-12"
+          ],
+          "explanation": "`anterior` pasa a encabezar el tramo invertido. Por un instante, `actual` apunta al mismo nodo."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-13"
+          ],
+          "explanation": "`actual` toma la referencia guardada en `siguiente`. Si es `None`, no quedan nodos pendientes."
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-14"
+          ],
+          "explanation": "La función devuelve la cabeza del tramo invertido: el nodo `30`."
+        },
+        {
+          "line": 15,
+          "show": [
+            "estado-15"
+          ],
+          "explanation": "Fuera de la función, `print()` sigue los enlaces nuevos desde `nueva_cabeza`. El gráfico conserva el último estado de las referencias locales como recordatorio.",
+          "output": "30 20 10"
+        }
+      ]
+    }
+  ]
+}

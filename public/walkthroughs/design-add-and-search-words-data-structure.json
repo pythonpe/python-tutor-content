@@ -1,0 +1,144 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/design-add-and-search-words-data-structure.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "raiz",
+            "izq",
+            "der",
+            "b",
+            "s",
+            "b-ba",
+            "s-sa",
+            "ba",
+            "sa",
+            "ba-bar",
+            "sa-sal",
+            "bar",
+            "sal"
+          ],
+          "highlight": [
+            "raiz"
+          ],
+          "explanation": "El punto de `\".al\"` puede consumir `b` o `s`. Se prueba primero `b`, insertada antes."
+        },
+        {
+          "show": [
+            "raiz",
+            "izq",
+            "der",
+            "b",
+            "s",
+            "b-ba",
+            "s-sa",
+            "ba",
+            "sa",
+            "ba-bar",
+            "sa-sal",
+            "bar",
+            "sal"
+          ],
+          "highlight": [
+            "b",
+            "ba"
+          ],
+          "explanation": "Tras consumir el punto en `b`, el literal `a` lleva a `ba`."
+        },
+        {
+          "show": [
+            "raiz",
+            "izq",
+            "der",
+            "b",
+            "s",
+            "b-ba",
+            "s-sa",
+            "ba",
+            "sa",
+            "ba-bar",
+            "sa-sal",
+            "bar",
+            "sal"
+          ],
+          "highlight": [
+            "ba"
+          ],
+          "explanation": "En `ba` solo hay un hijo `r`, pero falta `l`. Esa llamada devuelve `False` y la búsqueda vuelve a la raíz."
+        },
+        {
+          "show": [
+            "raiz",
+            "izq",
+            "der",
+            "b",
+            "s",
+            "b-ba",
+            "s-sa",
+            "ba",
+            "sa",
+            "ba-bar",
+            "sa-sal",
+            "bar",
+            "sal"
+          ],
+          "highlight": [
+            "s",
+            "sa",
+            "sal"
+          ],
+          "explanation": "La segunda rama consume `s`, `a` y `l`. Como `sal` está marcado, la consulta devuelve `True`."
+        },
+        {
+          "show": [
+            "raiz",
+            "izq",
+            "der",
+            "b",
+            "s",
+            "b-ba",
+            "s-sa",
+            "ba",
+            "sa",
+            "ba-bar",
+            "sa-sal",
+            "bar",
+            "sal"
+          ],
+          "highlight": [
+            "ba",
+            "sa"
+          ],
+          "explanation": "En la segunda consulta, `\".a\"`, se agota el patrón en `ba` o `sa`. Ninguno es terminal, así que devuelve `False`."
+        },
+        {
+          "show": [
+            "raiz",
+            "izq",
+            "der",
+            "b",
+            "s",
+            "b-ba",
+            "s-sa",
+            "ba",
+            "sa",
+            "ba-bar",
+            "sa-sal",
+            "bar",
+            "sal"
+          ],
+          "highlight": [],
+          "explanation": "Se muestran ambas respuestas, en el orden de las consultas.",
+          "output": "True False"
+        }
+      ]
+    }
+  ]
+}

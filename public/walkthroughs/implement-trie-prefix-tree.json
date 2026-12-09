@@ -1,0 +1,107 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/implement-trie-prefix-tree.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "raiz"
+          ],
+          "highlight": [
+            "raiz"
+          ],
+          "explanation": "El trie empieza con la raíz, que representa el prefijo vacío."
+        },
+        {
+          "show": [
+            "raiz",
+            "raiz-s",
+            "s",
+            "s-so",
+            "so"
+          ],
+          "highlight": [
+            "s",
+            "so"
+          ],
+          "explanation": "Al insertar `\"sol\"`, las primeras dos letras crean los nodos `s` y `so`."
+        },
+        {
+          "show": [
+            "raiz",
+            "raiz-s",
+            "s",
+            "s-so",
+            "so",
+            "so-sol",
+            "sol",
+            "sol-fin"
+          ],
+          "highlight": [
+            "sol",
+            "sol-fin"
+          ],
+          "explanation": "La última letra crea `sol`; solo ese nodo queda marcado como final."
+        },
+        {
+          "show": [
+            "raiz",
+            "raiz-s",
+            "s",
+            "s-so",
+            "so",
+            "so-sol",
+            "sol",
+            "sol-fin"
+          ],
+          "highlight": [
+            "so"
+          ],
+          "explanation": "Ambas consultas llegan a `so`. El camino existe, pero falta la marca: `antes` queda en `(False, True)`."
+        },
+        {
+          "show": [
+            "raiz",
+            "raiz-s",
+            "s",
+            "s-so",
+            "so",
+            "so-fin",
+            "so-sol",
+            "sol",
+            "sol-fin"
+          ],
+          "highlight": [
+            "so-fin"
+          ],
+          "explanation": "Al insertar `\"so\"` se reutiliza el camino y solo cambia la marca de `so`. La marca de `sol` no cambia."
+        },
+        {
+          "show": [
+            "raiz",
+            "raiz-s",
+            "s",
+            "s-so",
+            "so",
+            "so-fin",
+            "so-sol",
+            "sol",
+            "sol-fin"
+          ],
+          "highlight": [
+            "so-fin",
+            "sol-fin"
+          ],
+          "explanation": "Las dos búsquedas exactas encuentran marcas; ahora `print()` muestra los tres resultados.",
+          "output": "(False, True) True True"
+        }
+      ]
+    }
+  ]
+}

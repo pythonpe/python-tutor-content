@@ -1,0 +1,20 @@
+[
+  {
+    "id": "contains-duplicate-primer-repetido", "type": "code", "title": "La primera lectura repetida",
+    "prompt": "Completa `primer_repetido(datos)`. Recorre la lista de enteros de izquierda a derecha y devuelve el primer valor que encuentres por segunda vez. Si no hay repetidos (incluida la lista vacía), devuelve `None`. En `[5, 2, 5, 2]` devuelve `5`, no `2`.",
+    "starter": "def primer_repetido(datos):\n    vistos = set()\n    # Busca la primera lectura repetida.\n    return None",
+    "hints": ["Antes de insertar el valor actual, comprueba si ya estaba en `vistos`.", "Cuando lo encuentres, devuelve el valor en ese momento, sin revisar las lecturas restantes."],
+    "check": "primer_repetido([5, 2, 5, 2]) == 5 and primer_repetido([9, 7, 7, 9]) == 7 and primer_repetido([1, 0, 0]) == 0 and primer_repetido([3, 2]) is None and primer_repetido([]) is None",
+    "success": "La función devuelve el valor que se repite primero, incluso si es cero. La comprobación evalúa el resultado, no la técnica de búsqueda.",
+    "retry": "Sigue `[9, 7, 7, 9]`: ¿qué valor vuelve a aparecer primero? No confundas la primera lectura con la primera repetición."
+  },
+  {
+    "id": "contains-duplicate-duplicados-en-orden", "type": "code", "title": "Un aviso por cada caja repetida",
+    "prompt": "Completa `duplicados_en_orden(datos)`. Devuelve una lista con cada entero repetido exactamente una vez, en el orden de su segunda aparición. En `[8, 3, 3, 8, 3]` devuelve `[3, 8]`. Si no hay repetidos, devuelve `[]`.",
+    "starter": "def duplicados_en_orden(datos):\n    vistos = set()\n    avisados = set()\n    salida = []\n    # Añade cada aviso una sola vez.\n    return salida",
+    "hints": ["Distingue tres situaciones: primera lectura, primera repetición y un aviso que ya se emitió.", "Usa `salida.append(valor)` cuando `valor` ya esté en `vistos` pero todavía no en `avisados`; después registra el aviso."],
+    "check": "duplicados_en_orden([8, 3, 3, 8, 3]) == [3, 8] and duplicados_en_orden([2, 9, 9, 2, 9, 0, 0]) == [9, 2, 0] and duplicados_en_orden([4, 4, 4]) == [4] and duplicados_en_orden([1, 2]) == [] and duplicados_en_orden([]) == []",
+    "success": "Los avisos salen una sola vez y en el orden correcto. La comprobación evalúa la lista resultante, no cómo la construiste.",
+    "retry": "Traza qué queda en `vistos` y en `avisados` al llegar al tercer `3` de `[8, 3, 3, 8, 3]`: esa lectura no debe generar otro aviso."
+  }
+]

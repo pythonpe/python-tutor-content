@@ -1,0 +1,30 @@
+[
+  {
+    "id": "combination-sum-compra-exacta",
+    "type": "code",
+    "title": "Comprar sin repetir artículos",
+    "prompt": "Implementa `combinaciones(precios, presupuesto)`. `precios` contiene enteros positivos distintos en orden ascendente; `presupuesto` es un entero no negativo. Devuelve todas las combinaciones de precios con suma exacta, sin repetir artículos. Los precios de cada combinación van en orden ascendente; las combinaciones pueden aparecer en cualquier orden. Cuando el presupuesto es cero, devuelve `[[]]`.",
+    "starter": "def combinaciones(precios, presupuesto):\n    resultado = []\n    elegidos = []\n    # Explora desde el índice actual para evitar permutaciones.\n    return resultado",
+    "hints": [
+      "Tras elegir el precio de índice `i`, empieza la siguiente búsqueda en `i + 1`.",
+      "Cuando el resto sea cero, guarda una copia del camino."
+    ],
+    "check": "sorted(combinaciones([2, 3, 5, 6], 8)) == [[2, 6], [3, 5]] and combinaciones([2, 5], 4) == [] and combinaciones([], 0) == [[]]",
+    "success": "Las combinaciones coinciden. Prueba un presupuesto distinto y explica por qué no aparecen permutaciones repetidas.",
+    "retry": "Si reaparece el mismo artículo en una combinación, revisa el índice inicial de la llamada siguiente."
+  },
+  {
+    "id": "combination-sum-saltos-meta",
+    "type": "code",
+    "title": "Alcanzar una meta con saltos",
+    "prompt": "Implementa `alcanza_meta(saltos, meta)`. Los valores de `saltos` son enteros positivos que pueden elegirse más de una vez. Devuelve `True` si alguna secuencia de elecciones suma exactamente `meta`; en otro caso devuelve `False`.",
+    "starter": "def alcanza_meta(saltos, meta):\n    # Explora elecciones sin exceder la meta.\n    return False",
+    "hints": [
+      "Un estado puede guardar la suma actual; si coincide con la meta, ya encontraste una ruta.",
+      "Antes de profundizar, ignora un salto que haga superar la meta. La lista vacía solo alcanza la meta cero."
+    ],
+    "check": "alcanza_meta([4, 6], 14) is True and alcanza_meta([4, 6], 15) is False and alcanza_meta([], 0) is True and alcanza_meta([], 2) is False",
+    "success": "Los casos coinciden. Comprueba un salto que exceda la meta y explica cómo termina esa rama.",
+    "retry": "Detén cada rama al llegar a la meta o al superarla; las elecciones positivas no pueden reducir la suma."
+  }
+]

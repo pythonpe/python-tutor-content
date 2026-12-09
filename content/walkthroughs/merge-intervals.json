@@ -1,0 +1,71 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tiempo": "walkthroughs/graphics/merge-intervals.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tiempo",
+      "label": "Línea de tiempo",
+      "graphic": "tiempo",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Todavía no se ha unido ningún tramo."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "En orden por inicio, (1, 4) abre el primer tramo.",
+          "highlight": [
+            "entrada-0"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "El 3 queda dentro de (1, 4): el máximo sigue siendo 4.",
+          "highlight": [
+            "entrada-1"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "El inicio 4 coincide con el final. El máximo sube a 6.",
+          "highlight": [
+            "entrada-2"
+          ]
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "El inicio 8 supera el final 6: queda un tramo separado.",
+          "highlight": [
+            "entrada-3"
+          ]
+        },
+        {
+          "line": 12,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Se imprime la lista fusionada.",
+          "output": "[(1, 6), (8, 9)]"
+        }
+      ]
+    }
+  ]
+}

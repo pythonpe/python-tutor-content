@@ -1,0 +1,66 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/combination-sum.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo paso a paso",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 17,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "La búsqueda empieza sin piezas y faltan cuatro unidades."
+        },
+        {
+          "line": 14,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Elige 2. La llamada interior puede elegir 2 otra vez."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Ya no falta nada. Guarda una copia antes de retroceder."
+        },
+        {
+          "line": 15,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "La llamada de resto 2 recupera su camino al deshacer la última elección."
+        },
+        {
+          "line": 11,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "El siguiente candidato, 3, es mayor que el resto 2. Esta llamada deja de explorar."
+        },
+        {
+          "line": 14,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "La llamada inicial ya deshizo su primer 2. Ahora prueba 3: solo puede repetir 3 y este supera 1."
+        },
+        {
+          "line": 20,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "El camino se vacía y el programa imprime las combinaciones guardadas.",
+          "output": "[[2, 2]]"
+        }
+      ]
+    }
+  ]
+}

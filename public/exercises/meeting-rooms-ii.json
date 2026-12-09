@@ -1,0 +1,30 @@
+[
+  {
+    "id": "meeting-rooms-ii-hora-pico",
+    "type": "code",
+    "title": "Localiza el primer pico de ocupación",
+    "prompt": "Implementa `primer_pico(reuniones)`. Recibe pares de duración positiva; devuelve `(hora, salas)` con la primera hora en que se alcanza la ocupación máxima y su valor. Devuelve `None` sin reuniones. En un empate de hora procesa finales antes de comienzos.",
+    "starter": "def primer_pico(reuniones):\n    # Implementa la regla del enunciado.\n    return None",
+    "hints": [
+      "Además del máximo, guarda la hora del evento que lo supera.",
+      "Si la ocupación iguala el máximo, no cambies la hora guardada."
+    ],
+    "check": "primer_pico([(1, 4), (2, 6), (4, 5)]) == (2, 2) and primer_pico([(4, 5), (1, 4)]) == (1, 1) and primer_pico([(-3, 2), (-3, -1)]) == (-3, 2) and primer_pico([]) == None",
+    "success": "Bien: la función devuelve lo esperado en los casos de validación.",
+    "retry": "Comprueba que los finales a la misma hora no fabriquen un pico y no pierdas la primera aparición."
+  },
+  {
+    "id": "meeting-rooms-ii-duracion",
+    "type": "code",
+    "title": "Mide la duración de la alta ocupación",
+    "prompt": "Implementa `tiempo_ocupado(reuniones, umbral)`. Recibe pares de duración positiva y un `umbral` entero de al menos uno. Devuelve cuántas unidades de tiempo hay al menos `umbral` reuniones simultáneas. Con lista vacía o sin alcanzar el umbral, devuelve cero.",
+    "starter": "def tiempo_ocupado(reuniones, umbral):\n    # Implementa la regla del enunciado.\n    return 0",
+    "hints": [
+      "Entre dos eventos consecutivos, la ocupación no cambia.",
+      "Antes de aplicar el siguiente cambio, mide el tiempo desde el evento anterior con el contador vigente; las horas iguales aportan cero."
+    ],
+    "check": "tiempo_ocupado([(1, 4), (2, 6), (4, 5)], 2) == 3 and tiempo_ocupado([(1, 4), (4, 5)], 2) == 0 and tiempo_ocupado([(1, 3), (5, 8)], 1) == 5 and tiempo_ocupado([], 1) == 0",
+    "success": "Bien: la función devuelve lo esperado en los casos de validación.",
+    "retry": "Revisa que midas el tramo con el contador anterior al cambio y no sumes tiempo en empates de hora."
+  }
+]

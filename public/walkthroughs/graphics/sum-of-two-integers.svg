@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 173">
+<g data-part="panel"><rect x="6" y="4" width="308" height="164" rx="12" data-style="surface"/></g>
+<g data-part="estado-0" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">a: −3 → 1101</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">1</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">1</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">1</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">b: 1 → 0001</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">0</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">0</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">1</text>
+</g>
+<g data-part="estado-1" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">a: suma parcial</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">1</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">1</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">0</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">0</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">b: acarreo</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">0</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">0</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">1</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-2" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">a: suma parcial</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">1</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">1</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">1</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">0</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">b: acarreo</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">0</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">0</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-3" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">a: palabra final</text>
+<rect x="28" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="64" data-style="label">1</text>
+<rect x="71" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="64" data-style="label">1</text>
+<rect x="114" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="64" data-style="label">1</text>
+<rect x="157" y="43" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="64" data-style="label">0</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">b: condición falsa</text>
+<rect x="28" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="40" y="142" data-style="label">0</text>
+<rect x="71" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="83" y="142" data-style="label">0</text>
+<rect x="114" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="126" y="142" data-style="label">0</text>
+<rect x="157" y="121" width="35" height="30" rx="4" data-style="surface"/>
+<text x="169" y="142" data-style="label">0</text>
+</g>
+<g data-part="estado-4" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Bit de signo activo</text>
+<text x="28" y="63" data-style="label">1110 XOR 1111 = 0001</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Retorno</text>
+<text x="28" y="141" data-style="label">~1 = −2</text>
+</g>
+<g data-part="estado-5" data-hidden="true">
+<rect x="16" y="11" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="35" data-style="label">Impresión</text>
+<text x="28" y="63" data-style="label">print() recibe −2</text>
+<rect x="16" y="89" width="288" height="69" rx="8" data-style="surface"/>
+<text x="28" y="113" data-style="label">Salida</text>
+<text x="28" y="141" data-style="label">−2</text>
+</g>
+</svg>

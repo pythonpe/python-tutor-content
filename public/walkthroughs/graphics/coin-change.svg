@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 130">
+<title>Seis unidades</title>
+<text data-style="label" x="160.00" y="21" font-size="16" text-anchor="middle">Mínimo (∞ = sin pago aún)</text>
+<text data-style="caption" x="160.00" y="44" font-size="14" text-anchor="middle">Importe</text>
+<text data-style="caption" x="34.00" y="68" font-size="16" text-anchor="middle">0</text>
+<g data-part="casilla-0"><rect data-style="surface" x="15.00" y="76" width="38.00" height="43" rx="7"/></g>
+<g data-part="valor-0-0" data-hidden="true"><text data-style="label" x="34.00" y="103" font-size="20" text-anchor="middle">0</text></g>
+<text data-style="caption" x="76.00" y="68" font-size="16" text-anchor="middle">1</text>
+<g data-part="casilla-1"><rect data-style="surface" x="57.00" y="76" width="38.00" height="43" rx="7"/></g>
+<g data-part="valor-1-0" data-hidden="true"><text data-style="label" x="76.00" y="103" font-size="20" text-anchor="middle">∞</text></g>
+<g data-part="valor-1-1" data-hidden="true"><text data-style="label" x="76.00" y="103" font-size="20" text-anchor="middle">1</text></g>
+<text data-style="caption" x="118.00" y="68" font-size="16" text-anchor="middle">2</text>
+<g data-part="casilla-2"><rect data-style="surface" x="99.00" y="76" width="38.00" height="43" rx="7"/></g>
+<g data-part="valor-2-0" data-hidden="true"><text data-style="label" x="118.00" y="103" font-size="20" text-anchor="middle">∞</text></g>
+<g data-part="valor-2-1" data-hidden="true"><text data-style="label" x="118.00" y="103" font-size="20" text-anchor="middle">2</text></g>
+<text data-style="caption" x="160.00" y="68" font-size="16" text-anchor="middle">3</text>
+<g data-part="casilla-3"><rect data-style="surface" x="141.00" y="76" width="38.00" height="43" rx="7"/></g>
+<g data-part="valor-3-0" data-hidden="true"><text data-style="label" x="160.00" y="103" font-size="20" text-anchor="middle">∞</text></g>
+<g data-part="valor-3-1" data-hidden="true"><text data-style="label" x="160.00" y="103" font-size="20" text-anchor="middle">1</text></g>
+<text data-style="caption" x="202.00" y="68" font-size="16" text-anchor="middle">4</text>
+<g data-part="casilla-4"><rect data-style="surface" x="183.00" y="76" width="38.00" height="43" rx="7"/></g>
+<g data-part="valor-4-0" data-hidden="true"><text data-style="label" x="202.00" y="103" font-size="20" text-anchor="middle">∞</text></g>
+<g data-part="valor-4-1" data-hidden="true"><text data-style="label" x="202.00" y="103" font-size="20" text-anchor="middle">1</text></g>
+<text data-style="caption" x="244.00" y="68" font-size="16" text-anchor="middle">5</text>
+<g data-part="casilla-5"><rect data-style="surface" x="225.00" y="76" width="38.00" height="43" rx="7"/></g>
+<g data-part="valor-5-0" data-hidden="true"><text data-style="label" x="244.00" y="103" font-size="20" text-anchor="middle">∞</text></g>
+<g data-part="valor-5-1" data-hidden="true"><text data-style="label" x="244.00" y="103" font-size="20" text-anchor="middle">2</text></g>
+<text data-style="caption" x="286.00" y="68" font-size="16" text-anchor="middle">6</text>
+<g data-part="casilla-6"><rect data-style="surface" x="267.00" y="76" width="38.00" height="43" rx="7"/></g>
+<g data-part="valor-6-0" data-hidden="true"><text data-style="label" x="286.00" y="103" font-size="20" text-anchor="middle">∞</text></g>
+<g data-part="valor-6-1" data-hidden="true"><text data-style="label" x="286.00" y="103" font-size="20" text-anchor="middle">3</text></g>
+<g data-part="valor-6-2" data-hidden="true"><text data-style="label" x="286.00" y="103" font-size="20" text-anchor="middle">2</text></g>
+</svg>

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "insert-interval-absorciones",
+    "type": "code",
+    "title": "Cierres absorbidos",
+    "prompt": "Implementa `absorbidos(tramos, nuevo)`. Recibe intervalos cerrados válidos como tuplas, ordenados y disjuntos en `tramos`. Devuelve una lista con los índices desde cero de los tramos absorbidos al insertar `nuevo`, en orden. Un extremo en común cuenta. Si no se absorbe ninguno, devuelve `[]`.",
+    "starter": "def absorbidos(tramos, nuevo):\n    # Completa el recorrido de los tramos.\n    return []",
+    "hints": [
+      "Localiza el primer tramo que no termina antes de `nuevo`.",
+      "Usa el segundo bucle de la lección y añade cada índice antes de avanzar."
+    ],
+    "check": "absorbidos([(0, 1), (3, 5), (7, 9), (12, 14)], (4, 7)) == [1, 2] and absorbidos([(2, 4)], (4, 5)) == [0] and absorbidos([(2, 4)], (5, 6)) == [] and absorbidos([], (0, 1)) == []",
+    "success": "Los índices mantienen el orden de entrada, incluso cuando solo se comparte un extremo.",
+    "retry": "Revisa que el índice sea el de la lista original y que la igualdad con el final pendiente cuente."
+  },
+  {
+    "id": "insert-interval-extension",
+    "type": "code",
+    "title": "Longitud añadida al cierre",
+    "prompt": "Implementa `extension(tramos, nuevo)`. Los pares representan intervalos cerrados válidos. `tramos` está ordenado por inicio, sin puntos compartidos. Devuelve cuánto aumenta la longitud del tramo `nuevo` al fusionarlo con los tramos que toca: resta su longitud original de la longitud fusionada. La longitud de `(a, b)` es `b - a`. Sin fusiones, devuelve `0`.",
+    "starter": "def extension(tramos, nuevo):\n    # Completa el recorrido de los tramos.\n    return 0",
+    "hints": [
+      "Guarda la longitud original antes de ajustar los extremos.",
+      "Al terminar el segundo bucle, ya conoces los extremos fusionados; no necesitas construir la lista de salida."
+    ],
+    "check": "extension([(0, 1), (3, 5), (7, 9), (12, 14)], (4, 7)) == 3 and extension([(2, 4)], (3, 3)) == 2 and extension([(2, 4)], (4, 5)) == 2 and extension([(2, 3)], (4, 5)) == 0 and extension([], (2, 8)) == 0",
+    "success": "Calculaste el crecimiento del tramo nuevo, no la longitud de toda la lista.",
+    "retry": "Resta la longitud de `nuevo` y deja fuera los tramos que no se fusionan."
+  }
+]

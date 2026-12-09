@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cursos-bloqueados",
+    "type": "code",
+    "title": "Cursos que no llegan a empezar",
+    "prompt": "Completa `cursos_bloqueados(n, requisitos)`. Devuelve en orden ascendente los IDs que quedan fuera del orden parcial, incluidos los que dependen de un ciclo. Los IDs van de `0` a `n-1`; cada par es `(curso, previo)`. Usa `planificar()`.",
+    "starter": "from collections import deque\n\n\ndef planificar(n, requisitos):\n    siguientes = [[] for _ in range(n)]\n    faltan = [0] * n\n    for curso, previo in requisitos:\n        siguientes[previo].append(curso)\n        faltan[curso] += 1\n    cola = deque(i for i in range(n) if faltan[i] == 0)\n    orden = []\n    while cola:\n        previo = cola.popleft()\n        orden.append(previo)\n        for curso in siguientes[previo]:\n            faltan[curso] -= 1\n            if faltan[curso] == 0:\n                cola.append(curso)\n    return orden\n\ndef cursos_bloqueados(n, requisitos):\n    return None\n",
+    "hints": [
+      "Convierte el orden parcial en un conjunto.",
+      "Recorre todos los IDs y descarta los completados."
+    ],
+    "check": "cursos_bloqueados(4, [(1, 0), (0, 1), (2, 1)]) == [0, 1, 2] and cursos_bloqueados(3, [(1, 0)]) == [] and cursos_bloqueados(2, [(1, 1)]) == [1]",
+    "success": "La función pasó los casos de «Cursos que no llegan a empezar».",
+    "retry": "Un curso puede bloquearse aunque no forme parte del ciclo."
+  },
+  {
+    "id": "cabida-en-agenda",
+    "type": "code",
+    "title": "Qué cabe en los primeros turnos",
+    "prompt": "Completa `cabida_en_agenda(n, requisitos, cupo)`. Devuelve hasta `cupo` cursos en el orden de `planificar()`, incluso si quedan ciclos. `cupo` es un entero no negativo; IDs de `0` a `n-1` y pares `(curso, previo)`.",
+    "starter": "from collections import deque\n\n\ndef planificar(n, requisitos):\n    siguientes = [[] for _ in range(n)]\n    faltan = [0] * n\n    for curso, previo in requisitos:\n        siguientes[previo].append(curso)\n        faltan[curso] += 1\n    cola = deque(i for i in range(n) if faltan[i] == 0)\n    orden = []\n    while cola:\n        previo = cola.popleft()\n        orden.append(previo)\n        for curso in siguientes[previo]:\n            faltan[curso] -= 1\n            if faltan[curso] == 0:\n                cola.append(curso)\n    return orden\n\ndef cabida_en_agenda(n, requisitos, cupo):\n    return None\n",
+    "hints": [
+      "No descartes un orden parcial válido.",
+      "Un corte `orden[:cupo]` conserva el prefijo."
+    ],
+    "check": "cabida_en_agenda(4, [(1, 0), (0, 1), (3, 2)], 1) == [2] and cabida_en_agenda(3, [(1, 0)], 5) == [0, 2, 1] and cabida_en_agenda(2, [], 0) == []",
+    "success": "La función pasó los casos de «Qué cabe en los primeros turnos».",
+    "retry": "Respeta el orden de la cola y devuelve como máximo el cupo pedido."
+  }
+]

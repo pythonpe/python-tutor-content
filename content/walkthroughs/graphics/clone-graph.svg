@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 218">
+<title>Clone Graph</title>
+<g data-part="edge-0"><line x1="76.00" y1="47.00" x2="134.00" y2="47.00" data-style="connector"/>
+<polygon data-style="arrowhead" points="134.00,47.00 126.00,43.00 126.00,51.00"/>
+</g>
+<g data-part="edge-1"><line x1="134.00" y1="37.00" x2="76.00" y2="37.00" data-style="connector"/>
+<polygon data-style="arrowhead" points="76.00,37.00 84.00,41.00 84.00,33.00"/>
+</g>
+<g data-part="edge-2"><line x1="76.00" y1="105.00" x2="134.00" y2="105.00" data-style="connector"/>
+<polygon data-style="arrowhead" points="134.00,105.00 126.00,101.00 126.00,109.00"/>
+</g>
+<g data-part="edge-3"><line x1="134.00" y1="95.00" x2="76.00" y2="95.00" data-style="connector"/>
+<polygon data-style="arrowhead" points="76.00,95.00 84.00,99.00 84.00,91.00"/>
+</g>
+<g data-part="node-0"><circle cx="58" cy="42" r="17" data-style="surface"/><text x="58" y="47" text-anchor="middle" data-style="label">A</text></g>
+<g data-part="node-1"><circle cx="152" cy="42" r="17" data-style="surface"/><text x="152" y="47" text-anchor="middle" data-style="label">B</text></g>
+<g data-part="node-2"><circle cx="58" cy="100" r="17" data-style="surface"/><text x="58" y="105" text-anchor="middle" data-style="label">A′</text></g>
+<g data-part="node-3"><circle cx="152" cy="100" r="17" data-style="surface"/><text x="152" y="105" text-anchor="middle" data-style="label">B′</text></g>
+<g data-part="state-0" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: [A]</text>
+<text x="20" y="173" data-style="label">Copias: A → A′</text>
+<text x="20" y="195" data-style="label">Vecinos de A′: []</text>
+</g>
+<g data-part="state-1" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: [B]</text>
+<text x="20" y="173" data-style="label">Copias: A → A′, B → B′</text>
+<text x="20" y="195" data-style="label">A′ apunta a B′</text>
+</g>
+<g data-part="state-2" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: []</text>
+<text x="20" y="173" data-style="label">B′ también apunta a A′</text>
+<text x="20" y="195" data-style="label">Las copias forman un ciclo</text>
+</g>
+</svg>

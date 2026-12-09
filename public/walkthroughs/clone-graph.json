@@ -1,0 +1,75 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/clone-graph.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "edge-1",
+            "state-0"
+          ],
+          "hide": [
+            "node-3",
+            "edge-2",
+            "edge-3"
+          ],
+          "highlight": [
+            "node-0",
+            "node-2"
+          ],
+          "explanation": "Registra A′ y apila A. No se ha copiado ninguna conexión."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "state-1"
+          ],
+          "hide": [
+            "edge-3"
+          ],
+          "highlight": [
+            "node-1",
+            "node-3"
+          ],
+          "explanation": "Saca A. Crea B′ al ver B y apunta hacia ella desde A′. B′ aún no apunta de vuelta."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "edge-3",
+            "state-2"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-2",
+            "node-3"
+          ],
+          "explanation": "Procesa B. La copia A′ ya existe, así que cierra la conexión de regreso. La primera prueba de identidad da False; recorrer dos conexiones regresa a la misma copia y da True.",
+          "output": "False True"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/pacific-atlantic-water-flow.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "edge-3",
+            "state-0"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0",
+            "node-1",
+            "node-2"
+          ],
+          "explanation": "Las celdas de arriba e izquierda nacen marcadas."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "edge-3",
+            "state-1"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-1",
+            "node-2"
+          ],
+          "explanation": "Al sacar C o B, se rechaza D porque es más baja. A no aporta vecinos nuevos."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "edge-3",
+            "state-2"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-1",
+            "node-2",
+            "node-3"
+          ],
+          "explanation": "Ahora empieza desde abajo y derecha, con marcas independientes."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "edge-0",
+            "edge-1",
+            "edge-2",
+            "edge-3",
+            "state-3"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-1",
+            "node-2"
+          ],
+          "explanation": "B y C no pueden subir hacia A porque A es más baja. Solo B y C están marcadas en ambas búsquedas.",
+          "output": "[(0, 1), (1, 0)]"
+        }
+      ]
+    }
+  ]
+}

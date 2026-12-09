@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190">
+<title>Estado de la búsqueda</title>
+<g data-part="izq" data-hidden="true"><line data-style="connector" x1="153" y1="36" x2="89" y2="55" stroke-width="2"/></g>
+<g data-part="der" data-hidden="true"><line data-style="connector" x1="167" y1="36" x2="231" y2="55" stroke-width="2"/></g>
+<g data-part="b-ba" data-hidden="true"><line data-style="connector" x1="83" y1="83" x2="83" y2="102" stroke-width="2"/></g>
+<g data-part="s-sa" data-hidden="true"><line data-style="connector" x1="237" y1="83" x2="237" y2="102" stroke-width="2"/></g>
+<g data-part="ba-bar" data-hidden="true"><line data-style="connector" x1="83" y1="130" x2="83" y2="149" stroke-width="2"/></g>
+<g data-part="sa-sal" data-hidden="true"><line data-style="connector" x1="237" y1="130" x2="237" y2="149" stroke-width="2"/></g>
+<g data-part="raiz" data-hidden="true"><rect data-style="surface" x="133.0" y="8" width="54" height="28" rx="6"/><text data-style="label" x="160" y="27" text-anchor="middle" font-size="14">raíz</text></g>
+<g data-part="b" data-hidden="true"><rect data-style="surface" x="56.0" y="55" width="54" height="28" rx="6"/><text data-style="label" x="83" y="74" text-anchor="middle" font-size="14">b</text></g>
+<g data-part="s" data-hidden="true"><rect data-style="surface" x="210.0" y="55" width="54" height="28" rx="6"/><text data-style="label" x="237" y="74" text-anchor="middle" font-size="14">s</text></g>
+<g data-part="ba" data-hidden="true"><rect data-style="surface" x="56.0" y="102" width="54" height="28" rx="6"/><text data-style="label" x="83" y="121" text-anchor="middle" font-size="14">ba</text></g>
+<g data-part="sa" data-hidden="true"><rect data-style="surface" x="210.0" y="102" width="54" height="28" rx="6"/><text data-style="label" x="237" y="121" text-anchor="middle" font-size="14">sa</text></g>
+<g data-part="bar" data-hidden="true"><rect data-style="surface" x="56.0" y="149" width="54" height="28" rx="6"/><text data-style="label" x="83" y="168" text-anchor="middle" font-size="14">bar ✓</text></g>
+<g data-part="sal" data-hidden="true"><rect data-style="surface" x="210.0" y="149" width="54" height="28" rx="6"/><text data-style="label" x="237" y="168" text-anchor="middle" font-size="14">sal ✓</text></g>
+</svg>

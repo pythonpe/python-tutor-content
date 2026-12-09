@@ -1,0 +1,67 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/invert-binary-tree.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ],
+          "explanation": "En `8`, los enlaces todavía apuntan a `3` y `10` en el orden inicial."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "explanation": "Intercambia los enlaces de `8`. El nodo `1` sigue a la izquierda de `3`."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "explanation": "Tras visitar `10`, intercambia los enlaces de `3`. Ahora `1` queda a su derecha."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "explanation": "Las hojas y los hijos vacíos no cambian el resultado. Devuelve la raíz original."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "explanation": "El programa muestra el resultado con `print()`.",
+          "output": "10 3 1"
+        }
+      ]
+    }
+  ]
+}

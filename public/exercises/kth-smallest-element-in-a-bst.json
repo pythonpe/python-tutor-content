@@ -1,0 +1,28 @@
+[
+  {
+    "id": "k-esimo-mayor-sin-ordenar",
+    "type": "code",
+    "title": "K-ésimo mayor sin ordenar",
+    "prompt": "Implementa `kesimo_mayor(nodo, k)`. Devuelve el k-ésimo mayor en un BST sin duplicados; `k` empieza en uno. Devuelve `None` si `k` no está entre uno y el número de nodos.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef kesimo_mayor(nodo, k):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Invierte los lados del inorden con pila."
+    ],
+    "check": "kesimo_mayor(Nodo(8,Nodo(4),Nodo(12,Nodo(10))),2) == 10 and kesimo_mayor(Nodo(8),1) == 8 and kesimo_mayor(Nodo(8),0) is None and kesimo_mayor(Nodo(8),2) is None and kesimo_mayor(None,1) is None",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Invierte los lados del inorden con pila."
+  },
+  {
+    "id": "prefijo-de-menores",
+    "type": "code",
+    "title": "Prefijo de menores",
+    "prompt": "Implementa `primeros(nodo, k)`. Devuelve los primeros `k` valores en orden ascendente sin ordenar una lista con todo el árbol. Si `k` supera el tamaño, devuelve todos; `k` es no negativo.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef primeros(nodo, k):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Cambia el contador por una lista de salida y detente al alcanzar el cupo."
+    ],
+    "check": "primeros(Nodo(8,Nodo(4),Nodo(12)),2) == [4,8] and primeros(Nodo(8),0) == [] and primeros(Nodo(8),4) == [8] and primeros(None,4) == []",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Cambia el contador por una lista de salida y detente al alcanzar el cupo."
+  }
+]

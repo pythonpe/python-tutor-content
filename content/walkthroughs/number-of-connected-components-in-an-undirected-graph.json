@@ -1,0 +1,88 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/number-of-connected-components-in-an-undirected-graph.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "node-4",
+            "edge-0",
+            "edge-1",
+            "state-0"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0"
+          ],
+          "explanation": "El escaneo encuentra el primer vértice sin marcar."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "node-4",
+            "edge-0",
+            "edge-1",
+            "state-1"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-1",
+            "node-2"
+          ],
+          "explanation": "Saca 0 y descubre 1; al sacar 1, descubre 2."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "node-4",
+            "edge-0",
+            "edge-1",
+            "state-2"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0",
+            "node-1",
+            "node-2"
+          ],
+          "explanation": "Saca 2. No descubre a nadie más. El escaneo omite 1 y 2 porque ya tienen marca."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "node-3",
+            "node-4",
+            "edge-0",
+            "edge-1",
+            "state-3"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-3",
+            "node-4"
+          ],
+          "explanation": "Cada aislado inicia y cierra su propia exploración; ninguno desaparece por no figurar en aristas.",
+          "output": "3"
+        }
+      ]
+    }
+  ]
+}

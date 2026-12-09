@@ -1,0 +1,84 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "mosaico": "walkthroughs/graphics/rotate-image.svg"
+  },
+  "scenarios": [
+    {
+      "id": "dos-por-dos",
+      "label": "Mosaico de dos por dos",
+      "graphic": "mosaico",
+      "steps": [
+        {
+          "line": 11,
+          "show": [
+            "fase-0",
+            "celda-0-valor-1",
+            "celda-1-valor-2",
+            "celda-2-valor-3",
+            "celda-3-valor-4"
+          ],
+          "explanation": "El mosaico inicial conserva sus cuatro casillas."
+        },
+        {
+          "line": 5,
+          "show": [
+            "fase-1",
+            "celda-0-valor-1",
+            "celda-1-valor-3",
+            "celda-2-valor-2",
+            "celda-3-valor-4"
+          ],
+          "explanation": "Intercambia el 2 y el 3. Las celdas de la diagonal se mantienen.",
+          "highlight": [
+            "celda-1",
+            "celda-2"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "fase-2",
+            "celda-0-valor-3",
+            "celda-1-valor-1",
+            "celda-2-valor-2",
+            "celda-3-valor-4"
+          ],
+          "explanation": "Invierte la primera fila. La segunda aún no gira.",
+          "highlight": [
+            "celda-0",
+            "celda-1"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "fase-3",
+            "celda-0-valor-3",
+            "celda-1-valor-1",
+            "celda-2-valor-4",
+            "celda-3-valor-2"
+          ],
+          "explanation": "Invierte la segunda fila. Así queda completo el giro.",
+          "highlight": [
+            "celda-2",
+            "celda-3"
+          ]
+        },
+        {
+          "line": 13,
+          "show": [
+            "fase-4",
+            "celda-0-valor-3",
+            "celda-1-valor-1",
+            "celda-2-valor-4",
+            "celda-3-valor-2"
+          ],
+          "explanation": "Ahora print() muestra el tablero girado.",
+          "output": "[[3, 1], [4, 2]]"
+        }
+      ]
+    }
+  ]
+}

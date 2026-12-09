@@ -1,0 +1,28 @@
+[
+  {
+    "id": "camino-mas-corto-a-una-hoja",
+    "type": "code",
+    "title": "Camino más corto a una hoja",
+    "prompt": "Implementa `profundidad_minima(nodo)`. Devuelve la cantidad de nodos del camino más corto de raíz a hoja. Devuelve cero para el árbol vacío. Un hijo ausente no es una hoja.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef profundidad_minima(nodo):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Si hay un solo hijo, debes continuar por él; usa `min()` solo si hay dos."
+    ],
+    "check": "profundidad_minima(None) == 0 and profundidad_minima(Nodo(8,None,Nodo(4))) == 2 and profundidad_minima(Nodo(8,Nodo(4),Nodo(9,Nodo(7)))) == 2",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Si hay un solo hijo, debes continuar por él; usa `min()` solo si hay dos."
+  },
+  {
+    "id": "altura-en-aristas",
+    "type": "code",
+    "title": "Altura en aristas",
+    "prompt": "Implementa `altura_aristas(nodo)`. Devuelve la cantidad de enlaces del camino más largo de raíz a hoja. Una hoja tiene altura cero; usa `-1` para el árbol vacío.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef altura_aristas(nodo):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Conserva el máximo y cambia el valor que aporta un hijo ausente."
+    ],
+    "check": "altura_aristas(None) == -1 and altura_aristas(Nodo(1)) == 0 and altura_aristas(Nodo(1,None,Nodo(2,Nodo(3)))) == 2",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Conserva el máximo y cambia el valor que aporta un hijo ausente."
+  }
+]

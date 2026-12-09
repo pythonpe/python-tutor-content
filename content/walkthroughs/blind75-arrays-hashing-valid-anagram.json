@@ -1,0 +1,130 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-arrays-hashing-valid-anagram.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Cuenta el inventario antes de leer aba."
+        },
+        {
+          "line": 8,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-1",
+            "fila-3-estado-2"
+          ],
+          "explanation": "La primera a cabe en el inventario.",
+          "highlight": [
+            "fila-1-estado-2",
+            "fila-3-estado-2"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-2",
+            "fila-3-estado-3"
+          ],
+          "explanation": "Resta una a, no borres toda la clave.",
+          "highlight": [
+            "fila-2-estado-2",
+            "fila-3-estado-3"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-2",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Todavía hay una b disponible.",
+          "highlight": [
+            "fila-1-estado-3",
+            "fila-3-estado-4"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-3",
+            "fila-3-estado-5"
+          ],
+          "explanation": "El saldo de b llega a cero.",
+          "highlight": [
+            "fila-2-estado-3",
+            "fila-3-estado-5"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-3",
+            "fila-3-estado-6"
+          ],
+          "explanation": "La segunda a usa la ficha restante.",
+          "highlight": [
+            "fila-1-estado-2",
+            "fila-3-estado-6"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-4",
+            "fila-3-estado-3"
+          ],
+          "explanation": "Ya no quedan fichas.",
+          "highlight": [
+            "fila-2-estado-4",
+            "fila-3-estado-3"
+          ]
+        },
+        {
+          "line": 11,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-4",
+            "fila-3-estado-7"
+          ],
+          "explanation": "Se consumió un inventario de igual tamaño.",
+          "highlight": [
+            "fila-1-estado-1",
+            "fila-3-estado-7"
+          ]
+        },
+        {
+          "line": 13,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-5",
+            "fila-3-estado-8"
+          ],
+          "explanation": "print() muestra el booleano devuelto.",
+          "highlight": [
+            "fila-2-estado-5",
+            "fila-3-estado-8"
+          ],
+          "output": "True"
+        }
+      ]
+    }
+  ]
+}

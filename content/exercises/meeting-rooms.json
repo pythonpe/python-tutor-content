@@ -1,0 +1,30 @@
+[
+  {
+    "id": "meeting-rooms-testigo",
+    "type": "code",
+    "title": "Identifica el primer par en conflicto",
+    "prompt": "Implementa `primer_choque(reuniones)` para pares de duración positiva. Ordena los índices originales por inicio, conservando el orden original en empates. Devuelve la primera pareja vecina que choque como tupla de índices desde cero (anterior, actual), o `None` si no hay choque. Puedes encadenar reuniones con un extremo compartido.",
+    "starter": "def primer_choque(reuniones):\n    # Implementa la regla del enunciado.\n    return None",
+    "hints": [
+      "Ordena índices usando el inicio como clave.",
+      "En cuanto detectes un choque, devuelve los dos índices originales."
+    ],
+    "check": "primer_choque([(5, 7), (1, 3), (3, 6)]) == (2, 0) and primer_choque([(2, 5), (2, 4)]) == (0, 1) and primer_choque([(1, 2), (2, 3)]) == None and primer_choque([]) == None",
+    "success": "Bien: la función devuelve lo esperado en los casos de validación.",
+    "retry": "No devuelvas posiciones de la lista ordenada. Compartir solo un extremo no es chocar."
+  },
+  {
+    "id": "meeting-rooms-traslado",
+    "type": "code",
+    "title": "Mide el traslado que falta",
+    "prompt": "Implementa `falta_traslado(reuniones, traslado)`. Recibe pares de duración positiva y un tiempo entero no negativo de traslado. Ordena por inicio (en empate por fin). Devuelve cuánto le falta al hueco del primer par vecino que incumple la regla: `fin_anterior + traslado - inicio_actual`. Si el hueco basta en todos los pares, devuelve cero. Un solapamiento también cuenta.",
+    "starter": "def falta_traslado(reuniones, traslado):\n    # Implementa la regla del enunciado.\n    return 0",
+    "hints": [
+      "La hora de llegada más temprana es `fin_anterior + traslado`.",
+      "Un déficit positivo indica incumplimiento; devuelve el primero, no el mayor."
+    ],
+    "check": "falta_traslado([(7, 10), (0, 3), (4, 9)], 2) == 1 and falta_traslado([(0, 3), (4, 9)], 1) == 0 and falta_traslado([(0, 3), (2, 6)], 0) == 1 and falta_traslado([], 2) == 0",
+    "success": "Bien: la función devuelve lo esperado en los casos de validación.",
+    "retry": "Comprueba el caso de llegada exacta y el caso con varios incumplimientos."
+  }
+]

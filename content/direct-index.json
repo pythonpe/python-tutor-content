@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": "direct-e921fcbf05e8e8de",
+  "revision": "direct-95df874caf84e1b4",
   "learningPaths": [
     {
       "id": "python-basico",
@@ -26,6 +26,32 @@
         "estructuras-algoritmos",
         "diseno-pruebas-evolucion"
       ]
+    },
+    {
+      "id": "blind75-python",
+      "title": "Blind 75 con Python",
+      "description": "Practica los 75 problemas en Python, con un curso por patrón y un tema por problema.",
+      "courseIds": [
+        "blind75-arrays-hashing",
+        "blind75-two-pointers",
+        "blind75-sliding-window",
+        "blind75-stack",
+        "blind75-binary-search",
+        "blind75-linked-list",
+        "blind75-trees",
+        "blind75-tries",
+        "blind75-heap-priority-queue",
+        "blind75-backtracking",
+        "blind75-graphs",
+        "blind75-advanced-graphs",
+        "blind75-1d-dynamic-programming",
+        "blind75-2d-dynamic-programming",
+        "blind75-greedy",
+        "blind75-intervals",
+        "blind75-math-geometry",
+        "blind75-bit-manipulation"
+      ],
+      "icon": "icons/path.svg"
     }
   ],
   "courses": [
@@ -538,6 +564,696 @@
           "file": "topics/diseno-pruebas-evolucion-proyecto-reservas.md",
           "icon": "icons/topic.svg",
           "exercisesFile": "exercises/diseno-pruebas-evolucion-proyecto-reservas.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-arrays-hashing",
+      "title": "Arrays & Hashing",
+      "description": "Usa conjuntos y diccionarios para detectar repetidos, contar y agrupar; combina esos recursos con recorridos de arreglos.",
+      "topics": [
+        {
+          "id": "contains-duplicate",
+          "title": "Contains Duplicate",
+          "summary": "Detecta si un valor aparece más de una vez.",
+          "file": "topics/blind75-arrays-hashing-contains-duplicate.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-arrays-hashing-contains-duplicate.json"
+        },
+        {
+          "id": "valid-anagram",
+          "title": "Valid Anagram",
+          "summary": "Compara las frecuencias de letras de dos cadenas.",
+          "file": "topics/blind75-arrays-hashing-valid-anagram.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-arrays-hashing-valid-anagram.json"
+        },
+        {
+          "id": "two-sum",
+          "title": "Two Sum",
+          "summary": "Encuentra dos índices distintos cuya suma alcance un objetivo.",
+          "file": "topics/blind75-arrays-hashing-two-sum.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-arrays-hashing-two-sum.json"
+        },
+        {
+          "id": "group-anagrams",
+          "title": "Group Anagrams",
+          "summary": "Agrupa palabras que tienen las mismas letras y cantidades.",
+          "file": "topics/blind75-arrays-hashing-group-anagrams.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-arrays-hashing-group-anagrams.json"
+        },
+        {
+          "id": "top-k-frequent-elements",
+          "title": "Top K Frequent Elements",
+          "summary": "Identifica los valores que aparecen con mayor frecuencia.",
+          "file": "topics/blind75-arrays-hashing-top-k-frequent-elements.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-arrays-hashing-top-k-frequent-elements.json"
+        },
+        {
+          "id": "product-of-array-except-self",
+          "title": "Product of Array Except Self",
+          "summary": "Calcula el producto de todos los elementos salvo el de cada posición.",
+          "file": "topics/blind75-arrays-hashing-product-of-array-except-self.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-arrays-hashing-product-of-array-except-self.json"
+        },
+        {
+          "id": "encode-and-decode-strings",
+          "title": "Encode and Decode Strings",
+          "summary": "Codifica y recupera una lista de cadenas sin ambigüedad.",
+          "file": "topics/blind75-arrays-hashing-encode-and-decode-strings.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-arrays-hashing-encode-and-decode-strings.json"
+        },
+        {
+          "id": "longest-consecutive-sequence",
+          "title": "Longest Consecutive Sequence",
+          "summary": "Encuentra la longitud de la racha de enteros consecutivos más larga.",
+          "file": "topics/blind75-arrays-hashing-longest-consecutive-sequence.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-arrays-hashing-longest-consecutive-sequence.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-two-pointers",
+      "title": "Two Pointers",
+      "description": "Reduce el espacio de búsqueda moviendo dos índices según una regla que conserva los candidatos válidos.",
+      "topics": [
+        {
+          "id": "valid-palindrome",
+          "title": "Valid Palindrome",
+          "summary": "Compara desde los extremos sin construir una cadena filtrada.",
+          "file": "topics/blind75-two-pointers-valid-palindrome.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-two-pointers-valid-palindrome.json"
+        },
+        {
+          "id": "3sum",
+          "title": "3Sum",
+          "summary": "Busca ternas únicas mediante un índice fijo y dos extremos móviles.",
+          "file": "topics/blind75-two-pointers-3sum.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-two-pointers-3sum.json"
+        },
+        {
+          "id": "container-with-most-water",
+          "title": "Container With Most Water",
+          "summary": "Maximiza el área y justifica por qué se puede descartar el extremo más bajo.",
+          "file": "topics/blind75-two-pointers-container-with-most-water.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/blind75-two-pointers-container-with-most-water.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-sliding-window",
+      "title": "Sliding Window",
+      "description": "Mantén el estado de un tramo contiguo y decide cuándo ampliar o reducir sus límites.",
+      "topics": [
+        {
+          "id": "best-time-to-buy-and-sell-stock",
+          "title": "Best Time to Buy and Sell Stock",
+          "summary": "Conserva el mínimo anterior sin confundirlo con la mejor ganancia.",
+          "file": "topics/best-time-to-buy-and-sell-stock.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/best-time-to-buy-and-sell-stock.json"
+        },
+        {
+          "id": "longest-substring-without-repeating-characters",
+          "title": "Longest Substring Without Repeating Characters",
+          "summary": "Desplaza el inicio sin retroceder cuando reaparece un carácter.",
+          "file": "topics/longest-substring-without-repeating-characters.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/longest-substring-without-repeating-characters.json"
+        },
+        {
+          "id": "longest-repeating-character-replacement",
+          "title": "Longest Repeating Character Replacement",
+          "summary": "Reduce la ventana hasta que el costo vuelva a caber en el presupuesto.",
+          "file": "topics/longest-repeating-character-replacement.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/longest-repeating-character-replacement.json"
+        },
+        {
+          "id": "minimum-window-substring",
+          "title": "Minimum Window Substring",
+          "summary": "Cuenta multiplicidades y guarda el menor tramo antes de perder cobertura.",
+          "file": "topics/minimum-window-substring.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/minimum-window-substring.json"
+        }
+      ],
+      "icon": "icons/course.svg"
+    },
+    {
+      "id": "blind75-stack",
+      "title": "Stack",
+      "description": "Usa una pila para recordar aperturas pendientes y comprobar en qué orden deben cerrarse.",
+      "icon": "icons/course.svg",
+      "topics": [
+        {
+          "id": "valid-parentheses",
+          "title": "Valid Parentheses",
+          "summary": "Comprueba cada cierre contra la apertura pendiente en la cima.",
+          "file": "topics/valid-parentheses.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/valid-parentheses.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-binary-search",
+      "title": "Binary Search",
+      "description": "Descarta una parte de un arreglo ordenado y rotado justificando qué mitad sigue siendo candidata.",
+      "topics": [
+        {
+          "id": "find-minimum-in-rotated-sorted-array",
+          "title": "Find Minimum in Rotated Sorted Array",
+          "summary": "Justifica qué intervalo conserva el mínimo.",
+          "file": "topics/find-minimum-in-rotated-sorted-array.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/find-minimum-in-rotated-sorted-array.json"
+        },
+        {
+          "id": "search-in-rotated-sorted-array",
+          "title": "Search in Rotated Sorted Array",
+          "summary": "Usa el tramo ordenado para descartar candidatos.",
+          "file": "topics/search-in-rotated-sorted-array.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/search-in-rotated-sorted-array.json"
+        }
+      ],
+      "icon": "icons/course.svg"
+    },
+    {
+      "id": "blind75-linked-list",
+      "title": "Linked List",
+      "description": "Cambia enlaces entre nodos sin perder los que aún necesitas y recorre listas con punteros a distintas velocidades.",
+      "topics": [
+        {
+          "id": "reverse-linked-list",
+          "title": "Reverse Linked List",
+          "summary": "Invierte los enlaces de una cadena conservando el tramo que aún falta procesar.",
+          "file": "topics/reverse-linked-list.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/reverse-linked-list.json"
+        },
+        {
+          "id": "merge-two-sorted-lists",
+          "title": "Merge Two Sorted Lists",
+          "summary": "Combina cadenas ordenadas eligiendo en cada paso el menor nodo disponible.",
+          "file": "topics/merge-two-sorted-lists.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/merge-two-sorted-lists.json"
+        },
+        {
+          "id": "reorder-list",
+          "title": "Reorder List",
+          "summary": "Intercala el inicio y el final de una cadena manteniendo sus nodos una sola vez.",
+          "file": "topics/reorder-list.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/reorder-list.json"
+        },
+        {
+          "id": "remove-nth-node-from-end-of-list",
+          "title": "Remove Nth Node From End of List",
+          "summary": "Localiza desde el final una posición usando dos referencias separadas por una distancia fija.",
+          "file": "topics/remove-nth-node-from-end-of-list.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/remove-nth-node-from-end-of-list.json"
+        },
+        {
+          "id": "linked-list-cycle",
+          "title": "Linked List Cycle",
+          "summary": "Detecta si una referencia vuelve a un nodo ya visitado sin depender de sus valores.",
+          "file": "topics/linked-list-cycle.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/linked-list-cycle.json"
+        },
+        {
+          "id": "merge-k-sorted-lists",
+          "title": "Merge K Sorted Lists",
+          "summary": "Combina varias cadenas ordenadas atendiendo siempre a su menor cabeza disponible.",
+          "file": "topics/merge-k-sorted-lists.md",
+          "icon": "icons/topic.svg",
+          "exercisesFile": "exercises/merge-k-sorted-lists.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-trees",
+      "title": "Trees",
+      "description": "Elige recorridos en profundidad o por niveles y decide qué información debe comunicar cada subárbol.",
+      "topics": [
+        {
+          "id": "invert-binary-tree",
+          "title": "Invert Binary Tree",
+          "summary": "Intercambia enlaces sin mover valores.",
+          "file": "topics/invert-binary-tree.md",
+          "exercisesFile": "exercises/invert-binary-tree.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "maximum-depth-of-binary-tree",
+          "title": "Maximum Depth of Binary Tree",
+          "summary": "Combina las profundidades de los hijos.",
+          "file": "topics/maximum-depth-of-binary-tree.md",
+          "exercisesFile": "exercises/maximum-depth-of-binary-tree.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "same-tree",
+          "title": "Same Tree",
+          "summary": "Compara posiciones, valores y ausencias.",
+          "file": "topics/same-tree.md",
+          "exercisesFile": "exercises/same-tree.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "subtree-of-another-tree",
+          "title": "Subtree of Another Tree",
+          "summary": "Prueba cada raíz candidata sin confundir subárbol con fragmento.",
+          "file": "topics/subtree-of-another-tree.md",
+          "exercisesFile": "exercises/subtree-of-another-tree.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "lowest-common-ancestor-of-a-binary-search-tree",
+          "title": "Lowest Common Ancestor of a Binary Search Tree",
+          "summary": "Usa el orden del BST para encontrar el punto de separación.",
+          "file": "topics/lowest-common-ancestor-of-a-binary-search-tree.md",
+          "exercisesFile": "exercises/lowest-common-ancestor-of-a-binary-search-tree.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "binary-tree-level-order-traversal",
+          "title": "Binary Tree Level Order Traversal",
+          "summary": "Separa el nivel actual del siguiente con una cola.",
+          "file": "topics/binary-tree-level-order-traversal.md",
+          "exercisesFile": "exercises/binary-tree-level-order-traversal.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "validate-binary-search-tree",
+          "title": "Validate Binary Search Tree",
+          "summary": "Propaga los límites de los ancestros.",
+          "file": "topics/validate-binary-search-tree.md",
+          "exercisesFile": "exercises/validate-binary-search-tree.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "kth-smallest-element-in-a-bst",
+          "title": "Kth Smallest Element in a BST",
+          "summary": "Cuenta visitas inorden sin ordenar todo el árbol.",
+          "file": "topics/kth-smallest-element-in-a-bst.md",
+          "exercisesFile": "exercises/kth-smallest-element-in-a-bst.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
+          "title": "Construct Binary Tree From Preorder and Inorder Traversal",
+          "summary": "Reconstruye por intervalos y un cursor.",
+          "file": "topics/construct-binary-tree-from-preorder-and-inorder-traversal.md",
+          "exercisesFile": "exercises/construct-binary-tree-from-preorder-and-inorder-traversal.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "binary-tree-maximum-path-sum",
+          "title": "Binary Tree Maximum Path Sum",
+          "summary": "Distingue la ganancia que sube del mejor camino completo.",
+          "file": "topics/binary-tree-maximum-path-sum.md",
+          "exercisesFile": "exercises/binary-tree-maximum-path-sum.json",
+          "icon": "icons/topic.svg"
+        },
+        {
+          "id": "serialize-and-deserialize-binary-tree",
+          "title": "Serialize and Deserialize Binary Tree",
+          "summary": "Codifica los huecos para recuperar la forma.",
+          "file": "topics/serialize-and-deserialize-binary-tree.md",
+          "exercisesFile": "exercises/serialize-and-deserialize-binary-tree.json",
+          "icon": "icons/topic.svg"
+        }
+      ],
+      "icon": "icons/course.svg"
+    },
+    {
+      "id": "blind75-tries",
+      "title": "Tries",
+      "description": "Comparte prefijos en un árbol para insertar palabras y acotar búsquedas con prefijos o comodines.",
+      "topics": [
+        {
+          "id": "implement-trie-prefix-tree",
+          "title": "Implement Trie (Prefix Tree)",
+          "summary": "Distingue entre llegar a un prefijo y encontrar una palabra completa.",
+          "file": "topics/implement-trie-prefix-tree.md",
+          "exercisesFile": "exercises/implement-trie-prefix-tree.json"
+        },
+        {
+          "id": "design-add-and-search-words-data-structure",
+          "title": "Design Add and Search Words Data Structure",
+          "summary": "Ramifica la búsqueda cuando un punto admite varias letras.",
+          "file": "topics/design-add-and-search-words-data-structure.md",
+          "exercisesFile": "exercises/design-add-and-search-words-data-structure.json"
+        },
+        {
+          "id": "word-search-ii",
+          "title": "Word Search II",
+          "summary": "Combina el tablero y el trie para cortar caminos sin palabras posibles.",
+          "file": "topics/word-search-ii.md",
+          "exercisesFile": "exercises/word-search-ii.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-heap-priority-queue",
+      "title": "Heap / Priority Queue",
+      "description": "Mantén dos montículos equilibrados para consultar la mediana mientras llegan nuevos datos.",
+      "topics": [
+        {
+          "id": "find-median-from-data-stream",
+          "title": "Find Median From Data Stream",
+          "summary": "Equilibra dos montículos para consultar la mediana a medida que llegan nuevas lecturas.",
+          "file": "topics/find-median-from-data-stream.md",
+          "exercisesFile": "exercises/find-median-from-data-stream.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-backtracking",
+      "title": "Backtracking",
+      "description": "Explora decisiones parciales, descarta las inviables y deshaz cada elección antes de probar la siguiente.",
+      "topics": [
+        {
+          "id": "combination-sum",
+          "title": "Combination Sum",
+          "summary": "Encuentra combinaciones sin duplicar permutaciones mediante un índice de inicio.",
+          "file": "topics/combination-sum.md",
+          "exercisesFile": "exercises/combination-sum.json"
+        },
+        {
+          "id": "word-search",
+          "title": "Word Search",
+          "summary": "Busca una palabra en el tablero sin reutilizar una celda del camino.",
+          "file": "topics/word-search.md",
+          "exercisesFile": "exercises/word-search.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-graphs",
+      "title": "Graphs",
+      "description": "Representa conexiones, controla los vértices visitados y analiza componentes, ciclos y orden de dependencias.",
+      "topics": [
+        {
+          "id": "number-of-islands",
+          "title": "Number of Islands",
+          "summary": "Cuenta regiones de tierra sin unir diagonales.",
+          "file": "topics/number-of-islands.md",
+          "exercisesFile": "exercises/number-of-islands.json"
+        },
+        {
+          "id": "clone-graph",
+          "title": "Clone Graph",
+          "summary": "Duplica nodos sin perder conexiones ni compartir objetos.",
+          "file": "topics/clone-graph.md",
+          "exercisesFile": "exercises/clone-graph.json"
+        },
+        {
+          "id": "pacific-atlantic-water-flow",
+          "title": "Pacific Atlantic Water Flow",
+          "summary": "Invierte el flujo y cruza lo alcanzado desde ambas costas.",
+          "file": "topics/pacific-atlantic-water-flow.md",
+          "exercisesFile": "exercises/pacific-atlantic-water-flow.json"
+        },
+        {
+          "id": "course-schedule",
+          "title": "Course Schedule",
+          "summary": "Retira cursos disponibles hasta detectar si quedan ciclos.",
+          "file": "topics/course-schedule.md",
+          "exercisesFile": "exercises/course-schedule.json"
+        },
+        {
+          "id": "graph-valid-tree",
+          "title": "Graph Valid Tree",
+          "summary": "Distingue un árbol de un grafo con ciclos o piezas separadas.",
+          "file": "topics/graph-valid-tree.md",
+          "exercisesFile": "exercises/graph-valid-tree.json"
+        },
+        {
+          "id": "number-of-connected-components-in-an-undirected-graph",
+          "title": "Number of Connected Components in an Undirected Graph",
+          "summary": "Cuenta componentes sin olvidar vértices aislados.",
+          "file": "topics/number-of-connected-components-in-an-undirected-graph.md",
+          "exercisesFile": "exercises/number-of-connected-components-in-an-undirected-graph.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-advanced-graphs",
+      "title": "Advanced Graphs",
+      "description": "Deduce restricciones de precedencia y usa un orden topológico para construir un alfabeto compatible.",
+      "topics": [
+        {
+          "id": "alien-dictionary",
+          "title": "Alien Dictionary",
+          "summary": "Deduce precedencias entre letras y usa una cola para construir un alfabeto compatible.",
+          "file": "topics/alien-dictionary.md",
+          "exercisesFile": "exercises/alien-dictionary.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-1d-dynamic-programming",
+      "title": "1-D Dynamic Programming",
+      "description": "Define un estado por posición o prefijo y reutiliza resultados para evitar resolver el mismo subproblema varias veces.",
+      "topics": [
+        {
+          "id": "climbing-stairs",
+          "title": "Climbing Stairs",
+          "summary": "Climbing Stairs",
+          "file": "topics/climbing-stairs.md",
+          "exercisesFile": "exercises/climbing-stairs.json"
+        },
+        {
+          "id": "house-robber",
+          "title": "House Robber",
+          "summary": "House Robber",
+          "file": "topics/house-robber.md",
+          "exercisesFile": "exercises/house-robber.json"
+        },
+        {
+          "id": "house-robber-ii",
+          "title": "House Robber II",
+          "summary": "House Robber II",
+          "file": "topics/house-robber-ii.md",
+          "exercisesFile": "exercises/house-robber-ii.json"
+        },
+        {
+          "id": "longest-palindromic-substring",
+          "title": "Longest Palindromic Substring",
+          "summary": "Longest Palindromic Substring",
+          "file": "topics/longest-palindromic-substring.md",
+          "exercisesFile": "exercises/longest-palindromic-substring.json"
+        },
+        {
+          "id": "palindromic-substrings",
+          "title": "Palindromic Substrings",
+          "summary": "Palindromic Substrings",
+          "file": "topics/palindromic-substrings.md",
+          "exercisesFile": "exercises/palindromic-substrings.json"
+        },
+        {
+          "id": "decode-ways",
+          "title": "Decode Ways",
+          "summary": "Decode Ways",
+          "file": "topics/decode-ways.md",
+          "exercisesFile": "exercises/decode-ways.json"
+        },
+        {
+          "id": "coin-change",
+          "title": "Coin Change",
+          "summary": "Coin Change",
+          "file": "topics/coin-change.md",
+          "exercisesFile": "exercises/coin-change.json"
+        },
+        {
+          "id": "maximum-product-subarray",
+          "title": "Maximum Product Subarray",
+          "summary": "Maximum Product Subarray",
+          "file": "topics/maximum-product-subarray.md",
+          "exercisesFile": "exercises/maximum-product-subarray.json"
+        },
+        {
+          "id": "word-break",
+          "title": "Word Break",
+          "summary": "Word Break",
+          "file": "topics/word-break.md",
+          "exercisesFile": "exercises/word-break.json"
+        },
+        {
+          "id": "longest-increasing-subsequence",
+          "title": "Longest Increasing Subsequence",
+          "summary": "Longest Increasing Subsequence",
+          "file": "topics/longest-increasing-subsequence.md",
+          "exercisesFile": "exercises/longest-increasing-subsequence.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-2d-dynamic-programming",
+      "title": "2-D Dynamic Programming",
+      "description": "Modela subproblemas con dos índices y elige el orden en que se calculan sus dependencias.",
+      "topics": [
+        {
+          "id": "unique-paths",
+          "title": "Unique Paths",
+          "summary": "Cuenta rutas en una cuadrícula sumando los conteos de arriba y de la izquierda.",
+          "file": "topics/unique-paths.md",
+          "exercisesFile": "exercises/unique-paths.json"
+        },
+        {
+          "id": "longest-common-subsequence",
+          "title": "Longest Common Subsequence",
+          "summary": "Compara prefijos para medir la subsecuencia común más larga.",
+          "file": "topics/longest-common-subsequence.md",
+          "exercisesFile": "exercises/longest-common-subsequence.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-greedy",
+      "title": "Greedy",
+      "description": "Justifica cuándo una decisión local permite descartar opciones sin perder una solución óptima o alcanzable.",
+      "topics": [
+        {
+          "id": "maximum-subarray",
+          "title": "Maximum Subarray",
+          "summary": "Distingue el mejor tramo que termina aquí del mejor tramo global.",
+          "file": "topics/maximum-subarray.md",
+          "exercisesFile": "exercises/maximum-subarray.json"
+        },
+        {
+          "id": "jump-game",
+          "title": "Jump Game",
+          "summary": "Mantén la frontera de los índices alcanzables sin elegir una ruta.",
+          "file": "topics/jump-game.md",
+          "exercisesFile": "exercises/jump-game.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-intervals",
+      "title": "Intervals",
+      "description": "Ordena intervalos y usa sus extremos para detectar solapamientos, fusionar rangos y calcular recursos simultáneos.",
+      "topics": [
+        {
+          "id": "insert-interval",
+          "title": "Insert Interval",
+          "summary": "Inserta un tramo sin reordenar los existentes.",
+          "file": "topics/insert-interval.md",
+          "exercisesFile": "exercises/insert-interval.json"
+        },
+        {
+          "id": "merge-intervals",
+          "title": "Merge Intervals",
+          "summary": "Fusiona intervalos cerrados después de ordenarlos.",
+          "file": "topics/merge-intervals.md",
+          "exercisesFile": "exercises/merge-intervals.json"
+        },
+        {
+          "id": "non-overlapping-intervals",
+          "title": "Non-overlapping Intervals",
+          "summary": "Conserva los turnos que dejan más espacio al terminar antes.",
+          "file": "topics/non-overlapping-intervals.md",
+          "exercisesFile": "exercises/non-overlapping-intervals.json"
+        },
+        {
+          "id": "meeting-rooms",
+          "title": "Meeting Rooms",
+          "summary": "Detecta un choque entre reuniones vecinas.",
+          "file": "topics/meeting-rooms.md",
+          "exercisesFile": "exercises/meeting-rooms.json"
+        },
+        {
+          "id": "meeting-rooms-ii",
+          "title": "Meeting Rooms II",
+          "summary": "Calcula el pico de salas al registrar comienzos y finales.",
+          "file": "topics/meeting-rooms-ii.md",
+          "exercisesFile": "exercises/meeting-rooms-ii.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-math-geometry",
+      "title": "Math & Geometry",
+      "description": "Usa coordenadas, límites y marcas para recorrer o transformar matrices sin perder información necesaria.",
+      "topics": [
+        {
+          "id": "rotate-image",
+          "title": "Rotate Image",
+          "summary": "Gira una matriz cuadrada al transponerla e invertir cada fila.",
+          "file": "topics/rotate-image.md",
+          "exercisesFile": "exercises/rotate-image.json"
+        },
+        {
+          "id": "spiral-matrix",
+          "title": "Spiral Matrix",
+          "summary": "Lee un tablero en espiral cerrando los cuatro límites.",
+          "file": "topics/spiral-matrix.md",
+          "exercisesFile": "exercises/spiral-matrix.json"
+        },
+        {
+          "id": "set-matrix-zeroes",
+          "title": "Set Matrix Zeroes",
+          "summary": "Reserva la primera fila y columna para marcar dónde poner ceros.",
+          "file": "topics/set-matrix-zeroes.md",
+          "exercisesFile": "exercises/set-matrix-zeroes.json"
+        }
+      ]
+    },
+    {
+      "id": "blind75-bit-manipulation",
+      "title": "Bit Manipulation",
+      "description": "Usa máscaras, desplazamientos y XOR para contar, reorganizar o combinar bits; explicita el ancho cuando importe.",
+      "topics": [
+        {
+          "id": "number-of-1-bits",
+          "title": "Number of 1 Bits",
+          "summary": "Cuenta los unos quitando el bit encendido de más a la derecha.",
+          "file": "topics/number-of-1-bits.md",
+          "exercisesFile": "exercises/number-of-1-bits.json"
+        },
+        {
+          "id": "counting-bits",
+          "title": "Counting Bits",
+          "summary": "Reutiliza el conteo de un prefijo para llenar una tabla.",
+          "file": "topics/counting-bits.md",
+          "exercisesFile": "exercises/counting-bits.json"
+        },
+        {
+          "id": "reverse-bits",
+          "title": "Reverse Bits",
+          "summary": "Invierte una palabra conservando su ancho.",
+          "file": "topics/reverse-bits.md",
+          "exercisesFile": "exercises/reverse-bits.json"
+        },
+        {
+          "id": "missing-number",
+          "title": "Missing Number",
+          "summary": "Cancela con XOR los valores que sí aparecen.",
+          "file": "topics/missing-number.md",
+          "exercisesFile": "exercises/missing-number.json"
+        },
+        {
+          "id": "sum-of-two-integers",
+          "title": "Sum of Two Integers",
+          "summary": "Propaga el acarreo con AND mientras XOR combina los bits sin acarreo.",
+          "file": "topics/sum-of-two-integers.md",
+          "exercisesFile": "exercises/sum-of-two-integers.json"
         }
       ]
     }

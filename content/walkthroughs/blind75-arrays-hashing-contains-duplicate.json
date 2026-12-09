@@ -1,0 +1,271 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "lecturas": "walkthroughs/graphics/blind75-arrays-hashing-contains-duplicate.svg"
+  },
+  "scenarios": [
+    {
+      "id": "con-repeticion",
+      "label": "Con repetición",
+      "graphic": "lecturas",
+      "steps": [
+        {
+          "line": 2,
+          "explanation": "Al entrar en la función, vistos empieza vacío.",
+          "show": [
+            "lectura-3-4",
+            "vacio"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle toma la lectura 1: 4.",
+          "show": [
+            "lectura-3-4",
+            "vacio",
+            "cursor-1"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "La consulta da False: 4 todavía no está en vistos.",
+          "show": [
+            "lectura-3-4",
+            "vacio",
+            "cursor-1"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Agrega 4 a vistos. La siguiente consulta ya podrá encontrarlo.",
+          "show": [
+            "lectura-3-4",
+            "visto-4",
+            "cursor-1"
+          ],
+          "highlight": [
+            "visto-4"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle toma la lectura 2: 1.",
+          "show": [
+            "lectura-3-4",
+            "visto-4",
+            "cursor-2"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "La consulta da False: 1 todavía no está en vistos.",
+          "show": [
+            "lectura-3-4",
+            "visto-4",
+            "cursor-2"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Agrega 1 a vistos. La siguiente consulta ya podrá encontrarlo.",
+          "show": [
+            "lectura-3-4",
+            "visto-4",
+            "visto-1",
+            "cursor-2"
+          ],
+          "highlight": [
+            "visto-1"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle toma la lectura 3: 4.",
+          "show": [
+            "lectura-3-4",
+            "visto-4",
+            "visto-1",
+            "cursor-3"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "La consulta da True: el 4 de la última lectura coincide con el 4 de vistos.",
+          "show": [
+            "lectura-3-4",
+            "visto-4",
+            "visto-1",
+            "cursor-3"
+          ],
+          "highlight": [
+            "visto-4"
+          ]
+        },
+        {
+          "line": 5,
+          "explanation": "La función devuelve True y termina sin volver a insertar el 4.",
+          "show": [
+            "lectura-3-4",
+            "visto-4",
+            "visto-1",
+            "cursor-3"
+          ],
+          "highlight": [
+            "visto-4"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "Ya terminó la llamada. print() muestra True.",
+          "show": [
+            "lectura-3-4"
+          ],
+          "output": "True"
+        }
+      ]
+    },
+    {
+      "id": "sin-repeticion",
+      "label": "Sin repetición",
+      "graphic": "lecturas",
+      "steps": [
+        {
+          "line": 2,
+          "explanation": "Al entrar en la función, vistos empieza vacío.",
+          "show": [
+            "lectura-3-7",
+            "vacio"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle toma la lectura 1: 4.",
+          "show": [
+            "lectura-3-7",
+            "vacio",
+            "cursor-1"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "La consulta da False: 4 todavía no está en vistos.",
+          "show": [
+            "lectura-3-7",
+            "vacio",
+            "cursor-1"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Agrega 4 a vistos. La siguiente consulta ya podrá encontrarlo.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "cursor-1"
+          ],
+          "highlight": [
+            "visto-4"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle toma la lectura 2: 1.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "cursor-2"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "La consulta da False: 1 todavía no está en vistos.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "cursor-2"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Agrega 1 a vistos. La siguiente consulta ya podrá encontrarlo.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "visto-1",
+            "cursor-2"
+          ],
+          "highlight": [
+            "visto-1"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle toma la lectura 3: 7.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "visto-1",
+            "cursor-3"
+          ]
+        },
+        {
+          "line": 4,
+          "explanation": "La consulta da False: 7 todavía no está en vistos.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "visto-1",
+            "cursor-3"
+          ]
+        },
+        {
+          "line": 6,
+          "explanation": "Agrega 7 a vistos. La siguiente consulta ya podrá encontrarlo.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "visto-1",
+            "visto-7",
+            "cursor-3"
+          ],
+          "highlight": [
+            "visto-7"
+          ]
+        },
+        {
+          "line": 3,
+          "explanation": "El bucle pide otra lectura, pero la lista se agotó.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "visto-1",
+            "visto-7"
+          ]
+        },
+        {
+          "line": 7,
+          "explanation": "Todas las consultas dieron False: la función devuelve False.",
+          "show": [
+            "lectura-3-7",
+            "visto-4",
+            "visto-1",
+            "visto-7"
+          ]
+        },
+        {
+          "line": 10,
+          "explanation": "Ya terminó la llamada. print() muestra False.",
+          "show": [
+            "lectura-3-7"
+          ],
+          "output": "False"
+        }
+      ],
+      "replacement": {
+        "line": 9,
+        "code": "lecturas = [4, 1, 7]"
+      }
+    }
+  ]
+}

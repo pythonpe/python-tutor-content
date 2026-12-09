@@ -1,0 +1,64 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-two-pointers-3sum.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Con i en 0, ni siquiera el mayor valor restante alcanza cero junto al primer −1."
+        },
+        {
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "El segundo −1 tampoco alcanza cero con 2. Aún no se ha encontrado una terna."
+        },
+        {
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Anota la terna y mueve ambos extremos. Coinciden en el índice 4, así que termina esta búsqueda."
+        },
+        {
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "El nuevo fijo y el segundo −1 están en posiciones distintas. Mueve ambos extremos."
+        },
+        {
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Anota la tercera terna. Los índices se cruzan tras moverlos."
+        },
+        {
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Las ternas que empezarían con el segundo −1 ya quedaron cubiertas con el primero."
+        },
+        {
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "El 2 no puede combinarse con otro valor para bajar a cero: 1 ya era el menor disponible junto a 0."
+        },
+        {
+          "show": [
+            "estado-8"
+          ],
+          "explanation": "Se agotaron los índices fijos. La función devuelve las tres ternas y print() muestra la lista.",
+          "output": "[[-2, 0, 2], [-1, -1, 2], [-1, 0, 1]]"
+        }
+      ]
+    }
+  ]
+}

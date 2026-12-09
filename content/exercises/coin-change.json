@@ -1,0 +1,20 @@
+[
+  {
+    "id": "coin-change-tarifas", "type": "code", "title": "Pagar con la menor tarifa",
+    "prompt": "Implementa `tarifa_minima(tipos, importe)`. Cada par `(valor, tarifa)` tiene un valor entero positivo y una tarifa entera no negativa por uso. Puedes reutilizar cualquier tipo sin límite. Devuelve la suma mínima de tarifas para pagar exactamente el importe entero no negativo, o `-1` si no se puede. Para importe cero devuelve cero.",
+    "starter": "def tarifa_minima(tipos, importe):\n    imposible = float('inf')\n    mejor = [0] + [imposible] * importe\n    # Completa los costes mínimos.\n    return -1 if mejor[importe] == imposible else mejor[importe]",
+    "hints": ["Cada casilla guarda una tarifa total, no una cantidad de monedas.", "Para un par `(valor, tarifa)` que cabe, compara el coste actual con `mejor[total - valor] + tarifa`."],
+    "check": "tarifa_minima([(4, 9), (2, 2)], 4) == 4 and tarifa_minima([(3, 0), (2, 7)], 9) == 0 and tarifa_minima([(2, 1)], 3) == -1 and tarifa_minima([], 0) == 0 and tarifa_minima([(2, 8), (2, 1)], 4) == 2",
+    "success": "Las tarifas coinciden. Dos monedas pueden ser más baratas que una sola.",
+    "retry": "Comprueba qué coste sumas al elegir el último tipo y qué devuelve la función si el importe queda en infinito."
+  },
+  {
+    "id": "coin-change-monedero", "type": "code", "title": "Pagar sin repetir piezas",
+    "prompt": "Implementa `minimo_del_monedero(piezas, importe)`. Cada posición de `piezas` contiene el valor entero positivo de una moneda física. Puedes usar cada posición como máximo una vez, aunque otras posiciones tengan el mismo valor. Devuelve el menor número de piezas para pagar exactamente el importe entero no negativo; devuelve `-1` si no se puede y cero si el importe es cero.",
+    "starter": "def minimo_del_monedero(piezas, importe):\n    imposible = importe + 1\n    mejor = [0] + [imposible] * importe\n    # Procesa cada pieza una vez.\n    return -1 if mejor[importe] == imposible else mejor[importe]",
+    "hints": ["Haz un recorrido de importes por cada pieza física.", "Usa `range(importe, pieza - 1, -1)` para que el origen aún no incluya la pieza actual."],
+    "check": "minimo_del_monedero([2, 5], 4) == -1 and minimo_del_monedero([2, 2, 5], 4) == 2 and minimo_del_monedero([1, 2, 3, 5], 6) == 2 and minimo_del_monedero([], 0) == 0 and minimo_del_monedero([], 1) == -1",
+    "success": "Los mínimos coinciden. Dos piezas del mismo valor sí pueden usarse si están en posiciones distintas.",
+    "retry": "Si el importe 4 te sale posible con una sola moneda de valor 2, revisa el sentido de la vuelta interna."
+  }
+]

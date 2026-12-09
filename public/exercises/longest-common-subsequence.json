@@ -1,0 +1,30 @@
+[
+  {
+    "id": "lcs-etiquetas-en-orden",
+    "type": "code",
+    "title": "Etiquetas en orden",
+    "prompt": "Implementa `etiquetas_comunes(primera, segunda)`. Cada entrada es una lista, posiblemente vacía, de etiquetas no vacías formadas por letras ASCII. Devuelve cuántas etiquetas completas puedes conservar como máximo en ambas listas, en el mismo orden, sin distinguir mayúsculas de minúsculas. Puedes omitir etiquetas, pero no dividirlas ni modificar las listas recibidas. Reutiliza `longitud_comun()`, incluida en el código inicial.",
+    "starter": "def longitud_comun(a, b):\n    tabla = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                tabla[i][j] = tabla[i - 1][j - 1] + 1\n            else:\n                tabla[i][j] = max(tabla[i - 1][j], tabla[i][j - 1])\n    return tabla[-1][-1]\n\ndef etiquetas_comunes(primera, segunda):\n    # Prepara dos listas para la comparación.\n    return 0\n",
+    "hints": [
+      "Convierte cada etiqueta por separado con `.lower()`; una comprensión crea una lista nueva.",
+      "Pasa ambas listas nuevas a `longitud_comun()`: sus índices sirven también para listas."
+    ],
+    "check": "(lambda a,b: etiquetas_comunes(a,b) == 2 and a == [\"Sol\", \"LUNA\", \"mar\"] and b == [\"sol\", \"MAR\"])([\"Sol\", \"LUNA\", \"mar\"], [\"sol\", \"MAR\"]) and etiquetas_comunes([\"ab\"], [\"a\", \"b\"]) == 0 and etiquetas_comunes([\"A\", \"B\"], [\"b\", \"a\"]) == 1 and etiquetas_comunes([\"A\", \"a\", \"a\"], [\"a\", \"A\"]) == 2 and etiquetas_comunes([], [\"sol\"]) == 0",
+    "success": "Las etiquetas se compararon completas y los resultados respetan su orden.",
+    "retry": "Comprueba que normalizas cada etiqueta sin juntar las listas en cadenas ni modificar las entradas."
+  },
+  {
+    "id": "lcs-borrados-por-registro",
+    "type": "code",
+    "title": "Borrados por registro",
+    "prompt": "Implementa `borrados_por_registro(a, b)`. Las entradas son cadenas, posiblemente vacías; compara sus letras tal como están. Devuelve una tupla `(borrados_a, borrados_b)` con los borrados de cada cadena para que queden iguales usando el menor número total de borrados. No se permiten inserciones ni sustituciones. Reutiliza `longitud_comun()`, incluida en el código inicial.",
+    "starter": "def longitud_comun(a, b):\n    tabla = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                tabla[i][j] = tabla[i - 1][j - 1] + 1\n            else:\n                tabla[i][j] = max(tabla[i - 1][j], tabla[i][j - 1])\n    return tabla[-1][-1]\n\ndef borrados_por_registro(a, b):\n    # Calcula cuánto puedes conservar en ambas cadenas.\n    return (0, 0)\n",
+    "hints": [
+      "La longitud óptima común indica cuántas letras quedan en cada cadena.",
+      "Resta esa longitud a cada tamaño original. Devuelve ambos valores en orden: primero el de `a`."
+    ],
+    "check": "borrados_por_registro(\"cab\", \"ad\") == (2, 1) and borrados_por_registro(\"ad\", \"cab\") == (1, 2) and borrados_por_registro(\"\", \"ab\") == (0, 2) and borrados_por_registro(\"ab\", \"ab\") == (0, 0) and borrados_por_registro(\"aa\", \"BB\") == (2, 2) and borrados_por_registro(\"aB\", \"ab\") == (1, 1) and borrados_por_registro(\"acb\", \"ab\") == (1, 0)",
+    "success": "Los dos conteos dejan una subsecuencia común de longitud máxima.",
+    "retry": "Resta la longitud común a cada cadena por separado y devuelve los conteos en el orden de las entradas."
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/merge-k-sorted-lists.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 8,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Carga una cabeza por cadena. A y B empatan; A tiene el índice menor."
+        },
+        {
+          "line": 10,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Extrae el mínimo. Todavía no se añadió al resultado."
+        },
+        {
+          "line": 15,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Añade el nodo extraído y carga el sucesor de A, que guarda `4`."
+        },
+        {
+          "line": 15,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "La siguiente extracción gana por valor: `1` de B. Su sucesor guarda `5`."
+        },
+        {
+          "line": 13,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Extrae y enlaza `3`. No habrá reemplazo: C no tiene sucesor."
+        },
+        {
+          "line": 13,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Extrae y enlaza `4`. A se agota."
+        },
+        {
+          "line": 13,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "Extrae y enlaza `5`. Ya no queda ninguna cabeza en el montículo."
+        },
+        {
+          "line": 24,
+          "show": [
+            "estado-8"
+          ],
+          "explanation": "La lista de valores que muestra `print()` sigue los enlaces del resultado.",
+          "output": "[1, 1, 3, 4, 5]"
+        }
+      ]
+    }
+  ]
+}

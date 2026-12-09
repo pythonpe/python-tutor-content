@@ -1,0 +1,30 @@
+[
+  {
+    "id": "set-matrix-zeroes-reporte",
+    "type": "code",
+    "title": "Reporte sin apagar el panel",
+    "prompt": "Completa `reportar_ceros(panel)`. Recibe una matriz rectangular no vacía de al menos una columna. Devuelve una tupla con dos listas: índices de filas y de columnas que contienen algún cero original, en orden creciente y sin duplicados. No cambies el panel. Si no hay ceros, devuelve dos listas vacías.",
+    "starter": "def reportar_ceros(panel):\n    return [], []",
+    "hints": [
+      "Marca las filas y columnas como en el ejemplo básico.",
+      "Recorre cada lista de marcas en orden y agrega los índices marcados."
+    ],
+    "check": "all(reportar_ceros(p) == e and p == original for original,e in [([[3,0,0],[4,5,6],[0,0,7]],([0,2],[0,1,2])), ([[1,2]],([],[])), ([[7],[0]],([1],[0])), ([[0]],([0],[0])), ([[5,3],[2,0]],([1],[1]))] for p in [[f[:] for f in original]])",
+    "success": "El reporte identifica cada fila y columna una sola vez.",
+    "retry": "Devuelve dos listas de índices, no una lista de coordenadas. No modifiques el panel."
+  },
+  {
+    "id": "set-matrix-zeroes-umbral",
+    "type": "code",
+    "title": "Apaga solo las columnas críticas",
+    "prompt": "Completa `apagar_columnas(panel, umbral)`. Recibe una matriz rectangular no vacía de enteros, con al menos una columna y filas independientes, y un umbral entero. Modifica el panel en el sitio: pon a cero una columna entera si contenía algún valor original menor o igual al umbral. Deja intactas las otras columnas y devuelve `None`.",
+    "starter": "def apagar_columnas(panel, umbral):\n    pass",
+    "hints": [
+      "Marca por columna si alguna celda es menor o igual al umbral.",
+      "Aplica las marcas en un segundo barrido. No apagues filas enteras."
+    ],
+    "check": "all((lambda p: apagar_columnas(p,u) is None and p==e)(p) for p,u,e in [([[2,9,8],[7,3,5]],3,[[0,0,8],[0,0,5]]), ([[0,-3],[4,8]],-2,[[0,0],[4,0]]), ([[1],[2]],0,[[1],[2]]), ([[2]],2,[[0]]), ([[1,-2]],0,[[1,0]])])",
+    "success": "Solo se apagaron las columnas con lecturas críticas.",
+    "retry": "Incluye las lecturas iguales al umbral y no borres los vecinos de la misma fila."
+  }
+]

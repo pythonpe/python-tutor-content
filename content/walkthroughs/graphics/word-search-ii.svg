@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 250">
+<title>Estado de la búsqueda</title>
+<g data-part="so" data-hidden="true"><line data-style="connector" x1="88" y1="52" x2="133" y2="52" stroke-width="2"/></g>
+<g data-part="ol" data-hidden="true"><line data-style="connector" x1="187" y1="52" x2="232" y2="52" stroke-width="2"/></g>
+<g data-part="oa" data-hidden="true"><line data-style="connector" x1="160" y1="66" x2="160" y2="92" stroke-width="2"/></g>
+<g data-part="trie-so" data-hidden="true"><line data-style="connector" x1="88" y1="178" x2="133" y2="178" stroke-width="2"/></g>
+<g data-part="trie-sol" data-hidden="true"><line data-style="connector" x1="187" y1="178" x2="232" y2="178" stroke-width="2"/></g>
+<g data-part="trie-sos" data-hidden="true"><line data-style="connector" x1="160" y1="192" x2="160" y2="212" stroke-width="2"/></g>
+<g data-part="s" data-hidden="true"><rect data-style="surface" x="34.0" y="38" width="54" height="28" rx="6"/><text data-style="label" x="61" y="57" text-anchor="middle" font-size="14">s</text></g>
+<g data-part="o" data-hidden="true"><rect data-style="surface" x="133.0" y="38" width="54" height="28" rx="6"/><text data-style="label" x="160" y="57" text-anchor="middle" font-size="14">o</text></g>
+<g data-part="l" data-hidden="true"><rect data-style="surface" x="232.0" y="38" width="54" height="28" rx="6"/><text data-style="label" x="259" y="57" text-anchor="middle" font-size="14">l</text></g>
+<g data-part="x1" data-hidden="true"><rect data-style="surface" x="34.0" y="92" width="54" height="28" rx="6"/><text data-style="label" x="61" y="111" text-anchor="middle" font-size="14">x</text></g>
+<g data-part="a" data-hidden="true"><rect data-style="surface" x="133.0" y="92" width="54" height="28" rx="6"/><text data-style="label" x="160" y="111" text-anchor="middle" font-size="14">a</text></g>
+<g data-part="x2" data-hidden="true"><rect data-style="surface" x="232.0" y="92" width="54" height="28" rx="6"/><text data-style="label" x="259" y="111" text-anchor="middle" font-size="14">x</text></g>
+<g data-part="ts" data-hidden="true"><rect data-style="surface" x="34.0" y="164" width="54" height="28" rx="6"/><text data-style="label" x="61" y="183" text-anchor="middle" font-size="14">s</text></g>
+<g data-part="tso" data-hidden="true"><rect data-style="surface" x="133.0" y="164" width="54" height="28" rx="6"/><text data-style="label" x="160" y="183" text-anchor="middle" font-size="14">so</text></g>
+<g data-part="tsol" data-hidden="true"><rect data-style="surface" x="232.0" y="164" width="54" height="28" rx="6"/><text data-style="label" x="259" y="183" text-anchor="middle" font-size="14">sol</text></g>
+<g data-part="tsos" data-hidden="true"><rect data-style="surface" x="133.0" y="212" width="54" height="28" rx="6"/><text data-style="label" x="160" y="231" text-anchor="middle" font-size="14">sos</text></g>
+<g data-part="fin-so" data-hidden="true"><rect data-style="surface" x="133.0" y="164" width="54" height="28" rx="6"/><text data-style="label" x="160" y="183" text-anchor="middle" font-size="14">so ✓</text></g>
+<g data-part="fin-sol" data-hidden="true"><rect data-style="surface" x="232.0" y="164" width="54" height="28" rx="6"/><text data-style="label" x="259" y="183" text-anchor="middle" font-size="14">sol ✓</text></g>
+<g data-part="ms" data-hidden="true"><rect data-style="surface" x="34.0" y="9" width="54" height="28" rx="6"/><text data-style="label" x="61" y="28" text-anchor="middle" font-size="14">usada</text></g>
+<g data-part="mo" data-hidden="true"><rect data-style="surface" x="133.0" y="9" width="54" height="28" rx="6"/><text data-style="label" x="160" y="28" text-anchor="middle" font-size="14">usada</text></g>
+<g data-part="ml" data-hidden="true"><rect data-style="surface" x="232.0" y="9" width="54" height="28" rx="6"/><text data-style="label" x="259" y="28" text-anchor="middle" font-size="14">usada</text></g>
+<g data-part="outso" data-hidden="true"><rect data-style="surface" x="45.0" y="129" width="100" height="28" rx="6"/><text data-style="label" x="95" y="148" text-anchor="middle" font-size="14">hallada: so</text></g>
+<g data-part="outsol" data-hidden="true"><rect data-style="surface" x="177.0" y="129" width="108" height="28" rx="6"/><text data-style="label" x="231" y="148" text-anchor="middle" font-size="14">hallada: sol</text></g>
+</svg>

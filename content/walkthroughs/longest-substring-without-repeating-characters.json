@@ -1,0 +1,70 @@
+{
+  "type": "svg",
+  "graphics": {
+    "tramo": "walkthroughs/graphics/longest-substring-without-repeating-characters.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "tramo",
+      "steps": [
+        {
+          "show": [
+            "estado-1",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "La primera `a` queda registrada en el índice 0."
+        },
+        {
+          "show": [
+            "estado-2",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "La primera `b` amplía el tramo sin repetir."
+        },
+        {
+          "show": [
+            "estado-3",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "La `b` del índice 1 está dentro. Empieza en 2: la ventana se acorta, pero el mejor queda en 2."
+        },
+        {
+          "show": [
+            "estado-4",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "La `a` del índice 0 ya quedó fuera. El inicio no cambia."
+        },
+        {
+          "show": [
+            "estado-5",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "La ventana `bac` mejora la longitud a 3."
+        }
+      ]
+    }
+  ]
+}

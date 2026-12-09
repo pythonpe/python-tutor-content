@@ -1,0 +1,28 @@
+[
+  {
+    "id": "derecha-visible-por-nivel",
+    "type": "code",
+    "title": "Derecha visible por nivel",
+    "prompt": "Implementa `vista_derecha(raiz)`. Devuelve el último valor de cada nivel leído de izquierda a derecha, desde la raíz. Para árbol vacío devuelve `[]`. Se proporciona `por_niveles(raiz)`.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\nfrom collections import deque\n\ndef por_niveles(raiz):\n    if raiz is None: return []\n    cola = deque([raiz])\n    salida = []\n    while cola:\n        nivel = []\n        for _ in range(len(cola)):\n            nodo = cola.popleft()\n            nivel.append(nodo.valor)\n            if nodo.izq is not None: cola.append(nodo.izq)\n            if nodo.der is not None: cola.append(nodo.der)\n        salida.append(nivel)\n    return salida\n\ndef vista_derecha(raiz):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "El último elemento de cada lista no vacía está en `[-1]`."
+    ],
+    "check": "vista_derecha(Nodo(8,Nodo(3,Nodo(1)),Nodo(10))) == [8,10,1] and vista_derecha(None) == [] and vista_derecha(Nodo(2,None,Nodo(7,Nodo(5)))) == [2,7,5]",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "El último elemento de cada lista no vacía está en `[-1]`."
+  },
+  {
+    "id": "niveles-en-zigzag",
+    "type": "code",
+    "title": "Niveles en zigzag",
+    "prompt": "Implementa `zigzag(raiz)`. Devuelve los niveles alternando izquierda a derecha en el nivel de la raíz y derecha a izquierda en el siguiente. Para árbol vacío devuelve `[]`. Se proporciona `por_niveles(raiz)`.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\nfrom collections import deque\n\ndef por_niveles(raiz):\n    if raiz is None: return []\n    cola = deque([raiz])\n    salida = []\n    while cola:\n        nivel = []\n        for _ in range(len(cola)):\n            nodo = cola.popleft()\n            nivel.append(nodo.valor)\n            if nodo.izq is not None: cola.append(nodo.izq)\n            if nodo.der is not None: cola.append(nodo.der)\n        salida.append(nivel)\n    return salida\n\ndef zigzag(raiz):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "La dirección de salida depende de la paridad del índice, no del orden en que agregas hijos a la cola."
+    ],
+    "check": "zigzag(Nodo(8,Nodo(3,Nodo(1)),Nodo(10,None,Nodo(12)))) == [[8],[10,3],[1,12]] and zigzag(None) == [] and zigzag(Nodo(7)) == [[7]]",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "La dirección de salida depende de la paridad del índice, no del orden en que agregas hijos a la cola."
+  }
+]

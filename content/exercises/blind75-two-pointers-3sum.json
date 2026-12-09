@@ -1,0 +1,30 @@
+[
+  {
+    "id": "3sum-objetivo",
+    "type": "code",
+    "title": "Ternas para un objetivo",
+    "prompt": "Completa `ternas_objetivo(numeros, objetivo)`. Dados enteros y un `objetivo`, devuelve la lista de ternas únicas que lo suman, en orden lexicográfico (se comparan primero los primeros valores, luego los segundos y luego los terceros). Cada terna es una lista ascendente de tres valores de posiciones distintas. Si no hay ternas, devuelve `[]`. No modifiques `numeros`.",
+    "starter": "def ternas_objetivo(numeros, objetivo):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Compara la suma con `objetivo` en lugar de con cero.",
+      "Conserva los saltos de duplicados. El recorrido ordenado ya produce las ternas en el orden pedido."
+    ],
+    "check": "ternas_objetivo([-2, 2, 2, 2, 4, 0, -2], 4) == [[-2, 2, 4], [0, 2, 2]] and ternas_objetivo([1, 1, 1, 1], 3) == [[1, 1, 1]] and ternas_objetivo([1, 2], 3) == [] and ternas_objetivo([-4, -3, 1], -6) == [[-4, -3, 1]]",
+    "success": "Superaste los casos de comprobación. El validador comprueba los resultados, no el uso de dos índices.",
+    "retry": "Comprueba que el mismo valor puede salir de dos posiciones distintas."
+  },
+  {
+    "id": "3sum-existe-ordenada",
+    "type": "code",
+    "title": "Encontrar una sola terna",
+    "prompt": "Completa `existe_terna(a, objetivo)`. Recibe `a`, una lista de enteros ya ordenada de menor a mayor, y un `objetivo`. Devuelve `True` al hallar tres posiciones distintas que sumen el objetivo y `False` si no existen. No ordenes de nuevo ni modifiques la lista.",
+    "starter": "def existe_terna(a, objetivo):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Fija un índice y recorre el sufijo con dos extremos.",
+      "Al encontrar la primera coincidencia, devuelve `True` en lugar de acumular ternas."
+    ],
+    "check": "existe_terna([-4, -1, -1, 2, 4], 0) is True and existe_terna([-2, 0, 2], 2) is False and existe_terna([3, 3, 3], 9) is True and existe_terna([], 0) is False",
+    "success": "Superaste los casos de comprobación. El validador comprueba los resultados, no el uso de dos índices.",
+    "retry": "Si los extremos se juntan, ya no representan dos posiciones distintas."
+  }
+]

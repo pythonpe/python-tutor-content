@@ -1,0 +1,30 @@
+[
+  {
+    "id": "minimo-rotado-practica",
+    "type": "code",
+    "title": "El dato más bajo de dos sensores",
+    "prompt": "Implementa `menor_de_dos(a, b)`. Cada sensor entrega una lista no vacía de números distintos que estaba ordenada de menor a mayor antes de girarla (puede no haber giro). Devuelve el menor valor entre ambas listas. Usa la reducción del intervalo en cada lista, sin concatenarlas.",
+    "starter": "def minimo_rotado(valores):\n    izquierda, derecha = 0, len(valores) - 1\n    while izquierda < derecha:\n        medio = (izquierda + derecha) // 2\n        if valores[medio] > valores[derecha]:\n            izquierda = medio + 1\n        else:\n            derecha = medio\n    return valores[izquierda]\n\ndef menor_de_dos(a, b):\n    # Usa minimo_rotado en cada lista.\n    return a[0]",
+    "hints": [
+      "Llama a `minimo_rotado()` una vez por lista.",
+      "Compara los dos valores devueltos y elige el menor."
+    ],
+    "check": "menor_de_dos([9, 12, 4], [7, 8]) == 4 and menor_de_dos([6], [5, 1, 3]) == 1 and menor_de_dos([2], [2]) == 2",
+    "success": "Los mínimos coinciden en los casos probados. El validador comprueba el resultado, no cómo lo obtuviste.",
+    "retry": "Compara los mínimos de ambas listas, no sus primeros elementos."
+  },
+  {
+    "id": "indice-corte-rotado-practica",
+    "type": "code",
+    "title": "Encontrar el índice del corte",
+    "prompt": "Implementa `indice_corte(valores)` para una lista no vacía, con valores distintos, obtenida al girar una lista ordenada de menor a mayor. Devuelve el índice donde empieza el tramo que comienza en el mínimo; si la lista ya está ordenada, devuelve `0`.",
+    "starter": "def indice_corte(valores):\n    izquierda, derecha = 0, len(valores) - 1\n    # Reduce el intervalo hasta el índice mínimo.\n    return izquierda",
+    "hints": [
+      "Usa el mismo intervalo cerrado y la comparación entre el medio y el extremo derecho.",
+      "Al terminar, el índice del mínimo señala dónde comienza el tramo menor."
+    ],
+    "check": "indice_corte([4, 5, 6, 7, 0, 1, 2]) == 4 and indice_corte([3, 4, 5, 1, 2]) == 3 and indice_corte([1, 2, 3, 4]) == 0 and indice_corte([8]) == 0",
+    "success": "Encontraste el índice del corte. Prueba una rotación de una posición y compara el índice con el valor mínimo.",
+    "retry": "No devuelvas el valor mínimo: devuelve su índice. El intervalo debe reducirse hasta un único índice."
+  }
+]

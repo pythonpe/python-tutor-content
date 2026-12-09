@@ -1,0 +1,59 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "panel": "walkthroughs/graphics/sum-of-two-integers.svg"
+  },
+  "scenarios": [
+    {
+      "id": "panel",
+      "label": "Ejemplo resuelto",
+      "graphic": "panel",
+      "steps": [
+        {
+          "line": 4,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "La máscara conserva cuatro posiciones. 1101 representa −3 con signo."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "El solapamiento en la última posición produce un acarreo que se mueve una posición a la izquierda."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Ya no hay unos superpuestos: XOR combina los bits y el acarreo cae a cero."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "No queda acarreo; termina el bucle."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "La palabra 1110 como entero sin signo es 14; aquí representa −2."
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Ahora sí se muestra el entero negativo.",
+          "output": "-2"
+        }
+      ]
+    }
+  ]
+}

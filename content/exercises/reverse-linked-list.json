@@ -1,0 +1,24 @@
+[
+  {
+    "id": "reverse-linked-list-trace",
+    "type": "code",
+    "title": "Invertir una cadena de pares",
+    "prompt": "Completa `invertir_pares(cabeza)`. Cada nodo es una lista `[valor, siguiente]` y el último apunta a `None`. Invierte los enlaces en el mismo conjunto de nodos y devuelve la nueva cabeza. Si la entrada es `None`, devuelve `None`.",
+    "starter": "def invertir_pares(cabeza):\n    anterior = None\n    actual = cabeza\n    if actual is not None:\n        # Conserva el siguiente nodo antes de cambiar el enlace.\n        return None\n    return anterior",
+    "hints": ["Antes de modificar actual[1], guarda esa referencia en otra variable.", "En cada vuelta, apunta el nodo actual a anterior y avanza ambos marcadores."],
+    "check": "(n3 := [3, None]) is not None and (n2 := [2, n3]) is not None and (n1 := [1, n2]) is not None and (lambda r: r is n3 and r[1] is n2 and r[1][1] is n1 and n1[1] is None)(invertir_pares(n1)) and invertir_pares(None) is None",
+    "success": "Invertiste los enlaces sin perder los nodos. Traza una entrada de un nodo y otra de dos.",
+    "retry": "Guarda el siguiente nodo antes de redirigir el enlace; después avanza anterior y actual."
+  },
+  {
+    "id": "reverse-linked-list-prefix",
+    "type": "code",
+    "title": "Contar nodos y devolver la nueva cabeza",
+    "prompt": "Completa `invertir_y_contar(cabeza)`: invierte los enlaces de la cadena de nodos `[valor, siguiente]` y devuelve `(nueva_cabeza, cantidad)`. Para una cadena vacía, devuelve `(None, 0)`.",
+    "starter": "def invertir_y_contar(cabeza):\n    anterior = None\n    actual = cabeza\n    cantidad = 0\n    if actual is not None:\n        # Actualiza enlaces y cantidad.\n        return None, cantidad\n    return anterior, cantidad",
+    "hints": ["Usa el mismo orden de referencias del ejercicio anterior; el contador cambia una vez por nodo.", "Al terminar, anterior es la nueva cabeza y cantidad registra cuántas vueltas hiciste."],
+    "check": "(b := [8, None]) is not None and (a := [4, b]) is not None and (lambda salida: salida[0] is b and salida[0][1] is a and a[1] is None and salida[1] == 2)(invertir_y_contar(a)) and invertir_y_contar(None) == (None, 0)",
+    "success": "El contador coincide con las visitas y la cabeza quedó invertida.",
+    "retry": "Incrementa el contador dentro del bucle, exactamente una vez por cada nodo visitado."
+  }
+]

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 162">
+<rect x="4" y="4" width="332" height="154" rx="10" data-style="surface"/>
+<text x="25" y="62" data-style="label">Inferior (opuestos)</text><text x="195" y="62" data-style="label">Superior</text>
+<text x="25" y="109" data-style="caption">Valores guardados; raíz primero</text>
+<g data-part="estado-0" data-hidden="true"><text x="25" y="34" data-style="label">Llegada: —</text><text x="25" y="86" data-style="label">—</text><text x="195" y="86" data-style="label">—</text><text x="25" y="143" data-style="label">Flujo vacío</text></g>
+<g data-part="estado-1" data-hidden="true"><text x="25" y="34" data-style="label">Llegada: 8</text><text x="25" y="86" data-style="label">-8</text><text x="195" y="86" data-style="label">—</text><text x="25" y="143" data-style="label">Inserta abajo</text></g>
+<g data-part="estado-2" data-hidden="true"><text x="25" y="34" data-style="label">Llegada: 2</text><text x="25" y="86" data-style="label">-8, -2</text><text x="195" y="86" data-style="label">—</text><text x="25" y="143" data-style="label">Antes de equilibrar</text></g>
+<g data-part="estado-3" data-hidden="true"><text x="25" y="34" data-style="label">Llegada: 2</text><text x="25" y="86" data-style="label">-2</text><text x="195" y="86" data-style="label">8</text><path d="M132 80 H174 V76 L184 83 L174 90 V86 H132 Z"/><text x="25" y="143" data-style="label">8 pasa arriba</text></g>
+<g data-part="estado-4" data-hidden="true"><text x="25" y="34" data-style="label">Llegada: 1</text><text x="25" y="86" data-style="label">-2, -1</text><text x="195" y="86" data-style="label">8</text><text x="25" y="143" data-style="label">Inserta abajo</text></g>
+<g data-part="estado-5" data-hidden="true"><text x="25" y="34" data-style="label">Llegada: 0</text><text x="25" y="86" data-style="label">-2, -1, 0</text><text x="195" y="86" data-style="label">8</text><text x="25" y="143" data-style="label">Antes de equilibrar</text></g>
+<g data-part="estado-6" data-hidden="true"><text x="25" y="34" data-style="label">Llegada: 0</text><text x="25" y="86" data-style="label">-1, 0</text><text x="195" y="86" data-style="label">2, 8</text><path d="M132 80 H174 V76 L184 83 L174 90 V86 H132 Z"/><text x="25" y="143" data-style="label">2 pasa arriba</text></g>
+</svg>

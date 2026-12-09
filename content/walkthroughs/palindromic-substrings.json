@@ -1,0 +1,16 @@
+{
+  "type": "svg", "code": true,
+  "graphics": {"centros": "walkthroughs/graphics/palindromic-substrings.svg"},
+  "scenarios": [{"id": "aaa", "label": "Centros de aaa", "graphic": "centros", "steps": [
+    {"line": 3, "show": ["total-0"], "highlight": [], "explanation": "Antes de elegir un centro, el total es cero."},
+    {"line": 7, "show": ["centro-0", "total-1"], "highlight": ["letra-0"], "explanation": "El centro en 0 cuenta el carácter en 0. Mover los extremos llevaría el izquierdo fuera de la cadena."},
+    {"line": 7, "show": ["centro-01", "total-2"], "highlight": ["letra-0", "letra-1"], "explanation": "El hueco entre 0 y 1 cuenta el primer aa. No puede expandirse hacia la izquierda."},
+    {"line": 7, "show": ["centro-1", "total-3"], "highlight": ["letra-1"], "explanation": "El centro en 1 cuenta el carácter en 1. Ahora sí podemos mover ambos extremos sin salir de la cadena."},
+    {"line": 7, "show": ["centro-1", "total-4"], "highlight": ["letra-0", "letra-2"], "explanation": "Sin cambiar el centro, los extremos pasan a 0 y 2. Coinciden y su interior ya era palíndromo: contamos aaa."},
+    {"line": 7, "show": ["centro-12", "total-5"], "highlight": ["letra-1", "letra-2"], "explanation": "El hueco entre 1 y 2 cuenta el segundo aa. El texto coincide con el primero, pero el intervalo es distinto."},
+    {"line": 7, "show": ["centro-2", "total-6"], "highlight": ["letra-2"], "explanation": "El centro en 2 cuenta el último carácter por separado."},
+    {"line": 6, "show": ["total-6"], "highlight": [], "explanation": "El último hueco empezaría en (2, 3). El índice derecho ya está fuera, así que el while no entra y el total no cambia."},
+    {"line": 10, "show": ["total-6"], "highlight": [], "explanation": "Se agotaron los centros. La función devuelve 6; aún no hay salida impresa."},
+    {"line": 12, "show": ["total-6"], "highlight": [], "explanation": "Ahora print() muestra el total.", "output": "6"}
+  ]}]
+}

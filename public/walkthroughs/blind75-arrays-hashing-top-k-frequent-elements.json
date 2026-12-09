@@ -1,0 +1,152 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-arrays-hashing-top-k-frequent-elements.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Ya sabemos cuántas veces apareció cada valor."
+        },
+        {
+          "line": 8,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-2",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Se crean siete listas independientes, pues n vale 6.",
+          "highlight": [
+            "fila-2-estado-2"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-3",
+            "fila-3-estado-1"
+          ],
+          "explanation": "El 9 entra en la cubeta 1, no en la 9.",
+          "highlight": [
+            "fila-2-estado-3"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-4",
+            "fila-3-estado-1"
+          ],
+          "explanation": "El 2 aparece dos veces.",
+          "highlight": [
+            "fila-2-estado-4"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-5",
+            "fila-3-estado-1"
+          ],
+          "explanation": "El 5 aparece tres veces.",
+          "highlight": [
+            "fila-2-estado-5"
+          ]
+        },
+        {
+          "line": 11,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Ya puede empezar la selección.",
+          "highlight": [
+            "fila-2-estado-1",
+            "fila-3-estado-2"
+          ]
+        },
+        {
+          "line": 13,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-6",
+            "fila-3-estado-2"
+          ],
+          "explanation": "En cada una de estas cubetas el bucle interior no itera.",
+          "highlight": [
+            "fila-2-estado-6"
+          ]
+        },
+        {
+          "line": 14,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-5",
+            "fila-3-estado-3"
+          ],
+          "explanation": "El primer valor elegido es el de mayor frecuencia.",
+          "highlight": [
+            "fila-2-estado-5",
+            "fila-3-estado-3"
+          ]
+        },
+        {
+          "line": 14,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-4",
+            "fila-3-estado-4"
+          ],
+          "explanation": "La siguiente frecuencia disponible es 2.",
+          "highlight": [
+            "fila-2-estado-4",
+            "fila-3-estado-4"
+          ]
+        },
+        {
+          "line": 16,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-7",
+            "fila-3-estado-5"
+          ],
+          "explanation": "Al reunir dos valores termina antes de leer la frecuencia 1.",
+          "highlight": [
+            "fila-2-estado-7",
+            "fila-3-estado-5"
+          ]
+        },
+        {
+          "line": 18,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-1",
+            "fila-3-estado-6"
+          ],
+          "explanation": "print() muestra la selección.",
+          "highlight": [
+            "fila-1-estado-2",
+            "fila-2-estado-1",
+            "fila-3-estado-6"
+          ],
+          "output": "[5, 2]"
+        }
+      ]
+    }
+  ]
+}

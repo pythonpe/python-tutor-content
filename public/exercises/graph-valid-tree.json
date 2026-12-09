@@ -1,0 +1,30 @@
+[
+  {
+    "id": "puente-para-arbol",
+    "type": "code",
+    "title": "Probar un enlace nuevo",
+    "prompt": "Completa `puente_para_arbol(n, aristas, nueva)`. Devuelve si añadir la arista candidata `nueva` convierte la red en un árbol, sin modificar `aristas`. IDs de `0` a `n-1`; la candidata no existe en la red y une dos vértices distintos. Usa `es_arbol()`.",
+    "starter": "def vecinos_de(n, aristas):\n    vecinos = [[] for _ in range(n)]\n    for a, b in aristas:\n        vecinos[a].append(b)\n        vecinos[b].append(a)\n    return vecinos\n\n\ndef explorar(inicio, vecinos, visto):\n    visto[inicio] = True\n    pila = [inicio]\n    grupo = []\n    while pila:\n        actual = pila.pop()\n        grupo.append(actual)\n        for vecino in vecinos[actual]:\n            if not visto[vecino]:\n                visto[vecino] = True\n                pila.append(vecino)\n    return grupo\n\n\ndef es_arbol(n, aristas):\n    if n == 0 or len(aristas) != n - 1:\n        return False\n    vecinos = vecinos_de(n, aristas)\n    return len(explorar(0, vecinos, [False] * n)) == n\n\ndef puente_para_arbol(n, aristas, nueva):\n    return None\n",
+    "hints": [
+      "Crea una lista que incluya la candidata.",
+      "Prueba también la conexión, no solo el conteo."
+    ],
+    "check": "puente_para_arbol(4, [(0, 1), (2, 3)], (1, 2)) == True and puente_para_arbol(4, [(0, 1), (1, 2)], (2, 0)) == False and puente_para_arbol(4, [], (0, 1)) == False",
+    "success": "La función pasó los casos de «Probar un enlace nuevo».",
+    "retry": "La candidata debe conectar piezas sin introducir un ciclo."
+  },
+  {
+    "id": "primera-arista-reparable",
+    "type": "code",
+    "title": "La primera arista que sobra",
+    "prompt": "Completa `primera_arista_reparable(n, aristas)`. Devuelve el menor índice de una arista cuya eliminación deja un árbol o `-1` si no existe. La lista tiene pares no dirigidos, sin duplicados ni bucles; IDs de `0` a `n-1`. No modifiques la lista. Usa `es_arbol()`.",
+    "starter": "def vecinos_de(n, aristas):\n    vecinos = [[] for _ in range(n)]\n    for a, b in aristas:\n        vecinos[a].append(b)\n        vecinos[b].append(a)\n    return vecinos\n\n\ndef explorar(inicio, vecinos, visto):\n    visto[inicio] = True\n    pila = [inicio]\n    grupo = []\n    while pila:\n        actual = pila.pop()\n        grupo.append(actual)\n        for vecino in vecinos[actual]:\n            if not visto[vecino]:\n                visto[vecino] = True\n                pila.append(vecino)\n    return grupo\n\n\ndef es_arbol(n, aristas):\n    if n == 0 or len(aristas) != n - 1:\n        return False\n    vecinos = vecinos_de(n, aristas)\n    return len(explorar(0, vecinos, [False] * n)) == n\n\ndef primera_arista_reparable(n, aristas):\n    return None\n",
+    "hints": [
+      "Prueba quitar una arista por vez mediante cortes.",
+      "Detente en la primera reparación válida."
+    ],
+    "check": "primera_arista_reparable(4, [(2, 3), (0, 1), (1, 2), (2, 0)]) == 1 and primera_arista_reparable(3, [(0, 1), (1, 2)]) == -1 and primera_arista_reparable(3, [(0, 1), (1, 2), (2, 0)]) == 0",
+    "success": "La función pasó los casos de «La primera arista que sobra».",
+    "retry": "Busca el primer índice que mantenga la red conectada después de quitar una arista."
+  }
+]
