@@ -1,0 +1,30 @@
+[
+  {
+    "id": "top-k-frequent-elements-empatados",
+    "type": "code",
+    "title": "Todas las canciones empatadas",
+    "prompt": "Completa `empatados(datos)`. Devuelve todos los valores enteros que empaten en la frecuencia máxima, en orden de primera aparición. Si no hay datos, devuelve `[]`.",
+    "starter": "def empatados(datos):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Cuenta primero todas las apariciones.",
+      "Filtra las claves por su frecuencia máxima; no elijas solo la primera."
+    ],
+    "check": "empatados([9,2,2,9,7]) == [9, 2] and empatados([2,9,7,7]) == [7] and empatados([7,0,-1]) == [7, 0, -1] and empatados([]) == []",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "Si todas aparecen una sola vez, todas empatan."
+  },
+  {
+    "id": "top-k-frequent-elements-alcanzan-umbral",
+    "type": "code",
+    "title": "Frecuencia suficiente",
+    "prompt": "Completa `alcanzan_umbral(datos, minimo)`. Devuelve los valores enteros cuya frecuencia sea al menos `minimo` (un entero positivo). Cada valor aparece una vez en la salida, en orden de primera aparición.",
+    "starter": "def alcanzan_umbral(datos, minimo):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "No recorras cada aparición para formar la salida: recorre las claves del conteo.",
+      "El valor con frecuencia exactamente igual a `minimo` también entra."
+    ],
+    "check": "alcanzan_umbral([9,2,2,2,9], 2) == [9, 2] and alcanzan_umbral([9,2,2,2,9], 3) == [2] and alcanzan_umbral([4,2,4,1], 1) == [4, 2, 1] and alcanzan_umbral([], 1) == []",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "El resultado no se ordena por frecuencia: compara el primer 9 con el primer 2."
+  }
+]

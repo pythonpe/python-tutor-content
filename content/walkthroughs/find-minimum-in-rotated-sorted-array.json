@@ -1,0 +1,110 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "intervalo": "walkthroughs/graphics/find-minimum-in-rotated-sorted-array.svg"
+  },
+  "scenarios": [
+    {
+      "id": "giro",
+      "label": "Reducir el intervalo",
+      "graphic": "intervalo",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0",
+            "candidato-0",
+            "candidato-1",
+            "candidato-2",
+            "candidato-3",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6"
+          ],
+          "explanation": "Ambos extremos están incluidos."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-1",
+            "candidato-0",
+            "candidato-1",
+            "candidato-2",
+            "candidato-3",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6",
+            "medio-3"
+          ],
+          "explanation": "Hay un descenso después de `medio`."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-2",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6"
+          ],
+          "explanation": "El mínimo no puede estar en `medio` ni antes."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-3",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6",
+            "medio-5"
+          ],
+          "explanation": "El tramo del medio al extremo derecho es creciente."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-4",
+            "candidato-4",
+            "candidato-5"
+          ],
+          "explanation": "`medio` sigue siendo candidato."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-5",
+            "candidato-4",
+            "candidato-5",
+            "medio-4"
+          ],
+          "explanation": "El tramo del medio al extremo derecho es creciente."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-6",
+            "candidato-4"
+          ],
+          "explanation": "`derecha = medio` conserva el único candidato."
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-7",
+            "candidato-4"
+          ],
+          "explanation": "La función devuelve el valor en el índice `4`."
+        },
+        {
+          "line": 11,
+          "show": [
+            "estado-8",
+            "candidato-4"
+          ],
+          "explanation": "`print()` muestra el valor devuelto.",
+          "output": "10"
+        }
+      ]
+    }
+  ]
+}

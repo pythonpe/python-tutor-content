@@ -1,0 +1,28 @@
+[
+  {
+    "id": "escribir-en-orden-raiz-derecha-izquierda",
+    "type": "code",
+    "title": "Escribir en orden raíz-derecha-izquierda",
+    "prompt": "Implementa `escribir_derecha_primero(nodo)`. Produce una cadena de valores enteros y marcadores `#` unidos con comas. Recorre raíz, derecha e izquierda en ese orden; emite un marcador por cada vacío.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef escribir_derecha_primero(nodo):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Cambia el orden de las dos llamadas, no la forma de registrar los huecos."
+    ],
+    "check": "escribir_derecha_primero(Nodo(8,Nodo(-3),Nodo(10))) == '8,10,#,#,-3,#,#' and escribir_derecha_primero(None) == '#' and escribir_derecha_primero(Nodo(8,Nodo(3))) == '8,#,3,#,#'",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Cambia el orden de las dos llamadas, no la forma de registrar los huecos."
+  },
+  {
+    "id": "validar-huecos-sin-crear-nodos",
+    "type": "code",
+    "title": "Validar huecos sin crear nodos",
+    "prompt": "Implementa `huecos_validos(texto)`. Devuelve si la secuencia separada por comas describe un solo árbol completo. Cada token es `#` o un entero aceptado por `int()`; un token vacío es inválido. No crees nodos.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef huecos_validos(texto):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Empieza con un hueco. Cada pieza consume uno; un nodo no vacío abre dos. Rechaza piezas sobrantes y huecos pendientes."
+    ],
+    "check": "huecos_validos('#') is True and huecos_validos('8,#,-3,#,#') is True and huecos_validos('8,#') is False and huecos_validos('#,#') is False and huecos_validos('8,,#,#') is False and huecos_validos('x,#,#') is False and huecos_validos('') is False",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Empieza con un hueco. Cada pieza consume uno; un nodo no vacío abre dos. Rechaza piezas sobrantes y huecos pendientes."
+  }
+]

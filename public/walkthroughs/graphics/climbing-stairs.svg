@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 124">
+<title>Conteos por peldaño</title>
+<text data-style="label" x="160" y="22" text-anchor="middle" font-size="15">Rutas que llegan a cada peldaño</text>
+<text data-style="caption" x="36" y="56" font-size="14" text-anchor="middle">0</text>
+<g data-part="casilla-0"><rect data-style="surface" x="8" y="64" width="56" height="42" rx="7"/></g>
+<g data-part="valor-0" data-hidden="true"><text data-style="label" x="36" y="92" font-size="21" text-anchor="middle">1</text></g>
+<text data-style="caption" x="98" y="56" font-size="14" text-anchor="middle">1</text>
+<g data-part="casilla-1"><rect data-style="surface" x="70" y="64" width="56" height="42" rx="7"/></g>
+<g data-part="valor-1" data-hidden="true"><text data-style="label" x="98" y="92" font-size="21" text-anchor="middle">1</text></g>
+<text data-style="caption" x="160" y="56" font-size="14" text-anchor="middle">2</text>
+<g data-part="casilla-2"><rect data-style="surface" x="132" y="64" width="56" height="42" rx="7"/></g>
+<g data-part="valor-2" data-hidden="true"><text data-style="label" x="160" y="92" font-size="21" text-anchor="middle">2</text></g>
+<text data-style="caption" x="222" y="56" font-size="14" text-anchor="middle">3</text>
+<g data-part="casilla-3"><rect data-style="surface" x="194" y="64" width="56" height="42" rx="7"/></g>
+<g data-part="valor-3" data-hidden="true"><text data-style="label" x="222" y="92" font-size="21" text-anchor="middle">3</text></g>
+<text data-style="caption" x="284" y="56" font-size="14" text-anchor="middle">4</text>
+<g data-part="casilla-4"><rect data-style="surface" x="256" y="64" width="56" height="42" rx="7"/></g>
+<g data-part="valor-4" data-hidden="true"><text data-style="label" x="284" y="92" font-size="21" text-anchor="middle">5</text></g>
+</svg>

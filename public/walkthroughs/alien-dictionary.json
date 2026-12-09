@@ -1,0 +1,58 @@
+{
+  "type": "svg",
+  "graphics": {
+    "grafico": "walkthroughs/graphics/alien-dictionary.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Dos pistas y tres letras",
+      "graphic": "grafico",
+      "steps": [
+        {
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "El primer carácter coincide. `a` y `z` dan la primera arista; el grado de `z` sube a uno."
+        },
+        {
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "La primera diferencia impone `m → a`. El grado de `a` sube a uno; no se compara la segunda posición."
+        },
+        {
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Solo `m` tiene grado cero al construir la cola."
+        },
+        {
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Saca `m` y descuenta `m → a`. El grado de `a` llega a cero; añádela a la cola."
+        },
+        {
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Saca `a` y descuenta `a → z`. Ahora `z` queda lista."
+        },
+        {
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Saca `z`. La cola queda vacía y se emitieron las tres letras: el orden retornado es `maz`."
+        },
+        {
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "La llamada a `print()` muestra `maz`.",
+          "output": "maz"
+        }
+      ]
+    }
+  ]
+}

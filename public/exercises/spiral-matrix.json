@@ -1,0 +1,30 @@
+[
+  {
+    "id": "spiral-matrix-marco",
+    "type": "code",
+    "title": "Solo el marco",
+    "prompt": "Completa `leer_marco(panel)`: recibe una matriz rectangular no vacía, de al menos una columna. Devuelve los valores del perímetro en sentido horario desde arriba a la izquierda y hacia la derecha, sin repetir esquinas ni modificar el panel. Si hay una sola fila o columna, léela en orden natural.",
+    "starter": "def leer_marco(panel):\n    return []",
+    "hints": [
+      "Empieza por la fila superior y baja desde la segunda fila.",
+      "Si solo hay una fila o columna, no vuelvas por el mismo borde. No leas el interior."
+    ],
+    "check": "all(leer_marco(p) == e and p == original for original,e in [([[1,2,3],[4,5,6],[7,8,9]], [1,2,3,6,9,8,7,4]), ([[3],[2],[1]],[3,2,1]), ([[3,2,1]],[3,2,1]), ([[5]],[5]), ([[1,1],[2,2]],[1,1,2,2])] for p in [[f[:] for f in original]])",
+    "success": "Leíste solo el perímetro y dejaste el original intacto.",
+    "retry": "Revisa si incluiste el centro o leíste alguna esquina dos veces."
+  },
+  {
+    "id": "spiral-matrix-antihoraria",
+    "type": "code",
+    "title": "Espiral hacia abajo",
+    "prompt": "Completa `leer_antihoraria(panel)`. Recibe una matriz rectangular no vacía con al menos una columna. Devuelve todos sus valores en espiral: empieza arriba a la izquierda bajando; sigue hacia la derecha, arriba e izquierda. Repite hacia el centro sin modificar la entrada ni duplicar celdas. Con una sola fila lee hacia la derecha; con una sola columna, hacia abajo.",
+    "starter": "def leer_antihoraria(panel):\n    return []",
+    "hints": [
+      "Empieza por la columna izquierda y retírala antes de leer la fila inferior.",
+      "Comprueba ambos pares de límites antes de seguir cuando solo quede una fila o columna."
+    ],
+    "check": "all(leer_antihoraria(p) == e and p == original for original,e in [([[1,2,3],[4,5,6],[7,8,9]],[1,4,7,8,9,6,3,2,5]), ([[1,2,3,4],[5,6,7,8]],[1,5,6,7,8,4,3,2]), ([[1],[2]],[1,2]), ([[3,4,5]],[3,4,5]), ([[2]],[2])] for p in [[f[:] for f in original]])",
+    "success": "La lectura empieza bajando y alcanza todas las celdas una vez.",
+    "retry": "La primera bajada consume la esquina inferior izquierda. No la repitas al avanzar por la última fila."
+  }
+]

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 242">
+<text x="155" y="21" text-anchor="middle" font-size="15" data-style="label">Longitud por prefijos</text>
+<text x="178" y="44" text-anchor="middle" font-size="13" data-style="label">Prefijos de b →</text>
+<text x="26" y="73" text-anchor="middle" font-size="13" data-style="label">a ↓</text>
+<text x="104" y="65" text-anchor="middle" font-size="15" data-style="label">ε</text>
+<text x="179" y="65" text-anchor="middle" font-size="15" data-style="label">a</text>
+<text x="254" y="65" text-anchor="middle" font-size="15" data-style="label">ac</text>
+<text x="26" y="92" text-anchor="middle" font-size="15" data-style="label">ε</text>
+<g data-part="celda-0-0"><rect x="77" y="70" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-0-0"><text x="104" y="93" text-anchor="middle" font-size="18" data-style="label">0</text></g>
+<g data-part="celda-0-1"><rect x="152" y="70" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-0-1"><text x="179" y="93" text-anchor="middle" font-size="18" data-style="label">0</text></g>
+<g data-part="celda-0-2"><rect x="227" y="70" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-0-2"><text x="254" y="93" text-anchor="middle" font-size="18" data-style="label">0</text></g>
+<text x="26" y="146" text-anchor="middle" font-size="15" data-style="label">a</text>
+<g data-part="celda-1-0"><rect x="77" y="124" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-1-0"><text x="104" y="147" text-anchor="middle" font-size="18" data-style="label">0</text></g>
+<g data-part="celda-1-1"><rect x="152" y="124" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-1-1" data-hidden="true"><text x="179" y="147" text-anchor="middle" font-size="18" data-style="label">1</text></g>
+<g data-part="pendiente-1-1" data-hidden="true"><text x="179" y="147" text-anchor="middle" font-size="18" data-style="label">—</text></g>
+<g data-part="celda-1-2"><rect x="227" y="124" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-1-2" data-hidden="true"><text x="254" y="147" text-anchor="middle" font-size="18" data-style="label">1</text></g>
+<g data-part="pendiente-1-2" data-hidden="true"><text x="254" y="147" text-anchor="middle" font-size="18" data-style="label">—</text></g>
+<text x="26" y="200" text-anchor="middle" font-size="15" data-style="label">ab</text>
+<g data-part="celda-2-0"><rect x="77" y="178" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-2-0"><text x="104" y="201" text-anchor="middle" font-size="18" data-style="label">0</text></g>
+<g data-part="celda-2-1"><rect x="152" y="178" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-2-1" data-hidden="true"><text x="179" y="201" text-anchor="middle" font-size="18" data-style="label">1</text></g>
+<g data-part="pendiente-2-1" data-hidden="true"><text x="179" y="201" text-anchor="middle" font-size="18" data-style="label">—</text></g>
+<g data-part="celda-2-2"><rect x="227" y="178" width="54" height="34" rx="7" data-style="surface"/></g>
+<g data-part="valor-2-2" data-hidden="true"><text x="254" y="201" text-anchor="middle" font-size="18" data-style="label">1</text></g>
+<g data-part="pendiente-2-2" data-hidden="true"><text x="254" y="201" text-anchor="middle" font-size="18" data-style="label">—</text></g>
+<g data-part="aporte-0-0-a-1-1" data-hidden="true"><path d="M133 106 L145 118" data-style="connector"/><polygon points="141,120 150,123 147,114" data-style="arrowhead"/></g>
+<g data-part="aporte-0-2-a-1-2" data-hidden="true"><path d="M254 105 V118" data-style="connector"/><polygon points="250,115 254,123 258,115" data-style="arrowhead"/></g>
+<g data-part="aporte-1-1-a-1-2" data-hidden="true"><path d="M207 141 H220" data-style="connector"/><polygon points="217,137 225,141 217,145" data-style="arrowhead"/></g>
+<g data-part="aporte-1-1-a-2-1" data-hidden="true"><path d="M179 159 V172" data-style="connector"/><polygon points="175,169 179,177 183,169" data-style="arrowhead"/></g>
+<g data-part="aporte-2-0-a-2-1" data-hidden="true"><path d="M132 195 H145" data-style="connector"/><polygon points="142,191 150,195 142,199" data-style="arrowhead"/></g>
+<g data-part="aporte-1-2-a-2-2" data-hidden="true"><path d="M254 159 V172" data-style="connector"/><polygon points="250,169 254,177 258,169" data-style="arrowhead"/></g>
+<g data-part="aporte-2-1-a-2-2" data-hidden="true"><path d="M207 195 H220" data-style="connector"/><polygon points="217,191 225,195 217,199" data-style="arrowhead"/></g>
+<text x="155" y="233" text-anchor="middle" font-size="13" data-style="label">ε = prefijo vacío    ·    — = pendiente</text>
+</svg>

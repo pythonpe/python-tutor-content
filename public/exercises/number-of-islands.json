@@ -1,0 +1,30 @@
+[
+  {
+    "id": "area-mayor",
+    "type": "code",
+    "title": "La isla más grande",
+    "prompt": "Completa `area_mayor(mapa)`. Devuelve la mayor área de un mapa rectangular de cadenas binarias, o cero si no hay tierra. Puedes usar `areas()`.",
+    "starter": "def areas(mapa):\n    if not mapa or not mapa[0]:\n        return []\n    filas, cols = len(mapa), len(mapa[0])\n    visto = [[False] * cols for _ in range(filas)]\n    tamanos = []\n    for f in range(filas):\n        for c in range(cols):\n            if mapa[f][c] != '1' or visto[f][c]:\n                continue\n            visto[f][c] = True\n            pila = [(f, c)]\n            area = 0\n            while pila:\n                r, s = pila.pop()\n                area += 1\n                for dr, ds in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                    a, b = r + dr, s + ds\n                    if (0 <= a < filas and 0 <= b < cols\n                            and mapa[a][b] == '1' and not visto[a][b]):\n                        visto[a][b] = True\n                        pila.append((a, b))\n            tamanos.append(area)\n    return tamanos\n\ndef area_mayor(mapa):\n    return None\n",
+    "hints": [
+      "Una isla aporta un valor a `areas()`.",
+      "`max()` acepta un `default` para la lista vacía."
+    ],
+    "check": "area_mayor(['110', '001']) == 2 and area_mayor(['00']) == 0 and area_mayor(['111']) == 3",
+    "success": "La función pasó los casos de «La isla más grande».",
+    "retry": "Mide celdas por isla, no el número de islas."
+  },
+  {
+    "id": "islas-desde-area",
+    "type": "code",
+    "title": "Filtrar islas por tamaño",
+    "prompt": "Completa `islas_desde_area(mapa, minimo)`. Cuenta cuántas islas tienen al menos `minimo` celdas. El mapa es rectangular de cadenas binarias y `minimo` es un entero positivo. Puedes usar `areas()`.",
+    "starter": "def areas(mapa):\n    if not mapa or not mapa[0]:\n        return []\n    filas, cols = len(mapa), len(mapa[0])\n    visto = [[False] * cols for _ in range(filas)]\n    tamanos = []\n    for f in range(filas):\n        for c in range(cols):\n            if mapa[f][c] != '1' or visto[f][c]:\n                continue\n            visto[f][c] = True\n            pila = [(f, c)]\n            area = 0\n            while pila:\n                r, s = pila.pop()\n                area += 1\n                for dr, ds in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                    a, b = r + dr, s + ds\n                    if (0 <= a < filas and 0 <= b < cols\n                            and mapa[a][b] == '1' and not visto[a][b]):\n                        visto[a][b] = True\n                        pila.append((a, b))\n            tamanos.append(area)\n    return tamanos\n\ndef islas_desde_area(mapa, minimo):\n    return None\n",
+    "hints": [
+      "Compara cada área por separado.",
+      "Incluye el caso de igualdad."
+    ],
+    "check": "islas_desde_area(['110', '001'], 2) == 1 and islas_desde_area(['110', '001'], 1) == 2 and islas_desde_area([], 1) == 0 and islas_desde_area(['111'], 4) == 0",
+    "success": "La función pasó los casos de «Filtrar islas por tamaño».",
+    "retry": "Cuenta solo las áreas mayores o iguales al umbral."
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/same-tree.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ],
+          "explanation": "Los valores de la raíz coinciden."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "explanation": "Solo el primer árbol tiene hijo izquierdo. El par no coincide."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "explanation": "El primer fallo basta para devolver `False`."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "explanation": "El programa muestra el resultado con `print()`.",
+          "output": "False"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tabla": "walkthroughs/graphics/longest-increasing-subsequence.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tabla",
+      "label": "Extender sin empates",
+      "graphic": "tabla",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-0",
+            "valor-3-0",
+            "valor-4-0"
+          ],
+          "highlight": [
+            "casilla-0",
+            "casilla-1",
+            "casilla-2",
+            "casilla-3",
+            "casilla-4"
+          ],
+          "explanation": "Cada posición ya tiene una subsecuencia de longitud 1: el elemento solo."
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-1",
+            "valor-3-0",
+            "valor-4-0"
+          ],
+          "highlight": [
+            "casilla-1",
+            "casilla-2"
+          ],
+          "explanation": "El 2 de la posición 2 extiende el 1 de la posición 1. El 3 anterior no puede preceder a un 2."
+        },
+        {
+          "line": 5,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-0"
+          ],
+          "highlight": [
+            "casilla-2",
+            "casilla-3"
+          ],
+          "explanation": "El segundo 2 ya extendió al 1. Ahora la comparación con el primer 2 da falso: no puedes encadenar valores iguales."
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-1"
+          ],
+          "highlight": [
+            "casilla-0",
+            "casilla-4"
+          ],
+          "explanation": "Para el 4, el primer candidato viene del 3 y deja una longitud de 2."
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-2"
+          ],
+          "highlight": [
+            "casilla-2",
+            "casilla-4"
+          ],
+          "explanation": "Extender desde el primer 2 da 3: ya había una subsecuencia de longitud 2 que terminaba allí."
+        },
+        {
+          "line": 7,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-2"
+          ],
+          "highlight": [
+            "casilla-4"
+          ],
+          "explanation": "Extender desde el segundo 2 también da 3. La función devuelve el máximo de toda la tabla."
+        },
+        {
+          "line": 9,
+          "show": [
+            "valor-0-0",
+            "valor-1-0",
+            "valor-2-1",
+            "valor-3-1",
+            "valor-4-2"
+          ],
+          "highlight": [
+            "casilla-4"
+          ],
+          "explanation": "Ahora print() muestra la longitud devuelta.",
+          "output": "3"
+        }
+      ]
+    }
+  ]
+}

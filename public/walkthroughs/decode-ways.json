@@ -1,0 +1,14 @@
+{
+  "type": "svg", "code": true,
+  "graphics": {"prefijos": "walkthroughs/graphics/decode-ways.svg"},
+  "scenarios": [{"id": "ciento-seis", "label": "Prefijos de 106", "graphic": "prefijos", "steps": [
+    {"line": 3, "show": ["valor-0"], "highlight": ["prefijo-0"], "explanation": "El prefijo vacío tiene una forma. Los demás conteos parten de cero; quedan en blanco hasta que los visitamos."},
+    {"line": 6, "show": ["valor-0", "valor-1", "aporta-1"], "highlight": ["prefijo-0", "prefijo-1"], "explanation": "El bloque 1 se puede añadir a la única forma del prefijo vacío. No hay dos dígitos aún, así que el conteo queda en 1."},
+    {"line": 5, "show": ["valor-0", "valor-1", "valor-2-cero", "rechaza-0"], "highlight": ["prefijo-2"], "explanation": "Para el prefijo 10, el último carácter es 0: la rama de un dígito no aporta nada. El conteo sigue en cero por ahora."},
+    {"line": 8, "show": ["valor-0", "valor-1", "valor-2", "aporta-10"], "highlight": ["prefijo-0", "prefijo-2"], "explanation": "El bloque 10 sí es válido. Añádelo a la única forma del prefijo vacío, no a la de 1. El conteo de 10 llega a 1."},
+    {"line": 6, "show": ["valor-0", "valor-1", "valor-2", "valor-3", "aporta-6"], "highlight": ["prefijo-2", "prefijo-3"], "explanation": "El bloque 6 se puede añadir a la única forma de 10, así que 106 lleva una forma."},
+    {"line": 7, "show": ["valor-0", "valor-1", "valor-2", "valor-3", "rechaza-06"], "highlight": ["prefijo-3"], "explanation": "El bloque 06 queda fuera del intervalo de 10 a 26. No se suma el conteo del prefijo 1."},
+    {"line": 9, "show": ["valor-0", "valor-1", "valor-2", "valor-3"], "highlight": ["prefijo-3"], "explanation": "Se acabaron los prefijos. Devuelve 1: solo sirve separar como 10 y 6."},
+    {"line": 11, "show": ["valor-0", "valor-1", "valor-2", "valor-3"], "highlight": ["prefijo-3"], "explanation": "Ahora print() muestra el conteo devuelto.", "output": "1"}
+  ]}]
+}

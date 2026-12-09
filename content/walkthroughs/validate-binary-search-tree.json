@@ -1,0 +1,67 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/validate-binary-search-tree.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ],
+          "explanation": "La raíz no hereda restricciones."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "explanation": "El lado izquierdo debe quedar por debajo de `8`."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "explanation": "Al bajar a la derecha de `4`, sigue vigente el límite superior `8`."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "explanation": "La rama izquierda ya invalidó el árbol."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "explanation": "El programa muestra el resultado con `print()`.",
+          "output": "False"
+        }
+      ]
+    }
+  ]
+}

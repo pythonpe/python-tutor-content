@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 166">
+<title>Grafo pendiente, cola y orden emitido</title>
+<rect x="4" y="4" width="332" height="158" rx="9" data-style="surface"/>
+<text x="18" y="64" font-size="14" data-style="caption">Grafo pendiente</text>
+<text x="18" y="89" font-size="14" data-style="caption">Grados</text>
+<text x="18" y="114" font-size="14" data-style="caption">Cola</text>
+<text x="18" y="139" font-size="14" data-style="caption">Orden emitido</text>
+<g data-part="estado-1" data-hidden="true">
+<text x="18" y="31" font-size="18" data-style="label">Comparar ma y mz</text>
+<text x="164" y="64" font-size="19" data-style="label">a → z</text>
+<text x="164" y="89" font-size="16" data-style="label">m:0   a:0   z:1</text>
+<text x="164" y="114" font-size="16" data-style="label">—</text>
+<text x="164" y="139" font-size="16" data-style="label">—</text>
+</g>
+<g data-part="estado-2" data-hidden="true">
+<text x="18" y="31" font-size="18" data-style="label">Comparar mz y az</text>
+<text x="164" y="64" font-size="19" data-style="label">m → a → z</text>
+<text x="164" y="89" font-size="16" data-style="label">m:0   a:1   z:1</text>
+<text x="164" y="114" font-size="16" data-style="label">—</text>
+<text x="164" y="139" font-size="16" data-style="label">—</text>
+</g>
+<g data-part="estado-3" data-hidden="true">
+<text x="18" y="31" font-size="18" data-style="label">Preparar la cola</text>
+<text x="164" y="64" font-size="19" data-style="label">m → a → z</text>
+<text x="164" y="89" font-size="16" data-style="label">m:0   a:1   z:1</text>
+<text x="164" y="114" font-size="16" data-style="label">m</text>
+<text x="164" y="139" font-size="16" data-style="label">—</text>
+</g>
+<g data-part="estado-4" data-hidden="true">
+<text x="18" y="31" font-size="18" data-style="label">Emitir m</text>
+<text x="164" y="64" font-size="19" data-style="label">a → z</text>
+<text x="164" y="89" font-size="16" data-style="label">a:0   z:1</text>
+<text x="164" y="114" font-size="16" data-style="label">a</text>
+<text x="164" y="139" font-size="16" data-style="label">m</text>
+</g>
+<g data-part="estado-5" data-hidden="true">
+<text x="18" y="31" font-size="18" data-style="label">Emitir a</text>
+<text x="164" y="64" font-size="19" data-style="label">z</text>
+<text x="164" y="89" font-size="16" data-style="label">z:0</text>
+<text x="164" y="114" font-size="16" data-style="label">z</text>
+<text x="164" y="139" font-size="16" data-style="label">ma</text>
+</g>
+<g data-part="estado-6" data-hidden="true">
+<text x="18" y="31" font-size="18" data-style="label">Emitir z</text>
+<text x="164" y="64" font-size="19" data-style="label">—</text>
+<text x="164" y="89" font-size="16" data-style="label">—</text>
+<text x="164" y="114" font-size="16" data-style="label">vacía</text>
+<text x="164" y="139" font-size="16" data-style="label">maz</text>
+</g>
+<g data-part="estado-7" data-hidden="true">
+<text x="18" y="31" font-size="18" data-style="label">Mostrar el orden</text>
+<text x="164" y="64" font-size="19" data-style="label">—</text>
+<text x="164" y="89" font-size="16" data-style="label">—</text>
+<text x="164" y="114" font-size="16" data-style="label">vacía</text>
+<text x="164" y="139" font-size="16" data-style="label">maz</text>
+</g>
+</svg>

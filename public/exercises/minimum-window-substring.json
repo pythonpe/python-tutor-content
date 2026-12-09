@@ -1,0 +1,30 @@
+[
+  {
+    "id": "tramo-cubrir-categorias",
+    "type": "code",
+    "title": "Cubrir elementos requeridos",
+    "prompt": "Implementa `tramo_que_cubre(datos, requeridos)` para devolver el tramo contiguo más corto de la lista `datos` que contiene los elementos de la lista `requeridos` con sus repeticiones. Los elementos son cadenas o enteros. En empate devuelve el tramo de menor índice inicial. Devuelve `[]` si no hay cobertura o si no hay elementos requeridos.",
+    "starter": "def tramo_que_cubre(datos, requeridos):\n    necesarios = {}\n    # Cuenta lo que hace falta, luego amplía y encoge la ventana.\n    return []",
+    "hints": [
+      "Cuenta cada valor requerido, incluso si está repetido; puedes usar `collections.Counter`.",
+      "Lleva cuántos elementos faltan. Al retirar un valor de la izquierda, vuelve a faltar si su saldo pasa a ser positivo."
+    ],
+    "check": "tramo_que_cubre([1, 2, 1, 3, 2, 4], [1, 2, 2]) == [2, 1, 3, 2] and tramo_que_cubre(['a', 'b'], ['b']) == ['b'] and tramo_que_cubre([1, 2], [3]) == [] and tramo_que_cubre([1], []) == []",
+    "success": "Encontraste un tramo mínimo que respeta las cantidades requeridas.",
+    "retry": "No basta con que cada valor aparezca: el tramo debe cubrir todas sus repeticiones."
+  },
+  {
+    "id": "subcadena-alfabeto",
+    "type": "code",
+    "title": "Menor segmento que cubre un conjunto",
+    "prompt": "Implementa `primer_segmento(texto, simbolos)` para devolver el tramo contiguo más corto de `texto` que contiene cada carácter distinto de `simbolos`. Las repeticiones de `simbolos` no añaden requisitos. En empate, elige el tramo de menor índice inicial. Devuelve `''` si no hay cobertura o si `simbolos` está vacío.",
+    "starter": "def primer_segmento(texto, simbolos):\n    necesarios = set(simbolos)\n    # Conserva el segmento más corto que cubre los símbolos.\n    return ''",
+    "hints": [
+      "Convierte los símbolos requeridos en un conjunto para saber cuáles siguen faltando.",
+      "Al ampliar, marca los símbolos cubiertos; cuando estén todos, intenta mover el inicio sin perder cobertura."
+    ],
+    "check": "primer_segmento('cabca', 'aabcc') == 'cab' and primer_segmento('xyzzabc', 'za') == 'za' and primer_segmento('aaaa', 'b') == '' and primer_segmento('abc', '') == ''",
+    "success": "Reduciste el segmento mientras todos los símbolos distintos seguían cubiertos.",
+    "retry": "Al encoger, no retires el último ejemplar de un símbolo que todavía necesitas."
+  }
+]

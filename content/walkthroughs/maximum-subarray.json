@@ -1,0 +1,59 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/maximum-subarray.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Solo hay un tramo que acaba en el índice 0: el día con saldo −4."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Empezar en 3 gana a prolongar el saldo −4; la mejor suma también sube a 3."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Extiende: 3 más −1 da 2, que supera empezar en −1. El récord sigue en 3."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Extiende: 2 más 5 da 7. Ahora el tramo que acaba aquí marca el récord."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Extender da −1; aunque es mejor que empezar en −8, no supera 7."
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "La llamada devuelve el récord y la línea de impresión muestra 7.",
+          "output": "7"
+        }
+      ]
+    }
+  ]
+}

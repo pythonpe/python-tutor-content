@@ -1,0 +1,51 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tiempo": "walkthroughs/graphics/meeting-rooms.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tiempo",
+      "label": "Línea de tiempo",
+      "graphic": "tiempo",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Se ordenan las reuniones por inicio."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "3 no es menor que 3: no hay choque en el primer par.",
+          "highlight": [
+            "entrada-1"
+          ]
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "5 sí es menor que 6: el segundo par choca.",
+          "highlight": [
+            "entrada-2"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "La función devolvió False y se imprime ese valor.",
+          "output": "False"
+        }
+      ]
+    }
+  ]
+}

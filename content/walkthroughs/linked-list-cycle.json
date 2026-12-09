@@ -1,0 +1,45 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/linked-list-cycle.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "No compares aún: las referencias arrancan juntas por definición."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "El rápido dio una vuelta de dos enlaces; el lento solo recorrió uno. Igual valor no implica igual identidad."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Ahora ambos apuntan al objeto `A`, así que la función devuelve `True`."
+        },
+        {
+          "line": 13,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "`print()` muestra el valor devuelto. El gráfico conserva la última comparación.",
+          "output": "True"
+        }
+      ]
+    }
+  ]
+}

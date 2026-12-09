@@ -1,0 +1,30 @@
+[
+  {
+    "id": "counting-bits-tramo",
+    "type": "code",
+    "title": "Tramo de lecturas",
+    "prompt": "Completa `conteos_tramo(inicio, fin)`. Recibe enteros con `0 <= inicio <= fin`. Devuelve una lista con los conteos de unos desde `inicio` hasta `fin`, ambos incluidos, en orden. Reutiliza `tabla_unos()`.",
+    "hints": [
+      "Construye la tabla hasta `fin`.",
+      "El corte debe llegar a `fin + 1`."
+    ],
+    "check": "conteos_tramo(2, 4) == [1, 2, 1] and conteos_tramo(0, 0) == [0] and conteos_tramo(7, 8) == [3, 1]",
+    "starter": "def tabla_unos(n):\n    tabla = [0] * (n + 1)\n    for i in range(1, n + 1):\n        tabla[i] = tabla[i >> 1] + (i & 1)\n    return tabla\n\ndef conteos_tramo(inicio, fin):\n    # Completa esta función.\n    return None",
+    "success": "Los resultados coinciden en todos los casos comprobados. La validación comprueba resultados, no la técnica.",
+    "retry": "Revisa este caso: `conteos_tramo(2, 4)` debe devolver `[1, 2, 1]`. El corte debe llegar a `fin + 1`."
+  },
+  {
+    "id": "counting-bits-frecuencia",
+    "type": "code",
+    "title": "Frecuencia de un conteo",
+    "prompt": "Completa `frecuencia_unos(n, objetivo)`. Recibe dos enteros no negativos. Devuelve cuántos enteros del intervalo inclusivo de `0` a `n` tienen exactamente `objetivo` unos. Incluye el cero y reutiliza `tabla_unos()`.",
+    "hints": [
+      "Recorre los valores devueltos por la tabla, no sus índices.",
+      "Incrementa el acumulador solo en las coincidencias."
+    ],
+    "check": "frecuencia_unos(4, 1) == 3 and frecuencia_unos(0, 0) == 1 and frecuencia_unos(3, 3) == 0 and frecuencia_unos(7, 2) == 3",
+    "starter": "def tabla_unos(n):\n    tabla = [0] * (n + 1)\n    for i in range(1, n + 1):\n        tabla[i] = tabla[i >> 1] + (i & 1)\n    return tabla\n\ndef frecuencia_unos(n, objetivo):\n    # Completa esta función.\n    return None",
+    "success": "Los resultados coinciden en todos los casos comprobados. La validación comprueba resultados, no la técnica.",
+    "retry": "Revisa este caso: `frecuencia_unos(4, 1)` debe devolver `3`. Incrementa el acumulador solo en las coincidencias."
+  }
+]

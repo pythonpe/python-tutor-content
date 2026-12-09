@@ -1,0 +1,30 @@
+[
+  {
+    "id": "unique-paths-pasillos-cerrados",
+    "type": "code",
+    "title": "Pasillos cerrados",
+    "prompt": "Implementa `rutas_libres(mapa)`. `mapa` es una matriz rectangular no vacía: `0` señala una casilla abierta y `1` una cerrada. Cuenta las rutas de la esquina superior izquierda a la inferior derecha, con pasos a la derecha o abajo, sin visitar casillas cerradas. Si alguna esquina está cerrada, devuelve cero. No modifiques el mapa.",
+    "starter": "def rutas_libres(mapa):\n    filas, columnas = len(mapa), len(mapa[0])\n    rutas = [[0] * columnas for _ in range(filas)]\n    # Completa el conteo de las casillas abiertas.\n    return rutas[-1][-1]",
+    "hints": [
+      "Deja en cero una casilla cerrada, aunque tenga vecinos alcanzables.",
+      "Solo un origen abierto empieza con una ruta. En los bordes, suma únicamente el vecino que existe."
+    ],
+    "check": "rutas_libres([[0, 0, 0], [0, 1, 0], [0, 0, 0]]) == 2 and (lambda m: rutas_libres(m) == 2 and m == [[0, 0, 0], [0, 1, 0], [0, 0, 0]])([[0, 0, 0], [0, 1, 0], [0, 0, 0]]) and rutas_libres([[0, 1, 0]]) == 0 and rutas_libres([[1]]) == 0 and rutas_libres([[0]]) == 1 and rutas_libres([[0, 0], [0, 1]]) == 0 and (lambda m: rutas_libres(m) == 3 and m == [[0, 0], [0, 0], [0, 0]])([[0, 0], [0, 0], [0, 0]])",
+    "success": "Los conteos coinciden, incluido el caso de un único origen abierto.",
+    "retry": "Comprueba las esquinas y los bordes. Una casilla cerrada no aporta rutas a ninguna de sus vecinas."
+  },
+  {
+    "id": "unique-paths-suelo-costoso",
+    "type": "code",
+    "title": "El suelo menos costoso",
+    "prompt": "Implementa `coste_minimo(costes)`. `costes` es una matriz rectangular no vacía de enteros no negativos. Con pasos a la derecha o abajo, devuelve el menor coste total de ir de la esquina superior izquierda a la inferior derecha. Paga por cada casilla visitada, incluidas ambas esquinas; si coinciden, págala una sola vez. No modifiques `costes`.",
+    "starter": "def coste_minimo(costes):\n    filas, columnas = len(costes), len(costes[0])\n    total = [[0] * columnas for _ in range(filas)]\n    total[0][0] = costes[0][0]\n    # Completa los costes acumulados.\n    return total[-1][-1]",
+    "hints": [
+      "En cada borde solo hay un vecino válido; no compares con un cero ficticio.",
+      "En el interior, suma el coste actual al menor de los dos totales vecinos."
+    ],
+    "check": "coste_minimo([[3, 4]]) == 7 and coste_minimo([[3], [4]]) == 7 and coste_minimo([[7]]) == 7 and coste_minimo([[1, 9, 0], [2, 3, 1]]) == 7 and (lambda m: coste_minimo(m) == 2 and m == [[0, 0, 1], [9, 9, 1]])([[0, 0, 1], [9, 9, 1]])",
+    "success": "Los costes coinciden. La tabla ahora guarda mínimos, no conteos.",
+    "retry": "Revisa que cada total incluya la casilla actual y que en los bordes no leas desde el final de una lista."
+  }
+]

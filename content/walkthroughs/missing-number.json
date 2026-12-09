@@ -1,0 +1,66 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "panel": "walkthroughs/graphics/missing-number.svg"
+  },
+  "scenarios": [
+    {
+      "id": "panel",
+      "label": "Ejemplo resuelto",
+      "graphic": "panel",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Los índices llegarán solo hasta 2; empieza mezclando 3."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Las dos copias de 3 se cancelan."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "El 0 no altera el resultado. Queda 1 mientras no llegue su segunda copia."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Las copias de 1 se cancelan; queda el 2."
+        },
+        {
+          "line": 3,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Ya se mezclaron todos los índices y valores."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Devuelve el valor que entró una sola vez."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Solo la llamada exterior escribe la salida.",
+          "output": "2"
+        }
+      ]
+    }
+  ]
+}

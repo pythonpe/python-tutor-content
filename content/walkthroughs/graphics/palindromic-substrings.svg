@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 173">
+  <title>Expansiones alrededor de cada centro de aaa</title>
+  <text data-style="label" x="160" y="22" text-anchor="middle" font-size="17">Extremos del intervalo contado</text>
+  <g text-anchor="middle" font-size="15">
+    <text data-style="caption" x="66" y="50">0</text><text data-style="caption" x="160" y="50">1</text><text data-style="caption" x="254" y="50">2</text>
+  </g>
+  <g data-part="letra-0"><rect data-style="surface" x="36" y="58" width="60" height="40" rx="7"/></g>
+  <g data-part="letra-1"><rect data-style="surface" x="130" y="58" width="60" height="40" rx="7"/></g>
+  <g data-part="letra-2"><rect data-style="surface" x="224" y="58" width="60" height="40" rx="7"/></g>
+  <g text-anchor="middle" font-size="22"><text data-style="label" x="66" y="85">a</text><text data-style="label" x="160" y="85">a</text><text data-style="label" x="254" y="85">a</text></g>
+  <g data-part="centro-0" data-hidden="true"><text data-style="caption" x="66" y="120" text-anchor="middle" font-size="15">↑ centro</text></g>
+  <g data-part="centro-01" data-hidden="true"><text data-style="caption" x="113" y="120" text-anchor="middle" font-size="15">↑ centro</text></g>
+  <g data-part="centro-1" data-hidden="true"><text data-style="caption" x="160" y="120" text-anchor="middle" font-size="15">↑ centro</text></g>
+  <g data-part="centro-12" data-hidden="true"><text data-style="caption" x="207" y="120" text-anchor="middle" font-size="15">↑ centro</text></g>
+  <g data-part="centro-2" data-hidden="true"><text data-style="caption" x="254" y="120" text-anchor="middle" font-size="15">↑ centro</text></g>
+  <rect data-style="surface" x="36" y="132" width="248" height="30" rx="6"/>
+  <text data-style="label" x="49" y="153" font-size="16">Total de apariciones:</text>
+  <g data-part="total-0" data-hidden="true"><text data-style="label" x="250" y="153" font-size="18">0</text></g>
+  <g data-part="total-1" data-hidden="true"><text data-style="label" x="250" y="153" font-size="18">1</text></g>
+  <g data-part="total-2" data-hidden="true"><text data-style="label" x="250" y="153" font-size="18">2</text></g>
+  <g data-part="total-3" data-hidden="true"><text data-style="label" x="250" y="153" font-size="18">3</text></g>
+  <g data-part="total-4" data-hidden="true"><text data-style="label" x="250" y="153" font-size="18">4</text></g>
+  <g data-part="total-5" data-hidden="true"><text data-style="label" x="250" y="153" font-size="18">5</text></g>
+  <g data-part="total-6" data-hidden="true"><text data-style="label" x="250" y="153" font-size="18">6</text></g>
+</svg>

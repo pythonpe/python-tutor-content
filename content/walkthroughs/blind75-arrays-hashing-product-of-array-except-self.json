@@ -1,0 +1,188 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-arrays-hashing-product-of-array-except-self.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 4,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Los unos iniciales son marcadores; todavía no contienen productos calculados."
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-1",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Escribe el producto vacío en la casilla 0.",
+          "highlight": [
+            "fila-1-estado-2"
+          ]
+        },
+        {
+          "line": 7,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-2",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Incluye el 2 solo para las casillas posteriores.",
+          "highlight": [
+            "fila-2-estado-2"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-2",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Guarda 2 sin multiplicar por el cero de la casilla central.",
+          "highlight": [
+            "fila-1-estado-3",
+            "fila-3-estado-2"
+          ]
+        },
+        {
+          "line": 7,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-3",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Ahora el cero entra al acumulador.",
+          "highlight": [
+            "fila-2-estado-3"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-4",
+            "fila-2-estado-3",
+            "fila-3-estado-3"
+          ],
+          "explanation": "La última casilla sí tiene el cero a su izquierda.",
+          "highlight": [
+            "fila-1-estado-4",
+            "fila-3-estado-3"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "fila-1-estado-5",
+            "fila-2-estado-4",
+            "fila-3-estado-3"
+          ],
+          "explanation": "La segunda pasada comienza con producto vacío.",
+          "highlight": [
+            "fila-1-estado-5",
+            "fila-2-estado-4"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-6",
+            "fila-2-estado-4",
+            "fila-3-estado-3"
+          ],
+          "explanation": "La última casilla no tiene nada a la derecha.",
+          "highlight": [
+            "fila-1-estado-6"
+          ]
+        },
+        {
+          "line": 11,
+          "show": [
+            "fila-1-estado-6",
+            "fila-2-estado-5",
+            "fila-3-estado-3"
+          ],
+          "explanation": "Incluye el 3 para poder usarlo en la casilla central.",
+          "highlight": [
+            "fila-2-estado-5"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-7",
+            "fila-2-estado-5",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Combina el 2 de la izquierda y el 3 de la derecha.",
+          "highlight": [
+            "fila-1-estado-7",
+            "fila-3-estado-4"
+          ]
+        },
+        {
+          "line": 11,
+          "show": [
+            "fila-1-estado-7",
+            "fila-2-estado-6",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Incluye el cero para la siguiente casilla.",
+          "highlight": [
+            "fila-2-estado-6"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-8",
+            "fila-2-estado-6",
+            "fila-3-estado-5"
+          ],
+          "explanation": "El cero también afecta a la primera casilla, desde la derecha.",
+          "highlight": [
+            "fila-1-estado-8",
+            "fila-3-estado-5"
+          ]
+        },
+        {
+          "line": 12,
+          "show": [
+            "fila-1-estado-9",
+            "fila-2-estado-7",
+            "fila-3-estado-5"
+          ],
+          "explanation": "Devuelve los productos de las otras posiciones.",
+          "highlight": [
+            "fila-1-estado-9",
+            "fila-2-estado-7"
+          ]
+        },
+        {
+          "line": 14,
+          "show": [
+            "fila-1-estado-10",
+            "fila-2-estado-7",
+            "fila-3-estado-5"
+          ],
+          "explanation": "Se muestra la lista devuelta.",
+          "highlight": [
+            "fila-1-estado-10"
+          ],
+          "output": "[0, 6, 0]"
+        }
+      ]
+    }
+  ]
+}

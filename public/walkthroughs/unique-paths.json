@@ -1,0 +1,95 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "plano": "walkthroughs/graphics/unique-paths.svg"
+  },
+  "scenarios": [
+    {
+      "id": "dos-por-tres",
+      "label": "Dos filas y tres columnas",
+      "graphic": "plano",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "pendiente-4",
+            "pendiente-5"
+          ],
+          "explanation": "Los bordes quedan en 1. Los dos guiones representan valores provisionales del interior."
+        },
+        {
+          "line": 5,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4",
+            "pendiente-5",
+            "aporte-4"
+          ],
+          "explanation": "Para fila 1, columna 1: arriba hay 1 y a la izquierda hay 1. Guarda 2.",
+          "highlight": [
+            "celda-1",
+            "celda-3",
+            "celda-4"
+          ]
+        },
+        {
+          "line": 5,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4",
+            "valor-5",
+            "aporte-5"
+          ],
+          "explanation": "Para fila 1, columna 2: arriba hay 1 y a la izquierda está el 2 recién calculado. Guarda 3.",
+          "highlight": [
+            "celda-2",
+            "celda-4",
+            "celda-5"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4",
+            "valor-5"
+          ],
+          "explanation": "La función devuelve 3, el conteo de la esquina inferior derecha.",
+          "highlight": [
+            "celda-5"
+          ]
+        },
+        {
+          "line": 8,
+          "show": [
+            "valor-0",
+            "valor-1",
+            "valor-2",
+            "valor-3",
+            "valor-4",
+            "valor-5"
+          ],
+          "explanation": "Ahora print() muestra 3.",
+          "highlight": [
+            "celda-5"
+          ],
+          "output": "3"
+        }
+      ]
+    }
+  ]
+}

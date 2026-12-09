@@ -1,0 +1,20 @@
+[
+  {
+    "id": "decode-ways-alfabeto-reducido", "type": "code", "title": "Un alfabeto reducido",
+    "prompt": "Implementa `decodificar_hasta(s, maximo)`. Para una cadena `s` de dígitos ASCII y un entero `maximo` del 1 al 26, devuelve el número de decodificaciones usando solo los códigos del 1 a `maximo`, sin ceros iniciales en ningún bloque. La cadena vacía tiene una decodificación.",
+    "starter": "def decodificar_hasta(s, maximo):\n    n = len(s)\n    formas = [1] + [0] * n\n    # Ajusta la validez de cada tamaño al nuevo máximo.\n    return formas[n]",
+    "hints": ["Ahora el tope se aplica también a los bloques de un dígito.", "Puedes usar `int()` para comparar con `maximo`, pero un par debe tener valor al menos 10 para rechazar los ceros iniciales."],
+    "check": "decodificar_hasta('126', 12) == 2 and decodificar_hasta('19', 8) == 0 and decodificar_hasta('101', 10) == 1 and decodificar_hasta('101', 9) == 0 and decodificar_hasta('106', 26) == 1 and decodificar_hasta('', 1) == 1",
+    "success": "Los resultados coinciden: el tope se aplica a ambos tamaños sin aceptar ceros iniciales.",
+    "retry": "Prueba con un máximo menor que 10 y con un bloque como `06`: convertirlo a entero no lo vuelve válido."
+  },
+  {
+    "id": "decode-ways-exactamente-un-par", "type": "code", "title": "Exactamente un bloque doble",
+    "prompt": "Implementa `decodificar_con_un_par(s)`. Para una cadena `s` de dígitos ASCII, devuelve cuántas decodificaciones con los códigos del 1 al 26 usan exactamente un bloque de dos dígitos. Los demás bloques tienen un dígito. No se admiten ceros iniciales ni el bloque `0`. La cadena vacía devuelve 0.",
+    "starter": "def decodificar_con_un_par(s):\n    n = len(s)\n    sin_par = [1] + [0] * n\n    un_par = [0] * (n + 1)\n    # Actualiza los dos conteos por prefijo.\n    return un_par[n]",
+    "hints": ["Un bloque válido de un dígito aporta desde el prefijo anterior a cada grupo por separado.", "Un par válido aporta a `un_par[i]` desde `sin_par[i - 2]`. No aporta desde `un_par[i - 2]`."],
+    "check": "decodificar_con_un_par('1111') == 3 and decodificar_con_un_par('1010') == 0 and decodificar_con_un_par('106') == 1 and decodificar_con_un_par('27') == 0 and decodificar_con_un_par('26') == 1 and decodificar_con_un_par('') == 0",
+    "success": "Los resultados coinciden: `1010` solo se puede leer con dos bloques dobles, así que no cuenta.",
+    "retry": "Comprueba de qué grupo viene cada aporte y que el prefijo vacío aún no haya usado un par."
+  }
+]

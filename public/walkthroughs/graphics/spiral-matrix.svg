@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 245">
+<g data-part="celda-0"><rect data-style="surface" x="69" y="43" width="56" height="46" rx="6"/></g>
+<g data-part="celda-0-valor-1" data-hidden="true"><text data-style="label" x="97" y="72" text-anchor="middle" font-size="20">1</text></g>
+<g data-part="celda-1"><rect data-style="surface" x="127" y="43" width="56" height="46" rx="6"/></g>
+<g data-part="celda-1-valor-2" data-hidden="true"><text data-style="label" x="155" y="72" text-anchor="middle" font-size="20">2</text></g>
+<g data-part="celda-2"><rect data-style="surface" x="185" y="43" width="56" height="46" rx="6"/></g>
+<g data-part="celda-2-valor-3" data-hidden="true"><text data-style="label" x="213" y="72" text-anchor="middle" font-size="20">3</text></g>
+<g data-part="celda-3"><rect data-style="surface" x="69" y="91" width="56" height="46" rx="6"/></g>
+<g data-part="celda-3-valor-4" data-hidden="true"><text data-style="label" x="97" y="120" text-anchor="middle" font-size="20">4</text></g>
+<g data-part="celda-4"><rect data-style="surface" x="127" y="91" width="56" height="46" rx="6"/></g>
+<g data-part="celda-4-valor-5" data-hidden="true"><text data-style="label" x="155" y="120" text-anchor="middle" font-size="20">5</text></g>
+<g data-part="celda-5"><rect data-style="surface" x="185" y="91" width="56" height="46" rx="6"/></g>
+<g data-part="celda-5-valor-6" data-hidden="true"><text data-style="label" x="213" y="120" text-anchor="middle" font-size="20">6</text></g>
+<g data-part="celda-6"><rect data-style="surface" x="69" y="139" width="56" height="46" rx="6"/></g>
+<g data-part="celda-6-valor-7" data-hidden="true"><text data-style="label" x="97" y="168" text-anchor="middle" font-size="20">7</text></g>
+<g data-part="celda-7"><rect data-style="surface" x="127" y="139" width="56" height="46" rx="6"/></g>
+<g data-part="celda-7-valor-8" data-hidden="true"><text data-style="label" x="155" y="168" text-anchor="middle" font-size="20">8</text></g>
+<g data-part="celda-8"><rect data-style="surface" x="185" y="139" width="56" height="46" rx="6"/></g>
+<g data-part="celda-8-valor-9" data-hidden="true"><text data-style="label" x="213" y="168" text-anchor="middle" font-size="20">9</text></g>
+<g data-part="fase-0" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Rectángulo entero</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Filas 0 a 2 · columnas 0 a 2</text><text data-style="label" x="155" y="231" text-anchor="middle" font-size="13">Color = celdas pendientes</text></g>
+<g data-part="fase-1" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Se retira la fila superior</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Leídos: 1, 2, 3</text><text data-style="label" x="155" y="231" text-anchor="middle" font-size="13">Color = celdas pendientes</text></g>
+<g data-part="fase-2" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Se retira la columna derecha</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Añadidos: 6, 9</text><text data-style="label" x="155" y="231" text-anchor="middle" font-size="13">Color = celdas pendientes</text></g>
+<g data-part="fase-3" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Se retira la fila inferior</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Añadidos: 8, 7</text><text data-style="label" x="155" y="231" text-anchor="middle" font-size="13">Color = celdas pendientes</text></g>
+<g data-part="fase-4" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Se retira la columna izquierda</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Añadido: 4 · queda el 5</text><text data-style="label" x="155" y="231" text-anchor="middle" font-size="13">Color = celdas pendientes</text></g>
+<g data-part="fase-5" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Se retira la última fila</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">Añadido: 5</text><text data-style="label" x="155" y="231" text-anchor="middle" font-size="13">Color = celdas pendientes</text></g>
+<g data-part="fase-6" data-hidden="true"><text data-style="label" x="155" y="28" text-anchor="middle" font-size="17">Lectura completa</text><text data-style="label" x="155" y="210" text-anchor="middle" font-size="15">El panel no cambió</text><text data-style="label" x="155" y="231" text-anchor="middle" font-size="13">Color = celdas pendientes</text></g>
+</svg>

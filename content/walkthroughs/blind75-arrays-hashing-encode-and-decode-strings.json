@@ -1,0 +1,165 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-arrays-hashing-encode-and-decode-strings.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-1"
+          ],
+          "explanation": "El cursor empieza en la primera cabecera."
+        },
+        {
+          "line": 9,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-2",
+            "fila-3-estado-1"
+          ],
+          "explanation": "La primera cabecera indica un campo vacío.",
+          "highlight": [
+            "fila-2-estado-2"
+          ]
+        },
+        {
+          "line": 12,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-3",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Un corte de longitud cero añade una etiqueta vacía.",
+          "highlight": [
+            "fila-2-estado-3",
+            "fila-3-estado-2"
+          ]
+        },
+        {
+          "line": 13,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-4",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Avanza aunque el campo estuviera vacío.",
+          "highlight": [
+            "fila-1-estado-2",
+            "fila-2-estado-4"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-5",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Lee la segunda cabecera, no el separador del contenido.",
+          "highlight": [
+            "fila-2-estado-5"
+          ]
+        },
+        {
+          "line": 12,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-6",
+            "fila-3-estado-3"
+          ],
+          "explanation": "El # de a# entra en la etiqueta porque el corte toma dos caracteres.",
+          "highlight": [
+            "fila-2-estado-6",
+            "fila-3-estado-3"
+          ]
+        },
+        {
+          "line": 13,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-4",
+            "fila-3-estado-3"
+          ],
+          "explanation": "El cursor salta por encima de todo el contenido anterior.",
+          "highlight": [
+            "fila-1-estado-3",
+            "fila-2-estado-4"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-7",
+            "fila-3-estado-3"
+          ],
+          "explanation": "La longitud de ñ es uno como str.",
+          "highlight": [
+            "fila-2-estado-7"
+          ]
+        },
+        {
+          "line": 12,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-8",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Se añade el último campo.",
+          "highlight": [
+            "fila-2-estado-8",
+            "fila-3-estado-4"
+          ]
+        },
+        {
+          "line": 13,
+          "show": [
+            "fila-1-estado-4",
+            "fila-2-estado-9",
+            "fila-3-estado-4"
+          ],
+          "explanation": "El cursor llega a len(texto); ya no entra en el bucle.",
+          "highlight": [
+            "fila-1-estado-4",
+            "fila-2-estado-9"
+          ]
+        },
+        {
+          "line": 14,
+          "show": [
+            "fila-1-estado-5",
+            "fila-2-estado-10",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Devuelve las etiquetas en orden.",
+          "highlight": [
+            "fila-1-estado-5",
+            "fila-2-estado-10"
+          ]
+        },
+        {
+          "line": 17,
+          "show": [
+            "fila-1-estado-5",
+            "fila-2-estado-11",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Se muestra la lista devuelta.",
+          "highlight": [
+            "fila-2-estado-11"
+          ],
+          "output": "['', 'a#', 'ñ']"
+        }
+      ]
+    }
+  ]
+}

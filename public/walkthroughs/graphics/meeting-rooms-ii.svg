@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 196"><title>Meeting Rooms II: comparación sobre una escala temporal</title>
+<text x="35" y="17" font-size="13" data-style="label">Reuniones</text>
+<g data-part="entrada-0"><rect x="35" y="29" width="93" height="11" rx="3" data-style="surface"/><text x="135" y="39" font-size="13" data-style="label">1–4</text></g>
+<g data-part="entrada-1"><rect x="66" y="54" width="124" height="11" rx="3" data-style="surface"/><text x="197" y="64" font-size="13" data-style="label">2–6</text></g>
+<g data-part="entrada-2"><rect x="128" y="79" width="31" height="11" rx="3" data-style="surface"/><text x="166" y="89" font-size="13" data-style="label">4–5</text></g>
+<text x="35" y="107" font-size="13" data-style="label">Ocupación en este paso</text>
+<line x1="35" x2="190" y1="172" y2="172" data-style="connector"/>
+<text x="32" y="189" font-size="13" data-style="label">1</text>
+<text x="63" y="189" font-size="13" data-style="label">2</text>
+<text x="94" y="189" font-size="13" data-style="label">3</text>
+<text x="125" y="189" font-size="13" data-style="label">4</text>
+<text x="156" y="189" font-size="13" data-style="label">5</text>
+<text x="187" y="189" font-size="13" data-style="label">6</text>
+<g data-part="estado-0" data-hidden="true"><text x="35" y="160" font-size="13" data-style="label">Activas: 0; Máximo: 0</text></g>
+<g data-part="estado-1" data-hidden="true"><rect x="35" y="118" width="93" height="9" rx="2" data-style="surface"/><line x1="35" x2="35" y1="116" y2="145" data-style="connector"/><text x="35" y="160" font-size="13" data-style="label">Hora 1 · Activas: 1; Máximo: 1</text></g>
+<g data-part="estado-2" data-hidden="true"><rect x="35" y="118" width="93" height="9" rx="2" data-style="surface"/><rect x="66" y="131" width="124" height="9" rx="2" data-style="surface"/><line x1="66" x2="66" y1="116" y2="145" data-style="connector"/><text x="35" y="160" font-size="13" data-style="label">Hora 2 · Activas: 2; Máximo: 2</text></g>
+<g data-part="estado-3" data-hidden="true"><rect x="66" y="118" width="124" height="9" rx="2" data-style="surface"/><line x1="128" x2="128" y1="116" y2="145" data-style="connector"/><text x="35" y="160" font-size="13" data-style="label">Hora 4 · Activas: 1; Máximo: 2</text></g>
+<g data-part="estado-4" data-hidden="true"><rect x="66" y="118" width="124" height="9" rx="2" data-style="surface"/><rect x="128" y="131" width="31" height="9" rx="2" data-style="surface"/><line x1="128" x2="128" y1="116" y2="145" data-style="connector"/><text x="35" y="160" font-size="13" data-style="label">Hora 4 · Activas: 2; Máximo: 2</text></g>
+<g data-part="estado-5" data-hidden="true"><rect x="66" y="118" width="124" height="9" rx="2" data-style="surface"/><line x1="159" x2="159" y1="116" y2="145" data-style="connector"/><text x="35" y="160" font-size="13" data-style="label">Hora 5 · Activas: 1; Máximo: 2</text></g>
+<g data-part="estado-6" data-hidden="true"><line x1="190" x2="190" y1="116" y2="145" data-style="connector"/><text x="35" y="160" font-size="13" data-style="label">Hora 6 · Activas: 0; Máximo: 2</text></g>
+<g data-part="estado-7" data-hidden="true"><text x="35" y="160" font-size="13" data-style="label">Activas: 0; Máximo: 2</text></g>
+</svg>

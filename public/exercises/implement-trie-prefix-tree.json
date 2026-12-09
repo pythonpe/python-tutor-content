@@ -1,0 +1,30 @@
+[
+  {
+    "id": "prefijo-registrado-mas-largo",
+    "type": "code",
+    "title": "El prefijo registrado más largo",
+    "prompt": "Completa `prefijo_registrado(palabras, texto)`. Recibe palabras no vacías y devuelve el prefijo más largo de `texto` presente como palabra en `palabras`, o `\"\"` si no hay ninguno. `texto` y la lista pueden estar vacíos.",
+    "starter": "class Nodo:\n    def __init__(self):\n        self.hijos = {}\n        self.terminal = False\n\ndef insertar(raiz, palabra):\n    nodo = raiz\n    for letra in palabra:\n        if letra not in nodo.hijos:\n            nodo.hijos[letra] = Nodo()\n        nodo = nodo.hijos[letra]\n    nodo.terminal = True\n\ndef prefijo_registrado(palabras, texto):\n    return None",
+    "hints": [
+      "Usa `insertar()` para construir el trie.",
+      "Mientras sigues `texto`, anota la última posición que alcanzó una marca terminal y corta cuando falte un hijo."
+    ],
+    "check": "prefijo_registrado(['sol','so','solera'], 'solista') == 'sol' and prefijo_registrado(['sol','solera'], 'solecito') == 'sol' and prefijo_registrado(['sol'], 'sopa') == '' and prefijo_registrado(['luz'], 'luz') == 'luz' and prefijo_registrado([], 'la') == '' and prefijo_registrado(['la'], '') == ''",
+    "success": "Distinguiste el último nodo terminal del último nodo visitado.",
+    "retry": "Con `sol` y `solera`, la consulta `solista` debe conservar `sol` incluso cuando el camino se corte."
+  },
+  {
+    "id": "prefijos-de-consulta",
+    "type": "code",
+    "title": "Longitudes de prefijos registrados",
+    "prompt": "Completa `longitudes(palabras, texto)`. Devuelve en orden creciente las longitudes de los prefijos de `texto` que sean palabras registradas. La cadena vacía cuenta como prefijo de longitud cero solo si está registrada. No repitas longitudes.",
+    "starter": "class Nodo:\n    def __init__(self):\n        self.hijos = {}\n        self.terminal = False\n\ndef insertar(raiz, palabra):\n    nodo = raiz\n    for letra in palabra:\n        if letra not in nodo.hijos:\n            nodo.hijos[letra] = Nodo()\n        nodo = nodo.hijos[letra]\n    nodo.terminal = True\n\ndef longitudes(palabras, texto):\n    return None",
+    "hints": [
+      "Comprueba la marca de la raíz antes de leer letras.",
+      "Añade la longitud en cada terminal y continúa hasta que falte un hijo."
+    ],
+    "check": "longitudes(['','so','so','sol','solo'], 'solista') == [0,2,3] and longitudes(['sol'], 'so') == [] and longitudes(['','a'], '') == [0] and longitudes([], 'casa') == [] and longitudes(['a','abc'], 'abc') == [1,3]",
+    "success": "Recogiste todas las marcas visitadas, incluida la raíz cuando correspondía.",
+    "retry": "Con `a` y `abc`, la consulta `abc` debe conservar ambas longitudes; `ab` no está registrada."
+  }
+]

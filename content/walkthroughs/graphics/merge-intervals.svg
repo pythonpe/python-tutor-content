@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 221"><title>Merge Intervals: comparación sobre una escala temporal</title>
+<text x="35" y="17" font-size="13" data-style="label">Orden de lectura</text>
+<g data-part="entrada-0"><rect x="35" y="29" width="93" height="11" rx="3" data-style="surface"/><text x="135" y="39" font-size="13" data-style="label">1–4</text></g>
+<g data-part="entrada-1"><rect x="66" y="54" width="31" height="11" rx="3" data-style="surface"/><text x="104" y="64" font-size="13" data-style="label">2–3</text></g>
+<g data-part="entrada-2"><rect x="128" y="79" width="62" height="11" rx="3" data-style="surface"/><text x="197" y="89" font-size="13" data-style="label">4–6</text></g>
+<g data-part="entrada-3"><rect x="252" y="104" width="31" height="11" rx="3" data-style="surface"/><text x="290" y="114" font-size="13" data-style="label">8–9</text></g>
+<text x="35" y="132" font-size="13" data-style="label">Unión por ahora</text>
+<line x1="35" x2="283" y1="197" y2="197" data-style="connector"/>
+<text x="32" y="214" font-size="13" data-style="label">1</text>
+<text x="63" y="214" font-size="13" data-style="label">2</text>
+<text x="94" y="214" font-size="13" data-style="label">3</text>
+<text x="125" y="214" font-size="13" data-style="label">4</text>
+<text x="156" y="214" font-size="13" data-style="label">5</text>
+<text x="187" y="214" font-size="13" data-style="label">6</text>
+<text x="218" y="214" font-size="13" data-style="label">7</text>
+<text x="249" y="214" font-size="13" data-style="label">8</text>
+<text x="280" y="214" font-size="13" data-style="label">9</text>
+<g data-part="estado-0" data-hidden="true"><text x="35" y="185" font-size="13" data-style="label">—</text></g>
+<g data-part="estado-1" data-hidden="true"><rect x="35" y="143" width="93" height="9" rx="2" data-style="surface"/><text x="35" y="185" font-size="13" data-style="label">1–4</text></g>
+<g data-part="estado-2" data-hidden="true"><rect x="35" y="143" width="93" height="9" rx="2" data-style="surface"/><text x="35" y="185" font-size="13" data-style="label">1–4</text></g>
+<g data-part="estado-3" data-hidden="true"><rect x="35" y="143" width="155" height="9" rx="2" data-style="surface"/><text x="35" y="185" font-size="13" data-style="label">1–6</text></g>
+<g data-part="estado-4" data-hidden="true"><rect x="35" y="143" width="155" height="9" rx="2" data-style="surface"/><rect x="252" y="143" width="31" height="9" rx="2" data-style="surface"/><text x="35" y="185" font-size="13" data-style="label">1–6 · 8–9</text></g>
+<g data-part="estado-5" data-hidden="true"><rect x="35" y="143" width="155" height="9" rx="2" data-style="surface"/><rect x="252" y="143" width="31" height="9" rx="2" data-style="surface"/><text x="35" y="185" font-size="13" data-style="label">1–6 · 8–9</text></g>
+</svg>

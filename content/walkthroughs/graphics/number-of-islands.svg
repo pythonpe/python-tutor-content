@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 218">
+<title>Number of Islands</title>
+<g data-part="edge-0"><line x1="73.00" y1="42.00" x2="119.00" y2="42.00" data-style="connector"/>
+</g>
+<g data-part="node-0"><circle cx="55" cy="42" r="17" data-style="surface"/><text x="55" y="47" text-anchor="middle" data-style="label">A</text></g>
+<g data-part="node-1"><circle cx="137" cy="42" r="17" data-style="surface"/><text x="137" y="47" text-anchor="middle" data-style="label">B</text></g>
+<g data-part="node-2"><circle cx="241" cy="100" r="17" data-style="surface"/><text x="241" y="105" text-anchor="middle" data-style="label">C</text></g>
+<g data-part="state-0" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: A</text>
+<text x="20" y="173" data-style="label">Área actual: 0</text>
+<text x="20" y="195" data-style="label">Áreas cerradas: []</text>
+</g>
+<g data-part="state-1" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: B</text>
+<text x="20" y="173" data-style="label">Área actual: 1</text>
+<text x="20" y="195" data-style="label">Áreas cerradas: []</text>
+</g>
+<g data-part="state-2" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: vacía</text>
+<text x="20" y="173" data-style="label">Área actual: 2</text>
+<text x="20" y="195" data-style="label">Áreas cerradas: [2]</text>
+</g>
+<g data-part="state-3" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: C</text>
+<text x="20" y="173" data-style="label">Área actual: 0</text>
+<text x="20" y="195" data-style="label">Áreas cerradas: [2]</text>
+</g>
+<g data-part="state-4" data-hidden="true"><rect x="8" y="130" width="304" height="80" rx="8" data-style="surface"/>
+<text x="20" y="151" data-style="label">Pila: vacía</text>
+<text x="20" y="173" data-style="label">Áreas cerradas: [2, 1]</text>
+<text x="20" y="195" data-style="label">Cantidad de islas: 2</text>
+</g>
+</svg>

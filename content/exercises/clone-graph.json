@@ -1,0 +1,30 @@
+[
+  {
+    "id": "clonar-sin-enlaces",
+    "type": "code",
+    "title": "Una copia de la estación sin salidas",
+    "prompt": "Completa `clonar_sin_enlaces(inicio)`. Devuelve una copia nueva de la estación inicial con el mismo valor pero sin vecinos; no cambies el original. Si `inicio` es `None`, devuelve `None`.",
+    "starter": "class Nodo:\n    def __init__(self, valor):\n        self.valor = valor\n        self.vecinos = []\n\ndef clonar(inicio):\n    if inicio is None:\n        return None\n    copias = {inicio: Nodo(inicio.valor)}\n    pila = [inicio]\n    while pila:\n        actual = pila.pop()\n        for vecino in actual.vecinos:\n            if vecino not in copias:\n                copias[vecino] = Nodo(vecino.valor)\n                pila.append(vecino)\n            copias[actual].vecinos.append(copias[vecino])\n    return copias[inicio]\n\na, b = Nodo(7), Nodo(7)\na.vecinos.append(b)\nb.vecinos.append(a)\ndef clonar_sin_enlaces(inicio):\n    return None\n",
+    "hints": [
+      "Usa `clonar()` para no modificar el original.",
+      "`clear()` vacía la lista de vecinos de la copia."
+    ],
+    "check": "(lambda c: c is not None and c is not a and c.valor == 7 and c.vecinos == [] and a.vecinos == [b])(clonar_sin_enlaces(a)) and clonar_sin_enlaces(None) is None and (lambda x: (lambda c: c is not None and c is not x and c.valor == 3 and not c.vecinos)(clonar_sin_enlaces(x)))(Nodo(3))",
+    "success": "La función pasó los casos de «Una copia de la estación sin salidas».",
+    "retry": "Comprueba que cambias solo la copia y que manejas la entrada vacía."
+  },
+  {
+    "id": "clonar-desplazado",
+    "type": "code",
+    "title": "Copias con rótulos desplazados",
+    "prompt": "Completa `clonar_desplazado(inicio, aumento)`. Copia el grafo alcanzable y suma el entero `aumento` a cada valor copiado exactamente una vez. Conserva todas las conexiones y no cambies el original. Si `inicio` es `None`, devuelve `None`.",
+    "starter": "class Nodo:\n    def __init__(self, valor):\n        self.valor = valor\n        self.vecinos = []\n\ndef clonar(inicio):\n    if inicio is None:\n        return None\n    copias = {inicio: Nodo(inicio.valor)}\n    pila = [inicio]\n    while pila:\n        actual = pila.pop()\n        for vecino in actual.vecinos:\n            if vecino not in copias:\n                copias[vecino] = Nodo(vecino.valor)\n                pila.append(vecino)\n            copias[actual].vecinos.append(copias[vecino])\n    return copias[inicio]\n\na, b = Nodo(7), Nodo(7)\na.vecinos.append(b)\nb.vecinos.append(a)\ndef clonar_desplazado(inicio, aumento):\n    return None\n",
+    "hints": [
+      "Usa `clonar()` para no modificar el original.",
+      "Recorre las copias y marca cada una al apilarla."
+    ],
+    "check": "(lambda c: c is not None and c is not a and len(c.vecinos) == 1 and c.vecinos[0] is not b and c.vecinos[0] is not c and c.vecinos[0].vecinos == [c] and c.valor == 9 and c.vecinos[0].valor == 9 and a.valor == b.valor == 7 and a.vecinos == [b] and b.vecinos == [a])(clonar_desplazado(a, 2)) and clonar_desplazado(None, 2) is None and (lambda x: (lambda c: c is not None and c is not x and c.valor == 2 and not c.vecinos and x.valor == 3)(clonar_desplazado(x, -1)))(Nodo(3))",
+    "success": "La función pasó los casos de «Copias con rótulos desplazados».",
+    "retry": "Comprueba que cambias solo la copia y que manejas la entrada vacía."
+  }
+]

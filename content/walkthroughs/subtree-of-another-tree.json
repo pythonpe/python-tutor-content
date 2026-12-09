@@ -1,0 +1,54 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/subtree-of-another-tree.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ],
+          "explanation": "La raíz tiene el valor esperado, pero su hijo `2` no coincide con un vacío."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "explanation": "Falla por valor y sus dos hijos vacíos no contienen el patrón."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "explanation": "Coinciden los valores y los dos pares de hijos vacíos. Ya puedes parar."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "explanation": "El programa muestra el resultado con `print()`.",
+          "output": "True"
+        }
+      ]
+    }
+  ]
+}

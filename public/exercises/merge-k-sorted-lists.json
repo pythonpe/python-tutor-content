@@ -1,0 +1,24 @@
+[
+  {
+    "id": "merge-k-sorted-lists-minimum",
+    "type": "code",
+    "title": "Elegir la menor cabeza disponible",
+    "prompt": "Completa `menor_cabeza(cadenas)`. Cada elemento de `cadenas` es una lista ordenada, posiblemente vacía. Devuelve el menor primer valor entre las listas no vacías, o `None` si todas están vacías.",
+    "starter": "def menor_cabeza(cadenas):\n    menor = None\n    for cadena in cadenas:\n        # Ignora listas vacías y conserva la cabeza más pequeña.\n        pass\n    return menor",
+    "hints": ["La cabeza de una lista no vacía está en la posición cero.", "Actualiza menor si aún no existe o si encontraste un valor más pequeño."],
+    "check": "menor_cabeza([[4, 8], [1, 6], [3]]) == 1 and menor_cabeza([[], [5]]) == 5 and menor_cabeza([[], []]) is None",
+    "success": "Elegiste la menor cabeza sin confundir listas vacías con candidatas.",
+    "retry": "Compara solo las cabezas de cadenas no vacías y guarda la menor hasta el momento."
+  },
+  {
+    "id": "merge-k-sorted-lists-merge",
+    "type": "code",
+    "title": "Combinar varias secuencias ordenadas",
+    "prompt": "Completa `combinar_ordenadas(cadenas)`. Recibe una lista de listas de enteros, cada una ordenada de menor a mayor, y devuelve una lista nueva con todos los valores en orden, incluidas las repeticiones.",
+    "starter": "def combinar_ordenadas(cadenas):\n    resultado = []\n    # Repite la selección del menor entre las cabezas disponibles.\n    return resultado",
+    "hints": ["Mientras queden valores, encuentra una cabeza mínima y agrega ese valor al resultado.", "Avanza solo la lista de la que tomaste el valor y no incluyas listas agotadas entre las candidatas."],
+    "check": "combinar_ordenadas([[1, 5], [2, 4], [3]]) == [1, 2, 3, 4, 5] and combinar_ordenadas([[], [2, 2], []]) == [2, 2] and combinar_ordenadas([]) == []",
+    "success": "Combinaste todos los valores y conservaste las repeticiones en orden.",
+    "retry": "En cada iteración toma un solo mínimo y avanza únicamente su secuencia de origen."
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "panel": "walkthroughs/graphics/number-of-1-bits.svg"
+  },
+  "scenarios": [
+    {
+      "id": "panel",
+      "label": "Panel 10110",
+      "graphic": "panel",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Empieza con n = 10110 y el contador a cero."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "El AND quita el 1 de más a la derecha: ahora n es 10100; el contador aún no cambia."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Incrementa total a 1 por el bit que acabas de quitar."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "La segunda vuelta quita el siguiente 1: queda 10000."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Incrementa total a 2."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "El último AND deja n a cero."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Incrementa total a 3."
+        },
+        {
+          "line": 3,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "Con n igual a cero, while no entra de nuevo en el cuerpo."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-8"
+          ],
+          "explanation": "La función devuelve total, pero aún no imprime."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-9"
+          ],
+          "explanation": "print() muestra 3 tras recibir el valor devuelto.",
+          "output": "3"
+        }
+      ]
+    }
+  ]
+}

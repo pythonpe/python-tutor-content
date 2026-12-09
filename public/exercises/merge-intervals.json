@@ -1,0 +1,30 @@
+[
+  {
+    "id": "merge-intervals-cobertura",
+    "type": "code",
+    "title": "Longitud sin doble conteo",
+    "prompt": "Implementa `cobertura(tramos)`: recibe pares cerrados válidos, sin ordenar. Devuelve la longitud total de la unión (cada tramo fusionado mide `fin - inicio`). Un punto aislado mide cero; sin tramos devuelve cero.",
+    "starter": "def cobertura(tramos):\n    # Implementa la regla del enunciado.\n    return 0",
+    "hints": [
+      "Ordena y fusiona antes de medir.",
+      "Si hay solapamiento, aumenta el último final con `max()` y mide solo cuando el tramo esté completo."
+    ],
+    "check": "cobertura([(8, 9), (4, 6), (1, 4), (2, 3)]) == 6 and cobertura([(2, 8), (3, 4)]) == 6 and cobertura([(3, 3)]) == 0 and cobertura([]) == 0",
+    "success": "Bien: la función devuelve lo esperado en los casos de validación.",
+    "retry": "Comprueba que un tramo contenido no se reste ni se cuente dos veces."
+  },
+  {
+    "id": "merge-intervals-origenes",
+    "type": "code",
+    "title": "Cuenta los tramos que se unieron",
+    "prompt": "Implementa `origenes(tramos)`. Recibe pares cerrados válidos en cualquier orden. Devuelve una lista de ternas `(inicio, fin, cantidad)` en orden de inicio: `cantidad` cuenta los tramos originales de cada grupo fusionado, incluidos duplicados y tramos contenidos. Los extremos iguales se fusionan; sin tramos devuelve `[]`.",
+    "starter": "def origenes(tramos):\n    # Implementa la regla del enunciado.\n    return []",
+    "hints": [
+      "Un grupo nuevo empieza con cantidad uno.",
+      "En la rama de fusión, aumenta la cantidad aunque el máximo no cambie."
+    ],
+    "check": "origenes([(8, 9), (4, 6), (1, 4), (2, 3)]) == [(1, 6, 3), (8, 9, 1)] and origenes([(1, 2), (1, 2)]) == [(1, 2, 2)] and origenes([]) == []",
+    "success": "Bien: la función devuelve lo esperado en los casos de validación.",
+    "retry": "Revisa los duplicados y la igualdad de extremos."
+  }
+]

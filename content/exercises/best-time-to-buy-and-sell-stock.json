@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ganancia-mejor-dia",
+    "type": "code",
+    "title": "Margen después de la comisión",
+    "prompt": "Implementa `mejor_margen(valores, comision)` para una lista de precios diarios y una comisión fija no negativa. Cobra la comisión una vez por operación (una compra y una venta posterior). Devuelve la mejor ganancia neta, o 0 si no conviene operar o faltan días.",
+    "starter": "def mejor_margen(valores, comision):\n    # Conserva el precio mínimo anterior.\n    return 0",
+    "hints": [
+      "La compra más barata sigue siendo la mejor para cada venta.",
+      "Resta la comisión a cada posible ganancia antes de compararla con 0 o con la mejor ganancia anterior."
+    ],
+    "check": "mejor_margen([8, 3, 6, 2, 7], 2) == 3 and mejor_margen([1, 3], 2) == 0 and mejor_margen([1, 3], 4) == 0 and mejor_margen([1], 0) == 0",
+    "success": "Calculaste la ganancia neta sin forzar una operación que no conviene.",
+    "retry": "Resta la comisión una sola vez y conserva 0 si todas las opciones son peores."
+  },
+  {
+    "id": "caida-maxima-secuencial",
+    "type": "code",
+    "title": "Mayor caída posterior",
+    "prompt": "Implementa `mayor_caida(valores)` para devolver la mayor diferencia entre un valor anterior y uno posterior, siempre que el segundo sea menor. Si no hay caída o hay menos de dos valores, devuelve 0.",
+    "starter": "def mayor_caida(valores):\n    maximo_anterior = None\n    mayor = 0\n    # Compara cada valor con el máximo visto antes.\n    return mayor",
+    "hints": [
+      "Para una caída, resta el valor actual del máximo anterior.",
+      "Actualiza el máximo visto solo después de probar la caída actual."
+    ],
+    "check": "mayor_caida([10, 6, 8, 3, 5]) == 7 and mayor_caida([2, 5, 4]) == 1 and mayor_caida([1, 3, 7]) == 0 and mayor_caida([]) == 0",
+    "success": "Calculaste una diferencia dirigida sin perder el orden temporal.",
+    "retry": "No compares pares en cualquier orden: el máximo debe venir de una posición anterior."
+  }
+]

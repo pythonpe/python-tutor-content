@@ -1,0 +1,30 @@
+[
+  {
+    "id": "encode-and-decode-strings-cabecera-fija",
+    "type": "code",
+    "title": "Cabeceras de dos dígitos",
+    "prompt": "Completa `cabecera_fija(campos)`. Empaqueta cada cadena como exactamente dos dígitos decimales con su longitud en caracteres, seguidos del contenido, sin separador. Devuelve `None` si algún campo supera 99 caracteres; para ninguna entrada devuelve `\"\"`.",
+    "starter": "def cabecera_fija(campos):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Comprueba el límite antes de dar formato a cada longitud.",
+      "Usa `:02d` y une los fragmentos, incluidos los del campo vacío."
+    ],
+    "check": "cabecera_fija(['', 'a#', 'ñ']) == '0002a#01ñ' and cabecera_fija(['0123456789']) == '100123456789' and cabecera_fija(['x' * 99]) == '99xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' and cabecera_fija(['x' * 100]) == None and cabecera_fija([]) == ''",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "La longitud de una cadena vacía se escribe como 00, no se omite."
+  },
+  {
+    "id": "encode-and-decode-strings-leer-primero",
+    "type": "code",
+    "title": "Leer solo el primer campo",
+    "prompt": "Completa `leer_primero(texto)`. Recibe un paquete válido no vacío, del formato longitud, `#`, contenido. Devuelve la tupla `(campo, resto)` con el primer campo decodificado y el resto como cadena sin cambios.",
+    "starter": "def leer_primero(texto):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Busca el primer `#` para encontrar la longitud.",
+      "Calcula el final a partir del inicio del contenido. Devuelve dos cortes."
+    ],
+    "check": "leer_primero('0#2#a#') == ('', '2#a#') and leer_primero('2#a#1#ñ') == ('a#', '1#ñ') and leer_primero('1#ñ') == ('ñ', '') and leer_primero('10#01234567890#') == ('0123456789', '0#')",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "El separador dentro del contenido no marca el comienzo del resto."
+  }
+]

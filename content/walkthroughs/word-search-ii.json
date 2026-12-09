@@ -1,0 +1,174 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/word-search-ii.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "s",
+            "o",
+            "l",
+            "x1",
+            "a",
+            "x2",
+            "ts",
+            "tso",
+            "tsol",
+            "tsos",
+            "trie-so",
+            "trie-sol",
+            "trie-sos",
+            "ms",
+            "fin-so",
+            "fin-sol"
+          ],
+          "highlight": [
+            "s",
+            "ts",
+            "ms"
+          ],
+          "explanation": "El dibujo muestra la rama `s → so` del trie; también existe `s → sa → sal`, fuera de la imagen. El inicio en la celda `s` coincide con el trie y queda marcado."
+        },
+        {
+          "show": [
+            "s",
+            "o",
+            "l",
+            "x1",
+            "a",
+            "x2",
+            "ts",
+            "tso",
+            "tsol",
+            "tsos",
+            "trie-so",
+            "trie-sol",
+            "trie-sos",
+            "so",
+            "ms",
+            "mo",
+            "outso",
+            "fin-sol"
+          ],
+          "highlight": [
+            "o",
+            "tso",
+            "outso"
+          ],
+          "explanation": "`o` prolonga el camino. El nodo `so` aporta una palabra y su marca se vacía; todavía tiene hijos."
+        },
+        {
+          "show": [
+            "s",
+            "o",
+            "l",
+            "x1",
+            "a",
+            "x2",
+            "ts",
+            "tso",
+            "tsol",
+            "tsos",
+            "trie-so",
+            "trie-sol",
+            "trie-sos",
+            "so",
+            "ol",
+            "ms",
+            "mo",
+            "ml",
+            "outso",
+            "outsol"
+          ],
+          "highlight": [
+            "l",
+            "tsol",
+            "outsol"
+          ],
+          "explanation": "Hacia la derecha está `l`. Se registra `sol`; en este instante `l` sigue marcada. Se restaura al regresar."
+        },
+        {
+          "show": [
+            "s",
+            "o",
+            "l",
+            "x1",
+            "a",
+            "x2",
+            "ts",
+            "tso",
+            "tsol",
+            "tsos",
+            "trie-so",
+            "trie-sol",
+            "trie-sos",
+            "so",
+            "oa",
+            "ms",
+            "mo",
+            "outso",
+            "outsol"
+          ],
+          "highlight": [
+            "a",
+            "tso",
+            "tsos"
+          ],
+          "explanation": "De vuelta en `o`, el vecino `a` no prolonga `so` en el trie. El nodo `sos` sí existe, pero no podemos alcanzarlo: su próxima letra está en la celda `s` ya usada."
+        },
+        {
+          "show": [
+            "s",
+            "o",
+            "l",
+            "x1",
+            "a",
+            "x2",
+            "ts",
+            "tso",
+            "tsol",
+            "tsos",
+            "trie-so",
+            "trie-sol",
+            "trie-sos",
+            "outso",
+            "outsol"
+          ],
+          "highlight": [
+            "s",
+            "o"
+          ],
+          "explanation": "Se restaura `o` y después `s`. Desde `s`, el vecino inferior `x` tampoco sigue un prefijo. El resto de celdas no contiene `s`, así que no hay otro inicio posible."
+        },
+        {
+          "show": [
+            "s",
+            "o",
+            "l",
+            "x1",
+            "a",
+            "x2",
+            "ts",
+            "tso",
+            "tsol",
+            "tsos",
+            "trie-so",
+            "trie-sol",
+            "trie-sos",
+            "outso",
+            "outsol"
+          ],
+          "highlight": [],
+          "explanation": "`sorted()` ordena las dos palabras encontradas para mostrarlas.",
+          "output": "['so', 'sol']"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "contar-coincidencias-unicas",
+    "type": "code",
+    "title": "Contar coincidencias distintas",
+    "prompt": "Completa `contar(palabras, patron)`: cuenta las palabras distintas que coinciden por completo. `.` consume una letra cualquiera. Solo hay letras minúsculas en las palabras; las palabras y el patrón pueden estar vacíos.",
+    "starter": "class Nodo:\n    def __init__(self):\n        self.hijos = {}\n        self.terminal = False\n\ndef insertar(raiz, palabra):\n    nodo = raiz\n    for letra in palabra:\n        if letra not in nodo.hijos:\n            nodo.hijos[letra] = Nodo()\n        nodo = nodo.hijos[letra]\n    nodo.terminal = True\n\ndef contar(palabras, patron):\n    return None",
+    "hints": [
+      "La marca terminal agrupa inserciones repetidas.",
+      "Para un punto, suma lo que devuelven las ramas; al acabar el patrón, una marca aporta uno."
+    ],
+    "check": "contar(['sal','sol','sol','sola','cal'],'s.l') == 2 and contar(['sal','sol'],'..') == 0 and contar(['',''],'') == 1 and contar([],'.') == 0 and contar(['asa','ala','aa'],'a..') == 2",
+    "success": "Contaste cada palabra completa una vez, incluso si se insertó varias veces.",
+    "retry": "No cuentes nodos intermedios ni termines la búsqueda ante la primera coincidencia."
+  },
+  {
+    "id": "comodin-vocal",
+    "type": "code",
+    "title": "Comodín de vocal",
+    "prompt": "Completa `hay_palabra(palabras, patron)`: devuelve un booleano. Un `?` admite exactamente una de `a`, `e`, `i`, `o`, `u`; toda letra minúscula del patrón debe coincidir literalmente. La coincidencia debe ser completa. Se permiten cadenas vacías.",
+    "starter": "class Nodo:\n    def __init__(self):\n        self.hijos = {}\n        self.terminal = False\n\ndef insertar(raiz, palabra):\n    nodo = raiz\n    for letra in palabra:\n        if letra not in nodo.hijos:\n            nodo.hijos[letra] = Nodo()\n        nodo = nodo.hijos[letra]\n    nodo.terminal = True\n\ndef hay_palabra(palabras, patron):\n    return None",
+    "hints": [
+      "Ante `?`, no pruebes ramas de consonantes.",
+      "Al terminar el patrón, comprueba la marca terminal incluso si el nodo tiene hijos."
+    ],
+    "check": "hay_palabra(['sol','sal'],'s?l') is True and hay_palabra(['sol'],'?ol') is False and hay_palabra(['sola'],'s?l') is False and hay_palabra([''],'') is True and hay_palabra(['luz'],'luz') is True and hay_palabra(['eco'],'??o') is False",
+    "success": "El comodín consumió una vocal, sin aceptar consonantes ni prefijos incompletos.",
+    "retry": "En `?ol`, la rama `s` debe quedar fuera aunque las dos letras restantes coincidan."
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "solo-pacifico",
+    "type": "code",
+    "title": "Celdas de una sola costa",
+    "prompt": "Completa `solo_pacifico(alturas)`. Devuelve la lista ordenada de pares `(fila, columna)` que drenan al Pacífico pero no al Atlántico. La cuadrícula rectangular no está vacía. Usa `costas()`.",
+    "starter": "def desde(alturas, borde):\n    filas, columnas = len(alturas), len(alturas[0])\n    visto = set(borde)\n    pila = list(borde)\n    while pila:\n        f, c = pila.pop()\n        for df, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            a, b = f + df, c + dc\n            if (0 <= a < filas and 0 <= b < columnas\n                    and (a, b) not in visto and alturas[a][b] >= alturas[f][c]):\n                visto.add((a, b))\n                pila.append((a, b))\n    return visto\n\n\ndef costas(alturas):\n    filas, columnas = len(alturas), len(alturas[0])\n    pacifico = [(0, c) for c in range(columnas)]\n    pacifico += [(f, 0) for f in range(1, filas)]\n    atlantico = [(filas - 1, c) for c in range(columnas)]\n    atlantico += [(f, columnas - 1) for f in range(filas - 1)]\n    return desde(alturas, pacifico), desde(alturas, atlantico)\n\ndef solo_pacifico(alturas):\n    return None\n",
+    "hints": [
+      "Obtén dos conjuntos.",
+      "Resta el conjunto del Atlántico y ordena."
+    ],
+    "check": "solo_pacifico([[1, 2], [2, 1]]) == [(0, 0)] and solo_pacifico([[4, 4]]) == [] and solo_pacifico([[1, 1], [2, 3]]) == []",
+    "success": "La función pasó los casos de «Celdas de una sola costa».",
+    "retry": "No incluyas una celda si también pertenece al Atlántico."
+  },
+  {
+    "id": "contar-doble-desde",
+    "type": "code",
+    "title": "Celdas dobles sobre una cota",
+    "prompt": "Completa `contar_doble_desde(alturas, minima)`. Cuenta las celdas que drenan a ambas costas y cuya altura es al menos `minima`. La cuadrícula rectangular no está vacía. Usa `costas()`.",
+    "starter": "def desde(alturas, borde):\n    filas, columnas = len(alturas), len(alturas[0])\n    visto = set(borde)\n    pila = list(borde)\n    while pila:\n        f, c = pila.pop()\n        for df, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            a, b = f + df, c + dc\n            if (0 <= a < filas and 0 <= b < columnas\n                    and (a, b) not in visto and alturas[a][b] >= alturas[f][c]):\n                visto.add((a, b))\n                pila.append((a, b))\n    return visto\n\n\ndef costas(alturas):\n    filas, columnas = len(alturas), len(alturas[0])\n    pacifico = [(0, c) for c in range(columnas)]\n    pacifico += [(f, 0) for f in range(1, filas)]\n    atlantico = [(filas - 1, c) for c in range(columnas)]\n    atlantico += [(f, columnas - 1) for f in range(filas - 1)]\n    return desde(alturas, pacifico), desde(alturas, atlantico)\n\ndef contar_doble_desde(alturas, minima):\n    return None\n",
+    "hints": [
+      "Encuentra la intersección antes de filtrar.",
+      "Para `(f, c)`, consulta `alturas[f][c]`."
+    ],
+    "check": "contar_doble_desde([[1, 2], [2, 1]], 2) == 2 and contar_doble_desde([[1, 2], [2, 1]], 3) == 0 and contar_doble_desde([[1, 2, 3]], 2) == 2",
+    "success": "La función pasó los casos de «Celdas dobles sobre una cota».",
+    "retry": "Aplica el umbral inclusivo solo después de cruzar los conjuntos."
+  }
+]

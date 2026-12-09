@@ -1,0 +1,91 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "tiempo": "walkthroughs/graphics/meeting-rooms-ii.svg"
+  },
+  "scenarios": [
+    {
+      "id": "tiempo",
+      "label": "Línea de tiempo",
+      "graphic": "tiempo",
+      "steps": [
+        {
+          "line": 6,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "Contador y máximo empiezan en cero."
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Hora 1: comienza (1, 4). Activas: 1; máximo: 1.",
+          "highlight": [
+            "entrada-0"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Hora 2: comienza (2, 6). Activas: 2; máximo: 2.",
+          "highlight": [
+            "entrada-1"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Hora 4: termina (1, 4). Activas: 1; máximo: 2.",
+          "highlight": [
+            "entrada-0"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Hora 4: empieza (4, 5). Activas: 2; máximo: 2.",
+          "highlight": [
+            "entrada-2"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Hora 5: termina (4, 5). Activas: 1; máximo: 2.",
+          "highlight": [
+            "entrada-2"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Hora 6: termina (2, 6). Activas: 0; máximo: 2.",
+          "highlight": [
+            "entrada-1"
+          ]
+        },
+        {
+          "line": 13,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "Se imprime 2, el máximo, no el contador final.",
+          "output": "2"
+        }
+      ]
+    }
+  ]
+}

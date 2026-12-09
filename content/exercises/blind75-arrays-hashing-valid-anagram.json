@@ -1,0 +1,30 @@
+[
+  {
+    "id": "valid-anagram-anagrama-sin-espacios",
+    "type": "code",
+    "title": "Fichas con separadores",
+    "prompt": "Completa `anagrama_sin_espacios(a, b)`. Devuelve un booleano: compara los textos ignorando exclusivamente el espacio ASCII. Conserva mayúsculas y tabuladores.",
+    "starter": "def anagrama_sin_espacios(a, b):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Quita los espacios con `replace()`.",
+      "Compara los inventarios de los textos resultantes."
+    ],
+    "check": "anagrama_sin_espacios('a b', 'ba ') == True and anagrama_sin_espacios('A ', 'a') == False and anagrama_sin_espacios('a\\t', 'a') == False and anagrama_sin_espacios(' ', '') == True and anagrama_sin_espacios('aab', 'abb') == False",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "Si quitaste un tabulador, estás ignorando más caracteres de los pedidos."
+  },
+  {
+    "id": "valid-anagram-faltantes",
+    "type": "code",
+    "title": "Lista de reposición",
+    "prompt": "Completa `faltantes(fichas, objetivo)`. Devuelve un diccionario letra → cantidad faltante para formar `objetivo` a partir de `fichas`. No incluyas ceros ni sobrantes. Por ejemplo, con `\"aax\"` y `\"abba\"` devuelve `{\"b\": 2}`.",
+    "starter": "def faltantes(fichas, objetivo):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Cuenta primero qué tienes y qué necesitas.",
+      "Para cada letra requerida, guarda la diferencia solo si es positiva."
+    ],
+    "check": "faltantes('aax', 'abba') == {'b': 2} and faltantes('a', 'aabc') == {'a': 1, 'b': 1, 'c': 1} and faltantes('mucho', '') == {} and faltantes('aabb', 'ab') == {}",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "Dos fichas disponibles de una letra no sirven para cubrir la falta de otra."
+  }
+]

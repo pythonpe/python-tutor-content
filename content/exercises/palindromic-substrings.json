@@ -1,0 +1,20 @@
+[
+  {
+    "id": "palindromic-substrings-por-largo", "type": "code", "title": "Conteos por longitud",
+    "prompt": "Implementa `conteos_por_largo(s)` para una cadena `s`. Devuelve una lista de `len(s) + 1` enteros en la que cada índice cuenta las apariciones palindrómicas de esa longitud. Deja el índice 0 en cero. Si `s` está vacía, devuelve `[0]`.",
+    "starter": "def conteos_por_largo(s):\n    n = len(s)\n    conteos = [0] * (n + 1)\n    # Expande cada centro y actualiza el contador del largo.\n    return conteos",
+    "hints": ["En cada posición prueba el centro de un carácter y el hueco a su derecha.", "Para extremos incluidos, la longitud es `der - izq + 1`. Incrementa ese contador antes de mover los extremos."],
+    "check": "conteos_por_largo('aaa') == [0, 3, 2, 1] and conteos_por_largo('abba') == [0, 4, 1, 0, 1] and conteos_por_largo('xyz') == [0, 3, 0, 0] and conteos_por_largo('') == [0]",
+    "success": "Los conteos coinciden: cada intervalo incrementa solo el contador de su longitud.",
+    "retry": "Comprueba que expandes ambos tipos de centro y que cuentas ambos extremos al calcular la longitud."
+  },
+  {
+    "id": "palindromic-substrings-textos-distintos", "type": "code", "title": "Textos distintos",
+    "prompt": "Implementa `contar_textos_palindromicos(s)` para una cadena `s`. Devuelve cuántas subcadenas palindrómicas no vacías tienen texto distinto. Si un texto aparece en varias posiciones, cuéntalo una sola vez. Para la cadena vacía, devuelve 0.",
+    "starter": "def contar_textos_palindromicos(s):\n    vistos = set()\n    # Añade el texto de cada intervalo válido al conjunto.\n    return len(vistos)",
+    "hints": ["Expande desde los mismos centros que en la lección; cambia qué guardas al encontrar un intervalo.", "Usa `vistos.add(s[izq:der + 1])` para incluir el extremo derecho. El conjunto elimina duplicados por texto."],
+    "check": "contar_textos_palindromicos('aaa') == 3 and contar_textos_palindromicos('ababa') == 5 and contar_textos_palindromicos('abba') == 4 and contar_textos_palindromicos('') == 0",
+    "success": "Los conteos coinciden: las dos apariciones de `aa` en `aaa` aportaron un único texto.",
+    "retry": "Guarda el texto, no la pareja de índices, y evita guardar el intervalo anterior tras fallar la comparación."
+  }
+]

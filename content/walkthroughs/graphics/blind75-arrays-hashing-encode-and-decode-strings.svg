@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 214">
+<title>Encode and Decode Strings</title>
+<rect x="12" y="7" width="296" height="57" rx="8" data-style="surface"/>
+<text x="160" y="24" font-size="13" text-anchor="middle" data-style="label">Paquete: 0#2#a#1#ñ</text>
+<g data-part="fila-1-estado-1" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">cursor = 0</text></g>
+<g data-part="fila-1-estado-2" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">cursor = 2</text></g>
+<g data-part="fila-1-estado-3" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">cursor = 6</text></g>
+<g data-part="fila-1-estado-4" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">cursor = 9</text></g>
+<g data-part="fila-1-estado-5" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">—</text></g>
+<rect x="12" y="72" width="296" height="57" rx="8" data-style="surface"/>
+<text x="160" y="89" font-size="13" text-anchor="middle" data-style="label">Cabecera o intervalo</text>
+<g data-part="fila-2-estado-1" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">—</text></g>
+<g data-part="fila-2-estado-2" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">0 → longitud 0</text></g>
+<g data-part="fila-2-estado-3" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">[2:2] → ""</text></g>
+<g data-part="fila-2-estado-4" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">Siguiente cabecera</text></g>
+<g data-part="fila-2-estado-5" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">2 → longitud 2</text></g>
+<g data-part="fila-2-estado-6" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">[4:6] → "a#"</text></g>
+<g data-part="fila-2-estado-7" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">1 → longitud 1</text></g>
+<g data-part="fila-2-estado-8" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">[8:9] → "ñ"</text></g>
+<g data-part="fila-2-estado-9" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">Fin del texto</text></g>
+<g data-part="fila-2-estado-10" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">Devuelve la lista</text></g>
+<g data-part="fila-2-estado-11" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">print()</text></g>
+<rect x="12" y="137" width="296" height="57" rx="8" data-style="surface"/>
+<text x="160" y="154" font-size="13" text-anchor="middle" data-style="label">Campos leídos</text>
+<g data-part="fila-3-estado-1" data-hidden="true"><text x="160" y="179" font-size="17" text-anchor="middle" data-style="label">[]</text></g>
+<g data-part="fila-3-estado-2" data-hidden="true"><text x="160" y="179" font-size="17" text-anchor="middle" data-style="label">[""]</text></g>
+<g data-part="fila-3-estado-3" data-hidden="true"><text x="160" y="179" font-size="17" text-anchor="middle" data-style="label">["", "a#"]</text></g>
+<g data-part="fila-3-estado-4" data-hidden="true"><text x="160" y="179" font-size="17" text-anchor="middle" data-style="label">["", "a#", "ñ"]</text></g>
+</svg>

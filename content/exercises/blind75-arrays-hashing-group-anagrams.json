@@ -1,0 +1,30 @@
+[
+  {
+    "id": "group-anagrams-grupos-con-compania",
+    "type": "code",
+    "title": "Solo grupos con compañía",
+    "prompt": "Completa `grupos_con_compania(palabras)`. Devuelve los grupos con al menos dos entradas. Ordena los grupos por la primera aparición de su firma y conserva el orden de las entradas en cada grupo. Cuenta palabras repetidas como entradas distintas.",
+    "starter": "def grupos_con_compania(palabras):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Forma los grupos con la misma firma del ejemplo.",
+      "Filtra las listas por longitud después de agrupar."
+    ],
+    "check": "grupos_con_compania(['luz','sol','los','mar','ram']) == [['sol', 'los'], ['mar', 'ram']] and grupos_con_compania(['', 'x', '']) == [['', '']] and grupos_con_compania(['solo']) == [] and grupos_con_compania([]) == []",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "No quites las palabras duplicadas antes de decidir si un grupo tiene compañía."
+  },
+  {
+    "id": "group-anagrams-parejas-anagramas",
+    "type": "code",
+    "title": "Parejas sin guardar grupos",
+    "prompt": "Completa `parejas_anagramas(palabras)`. Devuelve cuántas parejas de índices `i < j` contienen anagramas. `['sol', 'los', 'sol', 'luz']` da `3`, incluso si se repite exactamente la misma palabra.",
+    "starter": "def parejas_anagramas(palabras):\n    # Implementa la función.\n    return None",
+    "hints": [
+      "Usa la firma como clave de un conteo, no como índice.",
+      "Al procesar la tercera palabra de una firma, añade dos parejas nuevas."
+    ],
+    "check": "parejas_anagramas(['sol','los','sol','luz']) == 3 and parejas_anagramas(['','a','','a']) == 2 and parejas_anagramas(['a','aa','b']) == 0 and parejas_anagramas([]) == 0",
+    "success": "El resultado cumple los casos de comprobación. La validación no exige una implementación concreta.",
+    "retry": "Si una firma aparece tres veces, una sola pareja no basta: cuenta pares de posiciones."
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "maximum-product-subarray-minimo-global",
+    "type": "code",
+    "title": "El producto más bajo",
+    "prompt": "Implementa `producto_minimo(numeros)`. Para una lista no vacía de enteros, devuelve el menor producto de un tramo contiguo no vacío. Puedes elegir un único elemento. Conserva ambos extremos por posición, como en la lección.",
+    "starter": "def producto_minimo(numeros):\n    mayor = menor = peor = numeros[0]\n    for i in range(1, len(numeros)):\n        x = numeros[i]\n        # Actualiza los dos extremos locales y el mínimo global.\n        pass\n    return peor",
+    "hints": ["El peor producto al terminar en `x` puede venir de multiplicar el mayor anterior por un negativo.", "Actualiza `peor` comparándolo con el nuevo `menor`; no devuelvas solo el valor de la última posición."],
+    "check": "producto_minimo([2, 3, -4]) == -24 and producto_minimo([-5, 0, 3]) == -5 and producto_minimo([3, 1, 2]) == 1 and producto_minimo([6]) == 6 and producto_minimo([0, 4]) == 0",
+    "success": "Los mínimos coinciden. La comprobación evalúa el resultado, no cómo mantuviste los estados.",
+    "retry": "Comprueba qué extremo anterior se vuelve menor cuando multiplicas por un negativo."
+  },
+  {
+    "id": "maximum-product-subarray-maximos-por-final",
+    "type": "code",
+    "title": "El mejor producto en cada final",
+    "prompt": "Implementa `productos_por_final(numeros)`. Recibe una lista no vacía de enteros y devuelve otra lista de la misma longitud. En la posición `i`, escribe el máximo producto de un tramo contiguo no vacío que termina exactamente en `i`, no el máximo global hasta ese índice.",
+    "starter": "def productos_por_final(numeros):\n    mayor = menor = numeros[0]\n    finales = [mayor]\n    for i in range(1, len(numeros)):\n        x = numeros[i]\n        # Calcula los extremos y añade el máximo local a finales.\n        pass\n    return finales",
+    "hints": ["Conserva el menor local para que un negativo pueda invertir el orden en la siguiente posición.", "Añade el nuevo `mayor` a `finales` con `append()`. Un cero fuerza a cero todos los tramos que terminan allí."],
+    "check": "productos_por_final([2, -3, -4]) == [2, -3, 24] and productos_por_final([6, 0, -2, -3]) == [6, 0, 0, 6] and productos_por_final([-4]) == [-4] and productos_por_final([2, 3, -1]) == [2, 6, -1]",
+    "success": "Los máximos locales coinciden y pueden bajar entre posiciones.",
+    "retry": "No arrastres el máximo anterior como candidato sin multiplicarlo: ese tramo no termina en el índice actual."
+  }
+]

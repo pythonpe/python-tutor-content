@@ -1,0 +1,67 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estados": "walkthroughs/graphics/maximum-depth-of-binary-tree.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "show": [
+            "paso-1"
+          ],
+          "highlight": [
+            "paso-1"
+          ],
+          "explanation": "Los hijos vacíos de `1` devuelven cero."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2"
+          ],
+          "highlight": [
+            "paso-2"
+          ],
+          "explanation": "`3` recibe uno de `1` y cero a su derecha."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3"
+          ],
+          "highlight": [
+            "paso-3"
+          ],
+          "explanation": "`10` es una hoja independiente."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "highlight": [
+            "paso-4"
+          ],
+          "explanation": "`8` toma el máximo y agrega un nivel."
+        },
+        {
+          "show": [
+            "paso-1",
+            "paso-2",
+            "paso-3",
+            "paso-4"
+          ],
+          "explanation": "El programa muestra el resultado con `print()`.",
+          "output": "3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 225"><title>Tramos originales, pendiente y resultado en una misma escala</title>
+<text x="25" y="20" data-style="label" font-size="14">Tramos originales</text>
+<text x="25" y="95" data-style="label" font-size="14">Pendiente</text>
+<text x="25" y="166" data-style="label" font-size="14">Resultado</text>
+<g data-part="original-0"><rect x="25" y="33" width="21" height="12" rx="4" data-style="surface"/><text x="25" y="62" data-style="label" font-size="12">0–1</text></g>
+<g data-part="original-1"><rect x="88" y="33" width="42" height="12" rx="4" data-style="surface"/><text x="88" y="62" data-style="label" font-size="12">3–5</text></g>
+<g data-part="original-2"><rect x="172" y="33" width="42" height="12" rx="4" data-style="surface"/><text x="172" y="62" data-style="label" font-size="12">7–9</text></g>
+<g data-part="original-3"><rect x="277" y="33" width="42" height="12" rx="4" data-style="surface"/><text x="277" y="62" data-style="label" font-size="12">12–14</text></g>
+<g data-part="resultado-0" data-hidden="true"><rect x="25" y="177" width="21" height="12" rx="4" data-style="surface"/><text x="25" y="206" data-style="label" font-size="12">0–1</text></g>
+<g data-part="resultado-1" data-hidden="true"><rect x="88" y="177" width="42" height="12" rx="4" data-style="surface"/><text x="88" y="206" data-style="label" font-size="12">3–5</text></g>
+<g data-part="resultado-2" data-hidden="true"><rect x="172" y="177" width="42" height="12" rx="4" data-style="surface"/><text x="172" y="206" data-style="label" font-size="12">7–9</text></g>
+<g data-part="resultado-3" data-hidden="true"><rect x="277" y="177" width="42" height="12" rx="4" data-style="surface"/><text x="277" y="206" data-style="label" font-size="12">12–14</text></g>
+<g data-part="resultado-4" data-hidden="true"><rect x="88" y="177" width="126" height="12" rx="4" data-style="surface"/><text x="88" y="206" data-style="label" font-size="12">3–9</text></g>
+<g data-part="pendiente-0" data-hidden="true"><rect x="109" y="106" width="63" height="12" rx="4" data-style="surface"/><text x="109" y="135" data-style="label" font-size="12">4–7</text></g>
+<g data-part="pendiente-1" data-hidden="true"><rect x="109" y="106" width="63" height="12" rx="4" data-style="surface"/><text x="109" y="135" data-style="label" font-size="12">4–7</text></g>
+<g data-part="pendiente-2" data-hidden="true"><rect x="88" y="106" width="84" height="12" rx="4" data-style="surface"/><text x="88" y="135" data-style="label" font-size="12">3–7</text></g>
+<g data-part="pendiente-3" data-hidden="true"><rect x="88" y="106" width="126" height="12" rx="4" data-style="surface"/><text x="88" y="135" data-style="label" font-size="12">3–9</text></g>
+<g data-part="pendiente-4" data-hidden="true"><rect x="88" y="106" width="126" height="12" rx="4" data-style="surface"/><text x="88" y="135" data-style="label" font-size="12">3–9</text></g>
+<g data-part="pendiente-5" data-hidden="true"><rect x="88" y="106" width="126" height="12" rx="4" data-style="surface"/><text x="88" y="135" data-style="label" font-size="12">3–9</text></g>
+<g data-part="pendiente-6" data-hidden="true"><rect x="88" y="106" width="126" height="12" rx="4" data-style="surface"/><text x="88" y="135" data-style="label" font-size="12">3–9</text></g>
+</svg>

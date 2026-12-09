@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 183">
+<title>Aperturas pendientes en una pila</title>
+<text x="17" y="24" font-size="18" data-style="label">Entrada: ( [ ] )</text>
+<text x="17" y="84" font-size="16" data-style="caption">Pila de aperturas</text>
+<rect x="17" y="96" width="254" height="71" rx="8" data-style="surface"/>
+<g data-part="lectura-1" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Antes de leer</text></g>
+<g data-part="lectura-2" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Se leyó (</text></g>
+<g data-part="lectura-3" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Se leyó [</text></g>
+<g data-part="lectura-4" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Llega ]</text></g>
+<g data-part="lectura-5" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Se cerró ]</text></g>
+<g data-part="lectura-6" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Llega )</text></g>
+<g data-part="lectura-7" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Se cerró )</text></g>
+<g data-part="lectura-8" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Fin del texto</text></g>
+<g data-part="lectura-9" data-hidden="true"><text x="17" y="53" font-size="18" data-style="label">Resultado</text></g>
+<g data-part="base" data-hidden="true"><rect x="31" y="108" width="54" height="32" rx="5" data-style="surface"/><text x="52" y="132" font-size="24" data-style="label">(</text></g>
+<g data-part="interior" data-hidden="true"><rect x="101" y="108" width="54" height="32" rx="5" data-style="surface"/><text x="122" y="132" font-size="24" data-style="label">[</text></g>
+<g data-part="cima-uno" data-hidden="true"><text x="40" y="156" font-size="15" data-style="label">↑ cima</text></g>
+<g data-part="cima-dos" data-hidden="true"><text x="110" y="156" font-size="15" data-style="label">↑ cima</text></g>
+<g data-part="vacia" data-hidden="true"><text x="34" y="137" font-size="15" data-style="label">Vacía</text></g>
+</svg>

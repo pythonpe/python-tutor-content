@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 163"><title>3Sum</title>
+<text x="160" y="15" text-anchor="middle" font-size="13" data-style="label">Índices y valores de la entrada</text>
+<text x="40.0" y="35" text-anchor="middle" font-size="12" data-style="label">0</text>
+<rect x="20.0" y="42" width="40" height="30" rx="5" data-style="surface"/>
+<text x="40.0" y="63" text-anchor="middle" font-size="15" data-style="label">-2</text>
+<text x="88.0" y="35" text-anchor="middle" font-size="12" data-style="label">1</text>
+<rect x="68.0" y="42" width="40" height="30" rx="5" data-style="surface"/>
+<text x="88.0" y="63" text-anchor="middle" font-size="15" data-style="label">-1</text>
+<text x="136.0" y="35" text-anchor="middle" font-size="12" data-style="label">2</text>
+<rect x="116.0" y="42" width="40" height="30" rx="5" data-style="surface"/>
+<text x="136.0" y="63" text-anchor="middle" font-size="15" data-style="label">-1</text>
+<text x="184.0" y="35" text-anchor="middle" font-size="12" data-style="label">3</text>
+<rect x="164.0" y="42" width="40" height="30" rx="5" data-style="surface"/>
+<text x="184.0" y="63" text-anchor="middle" font-size="15" data-style="label">0</text>
+<text x="232.0" y="35" text-anchor="middle" font-size="12" data-style="label">4</text>
+<rect x="212.0" y="42" width="40" height="30" rx="5" data-style="surface"/>
+<text x="232.0" y="63" text-anchor="middle" font-size="15" data-style="label">1</text>
+<text x="280.0" y="35" text-anchor="middle" font-size="12" data-style="label">5</text>
+<rect x="260.0" y="42" width="40" height="30" rx="5" data-style="surface"/>
+<text x="280.0" y="63" text-anchor="middle" font-size="15" data-style="label">2</text>
+<g data-part="estado-1" data-hidden="true">
+<text x="40.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="40.0" y="103" text-anchor="middle" font-size="12" data-style="label">i</text>
+<text x="88.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="88.0" y="103" text-anchor="middle" font-size="12" data-style="label">izq</text>
+<text x="280.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="280.0" y="103" text-anchor="middle" font-size="12" data-style="label">der</text>
+<rect x="8" y="113" width="304" height="45" rx="6" data-style="surface"/>
+<text x="160" y="132" text-anchor="middle" font-size="14" data-style="label">Suma −1</text>
+<text x="160" y="149" text-anchor="middle" font-size="13" data-style="label">Avanza izq</text>
+</g>
+<g data-part="estado-2" data-hidden="true">
+<text x="40.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="40.0" y="103" text-anchor="middle" font-size="12" data-style="label">i</text>
+<text x="136.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="136.0" y="103" text-anchor="middle" font-size="12" data-style="label">izq</text>
+<text x="280.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="280.0" y="103" text-anchor="middle" font-size="12" data-style="label">der</text>
+<rect x="8" y="113" width="304" height="45" rx="6" data-style="surface"/>
+<text x="160" y="132" text-anchor="middle" font-size="14" data-style="label">Suma −1</text>
+<text x="160" y="149" text-anchor="middle" font-size="13" data-style="label">Avanza izq otra vez</text>
+</g>
+<g data-part="estado-3" data-hidden="true">
+<text x="40.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="40.0" y="103" text-anchor="middle" font-size="12" data-style="label">i</text>
+<text x="184.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="184.0" y="103" text-anchor="middle" font-size="12" data-style="label">izq</text>
+<text x="280.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="280.0" y="103" text-anchor="middle" font-size="12" data-style="label">der</text>
+<rect x="8" y="113" width="304" height="45" rx="6" data-style="surface"/>
+<text x="160" y="132" text-anchor="middle" font-size="14" data-style="label">Suma 0</text>
+<text x="160" y="149" text-anchor="middle" font-size="13" data-style="label">Guarda [−2, 0, 2]</text>
+</g>
+<g data-part="estado-4" data-hidden="true">
+<text x="88.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="88.0" y="103" text-anchor="middle" font-size="12" data-style="label">i</text>
+<text x="136.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="136.0" y="103" text-anchor="middle" font-size="12" data-style="label">izq</text>
+<text x="280.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="280.0" y="103" text-anchor="middle" font-size="12" data-style="label">der</text>
+<rect x="8" y="113" width="304" height="45" rx="6" data-style="surface"/>
+<text x="160" y="132" text-anchor="middle" font-size="14" data-style="label">Suma 0</text>
+<text x="160" y="149" text-anchor="middle" font-size="13" data-style="label">Guarda [−1, −1, 2]</text>
+</g>
+<g data-part="estado-5" data-hidden="true">
+<text x="88.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="88.0" y="103" text-anchor="middle" font-size="12" data-style="label">i</text>
+<text x="184.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="184.0" y="103" text-anchor="middle" font-size="12" data-style="label">izq</text>
+<text x="232.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="232.0" y="103" text-anchor="middle" font-size="12" data-style="label">der</text>
+<rect x="8" y="113" width="304" height="45" rx="6" data-style="surface"/>
+<text x="160" y="132" text-anchor="middle" font-size="14" data-style="label">Suma 0</text>
+<text x="160" y="149" text-anchor="middle" font-size="13" data-style="label">Guarda [−1, 0, 1]</text>
+</g>
+<g data-part="estado-6" data-hidden="true">
+<text x="136.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="136.0" y="103" text-anchor="middle" font-size="12" data-style="label">i</text>
+<rect x="8" y="113" width="304" height="45" rx="6" data-style="surface"/>
+<text x="160" y="132" text-anchor="middle" font-size="14" data-style="label">−1 fijo ya procesado</text>
+<text x="160" y="149" text-anchor="middle" font-size="13" data-style="label">Salta el índice 2</text>
+</g>
+<g data-part="estado-7" data-hidden="true">
+<text x="184.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="184.0" y="103" text-anchor="middle" font-size="12" data-style="label">i</text>
+<text x="232.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="232.0" y="103" text-anchor="middle" font-size="12" data-style="label">izq</text>
+<text x="280.0" y="87" text-anchor="middle" font-size="14" data-style="label">↑</text>
+<text x="280.0" y="103" text-anchor="middle" font-size="12" data-style="label">der</text>
+<rect x="8" y="113" width="304" height="45" rx="6" data-style="surface"/>
+<text x="160" y="132" text-anchor="middle" font-size="14" data-style="label">Suma 3</text>
+<text x="160" y="149" text-anchor="middle" font-size="13" data-style="label">Retrocede der</text>
+</g>
+<g data-part="estado-8" data-hidden="true">
+<rect x="8" y="113" width="304" height="45" rx="6" data-style="surface"/>
+<text x="160" y="132" text-anchor="middle" font-size="14" data-style="label">Tres ternas únicas</text>
+<text x="160" y="149" text-anchor="middle" font-size="13" data-style="label">Fin de la búsqueda</text>
+</g>
+</svg>

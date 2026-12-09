@@ -1,0 +1,30 @@
+[
+  {
+    "id": "jump-game-meta-marcada",
+    "type": "code",
+    "title": "Primera estación accesible",
+    "prompt": "Implementa `primera_estacion(saltos, estaciones)`. `saltos` es una lista no vacía de máximos de salto no negativos y `estaciones` es un conjunto de índices válidos. Devuelve el menor índice de una estación alcanzable desde 0 (0 cuenta), o `None` si no hay ninguna.",
+    "starter": "def primera_estacion(saltos, estaciones):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Procesa los índices en orden solo hasta la frontera.",
+      "Si el índice alcanzable está en `estaciones`, devuélvelo antes de extender."
+    ],
+    "check": "primera_estacion([3, 0, 0, 0], {2,3}) == 2 and primera_estacion([1,0,9,0], {2,3}) is None and primera_estacion([0], {0}) == 0 and primera_estacion([2,0,1,0], {3}) == 3 and primera_estacion([2,0,0], set()) is None",
+    "success": "Elegiste por índice entre destinos alcanzables, no por el salto más largo.",
+    "retry": "Distingue llegar a una estación de solo encontrar su índice en el conjunto."
+  },
+  {
+    "id": "jump-game-aterrizajes-cerrados",
+    "type": "code",
+    "title": "Plataformas cerradas",
+    "prompt": "Implementa `llega_con_cierres(saltos, cerradas)`. `saltos` es una lista no vacía de máximos de salto no negativos. `cerradas` contiene índices válidos que no admiten aterrizajes. Puedes saltar sobre ellos. Devuelve un booleano: la primera y la última plataforma deben estar abiertas para que el viaje sea posible.",
+    "starter": "def llega_con_cierres(saltos, cerradas):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Rechaza una salida o meta cerrada.",
+      "Si un índice cerrado está dentro de la frontera, no extiendas desde ahí. Si está más allá, ningún índice posterior se puede alcanzar."
+    ],
+    "check": "llega_con_cierres([2,0,1,0], {1}) is True and llega_con_cierres([1,9,0], {1}) is False and llega_con_cierres([4,0,0], {2}) is False and llega_con_cierres([0], set()) is True and llega_con_cierres([3,0], {0}) is False",
+    "success": "Pasaste por encima de los cierres sin aterrizar en ellos.",
+    "retry": "No extiendas desde una plataforma cerrada ni trates un cierre como una pared que no se puede saltar."
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "intervalo": "walkthroughs/graphics/search-in-rotated-sorted-array.svg"
+  },
+  "scenarios": [
+    {
+      "id": "giro",
+      "label": "Reducir el intervalo",
+      "graphic": "intervalo",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0",
+            "candidato-0",
+            "candidato-1",
+            "candidato-2",
+            "candidato-3",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6"
+          ],
+          "explanation": "Empieza con la lista completa."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-1",
+            "candidato-0",
+            "candidato-1",
+            "candidato-2",
+            "candidato-3",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6",
+            "medio-3"
+          ],
+          "explanation": "El tramo izquierdo está ordenado, y el medio no coincide."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-2",
+            "candidato-0",
+            "candidato-1",
+            "candidato-2",
+            "candidato-3",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6",
+            "medio-3"
+          ],
+          "explanation": "El objetivo es menor que el primer valor del tramo ordenado."
+        },
+        {
+          "line": 11,
+          "show": [
+            "estado-3",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6"
+          ],
+          "explanation": "Descarta la mitad izquierda y el medio."
+        },
+        {
+          "line": 7,
+          "show": [
+            "estado-4",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6",
+            "medio-5"
+          ],
+          "explanation": "El tramo izquierdo vuelve a estar ordenado, y el medio no coincide."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-5",
+            "candidato-4",
+            "candidato-5",
+            "candidato-6",
+            "medio-5"
+          ],
+          "explanation": "El objetivo es mayor que los valores de este tramo."
+        },
+        {
+          "line": 11,
+          "show": [
+            "estado-6",
+            "candidato-6"
+          ],
+          "explanation": "Descarta la mitad izquierda y el medio."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-7",
+            "candidato-6",
+            "medio-6"
+          ],
+          "explanation": "La función devuelve el índice, no el valor."
+        },
+        {
+          "line": 18,
+          "show": [
+            "estado-8",
+            "candidato-6",
+            "medio-6"
+          ],
+          "explanation": "`print()` muestra el índice devuelto.",
+          "output": "6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "alien-dictionary-pistas",
+    "title": "Inventario de pistas",
+    "prompt": "Implementa `pistas(palabras)` para una lista de cadenas. Devuelve un conjunto de tuplas `(antes, después)` con las aristas directas distintas de palabras vecinas. Devuelve `None` si encuentras un prefijo inválido. No busques ciclos ni añadas aristas transitivas; sin pistas válidas que registrar, devuelve el conjunto vacío si no hay prefijo inválido.",
+    "starter": "def pistas(palabras):\n    return None\n",
+    "hints": [
+      "Recorre pares de palabras vecinas y usa `break` tras la primera diferencia.",
+      "Usa `for` con `else` para detectar el prefijo inválido, y `set` para eliminar repeticiones."
+    ],
+    "check": "pistas([\"ma\", \"mz\", \"az\"]) == {(\"a\", \"z\"), (\"m\", \"a\")} and pistas([\"ma\", \"mb\", \"za\", \"zb\"]) == {(\"a\", \"b\"), (\"m\", \"z\")} and pistas([\"maz\", \"ma\"]) is None and pistas([\"ma\", \"ma\", \"maz\"]) == set() and pistas([\"ma\", \"za\", \"mb\"]) == {(\"m\", \"z\"), (\"z\", \"m\")} and pistas([]) == set()",
+    "retry": "Distingue el conjunto vacío del prefijo inválido y recoge solo la primera diferencia de cada par.",
+    "type": "code",
+    "success": "Tu función pasó los casos de comprobación. Se verifica el resultado, no la técnica."
+  },
+  {
+    "id": "alien-dictionary-estado",
+    "title": "¿Hay un solo alfabeto?",
+    "prompt": "Completa `estado_alfabeto(palabras)` para una lista no vacía de palabras no vacías. La construcción del grafo y el rechazo del prefijo inválido están dados. Devuelve `\"único\"` si solo hay un orden para las letras observadas, `\"ambiguo\"` si hay varios y `\"imposible\"` si no hay ninguno.",
+    "starter": "from collections import deque\n\n\ndef estado_alfabeto(palabras):\n    grado = {letra: 0 for palabra in palabras for letra in palabra}\n    vecinos = {letra: set() for letra in grado}\n\n    for i in range(1, len(palabras)):\n        anterior, siguiente = palabras[i - 1], palabras[i]\n        for a, b in zip(anterior, siguiente):\n            if a != b:\n                if b not in vecinos[a]:\n                    vecinos[a].add(b)\n                    grado[b] += 1\n                break\n        else:\n            if len(anterior) > len(siguiente):\n                return \"imposible\"\n\n    listas = deque(letra for letra in grado if grado[letra] == 0)\n    # Completa desde la cola de letras listas.\n    return \"único\"\n",
+    "hints": [
+      "Antes de sacar una letra, comprueba si la cola tiene más de una opción. Guarda el resultado sin terminar el recorrido.",
+      "Cuenta las letras emitidas y detecta los ciclos antes de devolver el resultado del empate."
+    ],
+    "check": "estado_alfabeto([\"ma\", \"mz\", \"az\"]) == \"único\" and estado_alfabeto([\"ma\", \"mb\"]) == \"ambiguo\" and estado_alfabeto([\"maz\", \"ma\"]) == \"imposible\" and estado_alfabeto([\"mxy\", \"zxy\", \"mzy\"]) == \"imposible\" and estado_alfabeto([\"a\", \"ab\"]) == \"ambiguo\" and estado_alfabeto([\"aa\"]) == \"único\" and estado_alfabeto([\"za\", \"zb\", \"aa\", \"ab\"]) == \"único\"",
+    "retry": "El empate solo implica ambigüedad si pudiste emitir todas las letras. Comprueba también los grados que llegan a cero.",
+    "type": "code",
+    "success": "Tu función pasó los casos de comprobación. Se verifica el resultado, no la técnica."
+  }
+]

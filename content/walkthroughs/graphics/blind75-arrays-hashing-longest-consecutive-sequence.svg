@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 214">
+<title>Longest Consecutive Sequence</title>
+<rect x="12" y="7" width="296" height="57" rx="8" data-style="surface"/>
+<text x="160" y="24" font-size="13" text-anchor="middle" data-style="label">Valor candidato</text>
+<g data-part="fila-1-estado-1" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">Sin candidato</text></g>
+<g data-part="fila-1-estado-2" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">1: falta 0</text></g>
+<g data-part="fila-1-estado-3" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">1</text></g>
+<g data-part="fila-1-estado-4" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">1: falta 4</text></g>
+<g data-part="fila-1-estado-5" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">2: existe 1</text></g>
+<g data-part="fila-1-estado-6" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">3: existe 2</text></g>
+<g data-part="fila-1-estado-7" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">20: falta 19</text></g>
+<g data-part="fila-1-estado-8" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">20: falta 21</text></g>
+<g data-part="fila-1-estado-9" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">20</text></g>
+<g data-part="fila-1-estado-10" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">Fin del conjunto</text></g>
+<g data-part="fila-1-estado-11" data-hidden="true"><text x="160" y="49" font-size="17" text-anchor="middle" data-style="label">—</text></g>
+<rect x="12" y="72" width="296" height="57" rx="8" data-style="surface"/>
+<text x="160" y="89" font-size="13" text-anchor="middle" data-style="label">Intervalo en expansión</text>
+<g data-part="fila-2-estado-1" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">{1, 2, 3, 20}</text></g>
+<g data-part="fila-2-estado-2" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">Inicio posible</text></g>
+<g data-part="fila-2-estado-3" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">[1, 1]</text></g>
+<g data-part="fila-2-estado-4" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">[1, 2]</text></g>
+<g data-part="fila-2-estado-5" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">[1, 3]</text></g>
+<g data-part="fila-2-estado-6" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">No se expande</text></g>
+<g data-part="fila-2-estado-7" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">[20, 20]</text></g>
+<g data-part="fila-2-estado-8" data-hidden="true"><text x="160" y="114" font-size="17" text-anchor="middle" data-style="label">—</text></g>
+<rect x="12" y="137" width="296" height="57" rx="8" data-style="surface"/>
+<text x="160" y="154" font-size="13" text-anchor="middle" data-style="label">Mejor longitud</text>
+<g data-part="fila-3-estado-1" data-hidden="true"><text x="160" y="179" font-size="17" text-anchor="middle" data-style="label">0</text></g>
+<g data-part="fila-3-estado-2" data-hidden="true"><text x="160" y="179" font-size="17" text-anchor="middle" data-style="label">3</text></g>
+<g data-part="fila-3-estado-3" data-hidden="true"><text x="160" y="179" font-size="17" text-anchor="middle" data-style="label">Devuelve 3</text></g>
+<g data-part="fila-3-estado-4" data-hidden="true"><text x="160" y="179" font-size="17" text-anchor="middle" data-style="label">Muestra 3</text></g>
+</svg>

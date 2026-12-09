@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 164">
+<text x="150" y="20" text-anchor="middle" font-size="16" data-style="label">Rutas desde el origen</text>
+<text x="83" y="49" text-anchor="middle" font-size="13" data-style="label">Col. 0</text>
+<text x="161" y="49" text-anchor="middle" font-size="13" data-style="label">Col. 1</text>
+<text x="239" y="49" text-anchor="middle" font-size="13" data-style="label">Col. 2</text>
+<text x="7" y="86" font-size="13" data-style="label">Fila 0</text>
+<g data-part="celda-0"><rect x="53" y="62" width="60" height="38" rx="7" data-style="surface"/></g>
+<g data-part="valor-0" data-hidden="true"><text x="83" y="87" text-anchor="middle" font-size="19" data-style="label">1</text></g>
+<g data-part="celda-1"><rect x="131" y="62" width="60" height="38" rx="7" data-style="surface"/></g>
+<g data-part="valor-1" data-hidden="true"><text x="161" y="87" text-anchor="middle" font-size="19" data-style="label">1</text></g>
+<g data-part="celda-2"><rect x="209" y="62" width="60" height="38" rx="7" data-style="surface"/></g>
+<g data-part="valor-2" data-hidden="true"><text x="239" y="87" text-anchor="middle" font-size="19" data-style="label">1</text></g>
+<text x="7" y="135" font-size="13" data-style="label">Fila 1</text>
+<g data-part="celda-3"><rect x="53" y="111" width="60" height="38" rx="7" data-style="surface"/></g>
+<g data-part="valor-3" data-hidden="true"><text x="83" y="136" text-anchor="middle" font-size="19" data-style="label">1</text></g>
+<g data-part="celda-4"><rect x="131" y="111" width="60" height="38" rx="7" data-style="surface"/></g>
+<g data-part="valor-4" data-hidden="true"><text x="161" y="136" text-anchor="middle" font-size="19" data-style="label">2</text></g>
+<g data-part="pendiente-4" data-hidden="true"><text x="161" y="136" text-anchor="middle" font-size="19" data-style="label">—</text></g>
+<g data-part="celda-5"><rect x="209" y="111" width="60" height="38" rx="7" data-style="surface"/></g>
+<g data-part="valor-5" data-hidden="true"><text x="239" y="136" text-anchor="middle" font-size="19" data-style="label">3</text></g>
+<g data-part="pendiente-5" data-hidden="true"><text x="239" y="136" text-anchor="middle" font-size="19" data-style="label">—</text></g>
+<g data-part="aporte-4" data-hidden="true"><path d="M156 102 h10 l-5 7 Z M117 125 v10 l10 -5 Z" data-style="arrowhead"/></g>
+<g data-part="aporte-5" data-hidden="true"><path d="M234 102 h10 l-5 7 Z M195 125 v10 l10 -5 Z" data-style="arrowhead"/></g>
+</svg>

@@ -1,0 +1,115 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-arrays-hashing-two-sum.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Empieza sin índices anteriores."
+        },
+        {
+          "line": 4,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-1",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Calcula el peso que falta.",
+          "highlight": [
+            "fila-1-estado-2",
+            "fila-3-estado-2"
+          ]
+        },
+        {
+          "line": 5,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-1",
+            "fila-3-estado-3"
+          ],
+          "explanation": "El paquete actual no puede emparejarse consigo mismo.",
+          "highlight": [
+            "fila-3-estado-3"
+          ]
+        },
+        {
+          "line": 7,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-2",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Registra el peso para las próximas consultas.",
+          "highlight": [
+            "fila-2-estado-2",
+            "fila-3-estado-4"
+          ]
+        },
+        {
+          "line": 4,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-2",
+            "fila-3-estado-2"
+          ],
+          "explanation": "El segundo paquete necesita el mismo complemento.",
+          "highlight": [
+            "fila-1-estado-3",
+            "fila-3-estado-2"
+          ]
+        },
+        {
+          "line": 5,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-2",
+            "fila-3-estado-5"
+          ],
+          "explanation": "Ahora existe un paquete anterior con ese peso.",
+          "highlight": [
+            "fila-3-estado-5"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-2",
+            "fila-3-estado-6"
+          ],
+          "explanation": "Los índices señalan dos paquetes distintos.",
+          "highlight": [
+            "fila-3-estado-6"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-3",
+            "fila-3-estado-7"
+          ],
+          "explanation": "print() muestra la pareja de índices.",
+          "highlight": [
+            "fila-1-estado-1",
+            "fila-2-estado-3",
+            "fila-3-estado-7"
+          ],
+          "output": "[0, 1]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "palindrome-primer-par",
+    "type": "code",
+    "title": "Ubicar la primera diferencia",
+    "prompt": "Completa `primera_diferencia(texto)`. Devuelve la tupla `(izq, der)` de índices originales del primer par que no coincide, comparando de afuera hacia adentro. Ignora separadores ASCII y no distingas mayúsculas. Si todos los pares coinciden, devuelve `None`.",
+    "starter": "def primera_diferencia(texto):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Conserva los índices del texto original.",
+      "Si los dos extremos cuentan pero difieren, devuelve sus índices antes de moverlos."
+    ],
+    "check": "primera_diferencia('A,1 b') == (0, 4) and primera_diferencia('x, A 1 X') == (3, 5) and primera_diferencia('A.1 a') is None and primera_diferencia('') is None",
+    "success": "Superaste los casos de comprobación. El validador comprueba los resultados, no el uso de dos índices.",
+    "retry": "Prueba `\"x, A 1 X\"`: el par exterior sí coincide."
+  },
+  {
+    "id": "palindrome-solo-letras",
+    "type": "code",
+    "title": "Simetría con mayúsculas",
+    "prompt": "Completa `letras_simetricas(texto)`. Devuelve `True` si las letras ASCII son simétricas con sus mayúsculas intactas. Ignora todo lo que no sea letra, incluidos los dígitos. Devuelve `False` si falla algún par; sin letras, devuelve `True`.",
+    "starter": "def letras_simetricas(texto):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Filtra con `isalpha()` al mirar cada extremo.",
+      "Compara los caracteres originales; no uses `lower()`."
+    ],
+    "check": "letras_simetricas('A2a') is False and letras_simetricas('A2!A') is True and letras_simetricas('1-x-2') is True and letras_simetricas('12!?') is True",
+    "success": "Superaste los casos de comprobación. El validador comprueba los resultados, no el uso de dos índices.",
+    "retry": "En `\"A2a\"` el dígito no cuenta pero las letras no coinciden."
+  }
+]

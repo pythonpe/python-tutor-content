@@ -1,0 +1,20 @@
+[
+  {
+    "id": "climbing-stairs-peldanos-cerrados", "type": "code", "title": "Peldaños cerrados",
+    "prompt": "Implementa `rutas_abiertas(n, cerrados)`. `n` es un entero no negativo y `cerrados` es un conjunto de peldaños entre 1 y `n`. Cuenta las formas de llegar exactamente a `n` con saltos de uno o dos sin aterrizar en un peldaño cerrado. Sí puedes saltar por encima de él. Si `n` es cero, devuelve 1.",
+    "starter": "def rutas_abiertas(n, cerrados):\n    rutas = [1] + [0] * n\n    # Completa la tabla desde el peldaño 1.\n    return rutas[n]",
+    "hints": ["Si el destino de un salto está cerrado, su conteo queda en cero.", "Suma el origen a distancia dos solo a partir del peldaño 2."],
+    "check": "rutas_abiertas(4, {2}) == 1 and rutas_abiertas(4, {1}) == 2 and rutas_abiertas(3, {3}) == 0 and rutas_abiertas(0, set()) == 1",
+    "success": "Los conteos coinciden. Fíjate en que cerrar el peldaño 2 aún permite saltar del 1 al 3.",
+    "retry": "Comprueba primero si puedes aterrizar en el destino; un origen cerrado ya aporta cero."
+  },
+  {
+    "id": "climbing-stairs-saltos-configurables", "type": "code", "title": "Saltos configurables",
+    "prompt": "Implementa `rutas_con_saltos(n, saltos)`. `n` es un entero no negativo y `saltos` es una lista de enteros positivos distintos. Cuenta las secuencias ordenadas de saltos que llegan exactamente a `n`. Puedes reutilizar tamaños. Para cero cuenta la secuencia vacía, aun si la lista de saltos está vacía.",
+    "starter": "def rutas_con_saltos(n, saltos):\n    rutas = [1] + [0] * n\n    # Para cada destino, prueba todos los últimos saltos válidos.\n    return rutas[n]",
+    "hints": ["Recorre los destinos de menor a mayor; así cada origen ya está calculado.", "Si el último salto mide `salto`, el origen es `destino - salto`. Exclúyelo si queda bajo cero."],
+    "check": "rutas_con_saltos(4, [1, 3]) == 3 and rutas_con_saltos(6, [2, 4]) == 3 and rutas_con_saltos(3, [2, 4]) == 0 and rutas_con_saltos(0, []) == 1 and rutas_con_saltos(1, []) == 0",
+    "success": "Los casos coinciden. Con saltos de 1 y 3, comprueba por separado las secuencias `1, 3` y `3, 1`.",
+    "retry": "Revisa que no uses índices negativos y que no cuentes solo combinaciones sin orden."
+  }
+]

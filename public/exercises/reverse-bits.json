@@ -1,0 +1,30 @@
+[
+  {
+    "id": "reverse-bits-franja",
+    "type": "code",
+    "title": "Voltear solo la franja baja",
+    "prompt": "Completa `invertir_franja(palabra, ancho)`. Recibe enteros no negativos. Devuelve `palabra` con sus `ancho` bits bajos invertidos y los demás intactos. Si `ancho` es cero, devuelve la entrada sin cambios. Reutiliza `invertir_bits()`.",
+    "hints": [
+      "Aísla la franja con AND.",
+      "Borra esa franja en el original antes de combinar con OR."
+    ],
+    "check": "invertir_franja(0b110011, 4) == 60 and invertir_franja(5, 0) == 5 and invertir_franja(1, 6) == 32 and invertir_franja(6, 3) == 3",
+    "starter": "def invertir_bits(fuente, ancho=32):\n    destino = 0\n    for _ in range(ancho):\n        destino = (destino << 1) | (fuente & 1)\n        fuente >>= 1\n    return destino\n\ndef invertir_franja(palabra, ancho):\n    # Completa esta función.\n    return None",
+    "success": "Los resultados coinciden en todos los casos comprobados. La validación comprueba resultados, no la técnica.",
+    "retry": "Revisa este caso: `invertir_franja(0b110011, 4)` debe devolver `60`. Borra esa franja en el original antes de combinar con OR."
+  },
+  {
+    "id": "reverse-bits-campos",
+    "type": "code",
+    "title": "Dos campos independientes",
+    "prompt": "Completa `invertir_campos(palabra, ancho)`. `ancho` es positivo y `0 <= palabra < 2 ** (2 * ancho)`. Separa los dos campos de `ancho` bits, invierte los bits dentro de cada campo sin intercambiar sus posiciones y devuelve la palabra resultante. Reutiliza `invertir_bits()`.",
+    "hints": [
+      "El campo alto se lee desplazando; el bajo, con una máscara.",
+      "Desplaza el alto invertido antes de unir los campos."
+    ],
+    "check": "invertir_campos(0b001100, 3) == 33 and invertir_campos(0b0011, 2) == 3 and invertir_campos(0, 4) == 0 and invertir_campos(0b1001, 2) == 6",
+    "starter": "def invertir_bits(fuente, ancho=32):\n    destino = 0\n    for _ in range(ancho):\n        destino = (destino << 1) | (fuente & 1)\n        fuente >>= 1\n    return destino\n\ndef invertir_campos(palabra, ancho):\n    # Completa esta función.\n    return None",
+    "success": "Los resultados coinciden en todos los casos comprobados. La validación comprueba resultados, no la técnica.",
+    "retry": "Revisa este caso: `invertir_campos(0b001100, 3)` debe devolver `33`. Desplaza el alto invertido antes de unir los campos."
+  }
+]

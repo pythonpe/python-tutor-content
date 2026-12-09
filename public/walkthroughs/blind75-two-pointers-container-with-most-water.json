@@ -1,0 +1,46 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-two-pointers-container-with-most-water.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "El poste derecho de altura 1 limita el área. Conservarlo solo permitiría anchos menores."
+        },
+        {
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Ahora limita el poste izquierdo de altura 2; su mejor par dentro de este tramo ya se midió."
+        },
+        {
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "El ancho disminuyó pero subió la altura útil. Descarta el poste de altura 4."
+        },
+        {
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "El par estrecho no mejora el máximo. Al retroceder el derecho, los índices se juntan."
+        },
+        {
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "La función devuelve 8 y print() lo muestra.",
+          "output": "8"
+        }
+      ]
+    }
+  ]
+}

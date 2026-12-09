@@ -1,0 +1,30 @@
+[
+  {
+    "id": "buscar-ordenada-practica",
+    "type": "code",
+    "title": "Encontrar en qué lote está un código",
+    "prompt": "Implementa `lote_de_codigo(a, b, objetivo)`. Cada lote es una lista no vacía de códigos distintos ordenados de menor a mayor y luego girados cero o más posiciones. Busca con `buscar_rotado()`. Devuelve `\"A\"` si aparece en `a` (incluso si también aparece en `b`), `\"B\"` si solo aparece en `b` o `None` si no está en ninguno.",
+    "starter": "def buscar_rotado(valores, objetivo):\n    izquierda, derecha = 0, len(valores) - 1\n    while izquierda <= derecha:\n        medio = (izquierda + derecha) // 2\n        if valores[medio] == objetivo:\n            return medio\n        if valores[izquierda] <= valores[medio]:\n            if valores[izquierda] <= objetivo < valores[medio]:\n                derecha = medio - 1\n            else:\n                izquierda = medio + 1\n        elif valores[medio] < objetivo <= valores[derecha]:\n            izquierda = medio + 1\n        else:\n            derecha = medio - 1\n    return -1\n\ndef lote_de_codigo(a, b, objetivo):\n    # Consulta el lote A antes del B.\n    return None",
+    "hints": [
+      "`buscar_rotado()` devuelve un índice, o `-1` si el código no está.",
+      "No uses el índice como booleano: `0` también indica que lo encontraste."
+    ],
+    "check": "lote_de_codigo([8, 3, 5], [5, 6, 1], 8) == \"A\" and lote_de_codigo([8, 3, 5], [5, 6, 1], 5) == \"A\" and lote_de_codigo([8, 3, 5], [5, 6, 1], 1) == \"B\" and lote_de_codigo([8, 3, 5], [5, 6, 1], 9) is None",
+    "success": "La prioridad y la ausencia coinciden con los casos probados; el validador comprueba los resultados.",
+    "retry": "Distingue el índice `0`, que indica presencia, del `-1`, que indica ausencia."
+  },
+  {
+    "id": "presente-en-girada-practica",
+    "type": "code",
+    "title": "Comprobar un valor tras un giro",
+    "prompt": "Implementa `esta_en_girada(valores, objetivo)`. `valores` no está vacía, contiene valores distintos y es una lista ordenada de menor a mayor que se giró cero o más posiciones. Devuelve `True` si el objetivo aparece y `False` en caso contrario. Decide en cada paso qué tramo puede conservarlo.",
+    "starter": "def esta_en_girada(valores, objetivo):\n    izquierda, derecha = 0, len(valores) - 1\n    # Identifica el tramo ordenado antes de descartar candidatos.\n    return False",
+    "hints": [
+      "Tras revisar el medio, compara el valor izquierdo con el medio para saber si el tramo izquierdo está ordenado.",
+      "Tras revisar `medio`, incluye el límite exterior del tramo ordenado, pero excluye `medio` de la comparación."
+    ],
+    "check": "esta_en_girada([4, 5, 6, 7, 0, 1, 2], 0) is True and esta_en_girada([4, 5, 6, 7, 0, 1, 2], 3) is False and esta_en_girada([1, 2, 3, 4], 4) is True and esta_en_girada([3, 1, 2], 1) is True",
+    "success": "La decisión encuentra o descarta el objetivo. Traza una entrada donde el lado izquierdo no esté ordenado y justifica qué lado conservas.",
+    "retry": "Comprueba primero si el medio coincide. Si no, determina cuál mitad está ordenada y si el objetivo cabe dentro de sus límites."
+  }
+]

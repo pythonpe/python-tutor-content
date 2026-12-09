@@ -1,0 +1,28 @@
+[
+  {
+    "id": "igualdad-en-el-espejo",
+    "type": "code",
+    "title": "Igualdad en el espejo",
+    "prompt": "Implementa `iguales_en_espejo(a, b)`. Devuelve si el segundo árbol es el espejo del primero, comparando valores y forma sin mutar los nodos. Dos árboles vacíos coinciden.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef iguales_en_espejo(a, b):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Cruza los pares de hijos en ambas llamadas."
+    ],
+    "check": "iguales_en_espejo(None,None) is True and iguales_en_espejo(Nodo(8,Nodo(4)),Nodo(8,None,Nodo(4))) is True and iguales_en_espejo(Nodo(8,Nodo(4)),Nodo(8,Nodo(4))) is False and iguales_en_espejo(Nodo(1),Nodo(2)) is False",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Cruza los pares de hijos en ambas llamadas."
+  },
+  {
+    "id": "misma-forma-otros-valores",
+    "type": "code",
+    "title": "Misma forma, otros valores",
+    "prompt": "Implementa `misma_forma(a, b)`. Devuelve si ambos árboles ocupan exactamente las mismas posiciones, ignorando los valores. Dos árboles vacíos tienen la misma forma.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef misma_forma(a, b):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Conserva los casos para `None` y omite la comparación de valores."
+    ],
+    "check": "misma_forma(None,None) is True and misma_forma(Nodo(1,Nodo(2)),Nodo(9,Nodo(7))) is True and misma_forma(Nodo(1,Nodo(2)),Nodo(1,None,Nodo(2))) is False",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Conserva los casos para `None` y omite la comparación de valores."
+  }
+]

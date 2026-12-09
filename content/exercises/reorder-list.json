@@ -1,0 +1,24 @@
+[
+  {
+    "id": "reorder-list-middle",
+    "type": "code",
+    "title": "Encontrar el centro de una secuencia",
+    "prompt": "Completa `indice_centro(valores)`. Devuelve el índice del elemento central derecho cuando la longitud es par, y el índice central cuando es impar. Para una secuencia vacía, devuelve `None`.",
+    "starter": "def indice_centro(valores):\n    lento, rapido = 0, 1\n    if not valores:\n        return None\n    if rapido < len(valores):\n        # Mueve rapido dos pasos y lento uno.\n        return None\n    return lento",
+    "hints": ["El índice lento avanza una posición por cada dos posiciones del rápido.", "Detén el ciclo cuando el rápido haya llegado o pasado el final; observa los casos pares e impares."],
+    "check": "indice_centro([2, 4, 6, 8, 10]) == 2 and indice_centro([2, 4, 6, 8]) == 2 and indice_centro([9]) == 0 and indice_centro([]) is None",
+    "success": "El índice central coincide en secuencias pares e impares.",
+    "retry": "Haz avanzar el corredor rápido de dos en dos y el lento de uno en uno; cuida el límite final."
+  },
+  {
+    "id": "reorder-list-alternate",
+    "type": "code",
+    "title": "Intercalar desde los extremos",
+    "prompt": "Completa `intercalar_extremos(valores)`. Recibe una lista no vacía y devuelve una lista nueva ordenada como primero, último, segundo, penúltimo y así sucesivamente. No cambies la lista de entrada.",
+    "starter": "def intercalar_extremos(valores):\n    resultado = []\n    izquierda, derecha = 0, len(valores) - 1\n    if izquierda <= derecha:\n        # Agrega desde ambos extremos sin duplicar el centro.\n        return resultado\n    return resultado",
+    "hints": ["Después de agregar el elemento izquierdo, comprueba si queda uno distinto a la derecha.", "Mueve cada índice hacia el centro y detente cuando se crucen."],
+    "check": "intercalar_extremos([1, 2, 3, 4, 5]) == [1, 5, 2, 4, 3] and intercalar_extremos([1, 2, 3, 4]) == [1, 4, 2, 3] and intercalar_extremos([6]) == [6]",
+    "success": "Intercalaste los extremos sin repetir el nodo central.",
+    "retry": "Si los índices coinciden, agrega ese valor una sola vez y termina."
+  }
+]

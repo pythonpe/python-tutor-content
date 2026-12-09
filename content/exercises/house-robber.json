@@ -1,0 +1,24 @@
+[
+  {
+    "id": "house-robber-casas-cerradas",
+    "type": "code",
+    "title": "Casas cerradas",
+    "prompt": "Implementa `robar_abiertas(casas, cerradas)`. `casas` es una lista de enteros no negativos y `cerradas` es un conjunto de índices válidos. Devuelve el máximo total sin elegir casas cerradas ni dos casas con índices consecutivos. Cerrar una casa no convierte en vecinas a las que quedan a sus lados. Devuelve cero si no se puede elegir ninguna.",
+    "starter": "def robar_abiertas(casas, cerradas):\n    dos_atras, uno_atras = 0, 0\n    for i, dinero in enumerate(casas):\n        # Calcula el total con esta casa incorporada al prefijo.\n        pass\n    return uno_atras",
+    "hints": ["No borres las casas cerradas: los prefijos deben avanzar sobre todos los índices.", "Si la casa está cerrada, el total nuevo es `uno_atras`; aun así debes avanzar ambos estados."],
+    "check": "robar_abiertas([4, 20, 5], {1}) == 9 and robar_abiertas([9, 4, 5, 8], {0}) == 12 and robar_abiertas([6, 1], {0, 1}) == 0 and robar_abiertas([], set()) == 0 and robar_abiertas([4, 7, 2], set()) == 7",
+    "success": "Los totales coinciden. A ambos lados de la casa cerrada aún puedes elegir las dos casas.",
+    "retry": "Revisa si avanzas los dos estados aunque omitas una casa cerrada."
+  },
+  {
+    "id": "house-robber-distancia-variable",
+    "type": "code",
+    "title": "Más espacio entre casas",
+    "prompt": "Implementa `robar_con_distancia(casas, d)`. `casas` contiene cantidades enteras no negativas. Devuelve el máximo total si entre cada par de casas elegidas deben quedar al menos `d` casas sin elegir, con `d` entero positivo. Si la lista está vacía, devuelve cero.",
+    "starter": "def robar_con_distancia(casas, d):\n    mejor = [0]\n    for i, dinero in enumerate(casas):\n        # Añade la mejor opción para las primeras i + 1 casas.\n        pass\n    return mejor[-1]",
+    "hints": ["Si omites la casa de índice `i`, conserva el último total de la tabla.", "Si la tomas, suma su dinero a `mejor[max(0, i - d)]`: la tabla se indexa por cantidad de casas, no por posición de la última."],
+    "check": "robar_con_distancia([4, 7, 4], 1) == 8 and robar_con_distancia([4, 7, 4], 2) == 7 and robar_con_distancia([6, 2, 3, 7], 2) == 13 and robar_con_distancia([7, 6], 4) == 7 and robar_con_distancia([], 3) == 0",
+    "success": "Los totales coinciden tanto con una casa de separación como con distancias mayores.",
+    "retry": "Comprueba qué prefijo es compatible con tomar la casa actual; no leas índices negativos de la tabla."
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "type": "svg",
+  "graphics": {
+    "estado": "walkthroughs/graphics/number-of-islands.svg"
+  },
+  "scenarios": [
+    {
+      "id": "demostracion",
+      "label": "Demostración",
+      "graphic": "estado",
+      "steps": [
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-0"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0"
+          ],
+          "explanation": "El escaneo encuentra A y la marca al apilarla."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-1"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-1"
+          ],
+          "explanation": "Saca A, suma una celda y marca B al añadirla. C no es vecina de B."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-2"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-0",
+            "node-1"
+          ],
+          "explanation": "Saca B: A ya está marcada y no hay más vecinos. Guarda el área 2."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-3"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-2"
+          ],
+          "explanation": "El escaneo omite B y el agua hasta encontrar C."
+        },
+        {
+          "show": [
+            "node-0",
+            "node-1",
+            "node-2",
+            "edge-0",
+            "state-4"
+          ],
+          "hide": [],
+          "highlight": [
+            "node-2"
+          ],
+          "explanation": "Saca C, guarda el área 1 y termina el escaneo. La longitud de la lista es 2.",
+          "output": "2"
+        }
+      ]
+    }
+  ]
+}

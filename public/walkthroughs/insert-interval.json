@@ -1,0 +1,89 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "cierres": "walkthroughs/graphics/insert-interval.svg"
+  },
+  "scenarios": [
+    {
+      "id": "sendero",
+      "label": "Cierres del sendero",
+      "graphic": "cierres",
+      "steps": [
+        {
+          "line": 3,
+          "show": [
+            "pendiente-0"
+          ],
+          "explanation": "El cierre pendiente va del 4 al 7."
+        },
+        {
+          "line": 6,
+          "show": [
+            "pendiente-1",
+            "resultado-0"
+          ],
+          "explanation": "Se conserva (0, 1): termina antes del nuevo cierre.",
+          "highlight": [
+            "original-0"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "pendiente-2",
+            "resultado-0"
+          ],
+          "explanation": "(3, 5) solapa el pendiente. El inicio baja a 3 y el final queda en 7.",
+          "highlight": [
+            "original-1"
+          ]
+        },
+        {
+          "line": 10,
+          "show": [
+            "pendiente-3",
+            "resultado-0"
+          ],
+          "explanation": "(7, 9) comparte el punto 7. El final sube a 9.",
+          "highlight": [
+            "original-2"
+          ]
+        },
+        {
+          "line": 12,
+          "show": [
+            "resultado-0",
+            "resultado-4"
+          ],
+          "explanation": "El siguiente inicio, 12, supera el 9. Se fija (3, 9).",
+          "highlight": [
+            "original-3"
+          ]
+        },
+        {
+          "line": 14,
+          "show": [
+            "resultado-0",
+            "resultado-4",
+            "resultado-3"
+          ],
+          "explanation": "El tramo (12, 14) se conserva por separado.",
+          "highlight": [
+            "original-3"
+          ]
+        },
+        {
+          "line": 18,
+          "show": [
+            "resultado-0",
+            "resultado-4",
+            "resultado-3"
+          ],
+          "explanation": "Se imprime la lista de cierres en orden.",
+          "output": "[(0, 1), (3, 9), (12, 14)]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estados": "walkthroughs/graphics/merge-two-sorted-lists.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "estados",
+      "steps": [
+        {
+          "line": 3,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Las dos listas aún están separadas."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Elige `1`; el centinela ahora apunta a `1`. `a` ya guarda `4`; falta actualizar `cola`."
+        },
+        {
+          "line": 12,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "`cola` estaba en `1`. Ahora su enlace apunta a `2`; `b` conserva el acceso a `3`."
+        },
+        {
+          "line": 12,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "Se confirma `3` sin cambiar la flecha de `2`: ya apuntaba a él. `b` pasa a `None`."
+        },
+        {
+          "line": 14,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "El bucle terminó. El enlace de `3` apunta al resto de `a`."
+        },
+        {
+          "line": 20,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "`print()` lee los nodos desde la cabeza devuelta.",
+          "output": "1 2 3 4"
+        }
+      ]
+    }
+  ]
+}

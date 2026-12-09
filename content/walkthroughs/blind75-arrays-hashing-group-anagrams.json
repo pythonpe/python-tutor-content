@@ -1,0 +1,159 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "estado": "walkthroughs/graphics/blind75-arrays-hashing-group-anagrams.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo",
+      "graphic": "estado",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Aún no hay entradas en el diccionario."
+        },
+        {
+          "line": 4,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-2",
+            "fila-3-estado-1"
+          ],
+          "explanation": "Ordenar sol produce la firma los.",
+          "highlight": [
+            "fila-1-estado-2",
+            "fila-2-estado-2"
+          ]
+        },
+        {
+          "line": 5,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-2",
+            "fila-3-estado-2"
+          ],
+          "explanation": "Crea la lista correspondiente a los.",
+          "highlight": [
+            "fila-3-estado-2"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-2",
+            "fila-2-estado-2",
+            "fila-3-estado-3"
+          ],
+          "explanation": "Agrega la primera palabra sin cambiar su orden de letras.",
+          "highlight": [
+            "fila-3-estado-3"
+          ]
+        },
+        {
+          "line": 4,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-2",
+            "fila-3-estado-3"
+          ],
+          "explanation": "Los produce exactamente la misma firma.",
+          "highlight": [
+            "fila-1-estado-3"
+          ]
+        },
+        {
+          "line": 5,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-2",
+            "fila-3-estado-3"
+          ],
+          "explanation": "Recupera la lista existente en lugar de reemplazarla."
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-3",
+            "fila-2-estado-2",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Agrega los al mismo grupo.",
+          "highlight": [
+            "fila-3-estado-4"
+          ]
+        },
+        {
+          "line": 4,
+          "show": [
+            "fila-1-estado-4",
+            "fila-2-estado-3",
+            "fila-3-estado-4"
+          ],
+          "explanation": "Luz tiene una firma diferente.",
+          "highlight": [
+            "fila-1-estado-4",
+            "fila-2-estado-3"
+          ]
+        },
+        {
+          "line": 5,
+          "show": [
+            "fila-1-estado-4",
+            "fila-2-estado-3",
+            "fila-3-estado-5"
+          ],
+          "explanation": "La firma nueva requiere otra lista.",
+          "highlight": [
+            "fila-3-estado-5"
+          ]
+        },
+        {
+          "line": 6,
+          "show": [
+            "fila-1-estado-4",
+            "fila-2-estado-3",
+            "fila-3-estado-6"
+          ],
+          "explanation": "Agrega luz al grupo nuevo.",
+          "highlight": [
+            "fila-3-estado-6"
+          ]
+        },
+        {
+          "line": 7,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-7"
+          ],
+          "explanation": "Devuelve las listas en orden de creación.",
+          "highlight": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-7"
+          ]
+        },
+        {
+          "line": 9,
+          "show": [
+            "fila-1-estado-1",
+            "fila-2-estado-1",
+            "fila-3-estado-8"
+          ],
+          "explanation": "print() muestra la lista de grupos.",
+          "highlight": [
+            "fila-3-estado-8"
+          ],
+          "output": "[['sol', 'los'], ['luz']]"
+        }
+      ]
+    }
+  ]
+}

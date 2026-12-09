@@ -1,0 +1,30 @@
+[
+  {
+    "id": "water-coordenadas",
+    "type": "code",
+    "title": "Postes a distancias desiguales",
+    "prompt": "Completa `area_irregular(posiciones, alturas)`. Recibe listas del mismo tamaño: `posiciones` son coordenadas enteras estrictamente crecientes y `alturas` son enteros no negativos. Devuelve el área máxima usando la diferencia de coordenadas como ancho. Con menos de dos postes devuelve `0`.",
+    "starter": "def area_irregular(posiciones, alturas):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Cambia el ancho, no la fórmula de la altura útil.",
+      "Después de medir, descarta el extremo más bajo como antes."
+    ],
+    "check": "area_irregular([0, 2, 10], [4, 1, 3]) == 30 and area_irregular([-4, -1, 6], [1, 8, 8]) == 56 and area_irregular([5], [7]) == 0 and area_irregular([], []) == 0 and area_irregular([0, 7], [0, 2]) == 0",
+    "success": "Superaste los casos de comprobación. El validador comprueba los resultados, no el uso de dos índices.",
+    "retry": "Usa las coordenadas, no la diferencia entre índices."
+  },
+  {
+    "id": "water-umbral",
+    "type": "code",
+    "title": "Alcanzar un área mínima",
+    "prompt": "Completa `alcanza_area(alturas, umbral)`. Dadas `alturas` enteras no negativas en posiciones consecutivas y un `umbral` entero no negativo, devuelve `True` en cuanto midas un par con área mayor o igual al umbral. Devuelve `False` si no existe un par; ni una lista vacía ni un solo poste forman par, ni siquiera para umbral cero.",
+    "starter": "def alcanza_area(alturas, umbral):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Comprueba el área dentro del bucle, antes de mover un extremo.",
+      "Una igualdad con `umbral` ya permite devolver `True`."
+    ],
+    "check": "alcanza_area([2, 5, 1, 4, 1], 8) is True and alcanza_area([2, 5, 1, 4, 1], 9) is False and alcanza_area([0, 0], 0) is True and alcanza_area([5], 0) is False and alcanza_area([], 0) is False",
+    "success": "Superaste los casos de comprobación. El validador comprueba los resultados, no el uso de dos índices.",
+    "retry": "Prueba un área igual al umbral y una entrada de un solo poste con umbral cero."
+  }
+]

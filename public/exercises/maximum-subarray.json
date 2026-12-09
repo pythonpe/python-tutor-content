@@ -1,0 +1,30 @@
+[
+  {
+    "id": "maximum-subarray-saldo-entre-pausas",
+    "type": "code",
+    "title": "Saldo entre pausas",
+    "prompt": "Implementa `saldo_sin_cruzar(datos)`. `datos` contiene enteros y puede incluir `None` como separador. Devuelve la mayor suma de un tramo consecutivo no vacío que no cruce un separador, o `None` si no hay enteros.",
+    "starter": "def saldo_sin_cruzar(datos):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Usa `None` para indicar que aún no puedes extender un tramo.",
+      "Al ver un separador reinicia solo el tramo actual; conserva el récord."
+    ],
+    "check": "saldo_sin_cruzar([5, None, 6]) == 6 and saldo_sin_cruzar([-7, None, -2, -3]) == -2 and saldo_sin_cruzar([4, -1, 3]) == 6 and saldo_sin_cruzar([None]) is None and saldo_sin_cruzar([]) is None",
+    "success": "El récord se conserva al pasar una pausa, pero ningún tramo la atraviesa.",
+    "retry": "Comprueba las pausas y las listas sin saldo positivo: cero no representa un tramo válido."
+  },
+  {
+    "id": "maximum-subarray-minimo-dos-dias",
+    "type": "code",
+    "title": "Al menos dos días",
+    "prompt": "Implementa `saldo_minimo_dos(datos)`. `datos` contiene enteros. Devuelve la mayor suma de un tramo consecutivo de al menos dos valores, o `None` si no hay dos valores.",
+    "starter": "def saldo_minimo_dos(datos):\n    # Completa la función.\n    return None",
+    "hints": [
+      "Conserva la mejor suma no vacía que termina justo antes de `x`.",
+      "Al extenderla con `x` obtienes un candidato válido para el récord de al menos dos días; después actualiza el tramo no vacío."
+    ],
+    "check": "saldo_minimo_dos([9, -8, 3]) == 4 and saldo_minimo_dos([-5,-2,-3]) == -5 and saldo_minimo_dos([4, -2, 5]) == 7 and saldo_minimo_dos([-8, 5, 6]) == 11 and saldo_minimo_dos([9]) is None and saldo_minimo_dos([]) is None",
+    "success": "Comprobaste el récord sin aceptar un tramo de un solo día.",
+    "retry": "Guarda dos estados distintos: el segmento que puedes extender y el récord de segmentos válidos."
+  }
+]

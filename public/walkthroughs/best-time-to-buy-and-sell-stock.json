@@ -1,0 +1,70 @@
+{
+  "type": "svg",
+  "graphics": {
+    "tramo": "walkthroughs/graphics/best-time-to-buy-and-sell-stock.svg"
+  },
+  "scenarios": [
+    {
+      "id": "ejemplo",
+      "label": "Ejemplo de la solución",
+      "graphic": "tramo",
+      "steps": [
+        {
+          "show": [
+            "estado-1",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "El día 0 solo puede ser compra para un día posterior."
+        },
+        {
+          "show": [
+            "estado-2",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "Vender a 3 tras comprar a 8 daría −5. El mínimo baja, no la mejor ganancia."
+        },
+        {
+          "show": [
+            "estado-3",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "Vender a 6 con el mínimo anterior de 3 mejora el resultado."
+        },
+        {
+          "show": [
+            "estado-4",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "La venta daría −1; conserva 3. El mínimo de 2 solo sirve desde el día siguiente."
+        },
+        {
+          "show": [
+            "estado-5",
+            "index-0",
+            "index-1",
+            "index-2",
+            "index-3",
+            "index-4"
+          ],
+          "explanation": "La venta a 7 con mínimo anterior de 2 mejora el resultado a 5."
+        }
+      ]
+    }
+  ]
+}

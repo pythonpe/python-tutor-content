@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ancestro-con-objetivos-opcionales",
+    "type": "code",
+    "title": "Ancestro con objetivos opcionales",
+    "prompt": "Implementa `ancestro_si_existen(nodo, a, b)`. Devuelve el valor del ancestro común más bajo en un BST de valores únicos, o `None` si falta un objetivo (incluido árbol vacío). Si `a == b` y existe, devuelve ese valor.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef ancestro(nodo, a, b):\n    menor, mayor = min(a,b), max(a,b)\n    while nodo is not None:\n        if mayor < nodo.valor:\n            nodo = nodo.izq\n        elif menor > nodo.valor:\n            nodo = nodo.der\n        else:\n            return nodo\n\ndef ancestro_si_existen(nodo, a, b):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Comprueba cada objetivo mediante una búsqueda dirigida antes de confiar en el punto de separación."
+    ],
+    "check": "ancestro_si_existen(Nodo(8,Nodo(4,Nodo(2),Nodo(6))),2,6) == 4 and ancestro_si_existen(Nodo(8,Nodo(4)),4,9) is None and ancestro_si_existen(Nodo(8),8,8) == 8 and ancestro_si_existen(None,2,6) is None",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Comprueba cada objetivo mediante una búsqueda dirigida antes de confiar en el punto de separación."
+  },
+  {
+    "id": "descensos-hasta-el-ancestro",
+    "type": "code",
+    "title": "Descensos hasta el ancestro",
+    "prompt": "Implementa `descensos_ancestro(nodo, a, b)`. Devuelve cuántos enlaces hay desde la raíz hasta el ancestro común más bajo. El BST tiene valores únicos y ambos objetivos existen.",
+    "starter": "class Nodo:\n    def __init__(self, valor, izq=None, der=None):\n        self.valor, self.izq, self.der = valor, izq, der\n\ndef ancestro(nodo, a, b):\n    menor, mayor = min(a,b), max(a,b)\n    while nodo is not None:\n        if mayor < nodo.valor:\n            nodo = nodo.izq\n        elif menor > nodo.valor:\n            nodo = nodo.der\n        else:\n            return nodo\n\ndef descensos_ancestro(nodo, a, b):\n    # Completa la función.\n    return None\n",
+    "hints": [
+      "Empieza en cero y suma uno solo si cambias de nodo."
+    ],
+    "check": "descensos_ancestro(Nodo(8,Nodo(4,Nodo(2),Nodo(6)),Nodo(10)),6,2) == 1 and descensos_ancestro(Nodo(8,Nodo(4),Nodo(10)),4,10) == 0 and descensos_ancestro(Nodo(1,None,Nodo(2,None,Nodo(3))),3,3) == 2",
+    "success": "Tu función pasó los casos de comprobación.",
+    "retry": "Empieza en cero y suma uno solo si cambias de nodo."
+  }
+]

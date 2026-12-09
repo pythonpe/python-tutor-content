@@ -1,0 +1,101 @@
+{
+  "type": "svg",
+  "code": true,
+  "graphics": {
+    "panel": "walkthroughs/graphics/reverse-bits.svg"
+  },
+  "scenarios": [
+    {
+      "id": "panel",
+      "label": "Ejemplo resuelto",
+      "graphic": "panel",
+      "steps": [
+        {
+          "line": 2,
+          "show": [
+            "estado-0"
+          ],
+          "explanation": "El destino vale cero y aún no ha recibido posiciones."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-1"
+          ],
+          "explanation": "Lee el último 1 y anéxalo."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-2"
+          ],
+          "explanation": "Descarta el bit ya copiado."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-3"
+          ],
+          "explanation": "Anexa el segundo 1."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-4"
+          ],
+          "explanation": "El valor de la fuente ya es cero, pero todavía faltan dos posiciones."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-5"
+          ],
+          "explanation": "Desplaza el destino y anexa cero."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-6"
+          ],
+          "explanation": "Consume la posición que acabas de copiar."
+        },
+        {
+          "line": 4,
+          "show": [
+            "estado-7"
+          ],
+          "explanation": "Anexa el cero que faltaba."
+        },
+        {
+          "line": 5,
+          "show": [
+            "estado-8"
+          ],
+          "explanation": "Consume la cuarta posición."
+        },
+        {
+          "line": 3,
+          "show": [
+            "estado-9"
+          ],
+          "explanation": "Se completaron las cuatro vueltas."
+        },
+        {
+          "line": 6,
+          "show": [
+            "estado-10"
+          ],
+          "explanation": "Devuelve el entero 12, no una cadena."
+        },
+        {
+          "line": 8,
+          "show": [
+            "estado-11"
+          ],
+          "explanation": "print() muestra 1100.",
+          "output": "1100"
+        }
+      ]
+    }
+  ]
+}

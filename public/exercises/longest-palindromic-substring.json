@@ -1,0 +1,20 @@
+[
+  {
+    "id": "longest-palindromic-substring-solo-pares", "type": "code", "title": "Solo longitudes pares",
+    "prompt": "Implementa `palindromo_par(s)`. Para una cadena `s`, devuelve su subcadena palindrómica más larga de longitud par positiva. Si hay empate, devuelve la que empieza antes. Si no hay ninguna, devuelve la cadena vacía.",
+    "starter": "def palindromo_par(s):\n    n = len(s)\n    pal = [[False] * n for _ in range(n)]\n    inicio, mejor = 0, 0\n    # Llena la tabla y elige solo resultados de longitud par.\n    return s[inicio:inicio + mejor]",
+    "hints": ["Rellena las casillas por longitud creciente, igual que en el ejemplo.", "Exige `largo % 2 == 0` al actualizar el mejor, no al decidir si el intervalo es palíndromo."],
+    "check": "palindromo_par('xabccbay') == 'abccba' and palindromo_par('aabb') == 'aa' and palindromo_par('racecar') == '' and palindromo_par('aa') == 'aa' and palindromo_par('') == ''",
+    "success": "Los resultados coinciden: en `aabb`, conservaste el primer empate.",
+    "retry": "Comprueba que descartas longitudes impares y que un empate no reemplaza el mejor intervalo."
+  },
+  {
+    "id": "longest-palindromic-substring-tope", "type": "code", "title": "Un tope de longitud",
+    "prompt": "Implementa `palindromo_con_tope(s, limite)`. `s` es una cadena y `limite` un entero no negativo. Devuelve la subcadena palindrómica más larga de longitud no superior a `limite`; en empate, elige la que empieza antes. Si no hay candidato no vacío, devuelve la cadena vacía.",
+    "starter": "def palindromo_con_tope(s, limite):\n    n = len(s)\n    pal = [[False] * n for _ in range(n)]\n    inicio, mejor = 0, 0\n    # Recorre solo las longitudes permitidas.\n    return s[inicio:inicio + mejor]",
+    "hints": ["El mayor largo a examinar es `min(n, limite)`.", "El tope es inclusivo. No recortes el palíndromo más largo: el prefijo del corte no tiene por qué ser palíndromo."],
+    "check": "palindromo_con_tope('xyabccbayx', 5) == 'bccb' and palindromo_con_tope('ababa', 4) == 'aba' and palindromo_con_tope('ab', 0) == '' and palindromo_con_tope('aba', 20) == 'aba' and palindromo_con_tope('', 3) == ''",
+    "success": "Los resultados coinciden incluso cuando la mejor longitud es menor que el tope.",
+    "retry": "Incluye la longitud del tope y recuerda que los interiores necesarios siempre son más cortos."
+  }
+]
