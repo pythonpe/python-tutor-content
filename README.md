@@ -23,13 +23,13 @@ Para redactar o revisar solo el texto de un tema, usa [`author-python-topic`](.a
 
 ## Material inicial
 
-Dos rutas comparten Python Fundamentos. Python Práctica replica sus ejercicios sin evaluación para probar aislamiento con IDs locales coincidentes. Estos materiales proceden de las fixtures del proyecto `soloidx/python-tutor` (implementación #38); son contenido de demostración, pendiente de revisión pedagógica para publicación educativa definitiva.
+Dos rutas comparten Python Fundamentos. Python Práctica replica sus ejercicios sin evaluación para probar aislamiento con IDs locales coincidentes. Estos materiales proceden de las fixtures del proyecto `pythonpe/python-tutor` (implementación #38); son contenido de demostración, pendiente de revisión pedagógica para publicación educativa definitiva.
 
 El contrato se conserva en `docs/contract.md`; el validador en `scripts/content-contract.mjs` procede del consumidor y debe actualizarse al evolucionar ese contrato.
 
 ## GitHub Pages y dominio
 
-La URL pública es `https://www.ider.ninja/python-tutor-content/catalog.json`. Pages hereda el dominio del sitio de usuario y tiene HTTPS obligatorio. La aplicación usa esta URL canónica porque rechaza redirecciones. La URL `soloidx.github.io` redirige al dominio heredado; no requiere cambios de DNS ni CNAME en este repositorio. Se verificó `Access-Control-Allow-Origin: *` en la publicación inicial.
+GitHub Pages publica el catálogo en `https://contenido-tutor.python.pe/catalog.json`. La app en `https://tutor.python.pe/` consume esta URL por HTTPS, sin redirecciones y con CORS habilitado.
 
 ## Iconos por recurso
 
